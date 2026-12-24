@@ -1,0 +1,243 @@
+# Hand classification of every mutation in docs/mutations/adr-*.json into an error class.
+# One row per mutation, assigned by reading the mutation's description, patch and ADR.
+# The class says what kind of mistake the removed guard exists to stop, not how the test caught it.
+# Lines starting with '#class' define the labels used in paper/results/ablation_summary.md.
+# This file is read by paper/experiments/run_ablation.py; edit it by hand, then run --summarize.
+#class	variant_as_wild_type	protein variant carried as wild-type
+#class	wrong_compound	wrong compound (substrate/buffer identity)
+#class	wrong_organism	wrong organism or source
+#class	wrong_enzyme	wrong enzyme (identity assumed or mis-resolved)
+#class	assay_condition_assumed	assay condition assumed (pH, temperature, buffer, cofactor, preparation, [E]0)
+#class	enzyme_form_pooling	enzyme-form pooling (isoforms / gene products mixed)
+#class	provenance_lost	provenance lost in transit (source, citation or finding does not reach the reader)
+#class	absence_as_value	missing or failed result reported as a number
+#class	caveat_or_refusal_lost	caveat or refusal lost, blank, or giving the wrong reason
+#class	unit_or_plumbing	unit / plumbing
+#class	model_analysis	other: model analysis numerics (sensitivity, steady state), not literature
+#class	repo_integrity	other: repository integrity (licences, attribution, public claims, doc counts, CI, guards of guards)
+set_file	mutation_id	error_class	justification
+adr-0013-vmax-from-kcat.json	B1	unit_or_plumbing	Vmax = kcat x [E]0 arithmetic replaced by a sum; a wrong derived number, not a literature error
+adr-0013-vmax-from-kcat.json	B2	assay_condition_assumed	the [E]0 << Km validity condition of Michaelis-Menten is no longer checked, so it is assumed to hold
+adr-0013-vmax-from-kcat.json	B3	unit_or_plumbing	input validation: an enzyme concentration of zero is accepted into the Vmax derivation
+adr-0013-vmax-from-kcat.json	B4	caveat_or_refusal_lost	a flag (use with caution) is turned into a rejection, so the caveat reaches the reader as the wrong thing
+adr-0026-assay-coherence.json	K1	assay_condition_assumed	the pH/temperature coherence check stops restricting itself to literature-resolved values, so conditions are compared for values that carry none
+adr-0026-assay-coherence.json	K2	assay_condition_assumed	too few reported conditions to compare reads as coherent: unreported pH/temperature assumed compatible
+adr-0027-one-reliability-score.json	R1	repo_integrity	structural guard against a second reliability grader existing in the code; no single kinetic value is affected
+adr-0028-buffers.json	B1	assay_condition_assumed	an undetermined buffer comparison counts as the same buffer: buffer assumed equal when not established
+adr-0028-buffers.json	B2	wrong_compound	buffer identity compared on the salt-form compound id rather than the parent compound, so one buffer reads as two different chemicals
+adr-0029-variants.json	V1	variant_as_wild_type	a row whose variant status is unknown is treated as wild-type
+adr-0029-variants.json	V2	variant_as_wild_type	the exact-match tier stops excluding rows annotated as mutant enzymes
+adr-0032-cofactors.json	C1	assay_condition_assumed	measurements with and without a cofactor/effector collapse to one comparison key
+adr-0033-0035-pool-level.json	P1	assay_condition_assumed	an effector whose presence is not stated is counted as absent
+adr-0033-0035-pool-level.json	P2	enzyme_form_pooling	form designators compared on the base name only, so distinct enzyme forms are not told apart
+adr-0033-0035-pool-level.json	P3	enzyme_form_pooling	a failed compound lookup counts as a compound, which suppresses the warning that several enzyme forms are mixed
+adr-0037-organism-column.json	O1	wrong_organism	source (tissue) mixtures are grouped across organisms rather than within one organism
+adr-0037-organism-column.json	O2	wrong_organism	a genus-to-species refinement of the same organism is treated as two contradicting organisms
+adr-0045-boundary-guard.json	G1	provenance_lost	pool-level findings are no longer emitted by the runner, so they never reach any reader
+adr-0045-boundary-guard.json	G2	provenance_lost	the boundary guard excuses a result field whose emission was deleted, so a finding can be lost unnoticed
+adr-0050-csv-provenance.json	C5R	unit_or_plumbing	multi-line text is no longer flattened in the trajectory CSV, breaking the file's row structure
+adr-0050-csv-provenance.json	C6	provenance_lost	a parameter with no provenance record is exported as literature-resolved
+adr-0052-selected-form.json	S1	enzyme_form_pooling	a value reported under two enzyme forms is attributed to one of them
+adr-0052-selected-form.json	S2	enzyme_form_pooling	a value from no named form is reported as belonging to a form
+adr-0052-selected-form.json	S3	enzyme_form_pooling	the statement that a specific form was in fact selected is dropped from the reason
+adr-0052-selected-form.json	S4	enzyme_form_pooling	the other forms the value could have come from are not listed
+adr-0052-selected-form.json	S5	enzyme_form_pooling	a single-form result claims sibling gene products that do not exist
+adr-0056-column-claimed-a-source.json	J1	provenance_lost	the 'literature found' column is derived from 'validated', claiming a source for hand-typed numbers
+adr-0056-column-claimed-a-source.json	J2	absence_as_value	an unknown literature status is exported as 0
+adr-0056-column-claimed-a-source.json	J3	unit_or_plumbing	the final value is read from one of two result layouts only
+adr-0057-ci-reproducible-locally.json	C1	repo_integrity	guard that CI steps can be reproduced locally; build process, no kinetic content
+adr-0057-ci-reproducible-locally.json	C2	repo_integrity	guard that CI steps can be reproduced locally; build process, no kinetic content
+adr-0057-ci-reproducible-locally.json	C3	repo_integrity	guard that CI steps can be reproduced locally; build process, no kinetic content
+adr-0057-ci-reproducible-locally.json	C4	repo_integrity	guard that CI steps can be reproduced locally; build process, no kinetic content
+adr-0057-ci-reproducible-locally.json	C5	repo_integrity	guard that CI steps can be reproduced locally; build process, no kinetic content
+adr-0057-ci-reproducible-locally.json	C6	repo_integrity	guard that CI steps can be reproduced locally; build process, no kinetic content
+adr-0058-sweep.json	M1	absence_as_value	a crashed sweep point is recorded as a final value of 0
+adr-0058-sweep.json	M2	provenance_lost	parameter provenance is dropped when results cross the sweep boundary
+adr-0058-sweep.json	M3	absence_as_value	sweep analysis includes runs that failed validation as if they were results
+adr-0058-sweep.json	M4	absence_as_value	`|| 0` coalescing: absent and genuinely-zero results become indistinguishable
+adr-0060-model-selection.json	N1	absence_as_value	a model whose run failed validation is admitted to model selection as a usable result
+adr-0060-model-selection.json	N4	caveat_or_refusal_lost	the refusal to compare when nothing is usable becomes unreachable
+adr-0062-dependency-licences.json	L1	repo_integrity	dependency-licence audit guard; legal/packaging, no kinetic content
+adr-0062-dependency-licences.json	L2	repo_integrity	dependency-licence audit guard; legal/packaging, no kinetic content
+adr-0062-dependency-licences.json	L3	repo_integrity	dependency-licence audit guard; legal/packaging, no kinetic content
+adr-0062-dependency-licences.json	L4	repo_integrity	dependency-licence audit guard; legal/packaging, no kinetic content
+adr-0062-dependency-licences.json	L5	repo_integrity	dependency-licence audit guard; legal/packaging, no kinetic content
+adr-0062-dependency-licences.json	L6	repo_integrity	dependency-licence audit guard; legal/packaging, no kinetic content
+adr-0062-dependency-licences.json	L7	repo_integrity	dependency-licence audit guard; legal/packaging, no kinetic content
+adr-0062-dependency-licences.json	L8	repo_integrity	dependency-licence audit guard; legal/packaging, no kinetic content
+adr-0065-error-messages.json	P1	caveat_or_refusal_lost	the reason for a failure is no longer read off the thrown object, so the reader gets no explanation
+adr-0065-error-messages.json	P3	caveat_or_refusal_lost	a failure is described by an empty string
+adr-0067-non-affiliation-notice.json	N1	repo_integrity	guard on the non-affiliation notice in packaging metadata; no kinetic content
+adr-0067-non-affiliation-notice.json	N2	repo_integrity	guard on the non-affiliation notice in packaging metadata; no kinetic content
+adr-0067-non-affiliation-notice.json	N3	repo_integrity	guard on the non-affiliation notice in packaging metadata; no kinetic content
+adr-0067-non-affiliation-notice.json	N4	repo_integrity	guard on the non-affiliation notice in packaging metadata; no kinetic content
+adr-0067-non-affiliation-notice.json	N5	repo_integrity	guard on the non-affiliation notice in packaging metadata; no kinetic content
+adr-0068-live-data-sources.json	D1	repo_integrity	guard that live databases (KEGG, CORE) and their terms are recorded in NOTICE; licensing record, not a kinetic value
+adr-0068-live-data-sources.json	D2	repo_integrity	guard that live databases (KEGG, CORE) and their terms are recorded in NOTICE; licensing record, not a kinetic value
+adr-0068-live-data-sources.json	D3	repo_integrity	guard that live databases (KEGG, CORE) and their terms are recorded in NOTICE; licensing record, not a kinetic value
+adr-0068-live-data-sources.json	D4	repo_integrity	guard that live databases (KEGG, CORE) and their terms are recorded in NOTICE; licensing record, not a kinetic value
+adr-0068-live-data-sources.json	D5	repo_integrity	guard that live databases (KEGG, CORE) and their terms are recorded in NOTICE; licensing record, not a kinetic value
+adr-0068-live-data-sources.json	D6	repo_integrity	guard that live databases (KEGG, CORE) and their terms are recorded in NOTICE; licensing record, not a kinetic value
+adr-0071-fabricated-endorsements.json	F1	repo_integrity	guard against fabricated endorsements in project documents; no kinetic content
+adr-0071-fabricated-endorsements.json	F2	repo_integrity	guard against fabricated endorsements in project documents; no kinetic content
+adr-0071-fabricated-endorsements.json	F3	repo_integrity	guard against fabricated endorsements in project documents; no kinetic content
+adr-0071-fabricated-endorsements.json	F4	repo_integrity	guard against fabricated endorsements in project documents; no kinetic content
+adr-0071-fabricated-endorsements.json	F5	repo_integrity	guard against fabricated endorsements in project documents; no kinetic content
+adr-0075-public-claims.json	P1	repo_integrity	guard that public claims about the product match the code; no kinetic content
+adr-0075-public-claims.json	P2	repo_integrity	guard that public claims about the product match the code; no kinetic content
+adr-0075-public-claims.json	P3	repo_integrity	guard that public claims about the product match the code; no kinetic content
+adr-0075-public-claims.json	P4	repo_integrity	guard that public claims about the product match the code; no kinetic content
+adr-0075-public-claims.json	P5	repo_integrity	guard that public claims about the product match the code; no kinetic content
+adr-0078-investor-claims.json	I1	repo_integrity	guard that figures in investor documents match measured ones; no kinetic content
+adr-0078-investor-claims.json	I2	repo_integrity	guard that figures in investor documents match measured ones; no kinetic content
+adr-0078-investor-claims.json	I3	repo_integrity	guard that figures in investor documents match measured ones; no kinetic content
+adr-0078-investor-claims.json	I4	repo_integrity	guard that figures in investor documents match measured ones; no kinetic content
+adr-0078-investor-claims.json	I5	repo_integrity	guard that figures in investor documents match measured ones; no kinetic content
+adr-0079-attribution-in-the-csv.json	A1	provenance_lost	the data-source attribution block never reaches the exported CSV
+adr-0079-attribution-in-the-csv.json	A2	provenance_lost	every database is credited whether or not it contributed a value, so the stated source is wrong
+adr-0079-attribution-in-the-csv.json	A3	unit_or_plumbing	attribution lines lose their comment prefix and would be parsed as data rows
+adr-0080-database-in-bibliography.json	D1	provenance_lost	the bibliography credits databases that contributed nothing to the result
+adr-0085-compare-jobs.json	Q1	absence_as_value	a missing final value is compared as 0
+adr-0085-compare-jobs.json	Q2	absence_as_value	a comparison with one side missing is still computed as a number
+adr-0085-compare-jobs.json	Q3	caveat_or_refusal_lost	the refusal no longer says which job has no value
+adr-0085-compare-jobs.json	Q4	absence_as_value	a genuine result of zero is treated as absent
+adr-0087-fit-ranking-wired.json	F1	absence_as_value	a non-finite bench measurement is ranked against instead of refused
+adr-0087-fit-ranking-wired.json	F2	absence_as_value	a non-numeric bench measurement is coerced to a number instead of refused
+adr-0092-enzyme-preparation.json	E1	assay_condition_assumed	an unstated enzyme preparation is reported as native (as-isolated)
+adr-0092-enzyme-preparation.json	E2	assay_condition_assumed	anything not shown to be recombinant/modified counts as as-isolated
+adr-0094-the-guard-the-fix-broke.json	P1	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0094-the-guard-the-fix-broke.json	P2	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0094-the-guard-the-fix-broke.json	P3	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0094-the-guard-the-fix-broke.json	P4	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0094-the-guard-the-fix-broke.json	P5	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0094-the-guard-the-fix-broke.json	A6	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0094-the-guard-the-fix-broke.json	A7	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0094-the-guard-the-fix-broke.json	A8	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0094-the-guard-the-fix-broke.json	A9	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0094-the-guard-the-fix-broke.json	A10	repo_integrity	guard on documentation paths and file counts; no kinetic content
+adr-0095-the-exemption-inside-the-widening.json	R1	repo_integrity	guard on counts stated in documentation (and its auto-rewriter); no kinetic content
+adr-0095-the-exemption-inside-the-widening.json	R2	repo_integrity	guard on counts stated in documentation (and its auto-rewriter); no kinetic content
+adr-0095-the-exemption-inside-the-widening.json	W3	repo_integrity	guard on counts stated in documentation (and its auto-rewriter); no kinetic content
+adr-0095-the-exemption-inside-the-widening.json	W4	repo_integrity	guard on counts stated in documentation (and its auto-rewriter); no kinetic content
+adr-0095-the-exemption-inside-the-widening.json	W5	repo_integrity	guard on counts stated in documentation (and its auto-rewriter); no kinetic content
+adr-0095-the-exemption-inside-the-widening.json	W6	repo_integrity	guard on counts stated in documentation (and its auto-rewriter); no kinetic content
+adr-0095-the-exemption-inside-the-widening.json	W7	repo_integrity	guard on counts stated in documentation (and its auto-rewriter); no kinetic content
+adr-0095-the-exemption-inside-the-widening.json	W8	repo_integrity	guard on counts stated in documentation (and its auto-rewriter); no kinetic content
+adr-0097-agreement-among-the-files-i-was-reading.json	S1	repo_integrity	guard that clone instructions and documented test counts agree; no kinetic content
+adr-0097-agreement-among-the-files-i-was-reading.json	S2	repo_integrity	guard that clone instructions and documented test counts agree; no kinetic content
+adr-0097-agreement-among-the-files-i-was-reading.json	S3	repo_integrity	guard that clone instructions and documented test counts agree; no kinetic content
+adr-0097-agreement-among-the-files-i-was-reading.json	C4	repo_integrity	guard that clone instructions and documented test counts agree; no kinetic content
+adr-0097-agreement-among-the-files-i-was-reading.json	C5	repo_integrity	guard that clone instructions and documented test counts agree; no kinetic content
+adr-0097-agreement-among-the-files-i-was-reading.json	C6	repo_integrity	guard that clone instructions and documented test counts agree; no kinetic content
+adr-0097-agreement-among-the-files-i-was-reading.json	C7	repo_integrity	guard that clone instructions and documented test counts agree; no kinetic content
+adr-0098-evidence-the-guard-could-not-recognise.json	M1	repo_integrity	guard on the mutation-record tooling itself (a guard of guards); no kinetic content
+adr-0098-evidence-the-guard-could-not-recognise.json	M2	repo_integrity	guard on the mutation-record tooling itself (a guard of guards); no kinetic content
+adr-0098-evidence-the-guard-could-not-recognise.json	M4	repo_integrity	guard on the mutation-record tooling itself (a guard of guards); no kinetic content
+adr-0098-evidence-the-guard-could-not-recognise.json	M3	repo_integrity	guard on the mutation-record tooling itself (a guard of guards); no kinetic content
+adr-0099-plain-asserts-quoted-cites.json	T1	repo_integrity	guard against claims of integration with another project in documents; no kinetic content
+adr-0099-plain-asserts-quoted-cites.json	T2	repo_integrity	guard against claims of integration with another project in documents; no kinetic content
+adr-0099-plain-asserts-quoted-cites.json	T3	repo_integrity	guard against claims of integration with another project in documents; no kinetic content
+adr-0099-plain-asserts-quoted-cites.json	T4	repo_integrity	guard against claims of integration with another project in documents; no kinetic content
+adr-0099-plain-asserts-quoted-cites.json	T5	repo_integrity	guard against claims of integration with another project in documents; no kinetic content
+adr-0099-plain-asserts-quoted-cites.json	T6	repo_integrity	guard against claims of integration with another project in documents; no kinetic content
+adr-0104-citation-title.json	T1	provenance_lost	the title of the paper backing a value is no longer attached to its citation
+adr-0104-citation-title.json	T2	unit_or_plumbing	the title is inserted where downstream parsers read the reference ids, corrupting the citation string
+adr-0106-literature-candidates.json	L1	provenance_lost	papers found by the fallback literature search are not passed on to the reader
+adr-0106-literature-candidates.json	L2	caveat_or_refusal_lost	the offer of candidate papers replaces the instruction that the value still has to be found and checked
+adr-0106-literature-candidates.json	L3	provenance_lost	candidate papers lose their locator (PMID/DOI), so they cannot be traced
+adr-0109-cli-candidate-papers.json	C1	provenance_lost	candidate papers are dropped at the resolver-to-CLI boundary
+adr-0109-cli-candidate-papers.json	C2	caveat_or_refusal_lost	the CLI states that PubMed returned nothing when papers were found
+adr-0109-cli-candidate-papers.json	C3	provenance_lost	a candidate paper with no locator is shown as if it were a traceable reference
+adr-0112-both-front-ends.json	B1	provenance_lost	a finding shown by only one of the two front ends no longer fails the build, so it can go missing for half the readers
+adr-0112-both-front-ends.json	B2	repo_integrity	the guard's exemption baseline can grow but never shrink; a property of the guard's bookkeeping
+adr-0112-both-front-ends.json	B3	provenance_lost	a front end from which no findings could be read counts as nothing being one-sided
+adr-0114-selection-tie-cli.json	S1	caveat_or_refusal_lost	the statement that the evidence did not choose between tied values is dropped at the boundary
+adr-0114-selection-tie-cli.json	S2	caveat_or_refusal_lost	the tie is carried but never shown to the reader
+adr-0114-selection-tie-cli.json	S3	caveat_or_refusal_lost	a tie is announced when there was only one candidate: a false caveat
+adr-0114-selection-tie-cli.json	S4	provenance_lost	the alternative values in a tie lose their reference ids
+adr-0119-confirm-the-system.json	Y1	wrong_enzyme	pressing return counts as confirming the enzyme/system inferred from a plain-language question
+adr-0119-confirm-the-system.json	Y2	wrong_enzyme	a non-interactive run auto-confirms the inferred system instead of refusing
+adr-0119-confirm-the-system.json	Y3	wrong_enzyme	--yes proceeds without disclosing which system was inferred
+adr-0119-confirm-the-system.json	Y4	wrong_enzyme	a question that names no enzyme/system is parsed into one anyway
+adr-0125-a-score-that-could-only-be-zero.json	C1	absence_as_value	the confidence cell forces a percentage, so runs with no score show 0%
+adr-0125-a-score-that-could-only-be-zero.json	C2	absence_as_value	the n/a branch is removed, so an unsourced run shows a numeric score
+adr-0125-a-score-that-could-only-be-zero.json	C3	absence_as_value	a failed job shows a score of 0
+adr-0125-a-score-that-could-only-be-zero.json	C4	absence_as_value	a run that threw shows a score of 0
+adr-0125-a-score-that-could-only-be-zero.json	C5	absence_as_value	n/a and 0.00 swapped between sourced and unsourced runs
+adr-0125-a-score-that-could-only-be-zero.json	C6	absence_as_value	a run with no literature count is shown a score as if sourced
+adr-0125-a-score-that-could-only-be-zero.json	C7	absence_as_value	the score is printed as a percentage again, on the scale that made 0% look like a measurement
+adr-0125-a-score-that-could-only-be-zero.json	C8	caveat_or_refusal_lost	the column header loses the qualifier that says what the score covers
+adr-0128-the-stage-that-failed.json	S1	caveat_or_refusal_lost	an ambiguous enzyme name is reported as 'no value found in the databases'
+adr-0128-the-stage-that-failed.json	S2	caveat_or_refusal_lost	an unrecognised enzyme name is reported as 'no value found in the databases'
+adr-0128-the-stage-that-failed.json	S3	caveat_or_refusal_lost	two different identity failures are reported under one reason
+adr-0128-the-stage-that-failed.json	S4	caveat_or_refusal_lost	the candidate EC numbers are dropped from the ambiguity message
+adr-0128-the-stage-that-failed.json	S5	caveat_or_refusal_lost	the forwarded refusal folds both identity failures into one reason
+adr-0128-the-stage-that-failed.json	S6	caveat_or_refusal_lost	an unrecognised name is reported as an ambiguous one
+adr-0133-lab-report.json	L1	provenance_lost	a parameter with no source is left out of the report instead of being shown as not sourced
+adr-0133-lab-report.json	L2	caveat_or_refusal_lost	the stated reason for the ensemble outcome is paraphrased instead of quoted
+adr-0133-lab-report.json	L3	provenance_lost	a value the student chose is presented as literature-sourced
+adr-0133-lab-report.json	L4	caveat_or_refusal_lost	the hint naming the substrate is dropped from a refusal
+adr-0133-lab-report.json	L5	unit_or_plumbing	the report prints the whole trajectory instead of first and last row; presentation only
+adr-0133-lab-report.json	L6	provenance_lost	a report with no sourced parameters at all is called defensible
+adr-0136-report-result-section.json	R1	unit_or_plumbing	the simulation is not passed to the report, so the Result section is empty
+adr-0136-report-result-section.json	R2	caveat_or_refusal_lost	refusals established earlier in the run are dropped from the report
+adr-0136-report-result-section.json	R3	unit_or_plumbing	a value supplied twice with different numbers is resolved by precedence instead of refused
+adr-0136-report-result-section.json	R4	unit_or_plumbing	the ensemble reads raw payload values instead of the derived inputs
+adr-0139-a-name-reaches-report.json	E1	unit_or_plumbing	a missing import: the shared name-to-EC lookup is called but not imported
+adr-0139-a-name-reaches-report.json	E2	wrong_enzyme	an ambiguous enzyme name silently resolves to the first candidate EC number
+adr-0139-a-name-reaches-report.json	E3	caveat_or_refusal_lost	a network failure is reported as an unknown enzyme
+adr-0141-cli-quantities.json	Q1	unit_or_plumbing	'10mM' parsed with Number() becomes NaN
+adr-0141-cli-quantities.json	Q2	unit_or_plumbing	a bare Vmax is taken as mM/s instead of the documented uM/min
+adr-0141-cli-quantities.json	Q3	unit_or_plumbing	a unit that was assumed is no longer marked as assumed
+adr-0141-payload-guard.json	N1	absence_as_value	a value lost upstream (null) is dropped and then described as never supplied
+adr-0141-payload-guard.json	N2	absence_as_value	a supplied zero is treated as absent
+adr-0141-payload-guard.json	N3	unit_or_plumbing	the payload is validated only after the network call; ordering of checks
+adr-0142-vmax-derived.json	V1	provenance_lost	a Vmax derived from a cited kcat and a chosen [E]0 is labelled 'literature'
+adr-0142-vmax-derived.json	V2	provenance_lost	the chosen [E]0 half of a derived Vmax is dropped from the row, leaving only the citation
+adr-0142-vmax-derived.json	V3	unit_or_plumbing	a Vmax the user supplied is overridden by a derived one
+adr-0142-vmax-derived.json	V4	assay_condition_assumed	a Vmax is derived although no enzyme concentration was given, i.e. [E]0 is invented
+adr-0142-vmax-derived.json	V5	unit_or_plumbing	the database page is fetched once per lookup instead of once per run; efficiency/plumbing
+adr-0144-documented-citations.json	C1	repo_integrity	guard that citations quoted in the project's own documentation exist in its fixtures; documentation, not a resolved value
+adr-0144-documented-citations.json	C2	repo_integrity	guard that citations quoted in the project's own documentation exist in its fixtures; documentation, not a resolved value
+adr-0144-documented-citations.json	C3	repo_integrity	guard that citations quoted in the project's own documentation exist in its fixtures; documentation, not a resolved value
+adr-0150-units-declared.json	U1	unit_or_plumbing	SBML kinetic law no longer multiplied by compartment volume (amount vs concentration rate)
+adr-0150-units-declared.json	U2	unit_or_plumbing	a parameter with no unit is exported without complaint
+adr-0150-units-declared.json	U3	unit_or_plumbing	concentrations are written with the wrong scale (uM where mM was stated)
+adr-0150-units-declared.json	U4	unit_or_plumbing	the exporter reports every model as having declared units regardless of the check
+adr-0151-the-front-page-the-guard-never-looked-at.json	F1	repo_integrity	documentation-citation guard goes back to a hand-listed set of files; documentation
+adr-0151-the-front-page-the-guard-never-looked-at.json	F2	repo_integrity	test configuration: the Tests/ import path setting is removed
+adr-0151-the-front-page-the-guard-never-looked-at.json	F3	provenance_lost	a parameter with no source is left out of the report instead of being shown as not sourced
+adr-0165-delivered-and-compiled.json	T1	wrong_organism	the organism (taxon id) that was resolved is emitted as null, so the value loses its organism
+adr-0165-delivered-and-compiled.json	T2	caveat_or_refusal_lost	the refusals section is left blank instead of stating that nothing was withheld
+adr-0167-flag-and-scope.json	F1	repo_integrity	build-script guard is skipped under a flag meant to skip only TypeScript; build process
+adr-0167-flag-and-scope.json	F2	repo_integrity	the structural test compares two empty sets; a guard of a guard
+adr-0174-the-empty-organism-lookup-reported-a-cross-species-minimum.json	O1	wrong_organism	a lookup with no organism named returns the minimum across species instead of per-organism values
+adr-0174-the-empty-organism-lookup-reported-a-cross-species-minimum.json	O2	wrong_organism	values from an any-organism lookup no longer carry the organism each was measured in
+adr-0175-a-threshold-finer-than-the-method.json	M1	model_analysis	sensitivity/steady-state analysis of a composed model: finite-difference step fixed at 1e-6 regardless of each quantity's declared precision
+adr-0175-a-threshold-finer-than-the-method.json	M2	model_analysis	sensitivity/steady-state analysis of a composed model: noise floor of the sensitivity estimate set to the precision itself
+adr-0175-a-threshold-finer-than-the-method.json	M3	model_analysis	sensitivity/steady-state analysis of a composed model: dominance test loses its resolution slack, so |S| = 1 is decided by rounding
+adr-0175-a-threshold-finer-than-the-method.json	M4	model_analysis	sensitivity/steady-state analysis of a composed model: 'negligible' again means below arithmetic noise rather than below practical relevance
+adr-0175-a-threshold-finer-than-the-method.json	M5	model_analysis	sensitivity/steady-state analysis of a composed model: steady-state search uses fewer starting points than the measured default
+adr-0175-a-threshold-finer-than-the-method.json	M6	model_analysis	sensitivity/steady-state analysis of a composed model: continuation re-searches globally and may land on a different steady-state branch
+adr-0175-a-threshold-finer-than-the-method.json	M7	model_analysis	sensitivity/steady-state analysis of a composed model: a search given no starting points reports 'no steady states' instead of refusing
+adr-0175-a-threshold-finer-than-the-method.json	M8	model_analysis	sensitivity/steady-state analysis of a composed model: a start vector of the wrong length is padded instead of refused
+adr-0175-a-threshold-finer-than-the-method.json	M9	model_analysis	sensitivity/steady-state analysis of a composed model: zero starts per species still generates four, so a continuation can jump branches
+adr-0175-a-threshold-finer-than-the-method.json	M10	model_analysis	sensitivity/steady-state analysis of a composed model: the influence column collapses all negligible rows to one word
+adr-0175-a-threshold-finer-than-the-method.json	M11	model_analysis	sensitivity/steady-state analysis of a composed model: default ranking target reverts to the last product of the last reaction
+adr-0175-a-threshold-finer-than-the-method.json	M12	model_analysis	sensitivity/steady-state analysis of a composed model: the table always advises measuring the top row, even when nothing is worth measuring
+adr-0175-a-threshold-finer-than-the-method.json	M13	model_analysis	sensitivity/steady-state analysis of a composed model: an all-zero ranking is captioned as saturation when a conservation law is the cause
+adr-0175-a-threshold-finer-than-the-method.json	M14	model_analysis	sensitivity/steady-state analysis of a composed model: conservation pinning decided without requiring the sensitivities to be zero
+adr-0175-a-threshold-finer-than-the-method.json	M15	model_analysis	sensitivity/steady-state analysis of a composed model: binding models get no ranking target
+adr-0175-a-threshold-finer-than-the-method.json	M16	model_analysis	sensitivity/steady-state analysis of a composed model: conservation-law match by substring, so one species name matches another
+adr-0175-a-threshold-finer-than-the-method.json	M17	model_analysis	sensitivity/steady-state analysis of a composed model: an empty ranking is captioned as saturation, describing a measurement nobody took
+adr-0175-a-threshold-finer-than-the-method.json	M18	model_analysis	sensitivity/steady-state analysis of a composed model: a pinned steady state no longer falls back to settling time
+adr-0175-a-threshold-finer-than-the-method.json	M19	model_analysis	sensitivity/steady-state analysis of a composed model: a settling-time ranking is presented as a steady-state one
+adr-0175-a-threshold-finer-than-the-method.json	M20	model_analysis	sensitivity/steady-state analysis of a composed model: an unranked list is captioned 'Ordered by influence'
+adr-0175-a-threshold-finer-than-the-method.json	M21	model_analysis	sensitivity/steady-state analysis of a composed model: a self-explaining refusal is wrapped in a generic one
+adr-0176-the-frontier-carries-a-buffer-axis.json	B1	assay_condition_assumed	the candidate row loses its buffer, so buffer can no longer be compared
+adr-0176-the-frontier-carries-a-buffer-axis.json	B2	assay_condition_assumed	the candidate row carries an invented buffer (Tris) instead of the reported one
+adr-0176-the-frontier-carries-a-buffer-axis.json	B3	assay_condition_assumed	the buffer gate is removed: every row counts as matching the reference buffer
+adr-0176-the-frontier-carries-a-buffer-axis.json	B4	assay_condition_assumed	every row is required to state a buffer even when the reference names none; the gate misfires the other way
+adr-0176-the-frontier-carries-a-buffer-axis.json	B5	assay_condition_assumed	the chosen value's buffer is dropped from the record
+adr-0176-the-frontier-carries-a-buffer-axis.json	B6	assay_condition_assumed	the buffer of a replaced default is copied onto the new value
+adr-0176-the-frontier-carries-a-buffer-axis.json	B7	assay_condition_assumed	a buffer mismatch is demoted from a constraint to a note
