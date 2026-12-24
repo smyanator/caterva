@@ -822,7 +822,7 @@ def write_summary(state: dict, sets: list[dict], classes: dict) -> dict:
     total_runtime = sum(r["runtime_s"] or 0 for r in rows) + sum((b or {}).get("runtime_s") or 0 for b in baselines)
     L.append(f"- summed runtime of all recorded test-command invocations: {total_runtime:.0f} s")
     L.append("")
-    SUMMARY_OUT.write_text("\n".join(L), encoding="utf-8")
+    SUMMARY_OUT.write_text("\n".join(L).replace(str(REPO_ROOT), "<repo>"), encoding="utf-8")
     return {"sets": len(sets), "mutations": expected, "rows": len(rows), "applied": applied, **{v: totals[v] for v in VERDICTS}}
 
 

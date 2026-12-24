@@ -184,5 +184,5 @@ The test command of each set on unmutated source. A set whose baseline is not gr
 - per-command timeout: 900 s
 - network: denied: HTTP(S)_PROXY points every test command at a local proxy that answers 403 to all requests
 - outbound requests the test commands attempted and were refused locally, by host (summed over completed invocations of this script): eutils.ncbi.nlm.nih.gov (3386), pubchem.ncbi.nlm.nih.gov (158), www.brenda-enzymes.org (102)
-- `import caterva` resolved to: `/home/user/caterva/.claude/worktrees/wf_a1b8619c-9b1-1/caterva/__init__.py`
+- `import caterva` resolved to: `<repo>/caterva/__init__.py`
 - summed runtime of all recorded test-command invocations: 4327 s
