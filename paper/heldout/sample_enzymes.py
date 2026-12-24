@@ -23,6 +23,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -90,14 +91,25 @@ def main() -> int:
             continue
         url = f"https://www.brenda-enzymes.org/enzyme.php?ecno={ec}"
         req = urllib.request.Request(url, headers={"User-Agent": "kinetics-benchmark/1.0 (research; one page per 10 s)"})
-        try:
-            body = urllib.request.urlopen(req, timeout=180).read()
-        except Exception as exc:  # recorded, counted as fetched, never retried silently
-            with log.open("a") as fh:
-                fh.write(f"{ec}\t{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}\t0\t-\t-1\tfetch-error:{type(exc).__name__}\n")
-            fetched += 1
-            time.sleep(WAIT_S)
-            continue
+        body = None
+        for attempt in range(4):  # a connection error is not a fetched page: retry, then record
+            try:
+                body = urllib.request.urlopen(req, timeout=300).read()
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code == 404:  # BRENDA serves no page for this EC number: read, and ineligible
+                    body = b""
+                    break
+                print(f"{ec}: attempt {attempt + 1} failed: HTTP {exc.code}", flush=True)
+                time.sleep(WAIT_S * (attempt + 1))
+            except Exception as exc:
+                print(f"{ec}: attempt {attempt + 1} failed: {type(exc).__name__}", flush=True)
+                time.sleep(WAIT_S * (attempt + 1))
+        if body is None:
+            with (HERE / "fetch_errors.tsv").open("a") as fh:
+                fh.write(f"{ec}\t{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}\tfour attempts failed\n")
+            print(f"STOP: {ec} could not be fetched in four attempts; the walk stops here so no enzyme is skipped", flush=True)
+            return 1
         html = body.decode("utf-8", "replace")
         try:
             n = km_rows(html, ec)
