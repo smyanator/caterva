@@ -1,0 +1,946 @@
+page,ec,quantity,row_index,value,unit,compound,has_compound_name,organism,reference,commentary,table_scoped,row_class,variant_status,preparation_status,flagged,predicted,variant_mutant,variant_isozyme,altered_prep,construct
+Tests/fixtures/brenda_ache_fixture.html,3.1.1.7,km,0,0.09,mM,acetyl thiocholine,1,Homo sapiens,649716,"pH 8, 27°C, attachment of polyethylene glycol side chains to lysine residues does not alter the Km value",1,usable,unstated,modified,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_fixture.html,3.1.1.7,km,1,0.025,mM,acetylthiocholine,1,Homo sapiens,728999,at pH 7.4 and 37°C,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_fixture.html,3.1.1.7,km,2,0.0714,mM,Acetylcholine,1,Homo sapiens,713996,"in 0.1 M MOPS buffer (pH 7.4), at 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_fixture.html,3.1.1.7,km,3,0.038,mM,"2,6-dichlorophenolindophenol",1,Homo sapiens,751211,"recombinant enzyme, pH and temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_fixture.html,3.1.1.7,km,4,0.08,mM,acetylcholine chloride,1,Macroptilium atropurpureum,682475,"pH 8.0, 30°C, native enzyme",1,usable,wild_type,native,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,0,8.83e-06,1/s,(S)-butyrylthiocholine iodide,1,Schizaphis graminum,715396,pH and temperature not specified in the publication,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,1,118.0,1/s,6-monoacetylmorphine,1,Homo sapiens,750291,"recombinant enzyme, pH 7.4, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,2,6500.0,1/s,acetyl thiocholine,1,Homo sapiens,649716,"pH 8, 27°C, attachment of polyethylene glycol side chains to lysine residues does not alter the Kcat value",1,usable,unstated,modified,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,3,0.000146,1/s,acetyl(beta-methyl)thiocholine iodide,1,Schizaphis graminum,715396,pH and temperature not specified in the publication,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,4,1.2,1/s,acetylcholine chloride,1,Macroptilium atropurpureum,682475,"pH 8.0, 30°C, native enzyme",1,usable,wild_type,native,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,5,0.2,1/s,acetylthiocholine chloride,1,Macroptilium atropurpureum,682475,"pH 8.0, 30°C, native enzyme",1,usable,wild_type,native,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,6,35.0,1/s,heroin,1,Homo sapiens,750291,"recombinant enzyme, pH 7.4, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,7,1.2,1/s,propionylcholine chloride,1,Macroptilium atropurpureum,682475,"pH 8.0, 30°C, native enzyme",1,usable,wild_type,native,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,8,0.5,1/s,propionylthiocholine chloride,1,Macroptilium atropurpureum,682475,"pH 8.0, 30°C, native enzyme",1,usable,wild_type,native,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,9,8.25e-05,1/s,propionylthiocholine iodide,1,Schizaphis graminum,715396,pH and temperature not specified in the publication,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,10,111.0,1/s,S-butyrylthiocholine,1,Bactrocera dorsalis,665263,25°C,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,11,8e-05,1/s,Acetylcholine,1,Cimex lectularius,750745,"pH 8.0, 25°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,12,8e-05,1/s,Acetylcholine,1,Cimex lectularius,750745,"25°C, pH not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,13,0.017,1/s,Acetylcholine,1,Mus musculus,649755,"F295A/Y337A mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,14,0.7,1/s,Acetylcholine,1,Mus musculus,649755,"F295L/Y337A mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,15,0.97,1/s,Acetylcholine,1,Mus musculus,649755,"Y337A/E202Q/F295A mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,16,16.9,1/s,Acetylcholine,1,Mus musculus,649755,"F297I/Y337A mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,17,18.3,1/s,Acetylcholine,1,Mus musculus,649755,"Y337A/F295A/F297A mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,18,23.3,1/s,Acetylcholine,1,Mus musculus,649755,"F297I/Y337A mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,19,25.0,1/s,Acetylcholine,1,Mus musculus,649755,"Y337A/F295L/F297I mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,20,33.33,1/s,Acetylcholine,1,Mus musculus,649755,"F295A/Y337A mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,21,65.0,1/s,Acetylcholine,1,Mus musculus,649755,"Y337A/F338A mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,22,66.67,1/s,Acetylcholine,1,Mus musculus,649755,"F295L/Y337A mutant, pH 7, 22°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,23,95.0,1/s,Acetylcholine,1,Mus musculus,652016,Y124C-acrylodan mutant,1,variant_mutant,variant,modified,0,0,1,0,1,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,24,250.0,1/s,Acetylcholine,1,Mus musculus,649755,"wild-type, pH 7, 22°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,25,1330.0,1/s,Acetylcholine,1,Mus musculus,652016,Y124C-benzyl mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,26,1333.0,1/s,Acetylcholine,1,Mus musculus,652016,Y124C-benzyl mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,27,1780.0,1/s,Acetylcholine,1,Drosophila melanogaster,114166,from Drosophila,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,28,1850.0,1/s,Acetylcholine,1,Mus musculus,652016,Y124C-N(Ch3)3+ mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,29,2130.0,1/s,Acetylcholine,1,Mus musculus,652016,Y124C-SO3- mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,30,2133.0,1/s,Acetylcholine,1,Mus musculus,652016,Y124C-SO3- mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,31,2330.0,1/s,Acetylcholine,1,Mus musculus,652016,wild-type,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,32,2333.0,1/s,Acetylcholine,1,Mus musculus,652016,wild-type,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,33,2367.0,1/s,Acetylcholine,1,Mus musculus,652016,Y124C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,34,2370.0,1/s,Acetylcholine,1,Mus musculus,652016,Y124C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,35,2730.0,1/s,Acetylcholine,1,Mus musculus,652016,A262C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,36,2733.0,1/s,Acetylcholine,1,Mus musculus,652016,A262C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,37,3000.0,1/s,Acetylcholine,1,Mus musculus,652016,H287C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,38,4350.0,1/s,Acetylcholine,1,Mus musculus,652016,Y124C-NH3+ mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,39,6670.0,1/s,Acetylcholine,1,Drosophila melanogaster,114166,from human,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,40,13700.0,1/s,Acetylcholine,1,Drosophila melanogaster,114166,from eel,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,41,1.04,1/s,acetylthiocholine,1,Arapaima gigas,729761,"in 0.5 M Tris-HCl buffer, pH 8.0, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,42,1.29,1/s,acetylthiocholine,1,Colossoma macropomum,729761,"in 0.5 M Tris-HCl buffer, pH 8.0, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,43,1.55,1/s,acetylthiocholine,1,Oreochromis niloticus,729761,"in 0.5 M Tris-HCl buffer, pH 8.0, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,44,1.84,1/s,acetylthiocholine,1,Rachycentron canadum,729761,"in 0.5 M Tris-HCl buffer, pH 8.0, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,45,7.18,1/s,acetylthiocholine,1,Homo sapiens,749746,"recombinant enzyme, pH 8.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,46,64.8,1/s,acetylthiocholine,1,Bungarus fasciatus,678404,"pH 7.0, 25°C, mutant G122H/Y124Q/S125T",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,47,70.0,1/s,acetylthiocholine,1,Homo sapiens,775647,"mutant L380R/F535K, pH 8, 25°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,48,93.0,1/s,acetylthiocholine,1,Homo sapiens,775647,"wild-type, pH 8, 25°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,49,293.3,1/s,acetylthiocholine,1,Bungarus fasciatus,678404,"pH 7.0, 25°C, mutant G122H/Y124Q/S125T",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,50,587.1,1/s,acetylthiocholine,1,Bactrocera dorsalis,730550,"enzyme from adult, at pH 7.4 and 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,51,1079.0,1/s,acetylthiocholine,1,Bactrocera dorsalis,730550,"enzyme from pupa, at pH 7.4 and 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,52,1616.0,1/s,acetylthiocholine,1,Bactrocera dorsalis,665263,25°C,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,53,1820.0,1/s,acetylthiocholine,1,Bactrocera dorsalis,730550,"enzyme from larva, at pH 7.4 and 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,54,4417.0,1/s,acetylthiocholine,1,Bungarus fasciatus,678404,"pH 7.0, 25°C, wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,55,5300.0,1/s,acetylthiocholine,1,Bos taurus,114172,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,56,8100.0,1/s,acetylthiocholine,1,Hoplosternum littorale,749734,"pH 8.0, 30°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,57,0.000143,1/s,acetylthiocholine iodide,1,Schizaphis graminum,715396,pH and temperature not specified in the publication,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,58,2330.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,Y124C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,59,2333.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,Y124C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,60,2667.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,wild-type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,61,2667.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,A262C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,62,2667.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,E81C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,63,2670.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,wild-type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,64,2670.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,A262C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,65,2670.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,E81C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,66,3000.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,H287C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,67,3000.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,L76C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,68,3167.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,E84C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,69,3170.0,1/s,acetylthiocholine iodide,1,Mus musculus,652194,E84C mutant,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,70,3.72,1/s,propionylthiocholine,1,Homo sapiens,749746,"recombinant enzyme, pH 8.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ache_kcat_fixture.html,3.1.1.7,kcat,71,433.0,1/s,propionylthiocholine,1,Bactrocera dorsalis,665263,25°C,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_aggregate_row_fixture.html,1.1.1.27,km,0,0.0018,mM,(S)-lactate,1,Cryptosporidium parvum,740541,"pH 5.5, 25°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_aggregate_row_fixture.html,1.1.1.27,km,1,0.0026,mM,(S)-lactate,1,Sus scrofa,740001,"pH 8.5, 25°C, isozyme H4",1,variant_isozyme,variant,unstated,0,0,0,1,0,0
+Tests/fixtures/brenda_aggregate_row_fixture.html,1.1.1.27,km,2,0.0057,mM,(S)-lactate,1,Sus scrofa,740001,"pH 8.5, 25°C, isozyme H2M2",1,variant_isozyme,variant,unstated,0,0,0,1,0,0
+Tests/fixtures/brenda_aggregate_row_fixture.html,1.1.1.27,km,3,0.0142,mM,(S)-lactate,1,Sus scrofa,740001,"pH 8.5, 25°C, isozyme M4",1,variant_isozyme,variant,unstated,0,0,0,1,0,0
+Tests/fixtures/brenda_aggregate_row_fixture.html,1.1.1.27,km,4,0.083,mM,(S)-lactate,1,Acinetobacter calcoaceticus,286450,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_aggregate_row_fixture.html,1.1.1.27,km,5,0.515,mM,(S)-lactate,1,Epidalea calamita,286460,"15°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_chymotrypsin_fixture.html,3.4.21.1,km,0,0.214,mM,L-alanyl-L-alanyl-L-prolyl-L-phenylalanine p-nitroanilide,1,Homo sapiens,769319,"mutant D236R, pH 8, temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_chymotrypsin_fixture.html,3.4.21.1,km,1,0.304,mM,L-alanyl-L-alanyl-L-prolyl-L-phenylalanine p-nitroanilide,1,Homo sapiens,769319,"pH 8, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_chymotrypsin_fixture.html,3.4.21.1,km,2,0.55,mM,L-alanyl-L-alanyl-L-prolyl-L-phenylalanine p-nitroanilide,1,Homo sapiens,769319,"mutant S242T, pH 8, temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_chymotrypsin_fixture.html,3.4.21.1,km,3,0.575,mM,L-alanyl-L-alanyl-L-prolyl-L-phenylalanine p-nitroanilide,1,Homo sapiens,769319,"wild-type, pH 8, temperature not specified in the publication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_chymotrypsin_fixture.html,3.4.21.1,km,4,0.0179,mM,N-succinyl-L-alanyl-L-alanyl-L-prolyl-L-phenylalanine p-nitroanilide,1,Homo sapiens,769319,"mutant D236R, pH 8, temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_chymotrypsin_fixture.html,3.4.21.1,km,5,0.0204,mM,N-succinyl-L-alanyl-L-alanyl-L-prolyl-L-phenylalanine p-nitroanilide,1,Homo sapiens,769319,"pH 8, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_chymotrypsin_fixture.html,3.4.21.1,km,6,0.219,mM,N-succinyl-L-alanyl-L-alanyl-L-prolyl-L-phenylalanine p-nitroanilide,1,Homo sapiens,769319,"wild-type, pH 8, temperature not specified in the publication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_chymotrypsin_fixture.html,3.4.21.1,km,7,0.22,mM,N-succinyl-L-alanyl-L-alanyl-L-prolyl-L-phenylalanine p-nitroanilide,1,Homo sapiens,769319,"mutant S242T, pH 8, temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_chymotrypsin_fixture.html,3.4.21.1,km,8,7.27,mM,acetyl-L-Leu methyl ester,1,Bos taurus,171873,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_hexokinase_fixture.html,2.7.1.1,km,0,0.5,mM,2-deoxy-D-glucose,1,Homo sapiens,640237,"hexokinase I, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_hexokinase_fixture.html,2.7.1.1,km,1,0.56,mM,2-deoxy-D-glucose,1,Homo sapiens,640230,"hexokinase Ib, at 37°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_hexokinase_fixture.html,2.7.1.1,km,2,0.77,mM,2-deoxy-D-glucose,1,Homo sapiens,640230,"hexokinase Ia, at 37°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_hexokinase_fixture.html,2.7.1.1,km,3,2.3e-07,mM,ATP,1,Homo sapiens,721735,"wild-type in the presence of 20-30% glycerol, pH and temperature not specified in the publication",1,construct,wild_type,unstated,0,0,0,0,0,1
+Tests/fixtures/brenda_hexokinase_fixture.html,2.7.1.1,km,4,4.6e-07,mM,ATP,1,Homo sapiens,721735,"wild-type, pH and temperature not specified in the publication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_hexokinase_fixture.html,2.7.1.1,km,5,20.0,mM,"1,5-anhydro-D-glucitol",1,Saccharomyces cerevisiae,640224,"at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_fixture.html,1.1.1.27,km,0,10.73,mM,(S)-lactate,1,Homo sapiens,740253,"pH 8.0, temperature not specified in the publication, healthy breast tissue enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_fixture.html,1.1.1.27,km,1,21.78,mM,(S)-lactate,1,Homo sapiens,740253,"pH 8.0, temperature not specified in the publication, breast cancer tissue enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_fixture.html,1.1.1.27,km,2,0.5,mM,NAD+,1,Homo sapiens,740253,"pH 8.0, temperature not specified in the publication, healthy breast tissue enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_fixture.html,1.1.1.27,km,3,0.99,mM,NAD+,1,Homo sapiens,740253,"pH 8.0, temperature not specified in the publication, breast cancer tissue enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_fixture.html,1.1.1.27,km,4,0.03,mM,pyruvate,1,Homo sapiens,286469,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_fixture.html,1.1.1.27,km,5,0.398,mM,pyruvate,1,Homo sapiens,286442,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_fixture.html,1.1.1.27,km,6,0.0026,mM,(S)-lactate,1,Sus scrofa,740001,"pH 8.5, 25°C, isozyme H4",1,variant_isozyme,variant,unstated,0,0,0,1,0,0
+Tests/fixtures/brenda_ldh_fixture.html,1.1.1.27,km,7,0.045,mM,oxamate,1,Homo sapiens,998877,"inhibition assay, pH 7.4, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,0,80.0,1/s,2-oxobutyrate,1,Plasmodium falciparum,686655,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,1,0.64,1/s,2-oxovalerate,1,Plasmodium falciparum,686655,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,2,0.293,1/s,"3,4-Dihydroxyphenylpyruvate",1,Limosilactobacillus fermentum,762306,"pH 6, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,3,0.33,1/s,4-methyl-2-oxopentanoate,1,Plasmodium falciparum,286458,wild-type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,4,0.000248,1/s,APAD+,1,Cryptosporidium parvum,740541,"pH 5.5, 25°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,5,0.00386,1/s,APADH,1,Cryptosporidium parvum,740541,"pH 5.5, 25°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,6,269.0,1/s,Bromopyruvate,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,7,98.0,1/s,Fluoropyruvate,1,Gallus gallus,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,8,40.0,1/s,L-lactate,1,Plasmodium falciparum,686655,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,9,10.37,1/s,NADPH,1,Limosilactobacillus fermentum,762306,"pH 6, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,10,176.0,1/s,pyruvate ethyl ester,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,11,227.0,1/s,pyruvate methyl ester,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,12,4.5e-05,1/s,(S)-lactate,1,Cryptosporidium parvum,740541,"pH 5.5, 25°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,13,12.33,1/s,(S)-lactate,1,Plasmodium vivax,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,14,25.0,1/s,(S)-lactate,1,Plasmodium ovale,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,15,38.33,1/s,(S)-lactate,1,Plasmodium malariae,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,16,65.0,1/s,(S)-lactate,1,Plasmodium falciparum,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,17,1.4,1/s,3-acetylpyridine adenine dinucleotide,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,18,16.0,1/s,3-acetylpyridine adenine dinucleotide,1,Gallus gallus,286471,enzyme form heart and muscle,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,19,153.3,1/s,3-acetylpyridine adenine dinucleotide,1,Plasmodium ovale,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,20,233.3,1/s,3-acetylpyridine adenine dinucleotide,1,Plasmodium malariae,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,21,250.0,1/s,3-acetylpyridine adenine dinucleotide,1,Plasmodium falciparum,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,22,333.3,1/s,3-acetylpyridine adenine dinucleotide,1,Plasmodium vivax,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,23,0.7,1/s,epsilon-NAD+,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,24,5.3,1/s,epsilon-NAD+,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,25,6.2,1/s,epsilon-NAD+,1,Anas platyrhynchos,286471,enzyme from heart,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,26,5.5e-05,1/s,NAD+,1,Cryptosporidium parvum,740541,"pH 5.5, 25°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,27,3.3,1/s,NAD+,1,Gallus gallus,286471,enzyme from muscle,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,28,6.9,1/s,NAD+,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,29,12.33,1/s,NAD+,1,Plasmodium vivax,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,30,23.0,1/s,NAD+,1,Geobacillus stearothermophilus,670748,"25°C, pH 8, mutant enzyme F16Q/C81S/N85R, activated by fructose 1,6-diphosphate",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,31,23.0,1/s,NAD+,1,Geobacillus stearothermophilus,670748,"25°C, pH 8, mutant enzyme F16Q/I37K/D38SC81S/N85R, activated by fructose 1,6-diphosphate",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,32,25.0,1/s,NAD+,1,Plasmodium ovale,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,33,32.0,1/s,NAD+,1,Geobacillus stearothermophilus,670748,"25°C, pH 8, wild-type enzyme, activated by fructose 1,6-diphosphate",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,34,38.33,1/s,NAD+,1,Plasmodium malariae,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,35,40.0,1/s,NAD+,1,Plasmodium falciparum,686655,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,36,60.0,1/s,NAD+,1,Gallus gallus,286471,enzyme from heart,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,37,65.0,1/s,NAD+,1,Plasmodium falciparum,654758,"pH 9.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,38,0.00208,1/s,NADH,1,Cryptosporidium parvum,740541,"pH 5.5, 25°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,39,64.42,1/s,NADH,1,Limosilactobacillus fermentum,762306,"pH 6, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,40,96.0,1/s,NADH,1,Plasmodium falciparum,686655,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,41,125.0,1/s,NADH,1,Plasmodium malariae,654758,"pH 7.5, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,42,126.7,1/s,NADH,1,Plasmodium vivax,654758,"pH 7.5, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,43,148.3,1/s,NADH,1,Plasmodium falciparum,654758,"pH 7.5, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,44,216.7,1/s,NADH,1,Babesia bovis,656752,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,45,266.7,1/s,NADH,1,Plasmodium ovale,654758,"pH 7.5, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,46,2330.0,1/s,NADH,1,Homarus americanus,286437,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,47,1.1,1/s,nicotinamide hypoxanthine dinucleotide,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,48,1.1,1/s,nicotinamide hypoxanthine dinucleotide,1,Gallus gallus,286471,enzyme from muscle,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,49,5.5,1/s,nicotinamide hypoxanthine dinucleotide,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,50,18.8,1/s,nicotinamide hypoxanthine dinucleotide,1,Anas platyrhynchos,286471,enzyme from heart,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,51,39.5,1/s,phenylpyruvate,1,Plasmodium falciparum,286458,wild-type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,52,94.7,1/s,phenylpyruvate,1,Lacticaseibacillus casei,761568,"wild-type, pH 5.5, 30°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,53,344.4,1/s,phenylpyruvate,1,Lacticaseibacillus casei,761568,"mutant I229A, pH 5.5, 30°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,54,380.4,1/s,phenylpyruvate,1,Lacticaseibacillus casei,761568,"mutant Q88R, pH 5.5, 30°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,55,1293.0,1/s,phenylpyruvate,1,Lacticaseibacillus casei,761568,"mutant I229A, presence of D-fructose-1,6-diphosphate, pH 5.5, 30°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,56,6467.0,1/s,phenylpyruvate,1,Lacticaseibacillus casei,761568,"wild-type, presence of D-fructose-1,6-diphosphate, pH 5.5, 30°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,57,17479.0,1/s,phenylpyruvate,1,Lacticaseibacillus casei,761568,"mutant Q88R, presence of D-fructose-1,6-diphosphate, pH 5.5, 30°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,58,0.00209,1/s,pyruvate,1,Cryptosporidium parvum,740541,"pH 5.5, 25°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,59,2.3,1/s,pyruvate,1,Sporolactobacillus inulinus,761856,"isoform LDHL2, pH 7, 40°C",1,variant_isozyme,variant,unstated,0,0,0,1,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,60,5.9,1/s,pyruvate,1,Sporolactobacillus inulinus,761856,"isoform LDHL1, pH 7, 45°C",1,variant_isozyme,variant,unstated,0,0,0,1,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,61,12.45,1/s,pyruvate,1,Limosilactobacillus fermentum,762306,"pH 6, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,62,21.1,1/s,pyruvate,1,Geobacillus stearothermophilus,684519,"pH 6.0, 25°C, recombinant wild-type enzyme in presence of fructose 1,6-bisphosphate",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,63,46.5,1/s,pyruvate,1,Escherichia coli,689763,"pH 7.5, 25°C, recombinant mutant I12V/R81Q/M85E/G210A/V214I",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,64,94.0,1/s,pyruvate,1,Plasmodium falciparum,656750,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,65,96.0,1/s,pyruvate,1,Plasmodium falciparum,686655,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,66,106.0,1/s,pyruvate,1,Plasmodium berghei,656750,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,67,125.0,1/s,pyruvate,1,Plasmodium malariae,654758,"pH 7.5, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,68,126.7,1/s,pyruvate,1,Plasmodium vivax,654758,"pH 7.5, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,69,142.0,1/s,pyruvate,1,Rhizopus delemar,697662,"LDHB, in the presence of 0.125 mM NADH",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,70,148.3,1/s,pyruvate,1,Plasmodium falciparum,654758,"pH 7.5, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,71,154.0,1/s,pyruvate,1,Rhizopus delemar,697662,"LDHB, in the presence of 0.15 mM NADH",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,72,170.7,1/s,pyruvate,1,Oryctolagus cuniculus,741355,"immobiized recombinant enzyme, pH 7.0, 25°C",1,altered_prep,unstated,immobilised,0,0,0,0,1,1
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,73,178.4,1/s,pyruvate,1,Geobacillus stearothermophilus,684519,"pH 6.0, 25°C, recombinant mutant D38R in presence of fructose 1,6-bisphosphate",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,74,180.0,1/s,pyruvate,1,Plasmodium falciparum,286458,wild-type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,75,194.9,1/s,pyruvate,1,Geobacillus stearothermophilus,684519,"pH 6.0, 25°C, recombinant mutant D38R in absence of fructose 1,6-bisphosphate",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,76,204.0,1/s,pyruvate,1,Anas platyrhynchos,286471,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,77,230.0,1/s,pyruvate,1,Champsocephalus gunnari,688389,"pH 7.0, 0°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,78,250.0,1/s,pyruvate,1,Geobacillus stearothermophilus,689763,"pH 6.0, 25°C, recombinant wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,79,266.7,1/s,pyruvate,1,Plasmodium ovale,654758,"pH 7.5, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,80,276.5,1/s,pyruvate,1,Oryctolagus cuniculus,741355,"soluble recombinant enzyme, pH 7.0, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,81,298.0,1/s,pyruvate,1,Rhizopus delemar,697662,"LDHB, in the presence of 0.2 mM NADH",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,82,327.2,1/s,pyruvate,1,Geobacillus stearothermophilus,684519,"pH 6.0, 25°C, recombinant wild-type enzyme in absence of fructose 1,6-bisphosphate",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,83,350.0,1/s,pyruvate,1,Rhizopus delemar,697662,"LDHB, in the presence of 0.25 mM NADH",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,84,643.0,1/s,pyruvate,1,Lactobacillus helveticus,286470,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,85,676.0,1/s,pyruvate,1,Thermus thermophilus,688389,"pH 7.0, 0°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,86,884.0,1/s,pyruvate,1,Deinococcus radiodurans,688389,"pH 7.0, 0°C, recombinant enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,87,1300.0,1/s,pyruvate,1,Enterococcus mundtii,740460,"pH 7.5, temperature not specified in the publication, wild-type LDH-2, with 3 mM fructose-1,6-bisphosphate",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,88,1500.0,1/s,pyruvate,1,Enterococcus mundtii,740460,"pH 7.5, temperature not specified in the publication, LDH-1, with 3 mM fructose-1,6-bisphosphate",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,89,1600.0,1/s,pyruvate,1,Enterococcus mundtii,740460,"pH 5.5, temperature not specified in the publication, LDH-1, with 3 mM fructose-1,6-bisphosphate",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,90,1800.0,1/s,pyruvate,1,Enterococcus mundtii,740460,"pH 5.5, temperature not specified in the publication, wild-type and mutant D241N LDH-2, with 3 mM fructose-1,6-bisphosphate",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_kcat_fixture.html,1.1.1.27,kcat,91,1800.0,1/s,pyruvate,1,Enterococcus mundtii,740460,"pH 7.5, temperature not specified in the publication, mutant D241N LDH-2, with 3 mM fructose-1,6-bisphosphate",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,0,0.0007,mM,gossypol,1,Plasmodium falciparum,654758,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,1,0.0014,mM,gossypol,1,Homo sapiens,711801,"LDH-B, pH not specified in the publication, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,2,0.0019,mM,gossypol,1,Homo sapiens,711801,"LDH-A, pH not specified in the publication, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,3,0.0042,mM,gossypol,1,Homo sapiens,711801,"LDH-C, pH not specified in the publication, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,4,0.0116,mM,gossypol,1,Cryptosporidium parvum,740541,"pH 5.5, 25°C, recombinant enzyme, with NADH and pyruvate",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,5,0.14,mM,pyruvate,1,Plasmodium falciparum,686655,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,6,1.64,mM,pyruvate,1,Gadus morhua,655068,"pH 7.0, 4°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,7,3.29,mM,pyruvate,1,Oryctolagus cuniculus,741355,recombinant enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,8,66.0,mM,pyruvate,1,Plasmodium berghei,656750,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,9,0.00059,mM,"3-[7-(2,4-dimethoxypyrimidin-5-yl)-3-sulfamoylquinolin-4-yl]aminobenzoic acid",1,Homo sapiens,739793,"competitive versus NADH, pH 7.5, 37°C, recombinant His-tagged enzyme",1,altered_prep,unstated,tagged,0,0,0,0,1,1
+Tests/fixtures/brenda_ldh_ki_fixture.html,1.1.1.27,ki,10,0.00252,mM,"3-[7-(2,4-dimethoxypyrimidin-5-yl)-3-sulfamoylquinolin-4-yl]aminobenzoic acid",1,Homo sapiens,739793,"noncompetitive versus pyruvate, pH 7.5, 37°C, recombinant His-tagged enzyme",1,altered_prep,unstated,tagged,0,0,0,0,1,1
+Tests/fixtures/brenda_ldh_no_tab_structure_fixture.html,1.1.1.27,km,0,10.73,mM,(S)-lactate,1,Homo sapiens,740253,"pH 8.0, temperature not specified in the publication, healthy breast tissue enzyme",0,flagged,unstated,unstated,1,0,0,0,0,0
+Tests/fixtures/brenda_ldh_no_tab_structure_fixture.html,1.1.1.27,kcat,0,10.73,1/s,(S)-lactate,1,Homo sapiens,740253,"pH 8.0, temperature not specified in the publication, healthy breast tissue enzyme",0,flagged,unstated,unstated,1,0,0,0,0,0
+Tests/fixtures/brenda_ldh_no_tab_structure_fixture.html,1.1.1.27,ki,0,10.73,mM,(S)-lactate,1,Homo sapiens,740253,"pH 8.0, temperature not specified in the publication, healthy breast tissue enzyme",0,flagged,unstated,unstated,1,0,0,0,0,0
+Tests/fixtures/brenda_mixed_tables_fixture.html,1.1.1.27,km,0,0.5,mM,lactate,1,Homo sapiens,111111,"genuine Km row, pH 7.4, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_mixed_tables_fixture.html,1.1.1.27,ki,0,0.3,mM,lactate,1,Homo sapiens,222222,"this is actually a Ki value, not Km, pH 7.4, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_trypsin_fixture.html,3.4.21.4,km,0,0.07744,mM,benzoyl-DL-Arg-7-amido-4-methylcoumarin,1,Homo sapiens,,"in 10 mM Tris, 20 mM CaCl2, pH 7.4, at 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_trypsin_fixture.html,3.4.21.4,km,1,3.0,mM,benzoyl-DL-Arg-p-nitroanilide,1,Homo sapiens,,"in 10 mM Tris, 20 mM CaCl2, pH 7.4, at 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_trypsin_fixture.html,3.4.21.4,km,2,0.485,mM,,0,Homo sapiens,,Glu-Gly-Arg-4-nitroanilide,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_trypsin_fixture.html,3.4.21.4,km,3,0.00399,mM,enhanced green fluorescent protein-T1,1,Homo sapiens,,"in 10 mM Tris, 20 mM CaCl2, pH 7.4, at 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_trypsin_fixture.html,3.4.21.4,km,4,3.1e-05,mM,leupeptin,1,Homo sapiens,,"in 10 mM Tris, 20 mM CaCl2, pH 7.4, at 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_trypsin_fixture.html,3.4.21.4,km,5,3.6,mM,fulvic acid,1,Homo sapiens,,"25°C, pH not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_trypsin_fixture.html,3.4.21.4,km,6,7.5,mM,,0,Homo sapiens,717901,protease activity assay at,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/brenda_trypsin_fixture.html,3.4.21.4,km,7,0.27,mM,,0,Bos taurus,,benzoyl-DL-Arg-p-nitroanilide,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,0,20.0,mM,"1,5-anhydro-D-glucitol",1,Saccharomyces cerevisiae,640224,"at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,1,5.0,mM,1-thio-D-glucose,1,Saccharomyces cerevisiae,640224,"at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,2,18.0,mM,2-deoxyglucose,1,Homo sapiens,641068,"30°C, pH 7.5, wild-type",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,3,30.0,mM,3-deoxy-3-amino-D-glucose,1,Saccharomyces cerevisiae,640224,"at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,4,4.0,mM,5-thio-D-glucose,1,Saccharomyces cerevisiae,640224,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,5,105.0,mM,D-galactose,1,Thermus thermophilus,722840,"pH 7.0, 50°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,6,5.0,mM,D-mannosamine,1,Saccharomyces cerevisiae,640224,"at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,7,0.231,mM,TTP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,8,0.2,mM,2-deoxy-2-fluoro-D-glucose,1,Saccharomyces cerevisiae,640224,"at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,9,0.2,mM,2-deoxy-2-fluoro-D-glucose,1,Bos taurus,640224,"at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,10,0.033,mM,2-deoxy-D-glucose,1,Sus scrofa,640240,"hexokinase III, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,11,0.1,mM,2-deoxy-D-glucose,1,Rattus norvegicus,640220,"rat brain enzyme, hexokinase I",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,12,0.125,mM,2-deoxy-D-glucose,1,Bos taurus,640220,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,13,0.125,mM,2-deoxy-D-glucose,1,Rattus norvegicus,640220,"bovine heart enzyme, hexokinase II",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,14,0.134,mM,2-deoxy-D-glucose,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,15,0.152,mM,2-deoxy-D-glucose,1,Bos taurus,640259,"HKI, at 25°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,16,0.18,mM,2-deoxy-D-glucose,1,Rattus norvegicus,640259,"HKI, at 25°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,17,0.187,mM,2-deoxy-D-glucose,1,Thermoproteus tenax,640255,"at 50°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,18,0.33,mM,2-deoxy-D-glucose,1,Aeropyrum pernix,641061,"90°C, pH 6.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,19,0.44,mM,2-deoxy-D-glucose,1,Sulfurisphaera tokodaii,674266,"pH 7.5, 50°C, ATP as phosphoryl donor",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,20,0.5,mM,2-deoxy-D-glucose,1,Homo sapiens,640237,"hexokinase I, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,21,0.56,mM,2-deoxy-D-glucose,1,Homo sapiens,640230,"hexokinase Ib, at 37°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,22,0.613,mM,2-deoxy-D-glucose,1,Rattus norvegicus,640259,"HKII, at 25°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,23,0.77,mM,2-deoxy-D-glucose,1,Homo sapiens,640230,"hexokinase Ia, at 37°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,24,0.9,mM,2-deoxy-D-glucose,1,Oryctolagus cuniculus,640228,hexokinase Ia,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,25,1.16,mM,2-deoxy-D-glucose,1,Homo sapiens,640230,"hexokinase Ic, at 37°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,26,1.33,mM,2-deoxy-D-glucose,1,Oryctolagus cuniculus,640206,erythrocyte enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,27,1.9,mM,2-deoxy-D-glucose,1,Homo sapiens,641068,"30°C, pH 7.5, S151A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,28,2.0,mM,2-deoxy-D-glucose,1,Oryctolagus cuniculus,640228,hexokinase Ib,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,29,2.0,mM,2-deoxy-D-glucose,1,Oryctolagus cuniculus,640243,"at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,30,3.6,mM,2-deoxy-D-glucose,1,Aquarana catesbeiana,640215,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,31,5.66,mM,2-deoxy-D-glucose,1,Eimeria tenella,739239,"wild-type, pH 9.0, 36°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,32,9.0,mM,2-deoxy-D-glucose,1,Rattus norvegicus,640220,"rat liver enzyme, hexokinase IV",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,33,19.2,mM,2-deoxy-D-glucose,1,Rattus norvegicus,660949,"pH 8.0, 30°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,34,0.055,mM,2-fluoro-2-deoxy-D-glucose,1,Bos taurus,640259,"HK I, at 25°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,35,0.068,mM,2-fluoro-2-deoxy-D-glucose,1,Rattus norvegicus,640259,"HK I, at 25°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,36,0.166,mM,2-fluoro-2-deoxy-D-glucose,1,Rattus norvegicus,640259,"HK II, at 25°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,37,2.3e-07,mM,ATP,1,Homo sapiens,721735,"wild-type in the presence of 20-30% glycerol, pH and temperature not specified in the publication",1,construct,wild_type,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,38,3e-07,mM,ATP,1,Homo sapiens,721735,"mutant W99R/W257F in the presence of 20-30% glycerol, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,39,3.5e-07,mM,ATP,1,Homo sapiens,721735,"wild-type in the presence of 20-30% glycerol and in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,construct,wild_type,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,40,4.6e-07,mM,ATP,1,Homo sapiens,721735,"wild-type, pH and temperature not specified in the publication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,41,4.9e-07,mM,ATP,1,Homo sapiens,721735,"mutant W99R/W257F in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,42,5.5e-07,mM,ATP,1,Homo sapiens,721735,"mutant W99R/W257F in the presence of 20-30% glycerol and in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,43,5.7e-07,mM,ATP,1,Homo sapiens,721735,"wild-type in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,44,7.1e-07,mM,ATP,1,Homo sapiens,721735,"mutant W167F/W257F in the presence of 20-30% glycerol, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,45,7.1e-07,mM,ATP,1,Homo sapiens,721735,"mutant W99R/W167F in the presence of 20-30% glycerol, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,46,7.8e-07,mM,ATP,1,Homo sapiens,721735,"mutant W99R/W257F, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,47,1.09e-06,mM,ATP,1,Homo sapiens,721735,"mutant W167F/W257F in the presence of 20-30% glycerol and in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,48,1.43e-06,mM,ATP,1,Homo sapiens,721735,"mutant W167F/W257F in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,49,1.43e-06,mM,ATP,1,Homo sapiens,721735,"mutant W99R/W167F in the presence of 20-30% glycerol and in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,50,1.63e-06,mM,ATP,1,Homo sapiens,721735,"mutant W167F/W257F, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,51,2.94e-06,mM,ATP,1,Homo sapiens,721735,"mutant W99R/W167F in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,52,3.35e-06,mM,ATP,1,Homo sapiens,721735,"mutant W99R/W167F, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,53,0.03,mM,ATP,1,Trypanosoma cruzi,674790,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,54,0.03054,mM,ATP,1,Helianthus annuus,723049,"pH 7.6, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,55,0.04,mM,ATP,1,Homo sapiens,722237,"wild-type, 37°C, pH not specified in the puclication. Kinetic constants at high and low concentrations of the fixed substrate: 0.5 mM D-glucose",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,56,0.052,mM,ATP,1,Catharanthus roseus,640234,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,57,0.061,mM,ATP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,58,0.06948,mM,ATP,1,Helianthus annuus,723049,"pH 8.2, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,59,0.07,mM,ATP,1,Homo sapiens,674421,mutant enzyme V62E,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,60,0.075,mM,ATP,1,Oryctolagus cuniculus,640246,"MgATP2-, bound mitochondrial HK I, at pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,61,0.08816,mM,ATP,1,Helianthus annuus,723049,"pH 7.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,62,0.09,mM,ATP,1,Solanum tuberosum,640239,HK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,63,0.1,mM,ATP,1,Saccharomyces cerevisiae,661952,"pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,64,0.11,mM,ATP,1,Homo sapiens,674421,mutant enzyme V62Q,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,65,0.12,mM,ATP,1,Sulfurisphaera tokodaii,674266,"pH 7.5, 50°C, D-glucose as phosphoryl acceptor",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,66,0.125,mM,ATP,1,Bubalus bubalis,640251,"MgATP2-, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,67,0.14,mM,ATP,1,Homo sapiens,672188,"cosubstrate: glucose, wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,68,0.14,mM,ATP,1,Littorina littorea,738076,"enzyme from hepatopancreas, 24 h anoxic conditions, pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,69,0.16,mM,ATP,1,Homo sapiens,674421,mutant enzyme V62K,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,70,0.16,mM,ATP,1,Homo sapiens,688144,"mutant enzyme V182L, glutathione S-transferase glucokinase B fusion protein",1,variant_mutant,variant,tagged,0,0,1,0,1,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,71,0.16,mM,ATP,1,Thermus thermophilus,704313,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,72,0.16,mM,ATP,1,Homo sapiens,722237,"wild-type, 37°C, pH not specified in the puclication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,73,0.16,mM,ATP,1,Homo sapiens,722237,"wild-type, 37°C, pH not specified in the puclication. Kinetic constants at high and low concentrations of the fixed substrate: 60 mM D-glucose",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,74,0.16,mM,ATP,1,Littorina littorea,738076,"enzyme from hepatopancreas, pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,75,0.181,mM,ATP,1,Oryctolagus cuniculus,640246,"MgATP2-, solubilized mitochondrial HK I, at pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,76,0.183,mM,ATP,1,Entamoeba histolytica,640266,"recombinant HXK1, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,77,0.2,mM,ATP,1,Ascaris suum,640209,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,78,0.2,mM,ATP,1,Homo sapiens,674421,mutant enzyme V62A,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,79,0.2,mM,ATP,1,Homo sapiens,739603,"deletion mutant lacking residues 68-71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,80,0.2,mM,ATP,1,Homo sapiens,739603,"deletion mutant lacking residues 66-71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,81,0.208,mM,ATP,1,Mus musculus,640248,MgATP2-,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,82,0.21,mM,ATP,1,Homo sapiens,688144,"mutant enzyme Y61S, glutathione S-transferase glucokinase B fusion protein",1,variant_mutant,variant,tagged,0,0,1,0,1,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,83,0.22,mM,ATP,1,Homo sapiens,674421,mutant enzyme V62T,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,84,0.22,mM,ATP,1,Trypanosoma brucei,722722,"pH 6.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,85,0.226,mM,ATP,1,Kluyveromyces lactis,662159,"pH 7.4, 25°C, recombinant enzyme at 0.001 mg/ml",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,86,0.239,mM,ATP,1,Lithobates sylvaticus,722079,"control, pH 8.2, 25°C, 250 mM glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,87,0.24,mM,ATP,1,Homo sapiens,722237,"mutant L146R, 37°C, pH not specified in the puclication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,88,0.24,mM,ATP,1,Littorina littorea,738076,"enzyme from foot muscle, pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,89,0.248,mM,ATP,1,Lithobates sylvaticus,722079,"control, pH 8.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,90,0.248,mM,ATP,1,Lithobates sylvaticus,722079,"control, pH 8.2, 25°C, no glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,91,0.257,mM,ATP,1,Lithobates sylvaticus,722079,"control, pH 8.2, 5°C, 250 mM glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,92,0.27,mM,ATP,1,Homo sapiens,641068,"30°C, pH 7.5, N166R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,93,0.28,mM,ATP,1,Solanum tuberosum,640239,HK2,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,94,0.28,mM,ATP,1,Ogataea angusta,641066,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,95,0.28,mM,ATP,1,Homo sapiens,677004,"30°C, mutant enzyme A456V",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,96,0.28,mM,ATP,1,Trypanosoma brucei,673410,recombinant TbHK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,97,0.28,mM,ATP,1,Trypanosoma brucei,722722,"pH 7.4, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,98,0.29,mM,ATP,1,Thermoproteus tenax,640255,"at 50°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,99,0.29,mM,ATP,1,Mus musculus,674800,"37°C, pH 7.4, mutant enzyme A456V",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,100,0.29,mM,ATP,1,Homo sapiens,677004,"30°C, mutant enzyme >214C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,101,0.29,mM,ATP,1,Homo sapiens,739603,"deletion mutant lacking residue 71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,102,0.3,mM,ATP,1,Homo sapiens,640219,recombinant hexokinase I expressed in Escherichia coli,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,103,0.3,mM,ATP,1,Sus scrofa,640240,"hexokinase II, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,104,0.3,mM,ATP,1,Homo sapiens,706430,"wild type enzyme, in 25 mM HEPES (pH 7.1), at 25°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,105,0.3,mM,ATP,1,Homo sapiens,739603,"deletion mutant lacking residues 67-71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,106,0.303,mM,ATP,1,Leishmania mexicana,676293,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,107,0.31,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant G68V",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,108,0.31,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant 454-Ala",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,109,0.32,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant S64P",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,110,0.33,mM,ATP,1,Lithobates sylvaticus,722079,"frozen, pH 8.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,111,0.33,mM,ATP,1,Lithobates sylvaticus,722079,"frozen, pH 8.2, 25°C, no glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,112,0.336,mM,ATP,1,Lithobates sylvaticus,722079,"frozen, pH 8.2, 5°C, 250 mM glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,113,0.342,mM,ATP,1,Lithobates sylvaticus,722079,"frozen, pH 8.2, 25°C, 250 mM glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,114,0.35,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant K140E",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,115,0.35,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant A456V",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,116,0.364,mM,ATP,1,Lithobates sylvaticus,722079,"control, pH 8.2, 5°C, no glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,117,0.38,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V455M",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,118,0.39,mM,ATP,1,Kluyveromyces lactis,662159,"pH 7.4, 25°C, recombinant enzyme at 1.0 mg/ml",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,119,0.39,mM,ATP,1,Mus musculus,674800,"37°C, pH 7.4, wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,120,0.39,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant G68K",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,121,0.4,mM,ATP,1,Trypanosoma cruzi,640216,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,122,0.4,mM,ATP,1,Rattus norvegicus,640233,hexokinase B,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,123,0.4,mM,ATP,1,Homo sapiens,688144,"mutant enzyme E265K, glutathione S-transferase glucokinase B fusion protein",1,variant_mutant,variant,tagged,0,0,1,0,1,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,124,0.4,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M197E",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,125,0.41,mM,ATP,1,Homo sapiens,674421,wild-type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,126,0.41,mM,ATP,1,Homo sapiens,677004,"30°C, wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,127,0.41,mM,ATP,1,Homo sapiens,688144,"mutant enzyme K420E, glutathione S-transferase glucokinase B fusion protein",1,variant_mutant,variant,tagged,0,0,1,0,1,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,128,0.42,mM,ATP,1,Aeropyrum pernix,641061,"90°C, pH 6.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,129,0.43,mM,ATP,1,Homo sapiens,677004,"30°C, mutant enzyme A208G",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,130,0.44,mM,ATP,1,Rattus norvegicus,640252,hexokinase II,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,131,0.45,mM,ATP,1,Homo sapiens,688144,wild-type glutathione S-transferase glucokinase B fusion protein,1,altered_prep,wild_type,tagged,0,0,0,0,1,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,132,0.46,mM,ATP,1,Homo sapiens,674421,mutant enzyme V62M,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,133,0.46,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, wild-type",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,134,0.48,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V91L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,135,0.5,mM,ATP,1,Oryctolagus cuniculus,640206,MgATP2-,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,136,0.5,mM,ATP,1,Oryctolagus cuniculus,640206,reticulocyte and erythrocyte enzymes,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,137,0.5,mM,ATP,1,Rattus norvegicus,640207,"at 30°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,138,0.5,mM,ATP,1,Sus scrofa,640240,"hexokinase III, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,139,0.5,mM,ATP,1,Oryctolagus cuniculus,640228,"reticulocyte hexokinase Ia and Ib, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,140,0.5,mM,ATP,1,Homo sapiens,739603,"wild-type, pH 7.6, 25 °C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,141,0.5,mM,ATP,1,Homo sapiens,739603,"mutant S64R/E67D/S69T, K0.5 value, Hill coefficient 1.7, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,142,0.505,mM,ATP,1,Lithobates sylvaticus,722079,"frozen, pH 8.2, 5°C, no glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,143,0.51,mM,ATP,1,Oryctolagus cuniculus,640214,MgATP2-,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,144,0.52,mM,ATP,1,Lysinibacillus sphaericus,671492,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,145,0.52,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V62M",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,146,0.53,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V452L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,147,0.54,mM,ATP,1,Aspergillus niger,640242,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,148,0.55,mM,ATP,1,Homo sapiens,677004,"30°C, mutant enzyme A460R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,149,0.55,mM,ATP,1,Littorina littorea,738076,"enzyme from foot muscle, 24 h anoxic conditions, pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,150,0.56,mM,ATP,1,Solanum tuberosum,640239,HK3,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,151,0.56,mM,ATP,1,Rattus norvegicus,660949,"pH 8.0, 30°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,152,0.56,mM,ATP,1,Rattus norvegicus,660949,ATP in form of MgATP2-,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,153,0.57,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant T65I",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,154,0.58,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant Y215A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,155,0.6,mM,ATP,1,Oryctolagus cuniculus,640206,"MgATP2-, erythrocyte enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,156,0.6,mM,ATP,1,Rattus norvegicus,640233,hexokinase C,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,157,0.6,mM,ATP,1,Homo sapiens,640237,"MgATP, hexokinase I, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,158,0.6,mM,ATP,1,Homo sapiens,677004,"30°C, mutant enzyme K459L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,159,0.61,mM,ATP,1,Homo sapiens,674421,mutant enzyme V62L,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,160,0.62,mM,ATP,1,Oryctolagus cuniculus,640243,"MgATP2-, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,161,0.63,mM,ATP,1,Homo sapiens,641068,"30°C, pH 7.5, wild-type",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,162,0.63,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant S263P",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,163,0.65,mM,ATP,1,Homo sapiens,677004,"30°C, mutant enzyme C457V",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,164,0.65,mM,ATP,1,Homo sapiens,677004,"30°C, mutant enzyme Y215A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,165,0.654,mM,ATP,1,Entamoeba histolytica,640266,"recombinant HXK2, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,166,0.67,mM,ATP,1,Bos taurus,662842,"pH 7.2, 37°C, recombinant full length enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,167,0.67,mM,ATP,1,Bos taurus,662842,ATP in form of MgATP2-,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,168,0.673,mM,ATP,1,Cryptosporidium parvum,739618,"pH 7.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,169,0.69,mM,ATP,1,Homo sapiens,688144,"mutant enzyme A379V, glutathione S-transferase glucokinase B fusion protein",1,variant_mutant,variant,tagged,0,0,1,0,1,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,170,0.7,mM,ATP,1,Homo sapiens,702282,"wild type enzyme, at 30°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,171,0.7,mM,ATP,1,Homo sapiens,702314,"wild type enzyme, at 25°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,172,0.71,mM,ATP,1,Rattus norvegicus,640252,hexokinase III,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,173,0.71,mM,ATP,1,Homo sapiens,674421,mutant enzyme V62F,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,174,0.72,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant G72R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,175,0.75,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant C252Y",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,176,0.76,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V389L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,177,0.77,mM,ATP,1,Homo sapiens,702282,"wild type enzyme, at 37°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,178,0.81,mM,ATP,1,Homo sapiens,677004,"30°C, mutant enzyme K458R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,179,0.81,mM,ATP,1,Homo sapiens,702867,wild type hexokinase II,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,180,0.82,mM,ATP,1,Homo sapiens,702282,"mutant enzyme V62M, at 30°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,181,0.85,mM,ATP,1,Homo sapiens,702282,"mutant enzyme V62M, at 37°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,182,0.87,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant A379T",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,183,0.88,mM,ATP,1,Macrobrachium nipponense,759359,"pH 8.0, 30°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,184,0.89,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant C213R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,185,0.92,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant Y214A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,186,0.93,mM,ATP,1,Schistosoma mansoni,640253,at pH 8.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,187,0.98,mM,ATP,1,Bos taurus,662842,"pH 7.2, 37°C, recombinant catalytic C-terminal domain",1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,188,0.98,mM,ATP,1,Bos taurus,662842,ATP in form of MgATP2-,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,189,1.05,mM,ATP,1,Toxoplasma gondii,640260,"at 37°C, pH 7",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,190,1.08,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant Y214C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,191,1.09,mM,ATP,1,Homo sapiens,674942,"pH 8.0, wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,192,1.09,mM,ATP,1,Brugia malayi,689319,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,193,1.1,mM,ATP,1,Homo sapiens,702282,"mutant enzyme G72R, at 30°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,194,1.1,mM,ATP,1,Homo sapiens,702282,"mutant enzyme G72R, at 37°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,195,1.16,mM,ATP,1,Homo sapiens,674942,"pH 8.0, mutant enzyme A464P/E465G",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,196,1.2,mM,ATP,1,Homo sapiens,739603,"deletion mutant lacking residues 70-71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,197,1.25,mM,ATP,1,Homo sapiens,640261,"hexokinase III from lymphocytes, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,198,1.31,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M197L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,199,1.39,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M197I",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,200,1.4,mM,ATP,1,Rattus norvegicus,640210,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,201,1.42,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant Y214A/V452A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,202,1.5,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant E442K",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,203,1.51,mM,ATP,1,Homo sapiens,674942,"pH 8.0, mutant enzyme Q466_H467insHMNLAEQ",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,204,1.52,mM,ATP,1,Homo sapiens,641068,"30°C, pH 7.5, N166R-S151A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,205,1.53,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant K414E",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,206,1.59,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant S64Y",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,207,1.73,mM,ATP,1,Mus musculus,674800,"37°C, pH 7.4, mutant enzyme K414E",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,208,2.08,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant P417R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,209,2.21,mM,ATP,1,Homo sapiens,641068,"30°C, pH 7.5, S151A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,210,2.26,mM,ATP,1,Homo sapiens,641068,"30°C, pH 7.5, S151G",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,211,2.6,mM,ATP,1,Homo sapiens,641068,"30°C, pH 7.5, S151C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,212,2.71,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M197I/A379T",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,213,3.05,mM,ATP,1,Homo sapiens,640261,"catalytically active recombinant carboxyl-domain of hexokinase III, at 37°C, pH 8.1",1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,214,3.32,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M298K",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,215,4.14,mM,ATP,1,Xenopus laevis,739595,"pH 8.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,216,4.21,mM,ATP,1,Xenopus laevis,739595,"enzyme isolated from dehydrated frogs, pH 8.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,217,12.6,mM,ATP,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant S336L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,218,0.52,mM,CTP,1,Sulfurisphaera tokodaii,674266,"pH 7.5, 50°C, D-glucose as phosphoryl acceptor",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,219,1.993,mM,CTP,1,Helianthus annuus,723049,"pH 7.6, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,220,2.0,mM,CTP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,221,2.317,mM,CTP,1,Helianthus annuus,723049,"pH 8.2, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,222,5.0,mM,CTP,1,Homo sapiens,640237,"MgCTP2-, hexokinase I, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,223,0.025,mM,D-fructose,1,Nicotiana tabacum,661772,"pH 8.4, 30°C, recombinant isozyme hexokinase 2",1,variant_isozyme,variant,unstated,0,0,0,1,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,224,0.035,mM,D-fructose,1,Trypanosoma brucei,673410,recombinant TbHK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,225,0.142,mM,D-fructose,1,Leishmania mexicana,676293,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,226,0.15,mM,D-fructose,1,Aeropyrum pernix,641061,"90°C, pH 6.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,227,0.23,mM,D-fructose,1,Catharanthus roseus,640234,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,228,0.33,mM,D-fructose,1,Saccharomyces cerevisiae,640222,hexokinases PI and PII,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,229,0.5,mM,D-fructose,1,Eimeria tenella,94720,"41°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,230,0.7,mM,D-fructose,1,Botrytis cinerea,675854,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,231,0.734,mM,D-fructose,1,Thermoproteus tenax,640255,"at 50°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,232,0.9,mM,D-fructose,1,Rattus norvegicus,640207,"at 30°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,233,1.0,mM,D-fructose,1,Trypanosoma cruzi,640217,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,234,1.1,mM,D-fructose,1,Ogataea angusta,661535,"pH 7.5, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,235,1.44,mM,D-fructose,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,236,1.5,mM,D-fructose,1,Schizosaccharomyces pombe,640257,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,237,1.5,mM,D-fructose,1,Sus scrofa,640240,"hexokinase III, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,238,2.0,mM,D-fructose,1,Eimeria tenella,94720,"25°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,239,2.9,mM,D-fructose,1,Saccharomyces cerevisiae,671283,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,240,2.9,mM,D-fructose,1,Saccharomyces cerevisiae,671283,S-nitrosoglutathione treated enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,241,3.625,mM,D-fructose,1,Helianthus annuus,723049,"pH 7.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,242,4.0,mM,D-fructose,1,Oryctolagus cuniculus,640228,hexokinase Ia,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,243,4.5,mM,D-fructose,1,Oryctolagus cuniculus,640243,"at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,244,4.567,mM,D-fructose,1,Helianthus annuus,723049,"pH 7.6, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,245,4.7,mM,D-fructose,1,Homo sapiens,641068,"30°C, pH 7.5, N166R-S151A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,246,5.145,mM,D-fructose,1,Helianthus annuus,723049,"pH 8.2, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,247,5.2,mM,D-fructose,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,248,6.49,mM,D-fructose,1,Cryptosporidium parvum,739618,"pH 7.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,249,7.7,mM,D-fructose,1,Homo sapiens,641068,"30°C, pH 7.5, S151G",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,250,8.7,mM,D-fructose,1,Solanum tuberosum,640239,HK3,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,251,9.3,mM,D-fructose,1,Schwanniomyces occidentalis,640250,hexokinase,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,252,11.0,mM,D-fructose,1,Solanum tuberosum,640239,HK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,253,11.4,mM,D-fructose,1,Homo sapiens,640237,"hexokinase I, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,254,13.76,mM,D-fructose,1,Eimeria tenella,739239,"wild-type, pH 9.0, 36°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,255,17.8,mM,D-fructose,1,Oryctolagus cuniculus,640206,erythrocyte enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,256,22.0,mM,D-fructose,1,Solanum tuberosum,640239,HK2,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,257,25.0,mM,D-fructose,1,Oryctolagus cuniculus,640228,hexokinase Ib,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,258,29.0,mM,D-fructose,1,Aspergillus niger,640242,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,259,30.0,mM,D-fructose,1,Sulfurisphaera tokodaii,674266,"pH 7.5, 50°C, ATP as phosphoryl donor",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,260,57.3,mM,D-fructose,1,Homo sapiens,641068,"30°C, pH 7.5, S151A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,261,75.0,mM,D-fructose,1,Brugia malayi,689319,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,262,77.0,mM,D-fructose,1,Homo sapiens,641068,"30°C, pH 7.5, N166R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,263,79.0,mM,D-fructose,1,Macrobrachium nipponense,759359,"pH 8.0, 30°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,264,80.0,mM,D-fructose,1,Ascaris suum,640209,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,265,157.7,mM,D-fructose,1,Homo sapiens,641067,"30°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,266,240.0,mM,D-fructose,1,Homo sapiens,641068,"30°C, pH 7.5, wild-type and S151C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,267,1510.0,mM,D-fructose,1,Thermus thermophilus,722840,"pH 7.0, 50°C",1,flagged,unstated,unstated,1,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,268,0.06,mM,D-glucosamine,1,Rattus norvegicus,640207,"at 30°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,269,0.06,mM,D-glucosamine,1,Aeropyrum pernix,641061,"90°C, pH 6.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,270,0.116,mM,D-glucosamine,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,271,0.2,mM,D-glucosamine,1,Sus scrofa,640240,"hexokinase III, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,272,0.23,mM,D-glucosamine,1,Sulfurisphaera tokodaii,674266,"pH 7.5, 50°C, ATP as phosphoryl donor",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,273,0.4,mM,D-glucosamine,1,Oryctolagus cuniculus,640243,"at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,274,0.5,mM,D-glucosamine,1,Homo sapiens,640230,"hexokinases Ib and Ic, at 37°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,275,0.6,mM,D-glucosamine,1,Homo sapiens,640237,"hexokinase I, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,276,0.85,mM,D-glucosamine,1,Oryctolagus cuniculus,640228,hexokinase Ia,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,277,1.3,mM,D-glucosamine,1,Oryctolagus cuniculus,640228,hexokinase Ib,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,278,1.5,mM,D-glucosamine,1,Homo sapiens,640230,"hexokinase Ia, at 37°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,279,2.0,mM,D-glucosamine,1,Oryctolagus cuniculus,640206,erythrocyte enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,280,0.008,mM,D-glucose,1,Toxoplasma gondii,640260,"at 37°C, pH 7",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,281,0.009,mM,D-glucose,1,Trypanosoma brucei,673410,recombinant TbHK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,282,0.012,mM,D-glucose,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,283,0.015,mM,D-glucose,1,Sus scrofa,640240,"hexokinase III, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,284,0.023,mM,D-glucose,1,Aspergillus niger,640242,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,285,0.023,mM,D-glucose,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,286,0.025,mM,D-glucose,1,Rattus norvegicus,640233,hexokinase C,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,287,0.032,mM,D-glucose,1,Homo sapiens,640219,recombinant hexokinase I expressed in Escherichia coli,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,288,0.0338,mM,D-glucose,1,Helianthus annuus,723049,"pH 7.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,289,0.034,mM,D-glucose,1,Homo sapiens,640261,"hexokinase III from lymphocytes, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,290,0.034,mM,D-glucose,1,Helianthus annuus,723049,"pH 8.2, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,291,0.035,mM,D-glucose,1,Solanum tuberosum,640239,HK3,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,292,0.035,mM,D-glucose,1,Rattus norvegicus,640252,hexokinase III,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,293,0.035,mM,D-glucose,1,Brugia malayi,689319,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,294,0.038,mM,D-glucose,1,Homo sapiens,640261,"catalytically active recombinant carboxyl-domain of hexokinase III, at 37°C, pH 8.1",1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,295,0.03872,mM,D-glucose,1,Helianthus annuus,723049,"pH 7.6, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,296,0.039,mM,D-glucose,1,Rattus norvegicus,640259,"HK I, at 25°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,297,0.04,mM,D-glucose,1,Oryctolagus cuniculus,640206,reticulocyte hexokinase Ia,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,298,0.04,mM,D-glucose,1,Saccharomyces cerevisiae,640222,glucokinase,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,299,0.04,mM,D-glucose,1,Oryctolagus cuniculus,640228,"at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,300,0.041,mM,D-glucose,1,Solanum tuberosum,640239,HK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,301,0.043,mM,D-glucose,1,Trypanosoma cruzi,640265,"natural hexokinase from epimastigotes, at pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,302,0.044,mM,D-glucose,1,Aeropyrum pernix,641061,"90°C, pH 6.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,303,0.045,mM,D-glucose,1,Macrobrachium nipponense,759359,"pH 8.0, 30°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,304,0.047,mM,D-glucose,1,Entamoeba histolytica,640266,"recombinant HXK2, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,305,0.047,mM,D-glucose,1,Bos taurus,662842,"pH 7.2, 37°C, recombinant catalytic C-terminal domain",1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,306,0.05,mM,D-glucose,1,Rattus norvegicus,640207,"at 30°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,307,0.05,mM,D-glucose,1,Ogataea angusta,641066,pH 7.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,308,0.05,mM,D-glucose,1,Sulfurisphaera tokodaii,674266,"pH 7.5, 50°C, ATP as phosphoryl donor",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,309,0.058,mM,D-glucose,1,Thermoproteus tenax,640255,"at 50°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,310,0.059,mM,D-glucose,1,Entamoeba histolytica,640266,"recombinant HXK1, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,311,0.059,mM,D-glucose,1,Littorina littorea,738076,"enzyme from hepatopancreas, 24 h anoxic conditions, pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,312,0.06,mM,D-glucose,1,Oryctolagus cuniculus,640214,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,313,0.06,mM,D-glucose,1,Catharanthus roseus,640234,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,314,0.06,mM,D-glucose,1,Oryctolagus cuniculus,640206,erythrocyte enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,315,0.06,mM,D-glucose,1,Homo sapiens,640237,"hexokinase I, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,316,0.06,mM,D-glucose,1,Trypanosoma cruzi,640265,"recombinant hexokinase expressed in Escherichia coli XL-1 Blue, at pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,317,0.06,mM,D-glucose,1,Nicotiana tabacum,661772,"pH 8.4, 30°C, recombinant isozyme hexokinase 2",1,variant_isozyme,variant,unstated,0,0,0,1,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,318,0.065,mM,D-glucose,1,Homo sapiens,674942,"pH 8.0, mutant enzyme A464P/E465G",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,319,0.066,mM,D-glucose,1,Leishmania mexicana,676293,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,320,0.072,mM,D-glucose,1,Bos taurus,662842,"pH 7.2, 37°C, recombinant full length enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,321,0.0732,mM,D-glucose,1,Homo sapiens,674942,"pH 8.0, wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,322,0.08,mM,D-glucose,1,Oryctolagus cuniculus,640243,"at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,323,0.0841,mM,D-glucose,1,Homo sapiens,674942,"pH 8.0, mutant enzyme Q466_H467insHMNLAEQ",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,324,0.09,mM,D-glucose,1,Trypanosoma cruzi,640216,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,325,0.091,mM,D-glucose,1,Littorina littorea,738076,"enzyme from hepatopancreas, pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,326,0.098,mM,D-glucose,1,Plasmodium falciparum,758656,pH and temperature not specified in the publication,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,327,0.12,mM,D-glucose,1,Saccharomyces cerevisiae,640222,hexokinases PI and PII,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,328,0.125,mM,D-glucose,1,Oryctolagus cuniculus,640206,reticulocyte hexokinase Ib,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,329,0.125,mM,D-glucose,1,Oryctolagus cuniculus,640228,"at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,330,0.13,mM,D-glucose,1,Rattus norvegicus,640210,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,331,0.13,mM,D-glucose,1,Solanum tuberosum,640239,HK2,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,332,0.13,mM,D-glucose,1,Schistosoma mansoni,640253,at pH 8.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,333,0.13,mM,D-glucose,1,Saccharomyces cerevisiae,661952,"pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,334,0.132,mM,D-glucose,1,Botrytis cinerea,675854,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,335,0.139,mM,D-glucose,1,Lithobates sylvaticus,722079,"control, pH 8.2, 5°C, no glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,336,0.14,mM,D-glucose,1,Aquarana catesbeiana,640215,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,337,0.144,mM,D-glucose,1,Lithobates sylvaticus,722079,"control, pH 8.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,338,0.144,mM,D-glucose,1,Lithobates sylvaticus,722079,"control, pH 8.2, 25°C, no glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,339,0.146,mM,D-glucose,1,Rattus norvegicus,640252,hexokinase II,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,340,0.15,mM,D-glucose,1,Sus scrofa,640240,"hexokinase II, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,341,0.15,mM,D-glucose,1,Homo sapiens,641068,"30°C, pH 7.5, S151G and N1166R-S151A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,342,0.15,mM,D-glucose,1,Littorina littorea,738076,"enzyme from foot muscle, pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,343,0.15,mM,D-glucose,1,Littorina littorea,738076,"enzyme from foot muscle, 24 h anoxic conditions, pH 7.5, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,344,0.16,mM,D-glucose,1,Schizosaccharomyces pombe,640257,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,345,0.16,mM,D-glucose,1,Rattus norvegicus,640233,hexokinase B,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,346,0.183,mM,D-glucose,1,Cryptosporidium parvum,739618,"pH 7.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,347,0.196,mM,D-glucose,1,Kluyveromyces lactis,662159,"pH 7.4, 25°C, recombinant enzyme at 0.001 mg/ml",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,348,0.23,mM,D-glucose,1,Homo sapiens,672188,mutant enzyme Y214C,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,349,0.248,mM,D-glucose,1,Lithobates sylvaticus,722079,"frozen, pH 8.2, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,350,0.248,mM,D-glucose,1,Lithobates sylvaticus,722079,"frozen, pH 8.2, 25°C, no glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,351,0.253,mM,D-glucose,1,Lithobates sylvaticus,722079,"frozen, pH 8.2, 5°C, no glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,352,0.26,mM,D-glucose,1,Ogataea angusta,661535,"pH 7.5, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,353,0.28,mM,D-glucose,1,Thermus thermophilus,722840,"pH 7.0, 50°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,354,0.3,mM,D-glucose,1,Saccharomyces cerevisiae,671283,S-nitrosoglutathione treated enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,355,0.31,mM,D-glucose,1,Lysinibacillus sphaericus,671492,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,356,0.34,mM,D-glucose,1,Homo sapiens,641068,"30°C, pH 7.5, S151A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,357,0.37,mM,D-glucose,1,Homo sapiens,702867,wild type hexokinase II,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,358,0.42,mM,D-glucose,1,Mus musculus,758915,pH and temperature not specified in the publication,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,359,0.451,mM,D-glucose,1,Kluyveromyces lactis,662159,"pH 7.4, 25°C, recombinant enzyme at 1.0 mg/ml",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,360,0.463,mM,D-glucose,1,Trypanosoma cruzi,674790,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,361,0.47,mM,D-glucose,1,Saccharomyces cerevisiae,671283,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,362,0.63,mM,D-glucose,1,Homo sapiens,702314,"wild type enzyme, at 25°C, in the presence of 0.02 mM activator LY-2121260",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,363,0.67,mM,D-glucose,1,Eimeria tenella,739239,"wild-type, pH 9.0, 36°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,364,0.74,mM,D-glucose,1,Xenopus laevis,739595,"pH 8.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,365,0.76,mM,D-glucose,1,Homo sapiens,702314,"wild type enzyme, at 25°C, in the presence of 0.02 mM activator N-[2-amino-4-fluoro-5-[(1-methyl-1H-imidazol-2-yl)sulfanyl]benzyl]-1,3-thiazol-2-amine",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,366,0.98,mM,D-glucose,1,Schwanniomyces occidentalis,640250,hexokinase,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,367,1.83,mM,D-glucose,1,Xenopus laevis,739595,"enzyme isolated from dehydrated frogs, pH 8.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,368,2.0,mM,D-glucose,1,Homo sapiens,663393,in presence of activator RO-28-1675,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,369,2.1,mM,D-glucose,1,Homo sapiens,641068,"30°C, pH 7.5, S151C and N166R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,370,2.5,mM,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residues 68-71, K0.5 value, Hill coefficient 1.2, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,371,3.1,mM,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residue 71, K0.5 value, Hill coefficient 1.5, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,372,3.2,mM,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residues 67-71, K0.5 value, Hill coefficient 1.1, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,373,3.3,mM,D-glucose,1,Homo sapiens,739603,"mutant S64R/E67D/S69T, K0.5 value, Hill coefficient 1.7, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,374,3.6,mM,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residues 66-71, K0.5 value, Hill coefficient 1.2, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,375,3.8,mM,D-glucose,1,Homo sapiens,641067,"30°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,376,4.7,mM,D-glucose,1,Ascaris suum,640209,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,377,5.5,mM,D-glucose,1,Sus scrofa,640220,hexokinase IV,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,378,6.0,mM,D-glucose,1,Homo sapiens,641068,"30°C, pH 7.5, wild-type",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,379,6.23,mM,D-glucose,1,Urocitellus undulatus,737662,"enzyme from active animals, S0.5 value, Hill coefficient 1.7, pH 7.8, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,380,6.3,mM,D-glucose,1,Homo sapiens,739603,"wild-type, K0.5 value, Hill coefficient 1.8, pH 7.6, 25 °C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,381,7.4,mM,D-glucose,1,Rattus norvegicus,641070,"31°C and pH 7.7, fetal glucokinase",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,382,7.7,mM,D-glucose,1,Rattus norvegicus,641070,"31°C and pH 7.7, adult glucokinase",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,383,8.6,mM,D-glucose,1,Homo sapiens,663393,in absence of activator,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,384,9.0,mM,D-glucose,1,Urocitellus undulatus,737662,"enzyme from hibernating animals, S0.5 value, Hill coefficient 1.6, pH 7.8, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,385,10.6,mM,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residues 70-71, K0.5 value, Hill coefficient 1.3, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,386,16.9,mM,D-glucose,1,Eimeria tenella,739239,"mutant D217H, pH 9.0, 36°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,387,26.4,mM,D-glucose,1,Eimeria tenella,739239,"mutant N216K, pH 9.0, 36°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,388,45.0,mM,D-glucose,1,Urocitellus undulatus,737662,"enzyme from hibernating animals, S0.5 value, Hill coefficient 1.2, pH 7.8, 2°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,389,0.014,mM,D-mannose,1,Sus scrofa,640240,"hexokinase III, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,390,0.01911,mM,D-mannose,1,Helianthus annuus,723049,"pH 7.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,391,0.02164,mM,D-mannose,1,Helianthus annuus,723049,"pH 7.6, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,392,0.02339,mM,D-mannose,1,Helianthus annuus,723049,"pH 8.2, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,393,0.024,mM,D-mannose,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,394,0.03,mM,D-mannose,1,Trypanosoma brucei,673410,recombinant TbHK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,395,0.03,mM,D-mannose,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,396,0.038,mM,D-mannose,1,Solanum tuberosum,640239,HK3,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,397,0.04,mM,D-mannose,1,Saccharomyces cerevisiae,640222,glucokinase,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,398,0.043,mM,D-mannose,1,Thermoproteus tenax,640255,"at 50°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,399,0.052,mM,D-mannose,1,Solanum tuberosum,640239,HK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,400,0.06,mM,D-mannose,1,Rattus norvegicus,640207,"at 30°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,401,0.07,mM,D-mannose,1,Schizosaccharomyces pombe,640257,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,402,0.08,mM,D-mannose,1,Homo sapiens,641068,"30°C, pH 7.5, N166R-S151A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,403,0.1,mM,D-mannose,1,Oryctolagus cuniculus,640228,hexokinase Ia,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,404,0.1,mM,D-mannose,1,Homo sapiens,640237,hexokinase I,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,405,0.1,mM,D-mannose,1,Oryctolagus cuniculus,640243,"at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,406,0.1,mM,D-mannose,1,Homo sapiens,640237,"at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,407,0.109,mM,D-mannose,1,Cryptosporidium parvum,739618,"pH 7.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,408,0.11,mM,D-mannose,1,Aeropyrum pernix,641061,"90°C, pH 6.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,409,0.12,mM,D-mannose,1,Homo sapiens,641068,"30°C, pH 7.5, S151G",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,410,0.13,mM,D-mannose,1,Schizosaccharomyces pombe,640257,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,411,0.13,mM,D-mannose,1,Sulfurisphaera tokodaii,674266,"pH 7.5, 50°C, ATP as phosphoryl donor",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,412,0.149,mM,D-mannose,1,Nicotiana tabacum,661772,"pH 8.4, 30°C, recombinant isozyme hexokinase 2",1,variant_isozyme,variant,unstated,0,0,0,1,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,413,0.15,mM,D-mannose,1,Oryctolagus cuniculus,640228,hexokinase Ib,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,414,0.21,mM,D-mannose,1,Homo sapiens,641068,"30°C, pH 7.5, S151A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,415,0.29,mM,D-mannose,1,Solanum tuberosum,640239,HK2,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,416,0.37,mM,D-mannose,1,Thermus thermophilus,722840,"pH 7.0, 50°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,417,0.71,mM,D-mannose,1,Oryctolagus cuniculus,640206,erythrocyte enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,418,0.85,mM,D-mannose,1,Trypanosoma cruzi,640217,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,419,1.03,mM,D-mannose,1,Entamoeba histolytica,640266,"recombinant HXK1, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,420,2.0,mM,D-mannose,1,Entamoeba histolytica,640266,"recombinant HXK2, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,421,2.2,mM,D-mannose,1,Homo sapiens,641068,"30°C, pH 7.5, N166R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,422,3.74,mM,D-mannose,1,Homo sapiens,641068,"30°C, pH 7.5, S151C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,423,4.4,mM,D-mannose,1,Homo sapiens,641068,"30°C, pH 7.5, wild-type",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,424,4.6,mM,D-mannose,1,Homo sapiens,641067,"30°C, pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,425,25.41,mM,D-mannose,1,Eimeria tenella,739239,"wild-type, pH 9.0, 36°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,426,0.231,mM,GTP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,427,0.654,mM,GTP,1,Helianthus annuus,723049,"pH 8.2, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,428,0.717,mM,GTP,1,Helianthus annuus,723049,"pH 7.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,429,0.788,mM,GTP,1,Helianthus annuus,723049,"pH 7.6, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,430,1.9,mM,ITP,1,Oryctolagus cuniculus,640206,"MgITP2-, erythrocyte enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,431,2.5,mM,ITP,1,Sus scrofa,640240,"hexokinase III, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,432,4.5,mM,ITP,1,Oryctolagus cuniculus,640228,"MgITP2-, hexokinase Ib",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,433,10.0,mM,ITP,1,Oryctolagus cuniculus,640243,"MgITP2-, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,434,12.0,mM,ITP,1,Oryctolagus cuniculus,640228,"MgITP2-, hexokinase Ia",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,435,16.6,mM,ITP,1,Homo sapiens,640237,"MgITP2-, hexokinase I, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,436,0.32,mM,N-acetyl-D-glucosamine,1,Sulfurisphaera tokodaii,674266,"pH 7.5, 50°C, ATP as phosphoryl donor",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,437,41.6,mM,N-acetyl-D-glucosamine,1,Oryctolagus cuniculus,640206,erythrocyte enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,438,0.288,mM,UTP,1,Catharanthus roseus,640234,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,439,1.162,mM,UTP,1,Helianthus annuus,723049,"pH 7.0, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,440,1.598,mM,UTP,1,Helianthus annuus,723049,"pH 7.6, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,441,1.791,mM,UTP,1,Helianthus annuus,723049,"pH 8.2, 22°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,442,2.2,mM,UTP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,443,5.0,mM,UTP,1,Homo sapiens,640237,"MgUTP2-, hexokinase I, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,km,444,30.0,mM,UTP,1,Oryctolagus cuniculus,640243,"MgUTP2-, at 37°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,0,1.61,1/s,CTP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,1,0.85,1/s,GTP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,2,1.42,1/s,TTP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,3,3.02,1/s,UTP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,4,29.0,1/s,2-deoxy-D-glucose,1,Homo sapiens,672188,wild-type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,5,33.7,1/s,2-deoxy-D-glucose,1,Eimeria tenella,739239,"wild-type, pH 9.0, 36°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,6,0.61,1/s,ATP,1,Homo sapiens,722237,"mutant L146R, 37°C, pH not specified in the puclication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,7,0.7,1/s,ATP,1,Homo sapiens,722237,"wild-type, 37°C, pH not specified in the puclication. Kinetic constants at high and low concentrations of the fixed substrate: 0.5 mM D-glucose",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,8,3.32,1/s,ATP,1,Toxoplasma gondii,640260,"at 37°C, pH 7",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,9,3.5,1/s,ATP,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,10,4.92,1/s,ATP,1,Homo sapiens,674421,mutant enzyme V62E,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,11,6.42,1/s,ATP,1,Homo sapiens,674421,mutant enzyme V62K,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,12,9.5,1/s,ATP,1,Cryptosporidium parvum,739618,"pH 7.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,13,11.0,1/s,ATP,1,Mus musculus,674800,"37°C, pH 7.4, mutant enzyme K414E",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,14,14.9,1/s,ATP,1,Homo sapiens,674421,mutant enzyme V62Q,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,15,25.7,1/s,ATP,1,Homo sapiens,674421,mutant enzyme V62T,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,16,33.7,1/s,ATP,1,Homo sapiens,674421,mutant enzyme V62F,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,17,43.1,1/s,ATP,1,Homo sapiens,674421,mutant enzyme V62A,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,18,53.2,1/s,ATP,1,Mus musculus,674800,"37°C, pH 7.4, wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,19,53.6,1/s,ATP,1,Homo sapiens,674421,mutant enzyme V62M,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,20,54.0,1/s,ATP,1,Homo sapiens,702314,"wild type enzyme, at 25°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,21,59.9,1/s,ATP,1,Homo sapiens,674421,mutant enzyme V62L,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,22,62.3,1/s,ATP,1,Homo sapiens,674421,wild-type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,23,68.4,1/s,ATP,1,Homo sapiens,722237,"wild-type, 37°C, pH not specified in the puclication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,24,68.4,1/s,ATP,1,Homo sapiens,722237,"wild-type, 37°C, pH not specified in the puclication. Kinetic constants at high and low concentrations of the fixed substrate: 60 mM D-glucose",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,25,84.9,1/s,ATP,1,Mus musculus,674800,"37°C, pH 7.4, mutant enzyme A456V",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,26,5.9,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W99R/W167F in the presence of 20-30% glycerol and in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,27,6.1,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W167F/W257F in the presence of 20-30% glycerol, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,28,6.37,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W99R/W167F in the presence of 20-30% glycerol, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,29,8.47,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W167F/W257F, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,30,9.43,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W167F/W257F in the presence of 20-30% glycerol and in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,31,11.1,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W99R/W167F in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,32,12.4,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W99R/W167F, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,33,12.7,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W167F/W257F in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,34,26.2,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W99R/W257F in the presence of 20-30% glycerol, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,35,37.7,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, wild-type in the presence of 20-30% glycerol, pH and temperature not specified in the publication",1,construct,wild_type,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,36,38.9,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W99R/W257F in the presence of 20-30% glycerol and in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,37,60.5,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, wild-type in the presence of 20-30% glycerol and in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,construct,wild_type,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,38,69.9,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W99R/W257F, pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,39,83.7,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, wild-type, pH and temperature not specified in the publication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,40,91.3,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, mutant W99R/W257F in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,41,166.0,1/s,beta-D-glucose,1,Homo sapiens,721735,"co-substrate: ATP, wild-type in the presence of 20 microM glucokinase activator drug (GKA), pH and temperature not specified in the publication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,42,0.02,1/s,D-fructose,1,Cryptosporidium parvum,739618,"pH 7.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,43,1.5,1/s,D-fructose,1,Eimeria tenella,739239,"wild-type, pH 9.0, 36°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,44,3.69,1/s,D-fructose,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,45,0.00091,1/s,D-glucose,1,Homo sapiens,702320,"mutant enzyme D205A, kcat less than 0.00091 s-1",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,46,0.007,1/s,D-glucose,1,Homo sapiens,722237,"mutant T228M, 37°C, pH not specified in the puclication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,47,0.026,1/s,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residues 68-71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,48,0.037,1/s,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residues 66-71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,49,0.042,1/s,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residues 67-71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,50,0.18,1/s,D-glucose,1,Homo sapiens,702320,truncated enzyme with removed helix alpha13,1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,51,0.77,1/s,D-glucose,1,Homo sapiens,722237,"mutant L146R, 37°C, pH not specified in the puclication",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,52,1.06,1/s,D-glucose,1,Saccharomyces cerevisiae,661952,"pH 7.5, 22°C, soluble enzyme",1,usable,unstated,native,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,53,1.67,1/s,D-glucose,1,Saccharomyces cerevisiae,661952,"pH 7.5, 22°C, immobilized enzyme",1,altered_prep,unstated,immobilised,0,0,0,0,1,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,54,2.46,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant S336L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,55,3.3,1/s,D-glucose,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,56,3.47,1/s,D-glucose,1,Toxoplasma gondii,640260,"at 37°C, pH 7",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,57,5.01,1/s,D-glucose,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,58,10.8,1/s,D-glucose,1,Eimeria tenella,739239,"mutant N216K, pH 9.0, 36°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,59,11.0,1/s,D-glucose,1,Mus musculus,674800,"37°C, pH 7.4, mutant enzyme K414E",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,60,17.4,1/s,D-glucose,1,Homo sapiens,703624,"mutant enzyme W167F, in 25 mM HEPES (pH 7.4), at 37°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,61,17.7,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M197E",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,62,19.9,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant K414E",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,63,20.5,1/s,D-glucose,1,Cryptosporidium parvum,739618,"pH 7.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,64,22.6,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant T65I",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,65,23.1,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant Y214A/V452A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,66,24.0,1/s,D-glucose,1,Homo sapiens,702282,"mutant enzyme G72R, at 30°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,67,29.0,1/s,D-glucose,1,Homo sapiens,702320,wild type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,68,29.0,1/s,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residues 70-71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,69,29.3,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant C252Y",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,70,29.8,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant G72R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,71,33.0,1/s,D-glucose,1,Homo sapiens,739603,"deletion mutant lacking residue 71, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,72,34.0,1/s,D-glucose,1,Homo sapiens,702282,"mutant enzyme G72R, at 37°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,73,37.0,1/s,D-glucose,1,Homo sapiens,702320,glucokinase with C-terminal 5 alanine addition,1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,74,37.7,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M298K",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,75,38.0,1/s,D-glucose,1,Homo sapiens,672188,wild-type enzyme,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,76,38.0,1/s,D-glucose,1,Homo sapiens,702320,glucokinase with C-terminal 10 alanine addition,1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,77,39.0,1/s,D-glucose,1,Homo sapiens,672188,mutant enzyme Y214C,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,78,39.7,1/s,D-glucose,1,Eimeria tenella,739239,"mutant D217H, pH 9.0, 36°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,79,40.0,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant K140E",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,80,40.1,1/s,D-glucose,1,Homo sapiens,739603,"wild-type, pH 7.6, 25 °C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,81,42.1,1/s,D-glucose,1,Homo sapiens,703624,"mutant enzyme W257F, in 25 mM HEPES (pH 7.4), at 37°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,82,43.2,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant G68K",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,83,44.6,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant S263P",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,84,44.7,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant Y215A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,85,46.8,1/s,D-glucose,1,Homo sapiens,703624,"mutant enzyme W99F, in 25 mM HEPES (pH 7.4), at 37°C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,86,47.2,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V62M",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,87,48.3,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant P417R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,88,50.0,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant C213R",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,89,50.2,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M197I/A379T",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,90,52.2,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant 454-Ala",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,91,52.6,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant E442K",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,92,53.2,1/s,D-glucose,1,Mus musculus,674800,"37°C, pH 7.4, wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,93,54.0,1/s,D-glucose,1,Homo sapiens,702282,"mutant enzyme V62M, at 30°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,94,56.0,1/s,D-glucose,1,Homo sapiens,739603,"mutant S64R/E67D/S69T, K0.5 value, Hill coefficient 1.7, pH 7.6, 25 °C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,95,58.1,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M197I",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,96,60.4,1/s,D-glucose,1,Homo sapiens,703624,"wild type enzyme, in 25 mM HEPES (pH 7.4), at 37°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,97,60.6,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V91L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,98,61.0,1/s,D-glucose,1,Homo sapiens,702282,"mutant enzyme V62M, at 37°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,99,61.2,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant A379T",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,100,61.8,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V455M",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,101,62.6,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant M197L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,102,62.7,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant G68V",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,103,62.8,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, wild-type",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,104,64.0,1/s,D-glucose,1,Homo sapiens,702314,"wild type enzyme, at 25°C, in the presence of 0.02 mM activator N-[2-amino-4-fluoro-5-[(1-methyl-1H-imidazol-2-yl)sulfanyl]benzyl]-1,3-thiazol-2-amine",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,105,65.3,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant Y214C",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,106,65.6,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant A456V",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,107,67.1,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V389L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,108,67.6,1/s,D-glucose,1,Homo sapiens,722237,"wild-type, 37°C, pH not specified in the puclication",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,109,74.0,1/s,D-glucose,1,Homo sapiens,702282,"wild type enzyme, at 30°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,110,75.0,1/s,D-glucose,1,Homo sapiens,702314,"wild type enzyme, at 25°C, in the presence of 0.02 mM activator LY-2121260",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,111,83.3,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant S64P",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,112,84.9,1/s,D-glucose,1,Mus musculus,674800,"37°C, pH 7.4, mutant enzyme A456V",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,113,93.39,1/s,D-glucose,1,Mus musculus,758915,pH and temperature not specified in the publication,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,114,101.0,1/s,D-glucose,1,Homo sapiens,702282,"wild type enzyme, at 37°C, in 100 mM Tris and 125 mM KCl, pH 7.4, in the presence of 14 mM beta-mercaptoethanol or 5 mM dithiothreitol",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,115,114.0,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant S64Y",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,116,117.0,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant Y214A",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,117,122.0,1/s,D-glucose,1,Homo sapiens,721533,"pH 7.1, temperature not specified in the publication, co-substrate: ATP, mutant V452L",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,118,195.0,1/s,D-glucose,1,Entamoeba histolytica,640266,"recombinant HXK2, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,119,219.0,1/s,D-glucose,1,Eimeria tenella,739239,"wild-type, pH 9.0, 36°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,120,284.0,1/s,D-glucose,1,Entamoeba histolytica,640266,"recombinant HXK1, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,121,483.3,1/s,D-glucose,1,Trypanosoma brucei,673410,recombinant TbHK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,122,0.025,1/s,D-mannose,1,Eimeria tenella,739239,"wild-type, pH 9.0, 36°C",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,123,3.78,1/s,D-mannose,1,Solanum chacoense,676958,"30°C, pH 8.0",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,kcat,124,12.1,1/s,D-mannose,1,Cryptosporidium parvum,739618,"pH 7.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,0,1.99,mM,3-bromo-2-oxopropionic acid,1,Saccharomyces cerevisiae,703436,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,1,50.0,mM,6-deoxy-D-glucose,1,Saccharomyces cerevisiae,640224,"at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,2,0.015,mM,atorvastatin,1,Homo sapiens,759442,"pH 8.5, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,3,0.15,mM,citrate,1,Aspergillus niger,640242,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,4,4.5,mM,Cr(III)-ATP,1,Rattus norvegicus,660949,"pH 6.9, 30°C, versus MgATP2-",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,5,0.23,mM,D-fructose,1,Leishmania mexicana,676293,inhibition with respect to glucose,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,6,0.06,mM,D-mannose,1,Saccharomyces cerevisiae,640222,glucokinase,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,7,2.5,mM,dihydroxyacetonephosphate,1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,8,0.4,mM,"glucose 1,6-disphosphate",1,Mus musculus,640248,IC50,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,9,0.015,mM,indomethacin,1,Homo sapiens,759442,"pH 8.5, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,10,50.0,mM,N-acetylmannosamine,1,Saccharomyces cerevisiae,640224,"at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,11,8.0,mM,phosphoenolpyruvate,1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,12,0.012,mM,trehalose 6-phosphate,1,Ogataea angusta,661535,"pH 7.5, 37°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,13,32.8,mM,"(2-pyridin-4-ylethane-1,1-diyl)bis(phosphonic acid)",1,Trypanosoma cruzi,674790,"against ATP, Kis",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,14,33.3,mM,"(2-pyridin-4-ylethane-1,1-diyl)bis(phosphonic acid)",1,Trypanosoma cruzi,674790,"against D-glucose, Kis",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,15,34.3,mM,"(2-pyridin-4-ylethane-1,1-diyl)bis(phosphonic acid)",1,Trypanosoma cruzi,674790,Kii,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,16,36.0,mM,"(2-pyridin-4-ylethane-1,1-diyl)bis(phosphonic acid)",1,Trypanosoma cruzi,674790,"against D-glucose, Kii",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,17,0.0004,mM,"(3-bromo-phenyl)-aminomethylene-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is D-glucose, in the presence of 1 mM ATP and 3 mM MgCl2, Kis",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,18,0.0006,mM,"(3-bromo-phenyl)-aminomethylene-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is ATP, in the presence of 2 mM D-glucose and 3 mM MgCl2, Kis",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,19,0.0012,mM,"(3-bromo-phenyl)-aminomethylene-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is ATP, in the presence of 2 mM D-glucose and 3 mM MgCl2, Kii",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,20,0.0005,mM,"(9-ethyl-9H-3-carbazolyl)-aminomethylene-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is D-glucose, in the presence of 1 mM ATP and 3 mM MgCl2, Kis",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,21,0.0017,mM,"(9-ethyl-9H-3-carbazolyl)-aminomethylene-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is ATP, in the presence of 2 mM D-glucose and 3 mM MgCl2, Kis",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,22,0.0028,mM,"(9-ethyl-9H-3-carbazolyl)-aminomethylene-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is ATP, in the presence of 2 mM D-glucose and 3 mM MgCl2, Kii",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,23,0.0107,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Homo sapiens,674942,"pH 8.0, mutant enzyme A464P/E465G",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,24,0.0108,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Homo sapiens,674942,"pH 8.0, mutant enzyme Q466_H467insHMNLAEQ",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,25,0.014,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Rattus norvegicus,640263,recombinant wild-type hexokinase I,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,26,0.0164,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Homo sapiens,674942,"pH 8.0, wild-type enzyme",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,27,0.018,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Rattus norvegicus,640263,recombinant D84E mutant hexokinase I,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,28,0.028,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Rattus norvegicus,640263,recombinant D84K mutant hexokinase I,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,29,0.033,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Rattus norvegicus,640263,recombinant D84A mutant hexokinase I,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,30,0.5,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Schistosoma mansoni,640253,at pH 8.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,31,15.0,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Homo sapiens,640258,"nonaggregating interface mutant hexokinase I, pH 7.8",1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,32,16.0,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Rattus norvegicus,640211,HK I,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,33,23.0,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Homo sapiens,640258,"wild-type hexokinase I, pH 7.8",1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,34,32.0,mM,"1,5-Anhydro-D-glucitol 6-phosphate",1,Rattus norvegicus,640211,D84A mutant of HK I,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,35,5.0,mM,"2,3-diphosphoglycerate",1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,36,14.0,mM,"2,3-diphosphoglycerate",1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,37,0.0028,mM,"2-(pyridin-4-yl)-1-hydroxyethane-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is ATP, in the presence of 2 mM D-glucose and 3 mM MgCl2, Kis",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,38,0.0033,mM,"2-(pyridin-4-yl)-1-hydroxyethane-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is D-glucose, in the presence of 1 mM ATP and 3 mM MgCl2, Kis",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,39,0.0043,mM,"2-(pyridin-4-yl)-1-hydroxyethane-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is ATP, in the presence of 2 mM D-glucose and 3 mM MgCl2, Kii",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,40,0.006,mM,"2-(pyridin-4-yl)-1-hydroxyethane-1,1-bisphosphonate",1,Trypanosoma cruzi,674790,"varied substrate is D-glucose, in the presence of 1 mM ATP and 3 mM MgCl2, Kii",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,41,0.34,mM,2-deoxy-D-glucose,1,Cryptosporidium parvum,739618,"pH 7.5, temperature not specified in the publication",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,42,0.5,mM,2-deoxy-D-glucose,1,Schizosaccharomyces pombe,640257,fructose as substrate,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,43,4.0,mM,2-deoxy-D-glucose,1,Schizosaccharomyces pombe,640257,fructose as substrate,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,44,40.7,mM,2-deoxy-D-glucose,1,Rattus norvegicus,660949,"pH 8.0, 30°C, versus MgATP2-",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,45,13.0,mM,2-phosphoglycerate,1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,46,14.0,mM,2-phosphoglycerate,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,47,12.0,mM,3-phosphoglycerate,1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,48,21.0,mM,3-phosphoglycerate,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,49,0.1,mM,5-thio-D-glucose,1,Bos taurus,640224,"inhibition of fructose phosphorylation, at 37°C, pH 7.4",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,50,0.4,mM,5-thio-D-glucose,1,Trypanosoma cruzi,640216,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,51,0.018,mM,ADP,1,Sulfurisphaera tokodaii,674266,"pH 7.5, 50°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,52,0.03,mM,ADP,1,Zea mays,676389,non-cytosolic hexokinase from root,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,53,0.03,mM,ADP,1,Zea mays,676389,"root, non-cytosolic enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,54,0.036,mM,ADP,1,Entamoeba histolytica,640266,"recombinant HXK1, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,55,0.04,mM,ADP,1,Solanum tuberosum,640239,HK1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,56,0.04,mM,ADP,1,Solanum tuberosum,676389,hexokinase 1,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,57,0.04,mM,ADP,1,Solanum tuberosum,676389,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,58,0.108,mM,ADP,1,Solanum tuberosum,640239,HK2,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,59,0.11,mM,ADP,1,Solanum tuberosum,676389,hexokinase 2,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,60,0.11,mM,ADP,1,Solanum tuberosum,676389,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,61,0.122,mM,ADP,1,Saccharomyces cerevisiae,661952,"pH 7.5, 22°C, versus ATP, dependennt on Mg2+ concentration",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,62,0.13,mM,ADP,1,Trypanosoma cruzi,640217,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,63,0.193,mM,ADP,1,Entamoeba histolytica,640266,"recombinant HXK2, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,64,0.5,mM,ADP,1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,65,0.55,mM,ADP,1,Brugia malayi,689319,substrate glucose,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,66,0.723,mM,ADP,1,Leishmania mexicana,676293,inhibition with respect to ATP,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,67,0.76,mM,ADP,1,Macrobrachium nipponense,759359,"pH 8.0, 30°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,68,1.0,mM,ADP,1,Triticum aestivum,676389,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,69,1.3,mM,ADP,1,Trypanosoma cruzi,640265,"natural hexokinase from epimastigotes, at pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,70,1.5,mM,ADP,1,Trypanosoma cruzi,640216,competitive to ATP,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,71,1.5,mM,ADP,1,Bubalus bubalis,640251,"versus MgATP2-, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,72,3.5,mM,ADP,1,Rattus norvegicus,640207,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,73,3.6,mM,ADP,1,Bubalus bubalis,640251,"versus glucose, at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,74,7.0,mM,ADP,1,Trypanosoma cruzi,640216,noncompetitive to glucose,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,75,0.00065,mM,AMP,1,Entamoeba histolytica,640266,"recombinant HXK1, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,76,0.031,mM,AMP,1,Entamoeba histolytica,640266,"recombinant HXK2, at 30°C, pH 8",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,77,0.5,mM,ATP,1,Sus scrofa,640241,"uncomplexed ATP4-, hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,78,1.5,mM,ATP,1,Oryctolagus cuniculus,640206,"uncomplexed ATP, erythrocyte enzyme, competitive to MgATP2-",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,79,3.6,mM,ATP,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,80,2.5,mM,"D-fructose 1,6-diphosphate",1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,81,4.6,mM,"D-fructose 1,6-diphosphate",1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,82,0.5,mM,D-fructose 6-phosphate,1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,83,0.88,mM,D-fructose 6-phosphate,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,84,2.1,mM,D-glucosamine,1,Schizosaccharomyces pombe,640257,fructose as substrate,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,85,11.0,mM,D-glucosamine,1,Schizosaccharomyces pombe,640257,fructose as substrate,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,86,0.033,mM,"D-Glucose 1,6-bisphosphate",1,Bos taurus,662842,"pH 7.2, 37°C, recombinant catalytic C-terminal domain, versus MgATP2-",1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,87,0.036,mM,"D-Glucose 1,6-bisphosphate",1,Bos taurus,662842,"pH 7.2, 37°C, recombinant full length enzyme, versus MgATP2-",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,88,3.0,mM,"D-Glucose 1,6-bisphosphate",1,Rattus norvegicus,640207,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,89,0.04,mM,"D-glucose 1,6-diphosphate",1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,90,0.05,mM,"D-glucose 1,6-diphosphate",1,Homo sapiens,640262,"recombinant HK I, a truncate HK I form lacking the first 11 amino acids named HK-11aa, and the 50 kDa C-terminal half of HK I, at 37°C, pH 7.2",1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,91,0.127,mM,"D-glucose 1,6-diphosphate",1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,92,21.0,mM,"D-glucose 1,6-diphosphate",1,Homo sapiens,640230,"hexokinase Ia, Ib and Ic, at 37°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,93,0.015,mM,D-glucose 6-phosphate,1,Rattus norvegicus,640207,ATP,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,94,0.025,mM,D-glucose 6-phosphate,1,Oryctolagus cuniculus,640206,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,95,0.026,mM,D-glucose 6-phosphate,1,Rattus norvegicus,640207,hexose,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,96,0.034,mM,D-glucose 6-phosphate,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,97,0.045,mM,D-glucose 6-phosphate,1,Bos taurus,662842,"pH 7.2, 37°C, recombinant full length enzyme",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,98,0.066,mM,D-glucose 6-phosphate,1,Bos taurus,662842,"pH 7.2, 37°C, recombinant catalytic C-terminal domain",1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,99,0.12,mM,D-glucose 6-phosphate,1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,100,0.13,mM,D-glucose 6-phosphate,1,Homo sapiens,640261,"catalytically active recombinant carboxyl-domain of hexokinase III, at 37°C, pH 7.2",1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,101,0.15,mM,D-glucose 6-phosphate,1,Schistosoma mansoni,640253,at pH 8.5,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,102,0.18,mM,D-glucose 6-phosphate,1,Rattus norvegicus,640233,"hexokinase C, versus ATP, at 0.2 mM glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,103,0.226,mM,D-glucose 6-phosphate,1,Homo sapiens,640261,"hexokinase III from lymphocytes, at 37°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,104,0.24,mM,D-glucose 6-phosphate,1,Homo sapiens,702867,wild type hexokinase II,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,105,0.43,mM,D-glucose 6-phosphate,1,Leishmania mexicana,676293,inhibition with respect to glucose,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,106,0.7,mM,D-glucose 6-phosphate,1,Leishmania mexicana,676293,inhibition with respect to ATP,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,107,1.4,mM,D-glucose 6-phosphate,1,Trypanosoma cruzi,640217,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,108,4.0,mM,D-glucose 6-phosphate,1,Solanum tuberosum,676389,"pH 7, hexokinase 1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,109,4.1,mM,D-glucose 6-phosphate,1,Solanum tuberosum,640239,"HK1, at pH 7",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,110,0.85,mM,D-xylose,1,Saccharomyces cerevisiae,640222,glucokinase,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,111,25.0,mM,D-xylose,1,Saccharomyces cerevisiae,640222,hexokinase PI,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,112,80.0,mM,D-xylose,1,Saccharomyces cerevisiae,640222,hexokinase PII,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,113,0.009,mM,diphosphate,1,Brugia malayi,689319,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,114,0.011,mM,diphosphate,1,Macrobrachium nipponense,759359,"pH 8.0, 30°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,115,0.035,mM,diphosphate,1,Leishmania mexicana,676293,inhibition with respect to ATP,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,116,0.5,mM,diphosphate,1,Trypanosoma cruzi,640265,"natural hexokinase from epimastigotes, at pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,117,0.7,mM,diphosphate,1,Trypanosoma cruzi,640265,"recombinant hexokinase expressed in Escherichia coli, at pH 7.5",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,118,1.28e-05,mM,GK regulatory protein,1,Homo sapiens,721535,"steady-state Ki value, pH 7.1, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,119,0.000113,mM,GK regulatory protein,1,Homo sapiens,721535,"initial Ki value, pH 7.1, 25°C",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,120,0.5,mM,mannoheptulose,1,Zea mays,676389,non-cytoslic hexokinase from root,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,121,0.5,mM,mannoheptulose,1,Zea mays,676389,non-cytosolic enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,122,20.0,mM,mannoheptulose,1,Zea mays,676389,cytosolic hexokinase from root,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,123,20.0,mM,mannoheptulose,1,Zea mays,676389,cytosolic enzyme,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,124,9.0,mM,Mg2+,1,Oryctolagus cuniculus,640206,"erythrocyte enzyme, uncomplexed Mg2+",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,125,30.0,mM,Mg2+,1,Sus scrofa,640241,"uncomplexed, hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,126,36.0,mM,Mg2+,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,127,3.0,mM,MgADP-,1,Oryctolagus cuniculus,640206,"erythrocyte enzyme, mixed inhibitor versus MgATP2-",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,128,7.8,mM,MgADP-,1,Oryctolagus cuniculus,640206,"erythrocyte enzyme, mixed inhibitor versus glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,129,0.3,mM,N-acetyl-D-glucosamine,1,Trypanosoma cruzi,640216,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,130,0.7,mM,N-acetyl-D-glucosamine,1,Oryctolagus cuniculus,640206,"erythrocyte enzyme, competitive to glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,131,0.63,mM,N-acetylglucosamine,1,Rattus norvegicus,660949,"pH 8.0, 30°C, versus 2-deoxyglucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,132,0.8,mM,N-acetylglucosamine,1,Rattus norvegicus,660949,"pH 8.0, 30°C, versus MgATP2-",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,133,4.87,mM,Ni2+,1,Saccharomyces cerevisiae,662581,"pH 7.6, 37°C, versus ATP",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,134,9.97,mM,Ni2+,1,Saccharomyces cerevisiae,662581,"pH 7.6, 37°C, versus D-glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,135,0.0035,mM,palmitoyl-CoA,1,Rattus norvegicus,640220,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,136,1.6,mM,palmitoyl-CoA,1,Sus scrofa,640220,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,137,5.3,mM,phosphate,1,Rattus norvegicus,640207,,1,usable,absent,absent,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,138,6.0,mM,phosphate,1,Rattus norvegicus,640236,"catalytically active 51 kDa C fragment of hexokinase, versus ATP",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,139,7.8,mM,phosphate,1,Sus scrofa,640241,"hexokinase III, at 30°C, pH 7.2",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,140,13.0,mM,phosphate,1,Rattus norvegicus,640263,recombinant D84K mutant hexokinase I,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,141,15.0,mM,phosphate,1,Rattus norvegicus,640263,recombinant D84E mutant hexokinase I,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,142,17.0,mM,phosphate,1,Rattus norvegicus,640263,recombinant wild-type hexokinase I,1,usable,wild_type,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,143,17.9,mM,phosphate,1,Bubalus bubalis,640251,"at 30°C, pH 8.1",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,144,18.0,mM,phosphate,1,Rattus norvegicus,640263,recombinant D84A mutant hexokinase I,1,variant_mutant,variant,unstated,0,0,1,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,145,33.0,mM,phosphate,1,Homo sapiens,640262,"recombinant HK I, a truncate HK I form lacking the first 11 amino acids named HK-11aa, and the 50 kDa C-terminal half of HK I, at 37°C, pH 7.2",1,construct,unstated,unstated,0,0,0,0,0,1
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,146,35.0,mM,phosphate,1,Rattus norvegicus,640236,intact hexokinase I,1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,147,60.0,mM,phosphate,1,Rattus norvegicus,640236,"catalytically active 51 kDa C fragment of hexokinase, versus glucose",1,usable,unstated,unstated,0,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,148,3020.0,mM,[[(3-bromophenyl)amino]methylene]bis(phosphonic acid),1,Trypanosoma cruzi,674790,"against D-glucose, Kis",1,flagged,unstated,unstated,1,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,149,3021.0,mM,[[(3-bromophenyl)amino]methylene]bis(phosphonic acid),1,Trypanosoma cruzi,674790,"against ATP, Kii",1,flagged,unstated,unstated,1,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,150,3021.0,mM,[[(3-bromophenyl)amino]methylene]bis(phosphonic acid),1,Trypanosoma cruzi,674790,"against ATP, Kis",1,flagged,unstated,unstated,1,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,151,2281.0,mM,[[(9-ethyl-9H-carbazol-3-yl)amino]methylene]bis(phosphonic acid),1,Trypanosoma cruzi,674790,"against D-glucose, Kis",1,flagged,unstated,unstated,1,0,0,0,0,0
+Tests/fixtures/recorded/brenda_2.7.1.1.html.gz,2.7.1.1,ki,152,2282.0,mM,[[(9-ethyl-9H-carbazol-3-yl)amino]methylene]bis(phosphonic acid),1,Trypanosoma cruzi,674790,"against ATP, Kis",1,flagged,unstated,unstated,1,0,0,0,0,0
