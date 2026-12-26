@@ -319,7 +319,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "110 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "111 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -462,12 +462,12 @@ export const TEST_SUITES: TestSuite[] = [
         // whole suite was not run again after that change.
         //
         // Measured 2026-12-26 (ADR 0183, the held-out benchmark's faults) on
-        // the same branch, Tests/ with pytest-xdist (-n 4): 2076 tests, 2076
+        // the same branch, Tests/ with pytest-xdist (-n 4): 2115 tests, 2115
         // passed, 0 skipped, 0 failed, 109 s, in one run.
-        passed: 2076,
+        passed: 2115,
         skipped: 0,
         failed: 0,
-        collected: 2076,
+        collected: 2115,
       },
     ],
   },

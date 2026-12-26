@@ -1535,9 +1535,9 @@ def _row_notes(entry, quantity) -> list:
         # row exists; either way the reader is told it is a mutant's.
         notes.append(f"the row measured a mutant enzyme ({_variant_words(entry)!r}), not the "
                      "wild type")
-    construct = row_form.construct_of(text)
+    construct = row_form.construct_sentence(text)
     if construct:
-        notes.append(f"the row measured {construct}, not the native enzyme")
+        notes.append(construct)
     phospho = row_form.phosphorylation_state(text)
     if phospho:
         notes.append(f"the row measured the {phospho} form of the enzyme; the other form's constant can differ")
@@ -1552,6 +1552,9 @@ def _row_notes(entry, quantity) -> list:
         # without a word (sixth round's polish, V6R1-05).
         notes.append(f"the row measured allozyme {allozyme.group(1)}, one named genetic variant of "
                      "the enzyme; other allozymes can differ")
+    named = row_form.named_variant_sentence(text)
+    if named and not _is_mutant(entry):
+        notes.append(named)
     reaction = _REACTION_NAMED.search(text or "")
     if reaction:
         # "CYP3A4, desulfuration ... to fenthion-oxon" (ref 706823) beside the
@@ -2080,21 +2083,34 @@ def _best_evidenced(
                            + ") passed over for the same paper's row of the reaction as a whole"),
            "of the reaction as a whole where the same paper also measured one product's formation")
 
+    prefer(lambda e: not row_form.named_variant(getattr(e, "conditions", None)),
+           lambda n, out: (f"{n} row(s) of a named variant ("
+                           + ", ".join(sorted({row_form.named_variant(e.conditions) for e in out}))
+                           + ") passed over for rows naming none"),
+           "naming no variant of the enzyme")
+
     # Constructs (an isolated domain, a chimera, a modified or immobilised
-    # enzyme, a cosolvent, another subtype) after native rows.
-    prefer(lambda e: not row_form.construct_of(getattr(e, "conditions", None)),
+    # enzyme, another subtype) after native rows; then, of what is left, an
+    # assay with a cosolvent or detergent after a plain one. Two steps: a
+    # detergent in every row must not hide which of them is tagged.
+    prefer(lambda e: not row_form.altered_protein(getattr(e, "conditions", None)),
            lambda n, out: (f"{n} row(s) measuring a construct or altered preparation ("
-                           + "; ".join(sorted({row_form.construct_of(e.conditions) for e in out}))
+                           + "; ".join(sorted({row_form.altered_protein(e.conditions) for e in out}))
                            # A sulfated row beside its nonsulfated one: neither
                            # is called native (human trypsin is secreted
                            # sulfated; sixth round's polish, R6A1-02).
                            + (") passed over for rows without that alteration or modification "
                               "(which of the sulfated and nonsulfated forms is the native one is "
                               "not judged here)"
-                              if any((row_form.construct_of(e.conditions) or "").startswith(
+                              if any((row_form.altered_protein(e.conditions) or "").startswith(
                                   row_form.SULFATED_FORM) for e in out)
                               else ") passed over for rows of the native enzyme")),
-           "of the native enzyme (no construct, modification or cosolvent named)")
+           "of the native enzyme (no construct or modification named)")
+    prefer(lambda e: not row_form.altered_assay(getattr(e, "conditions", None)),
+           lambda n, out: (f"{n} row(s) measuring "
+                           + "; ".join(sorted({row_form.altered_assay(e.conditions) for e in out}))
+                           + " passed over for rows naming no such addition or treatment"),
+           "of a plain assay (no cosolvent, detergent or other addition named)")
 
     if q == "km":
         prefer(lambda e: not row_form.half_saturation(getattr(e, "conditions", None)),

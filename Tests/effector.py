@@ -130,6 +130,10 @@ _CONCENTRATION = r"\d+(?:\.\d+)?\s*[munMUN]?M"
 _EFFECTOR_RE = re.compile(
     rf"\b(?P<lead>{_ABSENT_LEAD}|{_PRESENT_LEAD})\s+"
     rf"(?:(?P<conc>{_CONCENTRATION})\s+)?"
+    # "presence of 0.001 4-(4-[[4-(trifluoromethyl)phenyl]..." (EC 3.4.11.4):
+    # an amount with no unit before a name that opens with a
+    # locant. Without it the name was not read at all.
+    r"(?:\d+\.\d+\s+(?=\d[\d,']*-[A-Za-z(]))?"
     rf"(?P<compound>{_COMPOUND})",
     re.IGNORECASE,
 )
