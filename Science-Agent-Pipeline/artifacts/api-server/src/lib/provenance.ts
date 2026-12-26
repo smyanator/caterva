@@ -587,7 +587,7 @@ export interface ParameterProvenance {
     | "variant_withheld"
     /**
      * Every row BRENDA holds is outside the physically plausible range for
-     * the constant (a kcat below 1e-3 1/s, a Km below 1e-7 mM): a unit slip
+     * the constant (a kcat below one turnover a day, a Km below 1e-7 mM): a unit slip
      * or a misfiled row, far likelier than a measurement, and never used.
      */
     | "implausible_withheld"

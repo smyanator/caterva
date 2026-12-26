@@ -1628,6 +1628,9 @@ def main() -> None:
                         # physically plausible range (source
                         # "implausible_withheld"): named, never used.
                         "implausibleValues": result.implausible_values,
+                        # The organism's rows, when every one was predicted or
+                        # modelled rather than measured: named, never used.
+                        "computedValues": list(getattr(result, "computed_values", []) or []),
                         # Which isoforms the rows measured, when the one
                         # asked for is not among them.
                         "isoformsAvailable": result.isoforms_available,

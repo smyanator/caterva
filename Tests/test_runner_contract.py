@@ -769,6 +769,7 @@ def test_not_found_output_shape(monkeypatch):
         # consumer never distinguishes "absent" from "empty".
         "variantCandidatesAvailable": [],
         "implausibleValues": [],
+        "computedValues": [],
         # The isoforms the rows measured, when an isoform was asked for and
         # none of them is it (source "isoform_withheld"). Empty otherwise.
         "isoformsAvailable": [],
@@ -850,6 +851,7 @@ def test_core_candidate_output_shape(monkeypatch):
         # consumer never distinguishes "absent" from "empty".
         "variantCandidatesAvailable": [],
         "implausibleValues": [],
+        "computedValues": [],
         # The isoforms the rows measured, when an isoform was asked for and
         # none of them is it (source "isoform_withheld"). Empty otherwise.
         "isoformsAvailable": [],
@@ -1270,6 +1272,7 @@ def test_cross_species_withheld_output_shape(monkeypatch):
         # consumer never distinguishes "absent" from "empty".
         "variantCandidatesAvailable": [],
         "implausibleValues": [],
+        "computedValues": [],
         # The isoforms the rows measured, when an isoform was asked for and
         # none of them is it (source "isoform_withheld"). Empty otherwise.
         "isoformsAvailable": [],

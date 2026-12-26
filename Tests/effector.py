@@ -174,14 +174,19 @@ _ROLE_RE = re.compile(
 #: "with" describes the construct, not something added to the assay.
 _PROTEIN_CHANGE_RE = re.compile(
     r"\b(?:removed|deleted|deletion|addition|insertion|substitution|mutation|"
-    r"truncat\w*|helix|strand|loop|domain|terminal|residues?|"
-    # "recombinant enzyme construct with a His tag at the C-terminus" (EC
-    # 1.13.12.22): the tag is the construct's, and it was read as a compound
-    # added to the assay, so the report said the tagged row had been passed
-    # over for "the same paper's control without it", another tagged row.
-    r"termin(?:us|i)|(?:poly-?)?(?:his|histidine)?-?tag(?:s|ged)?)\b",
+    r"truncat\w*|helix|strand|loop|domain|terminal|residues?)\b",
     re.IGNORECASE,
 )
+
+#: "with a His tag at the C-terminus" (EC 1.13.12.22): the tag is the
+#: construct's. Read as a compound added to the assay, it made the report say
+#: the tagged row had been passed over for "the same paper's control without
+#: it", another tagged row. The phrase must BE the tag: "His-tagged cyclin A"
+#: and "peptide from the C-terminus of p53" are things added to an assay.
+_TAG_RE = re.compile(
+    r"^(?:an?\s+|the\s+)?\(?(?:(?:poly|hexa|deca|\d+x?)-?)?(?:his|histidine|gst|mbp|flag|strep|sumo|affinity)"
+    r"\)?(?:x?\d+)?[- ]?tags?\b", re.IGNORECASE)
+_IN_PRESENCE_RE = re.compile(r"\bin\s+(?:the\s+)?(?:presence|absence)\s+of\b", re.IGNORECASE)
 
 #: "X or Y" / "X and Y" inside one clause, each side possibly with its own
 #: concentration: "beta-mercaptoethanol or 5 mM dithiothreitol".
@@ -270,6 +275,12 @@ def extract_effectors(commentary: str | None) -> list[Effector]:
         claimed.append((m.start(), m.end()))
         if _PROTEIN_CHANGE_RE.search(compound):
             # "enzyme with removed helix alpha13": the construct, not the assay.
+            continue
+        if _TAG_RE.search(compound):
+            # "with His-tag in the presence of 5 mM X": X is in the assay.
+            added = _IN_PRESENCE_RE.search(commentary, m.start("compound"), m.end())
+            if added:
+                found += extract_effectors(commentary[added.start():m.end()])
             continue
         presence = _presence_of(m.group("lead"))
         conc_after = None

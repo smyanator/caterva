@@ -25,8 +25,8 @@ to be false. It refused:
 | 2.7.1.82 | human ethanolamine kinase, ethanolamine | 0.00016 | 642040 |
 | 3.1.26.3 | Drosophila Dicer-2, 515 bp dsRNA | 0.0005 | 716223 |
 
-Ten rows on those 39 pages that name no mutant are below the bound, in four EC
-numbers, and none of the ones asked about had a faster row to prefer.
+Eleven rows on those 39 pages that name no mutant are below the bound, in five
+EC numbers (1.21.99.4, 2.7.1.82, 3.1.26.3, 3.1.26.5, 3.6.1.12).
 
 ## Decision
 
@@ -39,7 +39,7 @@ The two decisions get two bounds.
   (`KCAT_WITHHOLD_BELOW_PER_S`). Below it nothing is reported, as before.
 
 A value between them is carried, with a note on the row: how many hours one
-turnover takes, that BRENDA has no faster row for the question, that a unit
+turnover takes, that no faster row was left to choose from, that a unit
 slip would look the same, and to check the paper.
 
 `KCAT_PLAUSIBLE_MIN_PER_S` (1e-6, ADR 0003) is not touched.

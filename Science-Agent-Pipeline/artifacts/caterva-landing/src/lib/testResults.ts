@@ -319,7 +319,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "109 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "110 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -460,10 +460,14 @@ export const TEST_SUITES: TestSuite[] = [
         // registered with them. They are now, and both files' tests then
         // passed (100 of 100 with test_page_is_parsed_once.py, 15 s). The
         // whole suite was not run again after that change.
-        passed: 2009,
+        //
+        // Measured 2026-12-26 (ADR 0183, the held-out benchmark's faults) on
+        // the same branch, Tests/ with pytest-xdist (-n 4): 2076 tests, 2076
+        // passed, 0 skipped, 0 failed, 109 s, in one run.
+        passed: 2076,
         skipped: 0,
         failed: 0,
-        collected: 2009,
+        collected: 2076,
       },
     ],
   },
@@ -473,7 +477,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "90 test files -- query resolution, parameter provenance, " +
+          "91 test files -- query resolution, parameter provenance, " +
           "literature verification, model grounding for caller-supplied " +
           "models, gap classification, front-door coverage, rate limiting, " +
           "SSE job routes, parameterize bridge, route-level front-door " +
@@ -576,7 +580,10 @@ export const TEST_SUITES: TestSuite[] = [
         // network (a 60 s timeout in gapClassification, "socket hang up"
         // in frontDoorRouteCoverage), and both files passed run on their
         // own (11 of 11).
-        passed: 959,
+        //
+        // Measured 2026-12-26 on claude/intelligent-ramanujan-pz2xyi, the
+        // same form: 91 files, 961 tests, 961 passed, 138 s, in one run.
+        passed: 961,
         skipped: 0,
         failed: 0,
       },
@@ -661,7 +668,10 @@ export const TEST_SUITES: TestSuite[] = [
         //
         // Measured 2026-11-14 (ADR 0182, the sixth round's polish):
         // jest, 83 suites, 1039 tests, 1039 passed.
-        passed: 1039,
+        //
+        // Measured 2026-12-26 on claude/intelligent-ramanujan-pz2xyi, with
+        // .venv/bin first on PATH: jest, 83 suites, 1041 tests, 1041 passed.
+        passed: 1041,
         skipped: 0,
         failed: 0,
       },

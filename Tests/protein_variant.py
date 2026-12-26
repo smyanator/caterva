@@ -111,8 +111,20 @@ _POINT_MUTATION_RE = re.compile(rf"\b(?:[{_AA}]\d{{1,4}}[{_AA}])+\b")
 #: "APOBEC3A loop 1 lengthening" (EC 3.5.4.38), returned as APOBEC3A's own
 #: Km because it names neither a substitution nor the word "mutant".
 _LOOP_CHANGE_RE = re.compile(
-    r"\bloops?(?:\s+[A-Z]?\d+)?\s+(?:lengthening|shortening|swap(?:ped|ping)?|deletion|insertion"
+    r"(?<!stem[- ])(?<!hairpin[- ])(?<!anticodon[- ])\bloops?(?:\s+[A-Z]?\d+)?\s+(?:lengthening|shortening|swap(?:ped|ping)?|deletion|insertion"
     r"|exchange|graft(?:ed|ing)?|replacement)\b", re.IGNORECASE)
+
+
+def _loop_change(text: str):
+    """The match of `_LOOP_CHANGE_RE`, unless its clause is about a substrate
+    or a nucleic acid ("dsRNA substrate with loop deletion")."""
+    m = _LOOP_CHANGE_RE.search(text)
+    if m:
+        start = max(text.rfind(",", 0, m.start()), text.rfind(";", 0, m.start())) + 1
+        clause = re.split(r"[,;]", text[start:], maxsplit=1)[0]
+        if re.search(r"\bsubstrate|[RD]NA", clause):
+            return None
+    return m
 
 #: "wild-type", "wild type", "wildtype", "native enzyme".
 #:
@@ -220,7 +232,7 @@ def classify(commentary: str | None, compound: str | None = None) -> VariantVerd
     recombinant = bool(_RECOMBINANT_RE.search(text))
 
     text = _enzyme_text(text, compound)
-    point = _POINT_MUTATION_RE.search(text) or _LOOP_CHANGE_RE.search(text)
+    point = _POINT_MUTATION_RE.search(text) or _loop_change(text)
     word = _MUTANT_WORD_RE.search(text)
     if point or word:
         evidence = (point or word).group(0)

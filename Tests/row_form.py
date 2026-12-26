@@ -56,7 +56,18 @@ def half_saturation(commentary: Optional[str]) -> Optional[str]:
 
 # -- Constructs and preparations -------------------------------------------------
 
-_NEGATED = re.compile(r"\b(?:without|absence\s+of|no|(?:removal|cleavage)\s+of)\b[^,;]*$", re.IGNORECASE)
+_NEGATED = re.compile(r"\b(?:without|absence\s+of|no)\b[^,;]*$", re.IGNORECASE)
+#: "after removal of the His-tag": an untagged enzyme again. Read for a tag or
+#: a fusion partner only: "after removal of the C-terminal domain" is a
+#: truncated enzyme, and the removal is what made it one.
+_TAKEN_OFF = re.compile(r"\b(?:removal|cleavage|removing|cleaving)\s+(?:of\s+)?[^,;]*$", re.IGNORECASE)
+#: What follows a tag's name when it is no longer there.
+TAG_IS_GONE = r"(?![- ](?:(?:was\s+|is\s+|has\s+been\s+)?(?:removed|cleaved)|free)\b)"
+#: The rest of the clause makes the words a substrate's: "with GST fusion
+#: c-Jun as substrate", "acid-treated protein substrate".
+_NOT_A_SUBSTRATE = r"(?![^,;]*\bsubstrate)"
+#: "mock-treated enzyme" is the control.
+_CONTROL = r"(?!(?:not|non|never|mock|sham|buffer|vehicle|control|un)[- ])"
 
 _COSOLVENTS = (r"methanol|ethanol|DMSO|dimethyl\s*sulfoxide|dimethylsulfoxide|glycerol|acetonitrile"
                r"|(?:iso)?propanol|dioxane|acetone|trifluoroethanol|dimethylformamide|DMF|formamide"
@@ -90,7 +101,8 @@ _CONSTRUCTS = (
     # first and the enzyme after, chosen as the native row over a His-tagged one.
     (re.compile(r"\bfusion\s+(?:protein|enzyme|construct)\b|\bfused\s+(?:to|with)\b"
                 r"|\b(?:GST|MBP|SUMO|GFP|thioredoxin|Trx|NusA|glutathione\s+S-transferase"
-                r"|maltose[- ]binding\s+protein)[- ](?:fusion|fused)\b"
+                r"|maltose[- ]binding\s+protein)[- ](?:fusion|fused)\b" + _NOT_A_SUBSTRATE +
+                
                 r"|\bin\s+fusion\s+with\b|\bfusion\s+with\b|\bsurface[- ]displayed\b", re.IGNORECASE),
      "a fusion construct"),
     # "in complex with monomer from Trypanosoma cruzi, pH 7.4, 25°C"
@@ -109,7 +121,8 @@ _CONSTRUCTS = (
      "an immobilised enzyme"),
     (re.compile(r"\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-modified\b|\bchemically\s+modified\b"
                 # "S-nitrosoglutathione treated enzyme" (EC 1.11 series).
-                r"|(?<!non-)(?<!non )(?<!not )\b(?!non-)[A-Za-z][\w-]*[- ]treated\s+(?:enzyme|protein)\b"
+                r"|(?<!non-)(?<!non )(?<!not )\b" + _CONTROL + r"[A-Za-z][\w-]*[- ]treated\s+(?:enzyme|protein)\b"
+                + _NOT_A_SUBSTRATE +
                 r"|\bmodified\s+enzyme\b|\bpegylat\w+|\bglycated\b|\bacetylated\s+enzyme\b"
                 # "enzyme with O-carboxymethyl-poly-beta-cyclodextrin attached
                 # to surface" (bovine trypsin and BAEE, ref 668032, beside its
@@ -141,11 +154,7 @@ _CONSTRUCTS = (
     # (0.0361 mM / 154 1/s) is the native enzyme's, and plain "trypsin" was
     # modelled on the mesotrypsin paper instead (sixth round, R5A2-04).
     (re.compile(r"\bcleaved\s+(?:enzyme|form|protein)\b"
-                r"|\bautolys(?:ed|is)\s+(?:enzyme|form)\b"
-                # "recombinant phosphorylated enzyme" beside the same paper's
-                # "non-phosphorylated enzyme" (E. coli RNase III, EC 3.1.26.3).
-                r"|(?<!non-)(?<!non )(?<!not )\b(?:hyper|auto)?phosphorylated\s+"
-                r"(?:enzyme|form|protein|kinase)\b", re.IGNORECASE),
+                r"|\bautolys(?:ed|is)\s+(?:enzyme|form)\b", re.IGNORECASE),
      "a modification state of the enzyme"),
     # The sulfated row is passed over for the same paper's nonsulfated row,
     # and is NOT called an alteration of a "native" enzyme: human trypsin as
@@ -202,8 +211,8 @@ _CONSTRUCTS = (
     # "N-terminal polyhistidine tag" (EC 1.13.12.22) and "C-term tagged
     # enzyme" (EC 1.1.1.200) are tags too, and were returned with no word of it.
     (re.compile(r"\b(?:poly-?|hexa-?|deca-?|\d+x?-?)?(?:His|histidine|GST|MBP|FLAG|Strep|SUMO)"
-                r"\)?(?:x?\d+)?[- ]?(?:tag+(?:g*ed)?)\b(?![- ](?:(?:was\s+|is\s+)?(?:removed|cleaved)|free)\b)"
-                r"|\b[NC]-?term(?:inal(?:ly)?|inus)?\.?[- ]+(?:[\w()-]+[- ])?tag(?:s|g*ed)?\b",
+                r"\)?(?:x?\d+)?[- ]?(?:tag+(?:g*ed)?)\b" + TAG_IS_GONE +
+                r"|\b[NC]-?term(?:inal(?:ly)?|inus)?\.?[- ]+(?:[\w()-]+[- ])?tag(?:s|g*ed)?\b" + TAG_IS_GONE,
                 re.IGNORECASE),
      "a tagged construct"),
     # "recombinant refolded His-taggged wild-type enzyme" (CES1, ref 752090):
@@ -290,10 +299,29 @@ def construct_of(commentary: Optional[str]) -> Optional[str]:
     text = commentary or ""
     for pattern, what in _CONSTRUCTS:
         for m in pattern.finditer(text):
-            if _NEGATED.search(text[max(0, m.start() - 40):m.start()]):
+            before = text[max(0, m.start() - 40):m.start()]
+            if _NEGATED.search(before):
+                continue
+            if what in ("a tagged construct", "a fusion construct") and _TAKEN_OFF.search(before):
                 continue
             return f"{what} ({m.group(0).strip()!r})"
     return None
+
+
+_PHOSPHO_STATE = re.compile(
+    r"\b(?P<no>not\s+|un[- ]?|non[- ]?|de[- ]?)?(?:hyper|auto)?phosphorylated\s+"
+    r"(?:(?:wild[- ]type|recombinant|native)\s+)?(?:enzyme|kinase|form\s+of\s+the\s+(?:enzyme|kinase))\b"
+    + _NOT_A_SUBSTRATE, re.IGNORECASE)
+
+
+def phosphorylation_state(commentary: Optional[str]) -> Optional[str]:
+    """"phosphorylated" or "unphosphorylated" when the row says which form of
+    the enzyme it measured, else None. Said, never preferred: neither is "the
+    native enzyme". RNase III is isolated without the phosphate (EC 3.1.26.3),
+    and a protein kinase is often active only with it, so setting the
+    phosphorylated row aside carried a kinase's dead form."""
+    m = _PHOSPHO_STATE.search(commentary or "")
+    return None if not m else "unphosphorylated" if m.group("no") else "phosphorylated"
 
 
 #: A value computed, not measured: "predicted Ki value" (zanamivir and

@@ -450,23 +450,34 @@ def _organism_of_row(cells: list) -> str | None:
 
     This recognised an organism by its SHAPE, a two- or three-word binomial,
     and dropped the row when no cell had it. On the 39 pages of the held-out
-    benchmark that lost 172 of 3363 measurements without a word: every
+    benchmark that lost 153 of 3363 measurements without a word: every
     "Bacillus sp.", "Escherichia coli K-12", "Vigna radiata var. radiata" and
     "uncultured bacterium" (paper/results/heldout_parser_misreads.md). And
     "Betaine aldehyde", a compound with a binomial's shape, was read as the
     organism of an "Alcaligenes sp." row. A row of the full layout names its
-    organism in cell 2 whatever its shape. A shorter row, or one whose cell 2
-    holds none (EC 3.1.1.7's "0.0146 | Homo sapiens | - | hemolysate"), is
-    still read by shape."""
+    organism in cell 2 whatever its shape, and names none when that cell is
+    "-" or "unidentified": its cell 1 is a compound, "Betaine aldehyde"
+    included. A shorter row (EC 3.1.1.7's "0.0146 | Homo sapiens | - |
+    hemolysate") is still read by shape."""
     cells = [" ".join(c.split()) for c in cells]
     third = cells[2] if len(cells) > 2 else ""
-    if (len(cells) >= 6 and not _NO_ORGANISM.match(third)
-            and not UNIPROT_CELL_PATTERN.match(third)):
-        return third
+    if len(cells) >= 6 and not UNIPROT_CELL_PATTERN.match(third):
+        return None if _NO_ORGANISM.match(third) else third
     for cell in (third, cells[1] if len(cells) > 1 else ""):
         if GENERIC_ORGANISM_PATTERN.fullmatch(cell):
             return cell
     return None
+
+
+def same_organism_name(a: str, b: str) -> bool:
+    """Whether two organism names are one, letter case and BRENDA's homonym
+    note aside: "Bacillus sp." is its "Bacillus sp. (in: firmicutes)". Two
+    different notes are two genera, which is what the note is for."""
+    a, b = " ".join((a or "").split()).lower(), " ".join((b or "").split()).lower()
+    if a == b:
+        return bool(a)
+    bare_a, bare_b = _HOMONYM_NOTE.sub("", a), _HOMONYM_NOTE.sub("", b)
+    return bare_a == bare_b and (bare_a == a or bare_b == b)
 
 
 def organism_matches(cell: str, target: str) -> bool:
@@ -496,12 +507,7 @@ def organism_matches(cell: str, target: str) -> bool:
     t = " ".join((target or "").split())
     if not c or not t:
         return False
-    if c.lower() == t.lower():
-        return True
-    # "Bacillus sp. (in: firmicutes)" is BRENDA's "Bacillus sp.", the note
-    # telling two genera of one name apart.
-    c, t = _HOMONYM_NOTE.sub("", c), _HOMONYM_NOTE.sub("", t)
-    if c.lower() == t.lower():
+    if same_organism_name(c, t):
         return True
     if _UNNAMED_SPECIES.match(t):
         # "sp." names no species, so "Bacillus sp. 1011" is not a strain of

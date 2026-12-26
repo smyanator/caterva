@@ -1527,9 +1527,9 @@ def _row_notes(entry, quantity) -> list:
     if quantity == "kcat" and entry.km_value and entry.km_value < slowest:
         hours = 1.0 / entry.km_value / 3600.0
         notes.append(f"the turnover is very slow (one every {hours:.2g} hours; almost every enzyme is "
-                     f"faster than {slowest:g} 1/s): BRENDA has no faster row for this enzyme, organism "
-                     "and substrate, so it is carried as reported, but a unit slip (per minute, or a "
-                     "specific activity) would look the same, so check the paper")
+                     f"faster than {slowest:g} 1/s): no faster row was left to choose from, so it is "
+                     "carried as reported, but a unit slip (per minute, or a specific activity) "
+                     "would look the same, so check the paper")
     if _is_mutant(entry):
         # Carried only when asked for ("IDH1 R132H") or when no wild-type
         # row exists; either way the reader is told it is a mutant's.
@@ -1538,6 +1538,9 @@ def _row_notes(entry, quantity) -> list:
     construct = row_form.construct_of(text)
     if construct:
         notes.append(f"the row measured {construct}, not the native enzyme")
+    phospho = row_form.phosphorylation_state(text)
+    if phospho:
+        notes.append(f"the row measured the {phospho} form of the enzyme; the other form's constant can differ")
     product = row_form.one_product_formed(text)
     if product:
         notes.append(f"the row measured the formation of one product ({product}), which is not "
@@ -1944,6 +1947,11 @@ def _best_evidenced(
     set_aside = []
 
     bounds = PLAUSIBLE_FOR_SELECTION.get(q)
+    if bounds and not any(bounds[0] <= e.km_value <= bounds[1] for e in rows):
+        # No plausible row to prefer: what is refused outright is still set
+        # aside beside a merely slow one (Bacillus RNase P, 1.1e-05 beside
+        # 5.6e-05 1/s, both ref 655044, was refused whole for its median).
+        bounds = _withhold_range(q)
     if bounds and len(rows) > 1:
         low, high, unit = bounds
         implausible = [e for e in rows if not (low <= e.km_value <= high)]
@@ -1952,14 +1960,14 @@ def _best_evidenced(
             for e in implausible:
                 side = "below" if e.km_value < low else "above"
                 reason = (f"{e.km_value:g} {unit} is {side} the physically plausible range "
-                          f"for a {q} ({low:g} to {high:g} {unit})")
+                          f"for a {q} ({low:.2g} to {high:g} {unit})")
                 set_aside.append({"value": float(e.km_value), "unit": getattr(e, "unit", unit),
                                   "reference_id": getattr(e, "reference_id", None),
                                   "reason": reason})
             listed = "; ".join(f"{s['value']:g} {unit} (BRENDA ref {s['reference_id'] or '?'})"
                                for s in set_aside)
             passed_over.append(f"{len(implausible)} physically implausible row(s) set aside "
-                               f"(outside {low:g} to {high:g} {unit}): {listed}")
+                               f"(outside {low:.2g} to {high:g} {unit}): {listed}")
             log.append(f"{tier}: set aside {len(implausible)} of {len(entries)} row(s) as "
                        f"physically implausible for a {q}: {listed}")
 
@@ -3633,6 +3641,7 @@ def resolve_kinetic_value(
         return KineticResult(
             found=False,
             source="cross_species_withheld",
+            computed_values=computed_values,
             cross_species_organisms_available=organisms,
             cross_species_variant_only=variant_only,
             cross_species_isozyme_only=isozyme_only,
@@ -3714,6 +3723,7 @@ def resolve_kinetic_value(
             return KineticResult(
                 found=False,
                 source="cross_species_too_distant",
+                computed_values=computed_values,
                 cross_species_organisms_available=sorted(
                     {e.organism for e in broad if e.organism}
                 ),

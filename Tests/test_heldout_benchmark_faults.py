@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 import row_form
-from brenda_client import KM_TABLE_LABEL, organism_matches, parse_brenda_km_html, substrate_matches
+from brenda_client import KM_TABLE_LABEL, _organism_of_row, organism_matches, parse_brenda_km_html, substrate_matches
 from compound_names import same_compound
 from effector import extract_effectors
 from enzyme_preparation import classify as preparation
@@ -46,10 +46,11 @@ def ask(html_or_ec: str, organism: str, compound: str, quantity: str):
 # -- Rows the parser lost or misread ------------------------------------------
 
 def test_no_measurement_is_lost_for_the_shape_of_its_organisms_name():
-    """172 valued rows of the 39 pages were dropped, among them every
-    "Bacillus sp." and "Escherichia coli K-12". The rows still not yielded are
-    those with no organism named and the ranges beside a single value, which
-    `_ranges_only_where_alone` leaves out on purpose."""
+    """153 rows of the 39 pages were dropped for it, among them every
+    "Bacillus sp." and "Escherichia coli K-12". Of the single-valued Km rows
+    among them, only those whose organism is "unidentified" stay out. (Ranges
+    beside a single value stay out too, on purpose:
+    `_ranges_only_where_alone`.)"""
     listed = [r for r in csv.DictReader((ROOT / "paper/results/heldout_parser_misreads.csv").open())
               if r["kind"] == "not_yielded" and r["value_kind"] == "number" and r["quantity"] == "km"]
     lost = []
@@ -80,6 +81,22 @@ def test_an_unnamed_species_is_matched_by_its_whole_name():
     assert organism_matches("Bacillus sp. 1011", "Bacillus sp. 1011")
     assert not organism_matches("Bacillus sp. 1011", "Bacillus sp.")
     assert organism_matches("Escherichia coli K-12", "Escherichia coli")
+    # The note tells two genera of one name apart.
+    assert not organism_matches("Bacillus sp. (in: Phasmatodea)", "Bacillus sp. (in: firmicutes)")
+
+
+def test_the_substrate_chooser_finds_the_organism_the_search_finds(monkeypatch):
+    from caterva.compose import defaults
+
+    monkeypatch.setattr(defaults, "_page", heldout)
+    monkeypatch.setattr(defaults, "_PARSED", {})
+    assert len(defaults.table_rows("3.2.1.54", "km", "Bacillus sp.")) == 9
+
+
+def test_a_row_naming_no_organism_does_not_borrow_its_compound():
+    cells = ("5", "Betaine aldehyde", "{}", "-", "pH 7.0", "700001")
+    for nobody in ("unidentified", "-"):
+        assert _organism_of_row([c.format(nobody) for c in cells]) is None
 
 
 # -- Tags, fusions and altered preparations -----------------------------------
@@ -97,7 +114,7 @@ def test_every_way_the_pages_write_a_tag_is_a_tag(commentary):
 
 @pytest.mark.parametrize("commentary, label", [
     ("pH 7.4, 37°C, GST fusion UMP-CMP kinase", "a fusion construct"),
-    ("recombinant phosphorylated enzyme, pH 8.0, 37°C", "a modification state"),
+    ("recombinant enzyme after removal of the C-terminal domain, pH 7.5", "an isolated domain"),
     ("S-nitrosoglutathione treated enzyme", "a chemically modified enzyme"),
     ("enzyme purified from plants exposed to simulated acid rain", "an organism under"),
     ("wild-type Dicer-2 in presence of protein R2D2 at equimolar level", "another protein present"),
@@ -110,7 +127,10 @@ def test_an_altered_preparation_is_named(commentary, label):
     "untagged enzyme", "recombinant non-phosphorylated enzyme, pH 8.0, 37°C", "untreated enzyme",
     "non-treated enzyme", "enzyme without His tag",
     "recombinant enzyme, His-tag removed", "after removal of the His-tag", "recombinant enzyme, absence of His-tag",
-    "phosphorylated substrate peptide", "wild-type enzyme, pH 7.4", "short-term stability tested",
+    "N-terminal tag removed", "N-terminal polyhistidine tag removed by thrombin", "His-tag cleaved off",
+    "after cleavage of the GST-tag", "not treated enzyme", "non treated enzyme", "mock-treated enzyme",
+    "buffer-treated enzyme, control", "acid-treated protein substrate", "with GST fusion c-Jun as substrate",
+    "phosphorylated protein as substrate", "phosphorylated substrate peptide", "wild-type enzyme, pH 7.4", "short-term stability tested",
     "in the presence of protein kinase inhibitor", "in the presence of 1 mg/ml protein",
 ])
 def test_an_unaltered_enzyme_is_not_called_altered(commentary):
@@ -122,9 +142,44 @@ def test_a_tag_is_not_a_compound_added_to_the_assay():
     assert [e.compound_text for e in extract_effectors("with NADH, pH 7")] == ["NADH"]
 
 
+@pytest.mark.parametrize("commentary, added", [
+    ("pH 7.5, in the presence of 0.1 mM inhibitory peptide from the C-terminus of the R2 subunit", "peptide"),
+    ("in the presence of tagged calmodulin, pH 7.5", "calmodulin"),
+    ("in the presence of His-tagged cyclin A", "cyclin"),
+    ("recombinant enzyme with His-tag in the presence of 5 mM fructose 1,6-bisphosphate", "fructose"),
+])
+def test_what_is_added_to_the_assay_is_not_mistaken_for_a_tag(commentary, added):
+    assert any(added in e.compound_text for e in extract_effectors(commentary))
+
+
+def test_a_truncated_enzyme_is_not_carried_as_the_whole_one():
+    html = page({"Turnover Numbers": [
+        row(0.5, "X", commentary="enzyme after removal of the C-terminal domain, pH 7.5", ref="700001"),
+        row(20, "X", commentary="full-length enzyme, pH 7.5", ref="700001")]})
+    assert ask(html, "Homo sapiens", "X", "kcat").value == 20
+
+
+def test_the_phosphorylation_state_is_said_and_not_ranked():
+    """Neither form is "the native enzyme": a kinase is often active only
+    when phosphorylated."""
+    state = row_form.phosphorylation_state
+    assert state("recombinant phosphorylated enzyme, pH 8.0, 37°C") == "phosphorylated"
+    for text in ("recombinant non-phosphorylated enzyme", "unphosphorylated kinase",
+                 "un-phosphorylated enzyme", "dephosphorylated enzyme"):
+        assert state(text) == "unphosphorylated"
+    assert state("phosphorylated kinase substrate peptide") is None
+    html = page({"Turnover Numbers": [row(20, "X", commentary="phosphorylated kinase, pH 7.5", ref="700001"),
+                                      row(0.02, "X", commentary="unphosphorylated kinase, pH 7.5", ref="700001")]})
+    r = ask(html, "Homo sapiens", "X", "kcat")
+    assert "native" not in (r.chosen_because or "") and any("phosphorylated form" in n for n in r.row_notes)
+    assert r.wide_spread
+
+
 def test_the_two_readers_of_a_tag_agree():
     for text in ("C-term tagged enzyme", "enzyme with N-terminal polyhistidine tag"):
         assert preparation(text).status == "tagged"
+    for text in ("His-tag removed", "N-terminal tag removed", "after cleavage of the GST-tag"):
+        assert preparation(text).status == "unstated"
 
 
 def test_the_row_without_a_fusion_partner_is_taken_or_the_fusion_is_said():
@@ -163,7 +218,19 @@ def test_a_mutation_of_the_substrate_is_not_the_enzymes():
 
 def test_an_engineered_loop_is_a_variant():
     assert classify("APOBEC3A loop 1 lengthening, pH 7.5, 37°C").kind == "mutant"
-    assert classify("binding to loop 1, pH 7.5").status == "unstated"
+    for text in ("binding to loop 1, pH 7.5", "stem-loop deletion in the RNA substrate",
+                 "RNA substrate, anticodon loop replacement", "substrate with loop insertion"):
+        assert classify(text).status == "unstated"
+
+
+def test_compose_reads_whose_mutation_it_is_too():
+    from types import SimpleNamespace
+
+    from caterva.compose.__main__ import _a_variant
+
+    text = "value above, substrate tRNA3Cys isoacceptor 3, containing a G57A mutation"
+    assert not _a_variant(SimpleNamespace(conditions=text, compound="tRNA3CysG57A"))
+    assert _a_variant(SimpleNamespace(conditions="mutant enzyme G57A", compound="tRNA3CysG57A"))
 
 
 # -- One compound's name for another's ----------------------------------------
@@ -200,6 +267,11 @@ def test_a_slow_row_beside_an_ordinary_one_is_still_set_aside():
     assert r.value == 12 and r.set_aside[0]["value"] == 0.0005
 
 
+def test_a_slow_row_is_not_refused_for_a_slower_one():
+    r = ask("3.1.26.5", "Bacillus subtilis", "human pre-tRNATyr", "kcat")  # 1.1e-05 and 5.6e-05, ref 655044
+    assert r.found and r.value == 5.6e-05 and r.set_aside[0]["value"] == 1.1e-05
+
+
 def test_less_than_one_turnover_a_day_is_still_refused():
     assert 1e-5 < KCAT_WITHHOLD_BELOW_PER_S < 2e-5
     html = page({"Turnover Numbers": [row(0.00001, "X", ref="700001")]})
@@ -217,6 +289,13 @@ def test_a_refusal_says_when_every_row_was_computed():
     assert r.computed_values == ["2 1/s (BRENDA ref 700001)"]
     assert any("predicted or modelled, not measured" in line for line in r.search_log)
     assert "predicted or modelled" in to_parameter_source("reaction_kcat", r)[1]
+
+
+def test_a_refusal_naming_other_organisms_still_says_the_rows_were_computed():
+    html = page({"Turnover Numbers": [row(2, "X", commentary="predicted", ref="700001"),
+                                      row(3, "X", organism="Mus musculus", ref="700002")]})
+    r = ask(html, "Homo sapiens", "X", "kcat")
+    assert r.source == "cross_species_withheld" and r.computed_values == ["2 1/s (BRENDA ref 700001)"]
 
 
 def test_a_computed_row_beside_a_measured_one_is_not_mentioned():

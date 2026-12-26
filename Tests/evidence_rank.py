@@ -97,6 +97,7 @@ from typing import Iterable, Sequence
 
 from pydantic import BaseModel
 
+from brenda_client import same_organism_name
 from protein_variant import classify
 from taxonomy import RANK_ORDER
 
@@ -186,7 +187,7 @@ def profile(
     wanted = (requested_organism or "").strip().lower()
     if not wanted or not row_organism:
         organism_match = "not_assessed"
-    elif row_organism == wanted:
+    elif same_organism_name(row_organism, wanted):
         organism_match = "exact"
     else:
         organism_match = "cross_species"

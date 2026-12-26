@@ -64,6 +64,11 @@ EXPECTED = {
     'pH 8.5, 25°C, isozyme H4': 'H4',
     'pH 8.5, 25°C, isozyme H2M2': 'H2M2',
     'pH 8.5, 25°C, isozyme M4': 'M4',
+    # Rows read since 2026-12-26: organisms that are not two plain words
+    # (Rhizopus oryzae ATCC 9363, Brassica rapa subsp. oleifera).
+    'LDHA': 'LDH-A',
+    'isozyme HKI': 'HK-I',
+    'isozyme HKII': 'HK-II',
     # Tests/fixtures/brenda_hexokinase_fixture.html
     'hexokinase I, at 37°C, pH 8.1': 'HK-I',
     'hexokinase Ib, at 37°C, pH 7.2': 'HK-Ib',
@@ -314,7 +319,13 @@ class TestTheWholeCorpus:
         # unchanged by that: the 436 rows dropped were copies, not new rows.
         # 2372 since the third round's review: a row whose value is a range
         # is kept where its compound has no single value in that organism.
-        assert len(corpus) == 2372
+        # 2427 since 2026-12-26: the organism is read from its own column, so
+        # 55 rows are kept whose organism is not two plain words ("Papio
+        # sp.", "[Bacillus] caldolyticus", "Capsella bursa-pastoris",
+        # "Mammalia", "Rhizopus oryzae ATCC 9363"). None of the 2372 was
+        # lost; ten changed only in the organism's spacing ("Agama
+        # stelliostellio" is "Agama stellio stellio").
+        assert len(corpus) == 2427
         # 615 until 2026-11-11. Rows on the hexokinase page whose BRENDA
         # reference has five digits ("94720") had no reference read, and the
         # longest cell stood in for the commentary: three rows carried
@@ -322,7 +333,12 @@ class TestTheWholeCorpus:
         # as what they measured. The reference cell is read now, and one of
         # them carries its real commentary, "41°C, pH 7.5".
         # 616 since the third round's review: two commentaries of range rows.
-        assert len({c for _, _, c in corpus if c}) == 616
+        # 625 since 2026-12-26: nine commentaries of those rows. Three name an
+        # isoform the reader reads (EXPECTED). Five it reads as naming none:
+        # Mammalia's "type I isozyme" and its three siblings, and "RLDHB, in
+        # the presence of 0.25 mM NADH", are names it does not know. The
+        # ninth names none.
+        assert len({c for _, _, c in corpus if c}) == 625
 
     def test_every_row_reads_as_checked_by_hand(self, corpus):
         wrong = {}
@@ -382,8 +398,12 @@ class TestTheWholeCorpus:
                 kinds["cut short or misread"] += 1
         # 1902 and 197 since the third round's review: ten rows whose value
         # is a range are read now (five "missed" by the old reader).
-        assert kinds == {"same": 1902, "missed": 197, "cut short or misread": 45,
-                         "respelled": 4, "not an isoform": 2}
+        # 1940, 207 and 7 since 2026-12-26: 51 rows of organisms that are not
+        # two plain words. Ten are LDHA or LDHB of Rhizopus oryzae ATCC 9363
+        # (missed by the old reader), three HKI or HKII of Brassica rapa
+        # subsp. oleifera (respelled HK-I, HK-II).
+        assert kinds == {"same": 1940, "missed": 207, "cut short or misread": 45,
+                         "respelled": 7, "not an isoform": 2}
 
 
 class TestThePhrases:

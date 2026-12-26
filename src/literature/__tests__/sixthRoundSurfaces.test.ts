@@ -59,3 +59,31 @@ describe('mapFoundResult: the isozyme notice is read through', () => {
     expect(mapFoundResult({ organism: 'Homo sapiens' }, 'km', 1, 'mM', []).isozymeNotice).toBeUndefined();
   });
 });
+
+/**
+ * Rabbit H+/K+-ATPase's only kcat row for K+ is "predicted" (BRENDA EC
+ * 7.2.2.13). "Not found" alone sends the reader to a page that has a row.
+ */
+describe('withheldSentence: rows that were predicted, not measured', () => {
+  const base = {
+    found: false as const, quantity: 'kcat' as const, logs: [], candidates: [],
+    isoformsAvailable: [], variantCandidatesAvailable: [], crossSpeciesOrganismsAvailable: [],
+    modesAvailable: [],
+  };
+
+  it('says so when nothing else was found', () => {
+    const s = withheldSentence({ ...base, source: 'not_found', computedValues: ['2 1/s (BRENDA ref 700001)'] });
+    expect(s).toContain('2 1/s (BRENDA ref 700001)');
+    expect(s).toContain('predicted or modelled, not measured');
+    expect(withheldSentence({ ...base, source: 'not_found' })).toBeNull();
+  });
+
+  it('says so after the reason another organism is withheld', () => {
+    const s = withheldSentence({
+      ...base, source: 'cross_species_withheld', crossSpeciesOrganismsAvailable: ['Mus musculus'],
+      computedValues: ['2 1/s (BRENDA ref 700001)'],
+    });
+    expect(s).toContain('only for other organisms (Mus musculus)');
+    expect(s).toContain('predicted or modelled, not measured');
+  });
+});

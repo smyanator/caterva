@@ -691,6 +691,8 @@ export interface UnresolvedKinetic {
    * the physically plausible range for the constant. Empty (or absent)
    * unless `source` is "implausible_withheld". */
   implausibleValues?: string[];
+  /** The organism's rows when every one was predicted, not measured. */
+  computedValues?: string[];
   /** What the Ki rows state ("competitive inhibition versus NADH"), when
    * `--mode` asked for another mechanism and every row states one. Empty
    * unless `source` is "mode_withheld". */
@@ -769,6 +771,15 @@ export function withheldSentence(
   result: UnresolvedKinetic,
   advice: ModeAdvice = RESOLVE_MODE_ADVICE,
 ): string | null {
+  const withheld = withheldByPolicy(result, advice);
+  const computed = result.computedValues ?? [];
+  if (computed.length === 0) return withheld;
+  const said = `BRENDA's rows for this ${result.quantity} in the organism asked for ` +
+    `(${computed.join(', ')}) were predicted or modelled, not measured, so none was used.`;
+  return withheld === null ? said : `${withheld} ${said}`;
+}
+
+function withheldByPolicy(result: UnresolvedKinetic, advice: ModeAdvice): string | null {
   const list = (xs: string[], fallback: string) => (xs.length ? xs.join(', ') : fallback);
   switch (result.source) {
     case 'mode_withheld': {
@@ -1369,6 +1380,7 @@ export async function resolveKinetic(
           : null,
       modesAvailable: names(parsed['modesAvailable']),
       implausibleValues: names(parsed['implausibleValues']),
+      computedValues: names(parsed['computedValues']),
     };
   }
 

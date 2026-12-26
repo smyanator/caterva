@@ -363,7 +363,10 @@ def table_rows(ec: str, table: str, organism: Optional[str]) -> Tuple[_Row, ...]
             # H1N1", another organism to the search: oseltamivir was chosen
             # for influenza A virus on an H1N1 row, and the search, finding
             # its Ki in two organisms, settled on none (2026-11-12).
-            out = tuple(r for r in out if r.organism == organism)
+            # BRENDA's homonym note is not part of the name: "Bacillus sp." is
+            # its "Bacillus sp. (in: firmicutes)", to the search as well.
+            same = getattr(client, "same_organism_name", None) or (lambda a, b: a == b)
+            out = tuple(r for r in out if same(r.organism, organism))
         out = tuple(r for r in out if _is_compound(r.compound, r.conditions)
                     and not _predicted(r.conditions))
         out = tuple(_other_enzyme_is_no_isozyme(ec, _sole_protein_is_no_isozyme(ec, r))
@@ -523,7 +526,7 @@ def _mutant_twins_are_variants(rows: Tuple[_Row, ...], client: object) -> Tuple[
         from caterva.checkout import literature_module
 
         def described(r: _Row) -> dict:
-            status = "variant" if r.variant else getattr(classify(r.conditions), "status", "unstated")
+            status = "variant" if r.variant else getattr(classify(r.conditions, r.compound), "status", "unstated")
             return {"reference": r.reference_id, "compound": r.compound, "organism": r.organism,
                     "value": r.value, "status": status,
                     "kind": ("isozyme" if r.isozyme else "mutant") if r.variant else None}

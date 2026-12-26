@@ -71,6 +71,8 @@ import re
 
 from pydantic import BaseModel
 
+from row_form import _NEGATED, _TAKEN_OFF, TAG_IS_GONE
+
 #: Immobilisation. `immobiized` is BRENDA's own typo, present in the LDH
 #: turnover fixture; it is matched because the corpus contains it, not to be
 #: charitable about spelling.
@@ -83,8 +85,9 @@ _IMMOBILISED_RE = re.compile(
 #: Affinity tags and fusion constructs. The tag is a peptide the native
 #: protein does not have.
 _TAGGED_RE = re.compile(
-    r"\b(?:poly-?|hexa-?)?(?:his|histidine)\d*[- ]?tag+(?:g*ed)?\b|\b(?:6x|hexa)[- ]?his\b"
-    r"|\bgst[- ]?(?:tag|fusion)|\b[nc]-?term(?:inal(?:ly)?)?\.?\s+tag(?:g*ed)?\b"
+    r"\b(?:poly-?|hexa-?|6x-?)?(?:his|histidine)\d*[- ]?tag+(?:g*ed)?\b" + TAG_IS_GONE +
+    r"|\b(?:6x|hexa)[- ]?his\b(?![- ]?tag)"
+    r"|\bgst[- ]?(?:tag|fusion)|\b[nc]-?term(?:inal(?:ly)?)?\.?\s+tag(?:g*ed)?\b" + TAG_IS_GONE +
     r"|\bmbp[- ]?fusion\b|\bstrep[- ]?tag\b|\bflag[- ]?tag\b"
     r"|\bfusion\s+protein\b",
     re.IGNORECASE,
@@ -209,6 +212,12 @@ def classify(commentary: str | None) -> PreparationVerdict:
         ("native", _NATIVE_RE),
     ):
         match = pattern.search(commentary)
+        if match and status == "tagged":
+            # "after cleavage of the GST-tag", "without His-tag" (as
+            # row_form.construct_of reads them).
+            before = commentary[max(0, match.start() - 40):match.start()]
+            if _NEGATED.search(before) or _TAKEN_OFF.search(before):
+                continue
         if match:
             return PreparationVerdict(
                 status=status,
