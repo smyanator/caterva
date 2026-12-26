@@ -1,0 +1,150 @@
+id	organism_match	compound_match	row_status	note
+Lc47fe46bc42a6161	yes	same	variant	
+L59f897688655f41b	yes	same	usable	
+Lfa83f1160a107c93	no	same	usable	
+L434f807114b644db	yes	same	usable	
+Lccd210bbf54f2d3a	no	same	usable	
+L5eab30427e54a5b7	yes	same	usable	
+Lbd2af847a2229128	no	same	usable	
+L24197015bc5e37d0	yes	same	usable	
+L574bc9a3caa66c86	yes	different	usable	row compound carries an extra 2-amino group
+L68d6a927f25c383f	no	same	usable	
+Lc2a6cc43dcaa7e9a	yes	same	variant	
+Le16bd08457154c4d	yes	same	variant	
+L927ece0db3cdf848	no	same	usable	
+L0bd442103863c972	yes	same	variant	
+Lb177830ebe3aa2ef	yes	same	usable	BSA and DTT are ordinary buffer additives
+Ldd4f9ca005000b9f	yes	same	variant	
+L4205f096da0f47e7	yes	same	variant	
+L3d494fbc5e397124	yes	same	usable	animal age only
+L7dfd48c75fc73602	yes	same	usable	A33U mutation is in the tRNA substrate, not the enzyme
+L0baf49abe62a50dc	yes	same	usable	
+Le5fca9eef503702e	yes	same	usable	
+L59162ae19bfd866f	yes	same	variant	
+L263f2b55189ae65e	no	same	usable	
+L97641e25a0e05eba	yes	same	variant	dsRBD deletion; Mn2+ also present
+L689c7ecd854e2c01	yes	same	variant	
+Lf511a8494c5bcef2	no	same	usable	
+L824895fcac87f34f	yes	same	usable	
+Leede1de79b404d76	yes	same	usable	
+La8ac6485d3216e50	no	same	usable	
+Leffeaa6c4ece2a4a	yes	same	usable	
+L41434acbbcdac833	yes	same	usable	tissue/membrane source only, no isoform named
+L5c1d52e24392eeed	yes	same	variant	
+Lb7296e545271a7b5	yes	same	usable	tissue/membrane source only
+L536035e3eab81740	yes	same	variant	
+L001d8d1c31cc0192	no	same	isozyme	gamma-subunit-containing form; hermit crab vs pig
+Led70d7d7150c70eb	yes	same	usable	
+L192f4e0b243599c5	yes	same	variant	
+L00e5e02b9c822056	yes	same	usable	
+L14fbe023859af21d	yes	same	usable	ATP-PPi exchange assay
+L205b668213e304a6	no	same	usable	
+L7d89d83a4d49effa	yes	same	tagged	
+Lecc831936ddc4596	yes	same	isozyme	Sult1d1
+L8d445c0450aabae0	yes	same	usable	
+L92538c2894aa7b2a	yes	same	variant	
+L2c6b584f4856a136	no	same	variant	
+L2332be2b6a361664	no	same	usable	
+Lbba2537be249ddf5	yes	same	variant	
+L82d0d2f2ce591686	yes	same	unsure	hydroxylamine as acceptor, not the hydrolytic reaction
+Lc3abe1142867a112	yes	same	usable	
+L85a358fdf93ebf31	no	same	usable	
+L5c4b660dd9cb741e	yes	same	variant	
+L1280042d7f006d18	no	different	usable	methyl ester derivative of the query compound
+Le8eb4ae5a75b89ab	yes	same	usable	
+L974e15e7e7c5fc42	no	same	usable	
+L31c1346608662cfb	no	same	usable	no albumin; treated as ordinary condition
+L02be15b243352354	no	same	usable	
+L6646aef3f92d8d31	yes	same	usable	
+L3a7e0e9032aedee8	yes	same	usable	
+L64aeb686776223dc	yes	same	usable	ADP phosphorylation by acetyl phosphate, a side reaction
+Lfd8cfefd529591f8	no	same	isozyme	type I deiodinase
+L33ee8937ce87d1b3	yes	same	usable	
+L40ecedf6aa405cbb	yes	same	isozyme	named isoenzyme, possibly alternative start-codon form
+Laa7fb1b4a1cfafa2	yes	same	usable	
+L157ef87aa152b342	yes	same	tagged	
+Lbedc9a0a913035da	yes	same	usable	
+Lfe9bcee80966ce46	yes	same	usable	
+Lc5f1b34b1b32f961	yes	same	variant	
+Lbe548f73d6d9305c	yes	same	variant	
+L5e82095609ac4646	yes	same	usable	
+L95799e273b6ba3ba	yes	same	usable	
+Lcbb61f31e87ab24f	yes	same	usable	
+L1e9b77000a8022fb	yes	same	variant	
+Lf484872bea7a9195	yes	same	variant	
+Lb0fc16315581b831	yes	same	usable	
+L2798fd9ea85cd8cd	yes	same	variant	
+La8ad331b234255ae	yes	same	variant	
+Lb9412b415453fe84	yes	same	variant	
+Lf80b07cee1c6df1f	yes	same	tagged	
+L9dc2d7f39b0d84ab	yes	same	usable	
+L3e89d465d76cbcd1	no	same	usable	
+L91d51cf5a39425d9	yes	same	variant	
+L6f5510b35d103a5d	yes	same	variant	
+L7435e1591f6e3777	yes	same	variant	
+La9fab4b385ed8f19	yes	same	variant	tagged and mutated; mutation takes precedence
+L223ba33cffc20ea8	yes	same	usable	
+L8ddcf5f10b4d9974	yes	same	variant	
+Lc829f193028f59ec	no	different	usable	row compound is the charged product, not free tRNA
+L549de24257daeb39	yes	same	usable	same value reported for untagged wild type and His-tagged
+L3153cbf8e4976d09	yes	same	usable	
+Laa054896a5607303	yes	same	variant	
+L6c590f06e1ecad83	yes	same	usable	Mn2+ replaces Mg2+ as metal cofactor
+L8a1c5494fb77cc2a	yes	same	variant	
+L81386c60ad41db0d	yes	same	usable	
+L1b3c95aa01eed8c6	no	same	variant	Thermus (bacterium) vs Thermococcus (archaeon)
+L42b5500be7277ffc	yes	same	usable	
+L437034beb8377b71	yes	same	variant	
+L0327d489cfa4d828	yes	same	usable	
+L8e9b5ea61495e912	no	same	usable	
+L11dbd0ff22f6f0cc	yes	same	variant	
+L59979a8f9a9cc704	no	same	variant	
+L0448d747c5793ea0	yes	same	usable	
+L323fe468b849bdc5	yes	same	usable	
+L8d89e2be60fa7df4	yes	same	usable	standard coupled assay mixture
+L2b732d4a1e804909	yes	same	variant	
+L63888b21d8276c5a	yes	same	variant	
+L8d664c069b7f1713	yes	same	usable	
+L458a2e734b4a875e	no	different	tagged	isocitrate vs homoisocitrate
+L164b6da1e57bae6b	yes	same	variant	
+L010f63a6b25a34a9	yes	same	variant	
+L6ba642968450aaa6	yes	same	usable	
+L2fb102230a04818f	no	same	usable	
+L47fc06e660446961	no	different	usable	5-chloro derivative of dCTP
+Lc3e2d894ce95e709	yes	same	usable	
+Lf00fe8c648666263	yes	unsure	usable	names match but commentary says Glu5, not Glu3
+L763bd43e02f63274	yes	same	usable	
+L551fe207ef72f44c	no	same	usable	
+L8d49a660e8ff50f5	yes	same	variant	mutant, also assayed with imidazole
+Ld28b3fb99707c119	no	same	variant	
+La3a9a401f7534850	yes	same	usable	
+Le82794c1be60ba15	no	same	usable	
+Leff776fb327c0074	yes	same	variant	
+Lb5384c583abcc3c8	yes	same	usable	
+L9cbf44896b8f8675	no	same	usable	
+Lb3c28ab44e912522	yes	same	variant	
+L33dca18a2e24fe62	yes	same	variant	
+Lb053839f0f945741	yes	same	usable	
+L2b40d75f23bec074	yes	same	usable	
+La757e60f465fcb79	no	same	tagged	GST fusion tag on otherwise unaltered enzyme
+L7d5125e6c1b9c7e0	yes	same	variant	
+L9dc0ac3c371fc2e9	yes	same	usable	
+L37257487f14dbcf1	yes	same	variant	
+L4b4207f7f12c0d9e	yes	same	usable	
+Lbf579edd9732d786	yes	same	usable	
+L8d15a9c33b0ac832	yes	same	usable	
+L7967046083343915	yes	same	usable	
+Le128c40a3ea14fe6	no	same	usable	
+L8b6ac6fce4a2ff98	yes	same	usable	
+L77fd194f822ce13c	yes	same	usable	low-affinity site of a two-site kinetic fit
+L544b57e8766d5c2f	yes	same	variant	
+L5ea4ccb65eae2cf3	yes	same	altered	measured with partner protein R2D2 present
+L9222122d9d8fc20e	yes	same	variant	
+Ldd2d45d42b12e5fe	yes	same	usable	
+Lc53cd6ebff649544	no	same	usable	
+Lb39b7182a90aa311	yes	same	variant	
+L982eeb46a7103342	yes	same	variant	
+Lcfe6ac1c0e8e0800	yes	same	usable	high ammonium acetate; treated as buffer condition
+L8f3e74c473f982e0	yes	same	usable	
+L49a8865788558d7d	yes	same	usable	alkylacetylglycerol is the cosubstrate
+L5da40d190a84a88f	yes	same	altered	phosphorylated enzyme, a covalently modified form
