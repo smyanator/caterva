@@ -47,6 +47,7 @@ from http_retry import retry_get
 NCBI_API_KEY = os.environ.get("NCBI_API_KEY")
 from brenda_client import (
     BRENDAKmEntry,
+    KCAT_PLAUSIBLE_MIN_PER_S,
     KI_TABLE_LABEL,
     KM_TABLE_LABEL,
     TURNOVER_TABLE_LABEL,
@@ -272,6 +273,20 @@ class KineticResult(BaseModel):
     #: none is reported as one.
     implausible_values: "list[str]" = []
 
+    #: Rows that matched the enzyme, organism and compound but state a
+    #: COMPUTED value ("predicted, in the presence of 5.6 mM external K+"),
+    #: as `2 1/s (BRENDA ref 675720, "predicted")`. Populated on a
+    #: not-found result when such rows were the only ones that matched.
+    #:
+    #: A prediction is not a measurement, so it is still not returned; but
+    #: "BRENDA has never measured this" and "every row BRENDA has is a
+    #: computation" are different facts, and the held-out benchmark showed
+    #: the second being reported as the first (EC 7.2.2.13's kcat for K+ in
+    #: rabbit: two predicted rows, answer `not_found`, no explanation).
+    #: Naming them tells the reader the gap is in the literature's method,
+    #: not in the search (ADR 0183).
+    predicted_values: "list[str]" = []
+
     #: Variant descriptors ("Y124C", "isozyme H4") for rows that WERE found
     #: and were withheld because they measure a variant rather than the
     #: enzyme. Populated only for source="variant_withheld".
@@ -346,7 +361,7 @@ class KineticResult(BaseModel):
     chosen_because: str | None = None
 
     #: Rows set aside before the choice because the value is physically
-    #: implausible for the quantity (a kcat below 1e-3 or above 1e8 1/s, a
+    #: implausible for the quantity (a kcat below 1e-6 or above 1e8 1/s, a
     #: Km below 1e-7 or above 1e4 mM) while plausible rows existed. Each is
     #: {"value", "unit", "reference_id", "reason"}. Kept, not discarded, so
     #: a reader can see what was not used and argue with it.
@@ -662,6 +677,7 @@ def _brenda_entries(
     uniprot_provider: UniprotProvider,
     taxon_id_provider: TaxonIdProvider = enzyme_lookup.fetch_taxon_id,
     table_label: str = KM_TABLE_LABEL,
+    predicted_out: "list[str] | None" = None,
 ) -> list[BRENDAKmEntry]:
     html = html_provider(ec_number)
     fallback_uniprot = _resolve_fallback_uniprot(
@@ -701,7 +717,25 @@ def _brenda_entries(
     entries = [e for e in entries if not e.flagged]
     # Nor a computed value: "predicted Ki value" is no measurement
     # (row_form.predicted; fifth round of the real-values review).
-    entries = [e for e in entries if not row_form.predicted(getattr(e, "conditions", None))]
+    #
+    # The dropped rows are NAMED to the caller through `predicted_out`, so a
+    # pool that held nothing but predictions can say so instead of reading
+    # as an empty database. The held-out benchmark asked EC 7.2.2.13 for a
+    # kcat; BRENDA's only two kcat rows are "predicted" ones (ref 675720),
+    # and the answer was a bare not_found -- indistinguishable from an
+    # enzyme BRENDA has never measured, when in fact the gap is that every
+    # row is a computation (ADR 0183).
+    kept = []
+    for e in entries:
+        words = row_form.predicted(getattr(e, "conditions", None))
+        if words is None:
+            kept.append(e)
+        elif predicted_out is not None:
+            predicted_out.append(
+                f"{e.km_value:g} {getattr(e, 'unit', None) or ''}".strip()
+                + f" (BRENDA ref {_ref(e)}, \"{words}\")"
+            )
+    entries = kept
     if table_label != KI_TABLE_LABEL and entries:
         inhibitors = _inhibitor_keys(ec_number, html) | _activator_keys(ec_number, html)
         for e in entries:
@@ -1180,24 +1214,80 @@ def search_pubmed_candidates(
 
 #: Physically plausible ranges used to SET ASIDE rows before the choice, per
 #: quantity, as (low, high, unit). Narrower than brenda_client's flagging
-#: bounds (KCAT_PLAUSIBLE_MIN_PER_S is 1e-6, a cross-layer contract under ADR
-#: 0003), on purpose: those bounds drop a row from every use, these only
-#: decide which rows a pick is made from when plausible ones exist.
+#: bounds at the TOP only, on purpose: those bounds drop a row from every
+#: use, these only decide which rows a pick is made from when plausible ones
+#: exist. The kcat floor is brenda_client's own (ADR 0003's cross-layer
+#: contract), imported rather than copied, so the two cannot drift.
 #:
-#: kcat: below 1e-3 1/s is one turnover every quarter of an hour, which in
-#: BRENDA is almost always a unit slip (min^-1 or a specific activity
-#: entered as a turnover number); above 1e8 1/s is past the diffusion
-#: limit. The case that made this necessary: human carbonic anhydrase and
-#: CO2, rows spanning 1e-06 to 1.4e6 1/s, and the minimum, 1e-06, was carried
-#: as GROUNDED. CA II's true kcat is ~1e6 1/s.
+#: kcat: below KCAT_PLAUSIBLE_MIN_PER_S (1e-6 1/s, the cross-layer bound of
+#: ADR 0003) a number cannot be a turnover rate at all; above 1e8 1/s it is
+#: past the diffusion limit. The case that made this necessary: human
+#: carbonic anhydrase and CO2, rows spanning 1e-06 to 1.4e6 1/s, and the
+#: minimum, 1e-06, was carried as GROUNDED. CA II's true kcat is ~1e6 1/s.
+#: (What protects that case now is the slow-turnover tier in
+#: `_best_evidenced`: a row below `KCAT_SLOW_WARN_PER_S` is passed over
+#: when the pool holds faster rows.)
+#:
+#: THE LOWER BOUND WAS 1e-3 AND REJECTED REAL MEASUREMENTS (ADR 0183). One
+#: turnover every quarter of an hour is slow, not impossible: the held-out
+#: benchmark's run withheld the only kcat of human ethanolamine kinase
+#: (0.00016 1/s, ref 642040) and Drosophila Dicer-2's 0.0005 1/s (ref
+#: 716223, a value its page repeats in two further rows), and 10 unflagged
+#: rows from 4 EC numbers sat below the bound. Processive and RNA-cleaving
+#: enzymes are genuinely that slow -- RNase P turns over at ~1e-5 1/s on a
+#: human pre-tRNA (ref 655044). Such a value is now returned with the
+#: warning `KCAT_SLOW_WARN_PER_S` puts on it when every row is that slow,
+#: and passed over for faster rows when the pool holds any; it is refused
+#: in neither case.
 #: Km: below 1e-7 mM (0.1 nM) and above 1e4 mM (10 M, past the solubility of
 #: almost anything) are not Michaelis constants.
 #: Ki is not bounded here: tight-binding inhibitors reach picomolar Ki
 #: honestly, and a lower bound would set the best inhibitors aside.
 PLAUSIBLE_FOR_SELECTION = {
-    "kcat": (1e-3, 1e8, "1/s"),
+    "kcat": (KCAT_PLAUSIBLE_MIN_PER_S, 1e8, "1/s"),
     "km": (1e-7, 1e4, "mM"),
 }
+
+#: A kcat below this (one turnover every quarter of an hour) is passed over
+#: for faster rows of the same pool (`_best_evidenced`), and otherwise
+#: carried and said to be unusually slow, in `_row_notes`: in BRENDA such a value is
+#: often a unit slip (min^-1 read as s^-1, or a specific activity entered as
+#: a turnover number), and sometimes the real turnover of a slow enzyme. The
+#: resolver cannot tell which from the row, so it reports the number and
+#: says what to check, rather than withholding a measurement (ADR 0183).
+KCAT_SLOW_WARN_PER_S = 1e-3
+
+def _slow_turnover(entry) -> bool:
+    """A kcat row below `KCAT_SLOW_WARN_PER_S`: real for a processive or
+    RNA-cleaving enzyme, and what a per-minute unit slip looks like."""
+    value = getattr(entry, "km_value", None)
+    return isinstance(value, (int, float)) and 0 < value < KCAT_SLOW_WARN_PER_S
+
+
+def _predicted_only(predicted_rows: list[str], log: list[str]) -> list[str]:
+    """Name the rows that matched but state a COMPUTED value, on a result
+    that found nothing to report, and say so in the log.
+
+    EC 7.2.2.13's kcat for K+ in rabbit has exactly two BRENDA rows, both
+    "predicted, in the presence of ... external K+" (ref 675720). Dropping
+    them is right -- a prediction is not a measurement -- but the answer
+    then read `not_found`, which is what an enzyme nobody has measured
+    looks like. Deduplicated, because the exact and the any-organism pass
+    both walk the same table (ADR 0183)."""
+    if not predicted_rows:
+        return []
+    seen, rows = set(), []
+    for row in predicted_rows:
+        if row not in seen:
+            seen.add(row)
+            rows.append(row)
+    log.append(
+        f"Every matching row states a predicted (computed) value, not a "
+        f"measurement: {'; '.join(rows)}; none is reported as a measurement, "
+        f"and the gap is the literature's method, not the search"
+    )
+    return rows
+
 
 def _implausible_withheld(best, rows, quantity, log, tier):
     """A not-found result when the row chosen is outside the plausible range,
@@ -1333,6 +1423,17 @@ def _added_compounds(entry, rows) -> list:
         if x.presence == "present" and (plain or _effector_key(x) in absent)
         and not row_form.is_ion(x.compound_text)
         and not re.search(r"\benzyme\b|\bprotein\b", x.compound_text or "", re.IGNORECASE)
+        # A TAG IS NOT A COMPOUND ADDED TO THE ASSAY (ADR 0183). Both rows of
+        # deoxynogalonate monooxygenase (EC 1.13.12.22, ref 729205) are of tagged protein --
+        # "a His tag at the C-terminus" and "N-terminal polyhistidine tag" --
+        # and the effector reader took the first row's tag for a compound
+        # added and the second for the paper's control without it. The
+        # held-out run then returned the tagged row under the sentence "1
+        # row(s) measured with a His tag added passed over for the same
+        # paper's control without it": a false reason for keeping a row that
+        # is itself the tagged one. A tag is part of the protein, so it is
+        # read by `row_form.construct_of` and never as an addition.
+        and not re.search(r"\btag+(?:g*ed)?\b|\bfusion\b", x.compound_text or "", re.IGNORECASE)
     ]
 
 
@@ -1489,6 +1590,20 @@ def _row_notes(entry, quantity) -> list:
                      + (f" (a Hill coefficient of {hill.group(1)})" if hill else "")
                      + ": the inhibitor binds at more than one site, as an allosteric inhibitor "
                        "does, and a one-site model of inhibition leaves that out")
+    if (quantity == "kcat" and isinstance(getattr(entry, "km_value", None), (int, float))
+            and 0 < entry.km_value < KCAT_SLOW_WARN_PER_S):
+        # THE WARNING THAT REPLACED A REFUSAL (ADR 0183). Until this, a kcat
+        # below 1e-3 1/s was set aside, and a constant every one of whose
+        # rows was below it was withheld -- which cost the only kcat human
+        # ethanolamine kinase has (0.00016 1/s, ref 642040) and Drosophila
+        # Dicer-2's (0.0005 1/s, ref 716223). The row is reported now, with
+        # the thing a reader has to check said beside it.
+        notes.append(
+            f"{entry.km_value:g} 1/s is an unusually slow turnover (below "
+            f"{KCAT_SLOW_WARN_PER_S:g} 1/s is one turnover every quarter of an hour or less): "
+            "real for a processive or RNA-cleaving enzyme, but also what a unit slip looks "
+            "like (per minute read as per second, or a specific activity entered as a turnover "
+            "number), so check the paper before relying on it")
     if _is_mutant(entry):
         # Carried only when asked for ("IDH1 R132H") or when no wild-type
         # row exists; either way the reader is told it is a mutant's.
@@ -1946,6 +2061,22 @@ def _best_evidenced(
 
     def names(found):
         return ", ".join(sorted({x for e in found for x in e}))
+
+    # A turnover slow enough to be a unit slip, where the same pool holds
+    # faster rows: inside the physical bounds (ADR 0003 puts a kcat's floor
+    # at 1e-6 1/s), so not set aside as implausible, but not preferred
+    # either. Human carbonic anhydrase's CO2 rows hold 1e-06 1/s (BRENDA ref
+    # 729224) beside 13000, 600000 and 1.4e6; with faster company the slow
+    # row is passed over, and when every row is slow the value is RETURNED
+    # with `_row_notes`' unit-slip warning rather than refused -- ethanolamine
+    # kinase at 0.00016 1/s and Dicer-2 at 0.0005 1/s are real measurements
+    # the old 1e-3 selection floor rejected (ADR 0183).
+    if q == "kcat":
+        prefer(lambda e: not _slow_turnover(e),
+               lambda n, out: (f"{n} row(s) turning over below {KCAT_SLOW_WARN_PER_S:g} 1/s "
+                               "(as often a unit slip as a slow enzyme) passed over for faster "
+                               "rows"),
+               f"turning over at or above {KCAT_SLOW_WARN_PER_S:g} 1/s")
 
     # An inhibitor in the assay makes the constant an apparent one.
     prefer(lambda e: not _inhibited(e, rows),
@@ -3380,9 +3511,13 @@ def resolve_kinetic_value(
     model_substrate = model_substrate or None
 
     log.append(f"BRENDA exact: {enzyme_ec}, {organism}, {substrate} ({quantity})")
+    # Rows dropped as computations, kept so a not-found can name them
+    # (KineticResult.predicted_values; ADR 0183).
+    predicted_rows: list[str] = []
     exact = _brenda_entries(
         enzyme_ec, organism, substrate, html_provider, uniprot_provider,
         taxon_id_provider, table_label=table_label,
+        predicted_out=predicted_rows,
     )
     if exclude_references and exact:
         excluded = {str(r) for r in exclude_references}
@@ -3534,6 +3669,7 @@ def resolve_kinetic_value(
     broad = _brenda_entries(
         enzyme_ec, None, substrate, html_provider, uniprot_provider,
         taxon_id_provider, table_label=table_label,
+        predicted_out=predicted_rows,
     )
 
     # Cross-species use is OPT-IN, and off by default.
@@ -3810,11 +3946,13 @@ def resolve_kinetic_value(
         available = _nothing_matched(
             enzyme_ec, substrate, html_provider, table_label, log
         )
+        predicted_only = _predicted_only(predicted_rows, log)
         log.append("Literature search skipped (search_literature=False)")
         return KineticResult(
             found=False,
             source="not_found",
             substrates_available=available,
+            predicted_values=predicted_only,
             search_log=log,
         )
 
@@ -3881,6 +4019,7 @@ def resolve_kinetic_value(
     # verdict -- correctly: a reader scanning the end of the log wants the
     # answer, not the advice that led to it.
     available = _nothing_matched(enzyme_ec, substrate, html_provider, table_label, log)
+    predicted_only = _predicted_only(predicted_rows, log)
     log.append(
         "Exhausted BRENDA (exact + cross-species), PubMed, and CORE - genuine gap"
     )
@@ -3888,6 +4027,7 @@ def resolve_kinetic_value(
         found=False,
         source="not_found",
         substrates_available=available,
+        predicted_values=predicted_only,
         search_log=log,
     )
 

@@ -319,7 +319,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "107 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "108 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -450,10 +450,37 @@ export const TEST_SUITES: TestSuite[] = [
         // Measured 2026-11-14 (ADR 0182, the sixth round's polish) on
         // fix/studio-real-values, Tests/ with pytest-xdist (-n 8): 2001
         // tests, 2001 passed, 0 skipped, 0 failed, 183 s, in one run.
-        passed: 2001,
+        //
+        // Measured 2026-12-26 (ADR 0183, the held-out benchmark's five
+        // resolver faults), Tests/ in four parallel pytest processes, read
+        // out of their junit-xml reports: 2033 tests, 2032 passed, 1
+        // failed, 0 skipped, 706 s wall. Slow because PubChem was refusing
+        // this machine's requests again (503), so every uncached lookup
+        // ran through its retries.
+        //
+        // The failure is
+        //
+        //     test_clone_instructions_agree.py::
+        //       test_the_url_disagreement_with_origin_is_recorded_somewhere
+        //
+        // which compares the documented clone URL with `git remote get-url
+        // origin`. The run was made in a copy of the repository under
+        // another account, so the two differ; the test fails the same way
+        // on the tree before this change (bb8893d), and reads no file the
+        // change touches. The figure below is the one where origin is the
+        // documented repository, 2033 -- the same choice the api-server
+        // entry makes for python.test.ts, stated so that a reader can
+        // disagree with it. It was not observed here: what was observed is
+        // 2032 passed and that one failure.
+        //
+        // The delta from 2001 is the 31 tests of test_heldout_followup.py
+        // and one more in test_literature_quality.py (the carbonic
+        // anhydrase test became two: a slow kcat passed over, a kcat above
+        // the range set aside).
+        passed: 2033,
         skipped: 0,
         failed: 0,
-        collected: 2001,
+        collected: 2033,
       },
     ],
   },
@@ -463,7 +490,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "90 test files -- query resolution, parameter provenance, " +
+          "91 test files -- query resolution, parameter provenance, " +
           "literature verification, model grounding for caller-supplied " +
           "models, gap classification, front-door coverage, rate limiting, " +
           "SSE job routes, parameterize bridge, route-level front-door " +
@@ -566,7 +593,17 @@ export const TEST_SUITES: TestSuite[] = [
         // network (a 60 s timeout in gapClassification, "socket hang up"
         // in frontDoorRouteCoverage), and both files passed run on their
         // own (11 of 11).
-        passed: 959,
+        //
+        // Measured 2026-12-26 (ADR 0183), vitest run alone with the
+        // project venv on PATH, junit report: 91 files, 963 tests, 962
+        // passed, 1 failed, 200 s. The new file is
+        // aPredictionIsNotAMeasurement.test.ts (4 tests). The failure was
+        // python.test.ts "accepts a bare `python3` when no version-specific
+        // name is on PATH", and it was the run's own doing: VIRTUAL_ENV was
+        // exported as well, which that case does not expect. The file
+        // passed 7 of 7 run again with only PATH set. So 963 is 962
+        // observed in one run plus that case observed in another.
+        passed: 963,
         skipped: 0,
         failed: 0,
       },

@@ -14,6 +14,21 @@ done: there was no release to version.
 
 ## [Unreleased]
 
+Five resolver faults found by a held-out sample of 39 BRENDA pages, run
+against 0.7.1 (ADR 0183). The accuracy figures reported for 0.7.1 describe
+0.7.1; nothing here is a new accuracy claim, and the sample these fixes
+answer has now been read.
+
+### Changed
+- A turnover number below 0.001 1/s is returned, with a warning, instead of refused. Selection used its own lower kcat bound of 1e-3 1/s and withheld human ethanolamine kinase's only kcat (0.00016 1/s, BRENDA ref 642040) and Drosophila Dicer-2's (0.0005 1/s, ref 716223) as implausible; ten more unflagged rows from four EC numbers sat below it. The bound is now `KCAT_PLAUSIBLE_MIN_PER_S` (1e-6 1/s), imported from `Tests/brenda_client.py` rather than copied, so there is one lower bound and the mirrored constants of ADR 0003 are unchanged. A row below 0.001 1/s is passed over when the same pool holds faster rows (human carbonic anhydrase's 1e-06 1/s beside 600000 is still not chosen, and is named), and when every row is that slow the value is carried with a note that it is real for a processive or RNA-cleaving enzyme and also what a per-minute unit slip looks like.
+- A mutation in the substrate no longer withholds the enzyme's constant. "substrate tRNA3Cys isoacceptor 3, containing a G57A mutation" (cysteine--tRNA ligase, EC 6.1.1.16, ref 687743) was refused as a protein variant; G57 is a base of the tRNA. `protein_variant.classify` sets a substrate's mutation clause aside before reading the enzyme's form: "wild-type enzyme, mutant tRNACys(G15-C48)" is wild type, "mutant enzyme E354A, wild-type tRNACys(G15-G48)" is still a variant. An enzyme named after its substrate ("mutant RNase III", "mutant DNA polymerase", "mutant tRNA synthetase") is still the enzyme.
+
+### Fixed
+- Commentary saying "GST fusion UMP-CMP kinase", "C-term tagged enzyme" or "N-terminal polyhistidine tag" is read as a tagged or fusion construct, in `row_form` and `enzyme_preparation` alike; 8 of 11 answers carried from a tagged row had said nothing about it. "untagged" is still read as the native enzyme.
+- A tag is no longer read as a compound added to the assay. For deoxynogalonate monooxygenase (EC 1.13.12.22, ref 729205) the answer said "1 row(s) measured with a His tag added passed over for the same paper's control without it" while carrying the tagged row: both of that paper's rows are tagged.
+- When every matching row states a predicted value, the refusal says so. EC 7.2.2.13's only kcat rows for K+ in rabbit are "predicted, in the presence of ... external K+" (ref 675720), and the answer was a bare `not_found`. The rows are still not returned; they are named in `KineticResult.predicted_values`, in the search log, in the lab report, in `caterva compose`'s and `caterva rates`' reasons, and as `predictedValues` on the API and the `scientific` CLI.
+- A query for D-CMP is no longer answered with a dCMP row. The hyphen fold that makes "D-fructose-1,6-bisphosphate" and "D-fructose 1,6-bisphosphate" one compound made the stereo descriptor D- and the deoxy prefix d- one too, and EC 2.7.4.14's D-CMP query (0.02 mM, ref 694479) was answered with dCMP's 1.1 mM (ref 645162). A leading D-, L- or DL- now survives the fold.
+
 ## [0.7.1] - 2026-11-17
 
 Plain-language questions reach measured, cited values (ADR 0181), and a named

@@ -59,3 +59,31 @@ describe('mapFoundResult: the isozyme notice is read through', () => {
     expect(mapFoundResult({ organism: 'Homo sapiens' }, 'km', 1, 'mM', []).isozymeNotice).toBeUndefined();
   });
 });
+
+/**
+ * ADR 0183. The rabbit Na+/K+-ATPase's only kcat rows for K+ are "predicted,
+ * in the presence of ... external K+" (BRENDA ref 675720). They are not
+ * returned as measurements, and a refusal that found them is not one that
+ * found nothing.
+ */
+describe('withheldSentence: a not_found that found only predicted rows says so', () => {
+  const base = {
+    found: false as const, quantity: 'kcat' as const, logs: [], candidates: [],
+    isoformsAvailable: [], variantCandidatesAvailable: [], crossSpeciesOrganismsAvailable: [],
+    modesAvailable: [],
+  };
+
+  it('names the predicted rows', () => {
+    const s = withheldSentence({
+      ...base, source: 'not_found',
+      predictedValues: ['2 1/s (BRENDA ref 675720, "predicted")', '3 1/s (BRENDA ref 675720, "predicted")'],
+    });
+    expect(s).toContain('predicted (computed) value');
+    expect(s).toContain('675720');
+  });
+
+  it('says nothing was withheld when no predicted row was found', () => {
+    expect(withheldSentence({ ...base, source: 'not_found', predictedValues: [] })).toBeNull();
+    expect(withheldSentence({ ...base, source: 'not_found' })).toBeNull();
+  });
+});

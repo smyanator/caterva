@@ -749,8 +749,28 @@ function buildUnresolvedKineticProvenance(
   /** Of `organismsAvailable`, those whose every row measured a protein
    *  variant, which allowCrossSpecies would still withhold (V7-04). */
   variantOnly?: string[],
+  /** Rows that matched and state a computed ("predicted") value, when
+   *  those were all that matched (ADR 0183). */
+  predictedValues?: string[],
 ): ParameterProvenance {
   const K = key.toUpperCase();
+
+  // Rows were found, and every one states a COMPUTED value. "Could not
+  // resolve a real value" would report that as an enzyme nobody measured,
+  // which is a different fact: BRENDA's only kcat rows for the rabbit
+  // Na+/K+-ATPase and K+ are "predicted, in the presence of ... external
+  // K+" (ref 675720), and the answer was a bare not_found (ADR 0183).
+  if (reason === "not_found" && predictedValues && predictedValues.length > 0) {
+    return {
+      origin: "default",
+      unresolvedReason: "not_found",
+      note:
+        `Every ${K} row BRENDA holds for this enzyme, organism and compound ` +
+        `states a predicted (computed) value, not a measurement ` +
+        `(${predictedValues.join("; ")}). Caterva does not report a ` +
+        `prediction as a measured constant; using default ${K}.`,
+    };
+  }
 
   // The opt-in was given and the relatedness check still refused
   // (ADR 0024, Jeske's third recommendation). This message must not read
@@ -1365,6 +1385,8 @@ async function applyKineticResolution(
           lookedUp ? { name: lookedUp, named: Boolean(named) && named === lookedUp } : undefined,
           undefined,
           agentResult.availableInTheOrganism ?? undefined,
+          undefined,
+          agentResult.predictedValues,
         );
       }
       // THE OFFER GOES IN THE PROVENANCE NOTE, NOT IN A FLAG.
