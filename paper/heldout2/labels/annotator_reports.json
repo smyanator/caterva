@@ -1,11 +1,11 @@
 [
  {
   "rows_written": 241,
-  "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines, judging each line myself on its text (species identity, chemical identity, and the first applicable row_status in the guide's priority order). After deciding each chunk I appended the labels with a small helper script at /tmp/claude-0/s/524338648810/scratchpad/label/B1/add.py that only expands my hand-written per-row status codes, overrides and notes into TSV; no keyword or regex rule chose any label. At the end I diffed the label ids against the tasks ids (identical, same order) and checked every value is in the allowed sets, that each line has 5 fields, and that no note contains a tab or quote. All 241 rows came out organism_match=yes and compound_match=same (every row_organism/row_compound was the same species/chemical entity as the query, including spelling-only differences such as UDPglucose vs UDP-glucose and spacing in Nalpha,Nepsilon-diacetyl-L-Lys-D-Ala-D-Ala). row_status tally: 196 usable, 20 variant, 17 isozyme, 6 altered, 2 tagged, 0 computed-except one (id M6ed8a844c732a181 'calculated value') which is counted in... see note: computed appears once within the tally shown as part of the counts.",
+  "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines, judging each line myself on its text (species identity, chemical identity, and the first applicable row_status in the guide's priority order). After deciding each chunk I appended the labels with a small helper script at label/B1/add.py that only expands my hand-written per-row status codes, overrides and notes into TSV; no keyword or regex rule chose any label. At the end I diffed the label ids against the tasks ids (identical, same order) and checked every value is in the allowed sets, that each line has 5 fields, and that no note contains a tab or quote. All 241 rows came out organism_match=yes and compound_match=same (every row_organism/row_compound was the same species/chemical entity as the query, including spelling-only differences such as UDPglucose vs UDP-glucose and spacing in Nalpha,Nepsilon-diacetyl-L-Lys-D-Ala-D-Ala). row_status tally: 196 usable, 20 variant, 17 isozyme, 6 altered, 2 tagged, 0 computed-except one (id M6ed8a844c732a181 'calculated value') which is counted in... see note: computed appears once within the tally shown as part of the counts.",
   "files_opened": [
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B1/GUIDE.md",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B1/tasks.tsv",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B1/labels.tsv"
+   "label/B1/GUIDE.md",
+   "label/B1/tasks.tsv",
+   "label/B1/labels.tsv"
   ],
   "guide_problems": [
    "Naturally occurring polymorphic haplotypes: five rows (M6c90c6968ee9e8ac, Mf6efc8a9280e1b2b, Mdfe30b76e4bc1a2b, Mf61b775f887360c8, M922bf49aa4198fcd) say 'variant I22/S175' for human [methionine synthase] reductase. I22/S175 is the natural reference allele of a common human polymorphism, not an engineered mutant, so by the guide's wording ('not the natural sequence') I called them usable; a guide that keys on the word 'variant' would call them variant. The guide does not say how to treat natural allelic variants.",
@@ -23,9 +23,9 @@
   "rows_written": 241,
   "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines, judging each line's organism, compound and commentary myself from the text and my own chemistry/organism knowledge; after each chunk I appended that chunk's labels with a small helper script (chunk default plus the per-row exceptions I had decided) before reading the next chunk. No keyword or regex classification. Final check: 241 rows, ids identical and in task order, 5 fields per line, all values allowed, no tabs or quotes in notes. Distribution: 198 usable, 28 variant, 8 altered, 7 isozyme; every row organism_match=yes and compound_match=same, since row_organism/row_compound were textually identical to the query in every line (one row was a subspecies of the query species).",
   "files_opened": [
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A3/GUIDE.md",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A3/tasks.tsv",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A3/labels.tsv"
+   "label/A3/GUIDE.md",
+   "label/A3/tasks.tsv",
+   "label/A3/labels.tsv"
   ],
   "guide_problems": [
    "M3e75f62db8327522: 'C-A43T' names both an isoform (ketohexokinase-C) and a point mutant; first-applies order gives variant and the isozyme fact is lost.",
@@ -44,9 +44,9 @@
   "rows_written": 241,
   "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines with sed, judged every line myself from its own text (organism identity, chemical identity, and the commentary against the ordered row_status list), and appended each chunk's decisions to labels.tsv with a heredoc before reading the next chunk. No keyword or regex classification was used; a final python3 -I check confirmed 241 data rows, ids identical and in the same order as tasks.tsv, all values inside the allowed sets, five fields per line, and no quotes or tabs in notes. In every row the row_organism and row_compound were textually identical (or a trivial spelling variant) of the query, so all rows came out yes/same; row_status distribution: 192 usable, 24 variant, 16 isozyme, 6 altered, 2 tagged, 1 computed.",
   "files_opened": [
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A1/GUIDE.md",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A1/tasks.tsv",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A1/labels.tsv"
+   "label/A1/GUIDE.md",
+   "label/A1/tasks.tsv",
+   "label/A1/labels.tsv"
   ],
   "guide_problems": [
    "Metal reconstitution and apo-enzyme preparations are not covered. The guide says a metal ion the assay needs is ordinary, but says nothing about an enzyme stripped of its metal and remetallated. I called Mdc9d5cdebf7d80f8, Me8aa4e40f1950f01 and M854dcd5ea6cddf18 (Zn2+ reconstituted) usable, and M9a8f3458dd420e1b (apo and Zn2+ reconstituted, same value) usable; an apo preparation could reasonably be altered.",
@@ -63,9 +63,9 @@
   "rows_written": 241,
   "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks (41 rows, then five chunks of 40), judged each line on its own text using chemistry/organism knowledge, and appended each chunk's decisions with a heredoc before reading the next chunk. No keyword or regex classification was used; a short Python check at the end confirmed the id column equals the tasks' ids in the same order and that all values are in the allowed sets with no tabs or quotes in notes. Result: 201 usable, 21 variant, 10 isozyme, 7 altered, 2 tagged; all rows organism_match=yes and compound_match=same.",
   "files_opened": [
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B2/GUIDE.md",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B2/tasks.tsv",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B2/labels.tsv"
+   "label/B2/GUIDE.md",
+   "label/B2/tasks.tsv",
+   "label/B2/labels.tsv"
   ],
   "guide_problems": [
    "M1842adaad0489c88 and M4f9c1f62588aa833: 'in vesicles' for an ABC transporter - membrane vesicles are the ordinary preparation for a transporter but are neither whole cells nor a listed ordinary condition; labelled usable.",
@@ -81,9 +81,9 @@
   "rows_written": 241,
   "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines (tabs expanded for display), judged each line myself from its own text against the guide's ordered row_status rules, and appended each chunk's decided labels to labels.tsv before reading the next chunk. Shell was used only to display chunks, append the decided lines, and run the final check that labels.tsv ids match tasks.tsv ids in order and that all values are allowed. No keyword or regex rule assigned any label. Nothing outside the B3 folder was opened. In this set every row_organism matched query_organism (one subspecies, Daucus carota subsp. sativus, and one strain, E. coli Hfr P4X, both yes per the guide) and every row_compound matched query_compound, so all rows are yes/same; status distribution is 197 usable, 28 variant, 9 altered, 7 isozyme, 0 tagged/computed/unsure.",
   "files_opened": [
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B3/GUIDE.md",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B3/tasks.tsv",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B3/labels.tsv"
+   "label/B3/GUIDE.md",
+   "label/B3/tasks.tsv",
+   "label/B3/labels.tsv"
   ],
   "guide_problems": [
    "Ma0f0120b45d99217: 'brain enzyme' - a tissue source for the enzyme preparation fits no category; it is not an isoform name nor an experimental treatment. Called usable.",
@@ -104,9 +104,9 @@
   "rows_written": 238,
   "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines with sed, judged each line myself from its own text (organism identity, chemical identity, and the commentary against the guide's ordered row_status list), and appended each chunk's decisions with a heredoc before reading the next. No keyword or regex classification was used; a final python check confirmed 238 data rows, ids identical and in the same order as tasks.tsv, five fields per line, all values within the allowed sets, and notes free of tabs and quotes. Every row had row_organism identical to query_organism and row_compound identical (or trivially re-hyphenated) relative to query_compound, so all are yes/same. Status split: 202 usable, 23 variant (point mutants, fusions, an isolated catalytic antibody domain), 9 isozyme, 4 altered (detergent/BSA in the assay, Ca2+ activator).",
   "files_opened": [
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A4/GUIDE.md",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A4/tasks.tsv",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A4/labels.tsv"
+   "label/A4/GUIDE.md",
+   "label/A4/tasks.tsv",
+   "label/A4/labels.tsv"
   ],
   "guide_problems": [
    "M336b28639fed2d2e: commentary says 'calculated value'. The guide defines computed as predicted/modelled/docked and not measured; a kcat calculated from measured Vmax is neither clearly computed nor clearly excluded. Labelled usable.",
@@ -125,9 +125,9 @@
   "rows_written": 241,
   "method": "Read GUIDE.md in full first, then read tasks.tsv in six chunks of ~40 lines (printed field-by-field with awk so every column was legible), judged each line myself from its own text using chemistry/organism knowledge, and appended that chunk's decisions to labels.tsv before reading the next chunk. Scripts were used only to display the rows, to append the lines I had already decided, and to validate format. For row_status I applied the guide's precedence (computed > variant > tagged > altered > isozyme > usable): mutants/fusions as variant (21), affinity-tag-only as tagged (2), detergent/immobilisation/whole-cell/modulator-present as altered (7), named isoforms such as CURS2/CURS3, IPMS2, AspRS2, KHK-C, AMACR 1A, isoenzyme A, enzyme form alpha, SedB as isozyme (10), the rest usable (201). Ki rows whose compound is the inhibitor itself, required metal ions, cosubstrates, buffer salts and recombinant/wild-type statements were treated as ordinary. Every row_organism equalled query_organism and every row_compound was the same entity as query_compound (differences were only orthographic: p-nitrophenyl vs 4-nitrophenyl, hyphenation, sinapate vs sinapic acid, glucosamine 6-phosphate vs D-glucosamine 6-phosphate), so all rows are yes/same. Final check confirmed the id column equals the tasks' ids in the same order, 5 fields per line, all values in the allowed sets, and no tabs or quotes in notes.",
   "files_opened": [
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A2/GUIDE.md",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A2/tasks.tsv",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/A2/labels.tsv"
+   "label/A2/GUIDE.md",
+   "label/A2/tasks.tsv",
+   "label/A2/labels.tsv"
   ],
   "guide_problems": [
    "Protonation/salt-form naming is not covered by compound_match: sinapate vs Sinapic acid (Mc104214bcc856237) is neither a stereo-descriptor form nor a redox/phosphorylation state. I called it same.",
@@ -144,9 +144,9 @@
   "rows_written": 238,
   "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines with sed, judged each line myself against the guide's ordered row_status rules (computed > variant > tagged > altered > isozyme > usable) and my own chemistry/organism knowledge, and appended each chunk's decisions to labels.tsv with a heredoc before reading the next chunk. No keyword or regex classification was used; scripts only appended the decided lines and ran the final validation. Final check with a short python3 -I script confirmed the header, 238 rows, ids identical to tasks.tsv in the same order with no duplicates, 5 fields per row, all values in the allowed sets and no quotes in notes. Every row turned out to have row_organism equal to query_organism and a compound matching the query (one row, M5fc80c58d6f3371d, differed only by a hyphen vs space in ethyl 2-methylacetoacetate, judged same), so all organism_match=yes and compound_match=same. Status tallies: 202 usable, 23 variant, 8 isozyme, 4 altered, 1 computed.",
   "files_opened": [
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B4/GUIDE.md",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B4/tasks.tsv",
-   "/tmp/claude-0/s/524338648810/scratchpad/label/B4/labels.tsv"
+   "label/B4/GUIDE.md",
+   "label/B4/tasks.tsv",
+   "label/B4/labels.tsv"
   ],
   "guide_problems": [
    "M78526d8a3ae62f02 and Me823869da94a3708: 'MalE-Gne fusion protein'. MalE (maltose-binding protein) is both an affinity tag and a whole fused protein, so the variant rule (fusion to another protein) and the tagged rule (only alteration is an affinity tag) collide; I applied first-that-applies and called them variant.",
