@@ -185,6 +185,12 @@ def _refused_reason(result: Any) -> str:
         found = getattr(result, "implausible_values", None) or []
         return ("every row BRENDA holds for it is outside the physically plausible range"
                 + (f" ({'; '.join(found)})" if found else "") + ", so none is used")
+    predicted = getattr(result, "predicted_values", None) or []
+    if predicted:
+        # Rows exist and every one states a computed value: not the same
+        # fact as an enzyme nobody measured (EC 7.2.2.13's kcat, ADR 0183).
+        return ("every row BRENDA holds for it states a predicted (computed) value, not a "
+                f"measurement ({'; '.join(predicted)}), so none is used")
     return "the resolver found no value for this enzyme, organism and compound"
 
 

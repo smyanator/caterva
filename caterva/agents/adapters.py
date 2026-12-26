@@ -108,6 +108,10 @@ _WITHHELD_LISTS = {
     "variant_withheld": ("variant_candidates_available", "the variants", ", "),
     "implausible_withheld": ("implausible_values", "the values", "; "),
     "mutant_not_found": ("variant_candidates_available", "the mutant", ", "),
+    # A not_found that found rows and dropped every one as a computation
+    # names them; a not_found that found nothing leaves the list empty and
+    # nothing is appended (ADR 0183).
+    "not_found": ("predicted_values", "the predicted rows", "; "),
 }
 
 FOUND_SOURCES = frozenset({"brenda_exact", "brenda_cross_species"})
@@ -233,6 +237,13 @@ def to_parameter_source(
             reason = ("every row BRENDA holds for this constant names an isozyme, a wild-type protein "
                       "in its own right, and a named isozyme's row is taken only when --isoform names it")
             what = "the isozymes"
+        if source == "not_found" and withheld:
+            # Rows were found; every one states a COMPUTED value. "Nothing
+            # found" would report that as an unmeasured enzyme, which is a
+            # different fact (EC 7.2.2.13's kcat, ADR 0183).
+            reason = ("every row BRENDA holds for this constant states a predicted (computed) "
+                      "value rather than a measurement, so none is used -- the gap is the "
+                      "literature's method, not the search")
         if withheld:
             reason += f" -- {what}: {sep.join(withheld)}"
         unnamed = getattr(result, "isoform_unnamed_withheld", 0) or 0

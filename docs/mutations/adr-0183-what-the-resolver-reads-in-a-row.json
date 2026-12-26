@@ -1,0 +1,79 @@
+{
+  "_why": [
+    "ADR 0183's mutation table, run under scripts/mutate.py.",
+    "",
+    "Each mutation restores one of the five faults the held-out benchmark",
+    "found (T1, T2: tagged constructs; K1: the kcat floor; S1: substrate",
+    "mutations; P1: predicted-only pools; D1: D-CMP read as dCMP), and S2",
+    "removes the guard against over-correcting fault 3. The claim is that",
+    "Tests/test_heldout_followup.py fails under every one.",
+    "",
+    "TestThePickIsTheMedianOfTheBestDescribedRows of test_literature_quality.py",
+    "is in the `test` command because ADR 0183 cites it: that class holds the",
+    "tests that stated the old kcat floor and moved with it. The class and not",
+    "the file, because the rest of the file asks PubChem for compound",
+    "identities and ran past this harness's 300 s limit on a machine PubChem",
+    "was refusing; nothing outside the class is cited by the record.",
+    "",
+    "Run:  python3 scripts/mutate.py --set docs/mutations/adr-0183-what-the-resolver-reads-in-a-row.json"
+  ],
+  "test": "cd Tests && python3 -m pytest test_heldout_followup.py test_literature_quality.py::TestThePickIsTheMedianOfTheBestDescribedRows -q -p no:cacheprovider",
+  "mutations": [
+    {
+      "id": "T1",
+      "description": "fault 1: 'polyhistidine' is no longer a name for a tag",
+      "_claimed": "caught by TestACommentaryThatSaysTaggedIsReadAsTagged",
+      "file": "Tests/row_form.py",
+      "find": "hexahistidine|polyhistidine|poly[- ]?His|GST|MBP|FLAG\"\n                r\"|Strep|SUMO|Trx|thioredoxin|NusA)\\d*[- ]?(?:tag+(?:g*ed)?)\\b\"\n                r\"|\\b(?:N|C)-?term(?:inal|inus|inally)?\\s+(?:\\w+[- ]?)?(?<!un)tag+(?:g*ed)?\\b\"\n                r\"|(?<!un)\\btag+(?:g*ed)?\\s+at\\s+(?:the\\s+)?(?:N|C)-?term\\w*\", re.IGNORECASE),",
+      "replace": "hexahistidine|GST|MBP|FLAG\"\n                r\"|Strep|SUMO|Trx|thioredoxin|NusA)\\d*[- ]?(?:tag+(?:g*ed)?)\\b\", re.IGNORECASE),"
+    },
+    {
+      "id": "T2",
+      "description": "fault 1: a tag is read as a compound added to the assay again",
+      "_claimed": "caught by test_a_tag_is_not_an_added_compound_whose_control_was_kept",
+      "file": "Tests/fallback_logic.py",
+      "find": "        and not re.search(r\"\\btag+(?:g*ed)?\\b|\\bfusion\\b\", x.compound_text or \"\", re.IGNORECASE)\n",
+      "replace": ""
+    },
+    {
+      "id": "K1",
+      "description": "fault 2: selection's kcat floor is 1e-3 1/s again",
+      "_claimed": "caught by TestASlowTurnoverIsReturnedAndFlaggedNotRefused",
+      "file": "Tests/fallback_logic.py",
+      "find": "    \"kcat\": (KCAT_PLAUSIBLE_MIN_PER_S, 1e8, \"1/s\"),",
+      "replace": "    \"kcat\": (1e-3, 1e8, \"1/s\"),"
+    },
+    {
+      "id": "S1",
+      "description": "fault 3: a substrate's mutation clause is not blanked before the enzyme's form is read",
+      "_claimed": "caught by TestAMutationInTheSubstrateIsNotAMutationInTheEnzyme",
+      "file": "Tests/protein_variant.py",
+      "find": "    if substrate:\n        rest = _without_substrate_mutations(text)",
+      "replace": "    if False and substrate:\n        rest = _without_substrate_mutations(text)"
+    },
+    {
+      "id": "S2",
+      "description": "fault 3, over-corrected: 'RNase' and 'DNase' are read as RNA and DNA, so a mutant RNase is a mutant substrate",
+      "_claimed": "caught by test_an_enzyme_named_after_its_substrate_is_still_the_enzyme",
+      "file": "Tests/protein_variant.py",
+      "find": "[a-z]{0,2}RNA(?!se)\\w*|DNA(?!se)\\w*\"",
+      "replace": "[a-z]{0,2}RNA\\w*|DNA\\w*\""
+    },
+    {
+      "id": "P1",
+      "description": "fault 4: predicted rows are dropped without being named",
+      "_claimed": "caught by TestAPoolOfNothingButPredictionsSaysSo",
+      "file": "Tests/fallback_logic.py",
+      "find": "        elif predicted_out is not None:\n            predicted_out.append(",
+      "replace": "        elif False:\n            predicted_out.append("
+    },
+    {
+      "id": "D1",
+      "description": "fault 5: the hyphen after a stereo letter is folded away again, so D-CMP is dCMP",
+      "_claimed": "caught by TestDCmpIsNotDcmp",
+      "file": "Tests/compound_names.py",
+      "find": "    return _STEREO_LETTER.sub(r\"\\1_\", key).replace(\"-\", \"\")",
+      "replace": "    return key.replace(\"-\", \"\")"
+    }
+  ]
+}

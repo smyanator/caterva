@@ -86,8 +86,14 @@ _CONSTRUCTS = (
      "a truncated or extended construct"),
     # "recombinant wild-type enzyme in fusion with Aga2" (glucose oxidase,
     # ref 743744): yeast surface display, the enzyme tethered to a protein.
+    # "GST fusion UMP-CMP kinase" (human UMP-CMP kinase, ref 645162): the
+    # partner named BEFORE the word, with the enzyme's own name after it, so
+    # none of the forms below reached it and four of the held-out
+    # benchmark's eleven tagged answers carried no note at all (ADR 0183).
     (re.compile(r"\bfusion\s+(?:protein|enzyme|construct)\b|\bfused\s+(?:to|with)\b"
-                r"|\bin\s+fusion\s+with\b|\bfusion\s+with\b|\bsurface[- ]displayed\b", re.IGNORECASE),
+                r"|\bin\s+fusion\s+with\b|\bfusion\s+with\b|\bsurface[- ]displayed\b"
+                r"|\b(?:GST|MBP|His\d*|FLAG|Strep|SUMO|Trx|thioredoxin|NusA|CBD"
+                r"|maltose[- ]binding\s+protein)[- ]?fusion\b", re.IGNORECASE),
      "a fusion construct"),
     # "in complex with monomer from Trypanosoma cruzi, pH 7.4, 25°C"
     # (triosephosphate isomerase, T. brucei, ref 682787, beside the same
@@ -179,8 +185,19 @@ _CONSTRUCTS = (
     # round, R5V1-12).
     # "His-taggged" (sic; human CES1, ref 752090) is a tag too: BRENDA's
     # typos are read, not trusted to miss (sixth round, NEW-08).
-    (re.compile(r"\b(?:His|histidine|hexahistidine|GST|MBP|FLAG|Strep|SUMO)\d*[- ]?(?:tag+(?:g*ed)?)\b"
-                r"|\b(?:N|C)-terminal(?:ly)?\s+(?:His|histidine)\d*[- ]?tag", re.IGNORECASE),
+    #
+    # THREE FORMS THE HELD-OUT BENCHMARK FOUND UNREAD (ADR 0183). A curator
+    # need not name the peptide beside the word "tag", and these rows say
+    # which end carries it instead: "C-term tagged enzyme" and "N-term
+    # tagged enzyme" (2-dehydropantoate 2-reductase, ref 696497, whose two
+    # kcat rows differ 202-fold), and "recombinant enzyme with N-terminal
+    # polyhistidine tag" (ref 729205) -- polyhistidine being the peptide
+    # "His-tag" abbreviates. All three classified as naming no construct,
+    # so the rows were neither ranked last nor named in the note.
+    (re.compile(r"\b(?:His|histidine|hexahistidine|polyhistidine|poly[- ]?His|GST|MBP|FLAG"
+                r"|Strep|SUMO|Trx|thioredoxin|NusA)\d*[- ]?(?:tag+(?:g*ed)?)\b"
+                r"|\b(?:N|C)-?term(?:inal|inus|inally)?\s+(?:\w+[- ]?)?(?<!un)tag+(?:g*ed)?\b"
+                r"|(?<!un)\btag+(?:g*ed)?\s+at\s+(?:the\s+)?(?:N|C)-?term\w*", re.IGNORECASE),
      "a tagged construct"),
     # "recombinant refolded His-taggged wild-type enzyme" (CES1, ref 752090):
     # an enzyme refolded from inclusion bodies is a preparation of its own,

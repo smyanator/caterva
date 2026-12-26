@@ -258,20 +258,34 @@ class TestTheReferenceIsTheReferenceCell:
 
 
 class TestThePickIsTheMedianOfTheBestDescribedRows:
-    def test_an_implausible_kcat_is_set_aside_and_named(self):
+    def test_a_slow_kcat_beside_faster_rows_is_passed_over_and_named(self):
         """Human carbonic anhydrase and CO2 carried 1e-06 1/s, the minimum of
-        rows reaching 1.4e6, as GROUNDED."""
+        rows reaching 1.4e6, as GROUNDED.
+
+        It is passed over, not set aside as implausible: 1e-06 1/s is inside
+        the kcat bounds ADR 0003 makes a cross-layer contract, and the
+        selection-only floor of 1e-3 that used to exclude it also refused
+        ethanolamine kinase at 0.00016 1/s (ADR 0183)."""
         html = page({"Turnover Numbers": [
             row(1e-06, "CO2", ref="729224"), row(13000, "CO2", ref="699246"),
             row(600000, "CO2", ref="775944"), row(1400000, "CO2", ref="696613")]})
         r = resolve(html, "CO2", "kcat")
         assert r.value == 600000 and r.citation.reference_id == "775944"
-        assert r.set_aside == [{
-            "value": 1e-06, "unit": "1/s", "reference_id": "729224",
-            "reason": "1e-06 1/s is below the physically plausible range for a kcat "
-                      "(0.001 to 1e+08 1/s)"}]
-        assert "physically implausible" in r.chosen_because
+        assert "turning over below 0.001 1/s" in r.chosen_because, r.chosen_because
+        assert "passed over (1e-06 1/s) for faster rows" in r.chosen_because
         assert sorted(c["value"] for c in r.ensemble_candidates) == [13000, 600000, 1400000]
+
+    def test_a_kcat_above_the_plausible_range_is_set_aside_and_named(self):
+        html = page({"Turnover Numbers": [
+            row(5e08, "CO2", ref="729224"), row(13000, "CO2", ref="699246"),
+            row(600000, "CO2", ref="775944"), row(1400000, "CO2", ref="696613")]})
+        r = resolve(html, "CO2", "kcat")
+        assert r.value == 600000 and r.citation.reference_id == "775944"
+        assert r.set_aside == [{
+            "value": 5e08, "unit": "1/s", "reference_id": "729224",
+            "reason": "5e+08 1/s is above the physically plausible range for a kcat "
+                      "(1e-06 to 1e+08 1/s)"}]
+        assert "physically implausible" in r.chosen_because
 
     def test_an_implausible_km_is_set_aside_too(self):
         html = page({"KM Values": [row(5e-08, "X", ref="700001"), row(0.2, "X", ref="700002"),
@@ -282,22 +296,22 @@ class TestThePickIsTheMedianOfTheBestDescribedRows:
         """With no plausible row to prefer, the pick would still be a number
         no enzyme has. It is withheld, never reported as a measurement, and
         the rows are named so a reader can check them."""
-        html = page({"Turnover Numbers": [row(1e-05, "X", ref="700001"), row(2e-06, "X", ref="700002")]})
+        html = page({"Turnover Numbers": [row(2e08, "X", ref="700001"), row(5e08, "X", ref="700002")]})
         r = resolve(html, "X", "kcat")
         assert r.found is False and r.value is None
         assert r.source == "implausible_withheld"
-        assert r.implausible_values == ["1e-05 1/s (BRENDA ref 700001)", "2e-06 1/s (BRENDA ref 700002)"]
+        assert r.implausible_values == ["2e+08 1/s (BRENDA ref 700001)", "5e+08 1/s (BRENDA ref 700002)"]
         assert any("outside the physically plausible range" in line for line in r.search_log)
 
     def test_compose_says_why_an_implausible_constant_is_a_placeholder(self):
         from caterva.agents.adapters import to_parameter_source
 
-        html = page({"Turnover Numbers": [row(1e-05, "X", ref="700001")]})
+        html = page({"Turnover Numbers": [row(2e08, "X", ref="700001")]})
         source, reason = to_parameter_source("reaction_kcat", resolve(html, "X", "kcat"))
         assert source is None
         assert reason.startswith("every row BRENDA holds for this constant is outside the physically "
                                  "plausible range")
-        assert "the values: 1e-05 1/s (BRENDA ref 700001)" in reason
+        assert "the values: 2e+08 1/s (BRENDA ref 700001)" in reason
 
     def test_the_median_is_an_actual_row_never_an_average(self):
         html = page({"KM Values": [row(v, "X", ref=f"70000{i}")

@@ -691,6 +691,11 @@ export interface UnresolvedKinetic {
    * the physically plausible range for the constant. Empty (or absent)
    * unless `source` is "implausible_withheld". */
   implausibleValues?: string[];
+  /** Rows that matched and state a COMPUTED value, `2 1/s (BRENDA ref
+   * 675720, "predicted")`, when those were the only rows that matched: not
+   * returned as a measurement, and not the same as nothing found (ADR 0183).
+   * Empty (or absent) unless `source` is "not_found". */
+  predictedValues?: string[];
   /** What the Ki rows state ("competitive inhibition versus NADH"), when
    * `--mode` asked for another mechanism and every row states one. Empty
    * unless `source` is "mode_withheld". */
@@ -841,6 +846,16 @@ export function withheldSentence(
         (variants.length ? `; rows of a protein variant only, withheld: ${variants.join(', ')}` : '') +
         isozymeClause +
         `). Pass --allow-cross-species to use one from a related organism, flagged as such.`;
+    }
+    case 'not_found': {
+      // Rows were found and every one states a computed value. "Nothing
+      // found" would report that as an enzyme nobody measured (the rabbit
+      // Na+/K+-ATPase's kcat for K+, BRENDA ref 675720; ADR 0183).
+      const predicted = result.predictedValues ?? [];
+      if (predicted.length === 0) return null;
+      return `Every ${result.quantity} row BRENDA holds for this system states a predicted ` +
+        `(computed) value, not a measurement (${predicted.join('; ')}), so none was used: ` +
+        `the gap is the literature's method, not the search.`;
     }
     default:
       return null;
@@ -1369,6 +1384,7 @@ export async function resolveKinetic(
           : null,
       modesAvailable: names(parsed['modesAvailable']),
       implausibleValues: names(parsed['implausibleValues']),
+      predictedValues: names(parsed['predictedValues']),
     };
   }
 

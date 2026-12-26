@@ -571,6 +571,18 @@ def build_report(
         # matched nothing while the enzyme reports others, versus a genuine
         # gap. The first is fixable by the reader in one edit, so saying
         # only "not found" wastes the work that established which it was.
+        # Rows were found and every one states a COMPUTED value. A bare
+        # "no value was found" reports that as an enzyme nobody measured,
+        # which is a different fact (EC 7.2.2.13's kcat for K+: two
+        # "predicted" rows and nothing else; ADR 0183).
+        predicted = list(getattr(result, "predicted_values", []) or [])
+        if predicted:
+            detail = (
+                "every row found states a predicted (computed) value rather "
+                f"than a measurement — {'; '.join(predicted)} — so none was "
+                "used; the gap is the literature's method, not the search"
+            )
+
         available = list(getattr(result, "substrates_available", []) or [])
         if available:
             detail = (

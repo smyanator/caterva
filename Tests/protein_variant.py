@@ -146,6 +146,66 @@ _ISOZYME_RE = re.compile(r"\b(?:iso(?:zyme|form|enzyme))\s*[A-Za-z0-9-]*", re.IG
 _RECOMBINANT_RE = re.compile(r"\brecombinant\b", re.IGNORECASE)
 
 
+#: A mutation the commentary attributes to the SUBSTRATE, not to the enzyme.
+#:
+#: BRENDA files a substrate's mutations in the same cell as the enzyme's. The
+#: held-out benchmark's cysteine--tRNA ligase rows (EC 6.1.1.16, ref 687743)
+#: read "value above, substrate tRNA3Cys isoacceptor 3, containing a G57A
+#: mutation", with the compound column "tRNA3CysG57A": G57 is a base of the
+#: transfer RNA the enzyme charges, and the enzyme in that row is the wild
+#: type. `_POINT_MUTATION_RE` saw "G57A", classified the row `variant`, and
+#: the only kcat of that query was withheld -- a refusal whose stated reason
+#: was about the wrong molecule (ADR 0183).
+#:
+#: Two shapes, both anchored on a word for the substrate so an enzyme mutant
+#: is never caught: a clause that names the substrate and then the mutation
+#: it contains, and "mutant <nucleic acid>" / "<nucleic acid> mutant". The
+#: enzyme's own rows in that same paper say "mutant enzyme E354A", which
+#: neither shape matches.
+#:
+#: WHAT IS DELIBERATELY NOT A SUBSTRATE WORD. Many enzymes are named after
+#: the nucleic acid or peptide they act on, and their mutants are the
+#: enzyme's: "recombinant enzyme mutant RNase III[DELTAdsRBD]" is a real row
+#: (EC 3.1.26.3), and "mutant DNA polymerase", "mutant tRNA synthetase" and
+#: "mutant peptide deformylase" are the same shape. So "RNase" and "DNase"
+#: are not read as RNA and DNA, a substrate word followed within three words
+#: by a name ending in "-ase" is the enzyme's name, and the gap between the
+#: substrate and its mutation may not cross the words "enzyme" or "protein".
+_NUCLEIC_ACID = r"(?:pre-?)?[a-z]{0,2}RNA(?!se)\w*|DNA(?!se)\w*"
+_SUBSTRATE_WORD = (rf"substrates?|{_NUCLEIC_ACID}|oligo\w*|duplex"
+                   r"|peptides?|hairpins?|transcripts?")
+_NOT_AN_ENZYME_NAME = r"(?![\s-]+(?:[\w\[\]()'+-]+\s+){0,2}?[\w-]*ase\b)"
+_SUBSTRATE_POINT = rf"[{_AA}ACGTU]\d{{1,4}}[{_AA}ACGTU]"
+_SUBSTRATE_MUTATION_RE = re.compile(
+    rf"(?:\b(?:{_SUBSTRATE_WORD})\b{_NOT_AN_ENZYME_NAME}"
+    rf"(?:(?!\benzyme\b|\bprotein\b)[^;]){{0,80}}?"
+    rf"\b(?:containing|carrying|bearing|with)\s+(?:an?\s+|the\s+)?"
+    rf"(?:{_SUBSTRATE_POINT}(?:/{_SUBSTRATE_POINT})*)\s*(?:mutations?|substitutions?)?"
+    rf"|\bmutant\s+(?:{_SUBSTRATE_WORD})\b(?:\([^)]*\))?{_NOT_AN_ENZYME_NAME}"
+    rf"|\b(?:{_SUBSTRATE_WORD})\b(?:\([^)]*\))?\s+mutants?\b"
+    rf"(?:\s+{_SUBSTRATE_POINT}(?:/{_SUBSTRATE_POINT})*)?)",
+    re.IGNORECASE,
+)
+
+
+def substrate_mutation(commentary: str | None) -> str | None:
+    """The words by which a commentary says the MUTATION IS THE SUBSTRATE'S,
+    or None.
+
+    "substrate tRNA3Cys isoacceptor 3, containing a G57A mutation" gives
+    that clause; "mutant enzyme E354A, wild-type tRNACys(G15-G48)" gives
+    None, because the mutation there is the enzyme's.
+    """
+    m = _SUBSTRATE_MUTATION_RE.search(commentary or "")
+    return m.group(0).strip() if m else None
+
+
+def _without_substrate_mutations(text: str) -> str:
+    """`text` with every substrate-mutation clause blanked, so what remains
+    is only what the commentary says about the ENZYME."""
+    return _SUBSTRATE_MUTATION_RE.sub(" ", text)
+
+
 class VariantVerdict(BaseModel):
     """What the commentary says about the protein this row measured."""
 
@@ -196,6 +256,33 @@ def classify(commentary: str | None) -> VariantVerdict:
 
     text = commentary.strip()
     recombinant = bool(_RECOMBINANT_RE.search(text))
+
+    # A MUTATION IN THE SUBSTRATE IS NOT A MUTATION IN THE ENZYME (ADR 0183).
+    # The clauses that say so are blanked before anything else is read, so
+    # what the rest of this function classifies is only what the row says
+    # about the protein. A row that then says nothing is `unstated`, the
+    # ordinary case, and its reason names the substrate's mutation so a
+    # reader can see which molecule was read and check it.
+    substrate = substrate_mutation(text)
+    if substrate:
+        rest = _without_substrate_mutations(text)
+        if not (_POINT_MUTATION_RE.search(rest) or _MUTANT_WORD_RE.search(rest)
+                or _RELATIVE_TO_WILD_TYPE_RE.search(rest) or _ISOZYME_RE.search(rest)):
+            wild_enzyme = _WILD_TYPE_RE.search(rest)
+            return VariantVerdict(
+                status="wild_type" if wild_enzyme else "unstated",
+                evidence=wild_enzyme.group(0) if wild_enzyme else None,
+                recombinant=recombinant,
+                reason=(
+                    f"The commentary says {substrate!r}: the mutation is in the SUBSTRATE, not "
+                    "in the enzyme, so it says nothing about which protein was measured. "
+                    + ("The commentary calls the enzyme itself wild-type."
+                       if wild_enzyme else
+                       "Nothing else in the commentary states the enzyme's form, so this is NOT "
+                       "a finding that the row is wild-type.")
+                ),
+            )
+        text = rest
 
     point = _POINT_MUTATION_RE.search(text)
     word = _MUTANT_WORD_RE.search(text)
