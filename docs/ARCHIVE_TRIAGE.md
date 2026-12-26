@@ -11,7 +11,7 @@ one.
 
 | class | count | goes to |
 |---|---|---|
-| KEEP | 14 | [`main`](https://github.com/math12345678/caterva) |
+| KEEP | 14 | [`main`](https://github.com/smyanator/caterva) |
 | WIRING | 3 | [`wiring-main`](https://github.com/Terrium-sim/wiring-main) |
 | MISC | 6 | [`miscellaneous`](https://github.com/Terrium-sim/miscellaneous) |
 | ARCHIVE | 58 | [`archive`](https://github.com/Terrium-sim/archive) |
@@ -23,7 +23,7 @@ github.com/Terrium-sim are private, so anyone else gets a 404. 17 of them
 were created and pushed once, on 2026-08-12, under the old name, and have
 not been pushed since (the 18th, `demo-repository`, is GitHub's demo).
 Development happens only in
-[math12345678/caterva](https://github.com/math12345678/caterva). The
+[smyanator/caterva](https://github.com/smyanator/caterva). The
 ARCHIVE files are in this repository at [`docs/archive/`](archive/) (moved
 there on 2026-08-16, per git; DOCUMENTATION_INDEX.md says 2026-08-15).
 The WIRING and MISC files, and the KEEP files that were not root entry

@@ -12,7 +12,7 @@ WHERE THE FEED IS SERVED FROM
 Nothing but GitHub Releases. Each release carries its own appcast.xml with
 exactly one <item>, the release itself:
 
-  stable feed      https://github.com/math12345678/caterva/releases/latest/download/appcast.xml
+  stable feed      https://github.com/smyanator/caterva/releases/latest/download/appcast.xml
                    GitHub redirects `latest` to the newest release that is NOT
                    a prerelease, so a stable user never sees a candidate.
   prerelease feed  the appcast.xml of the newest release of any kind, whose
@@ -61,7 +61,7 @@ from pathlib import Path
 from typing import NoReturn, Optional, Sequence
 from xml.etree import ElementTree
 
-REPOSITORY = "math12345678/caterva"
+REPOSITORY = "smyanator/caterva"
 RELEASES = f"https://github.com/{REPOSITORY}/releases"
 STABLE_FEED = f"{RELEASES}/latest/download/appcast.xml"
 SPARKLE_NS = "http://www.andymatuschak.org/xml-namespaces/sparkle"

@@ -1,0 +1,26 @@
+{
+  "_why": [
+    "Test commands that cannot be green in every checkout for a reason that has nothing to do with the guards under mutation.",
+    "An entry is used ONLY when the set's unmodified test command is not green on unmutated source; the unmodified result is still recorded (baseline_strict) and every row judged with the adapted command is flagged test_command_adapted.",
+    "The one entry below: Tests/test_clone_instructions_agree.py::test_the_url_disagreement_with_origin_is_recorded_somewhere compares the documented clone URL with `git remote get-url origin`. In a checkout whose origin is a fork or mirror it fails before anything is mutated, and scripts/mutate.py rightly refuses to judge mutations against a red baseline.",
+    "A 'mutations' entry adapts the ENVIRONMENT of one mutation rather than the command of a set: the row is judged against a baseline taken in that same environment."
+  ],
+  "adr-0094-the-guard-the-fix-broke.json": {
+    "append": " -k \"not test_the_url_disagreement_with_origin_is_recorded_somewhere\"",
+    "reason": "one baseline test depends on this checkout's git remote URL"
+  },
+  "adr-0097-agreement-among-the-files-i-was-reading.json": {
+    "append": " -k \"not test_the_url_disagreement_with_origin_is_recorded_somewhere\"",
+    "reason": "one baseline test depends on this checkout's git remote URL"
+  },
+  "adr-0151-the-front-page-the-guard-never-looked-at.json": {
+    "mutations": {
+      "F2": {
+        "unset_env": [
+          "PYTHONPATH"
+        ],
+        "reason": "F2 removes `pythonpath = . ..` from Tests/pytest.ini; the runner's own PYTHONPATH=<repo root> supplies the same directory and would mask the removal, so this one row is run without PYTHONPATH"
+      }
+    }
+  }
+}

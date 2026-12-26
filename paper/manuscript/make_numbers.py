@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Write NUMBERS.md: the source of every result number printed in main.tex.
+
+    .venv/bin/python paper/manuscript/make_numbers.py
+
+Each entry names a file and a key. The value is read from the file, formatted
+as the manuscript prints it, and must occur in main.tex; the script stops if
+one does not. Numbers read by a person from a text file are listed apart.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE.parent / "results"
+TEX = " ".join((HERE / "main.tex").read_text(encoding="utf-8").split())
+FOLLOW, SUMMARY = "heldout_followup.json", "heldout_summary.json"
+DATA = {n: json.loads((RESULTS / n).read_text(encoding="utf-8")) for n in
+        (FOLLOW, SUMMARY, "heldout_page_enumeration.json", "heldout_run_meta.json", "devset_summary.json", "heldout_keyword_baselines.json")}
+POLICIES = ("B1", "B2", "B3", "B5", "C")
+LINES: list[str] = []
+MISSING: list[str] = []
+
+
+def one(x: float) -> str:
+    return ("$-$" if round(x, 1) < 0 else "") + f"{abs(x):.1f}"
+
+
+def get(name: str, key: str):
+    x = DATA[name]
+    for part in key.split("/"):
+        x = x[int(part)] if isinstance(x, list) else x[part]
+    return x
+
+
+def add(where: str, name: str, key: str, form=str, text: str = "{}") -> None:
+    """text: words around the number in main.tex, with {} for the value."""
+    printed = form(get(name, key))
+    if " ".join(text.replace("{}", printed).split()) not in TEX:
+        MISSING.append(f"{where}: {text.replace('{}', printed)}   [{key}]")
+    LINES.append(f"| {where} | {printed.replace('$-$', '-').replace('--', ' to ')} | `paper/results/{name}` | {key} |")
+
+
+def row(where: str, label: str, name: str, key: str, form, columns) -> None:
+    """A table row: the printed row must hold all the values in order."""
+    values = [form(get(name, key.replace("*", c))) for c in columns]
+    if " ".join((label + " & " + " & ".join(values) + r" \\").split()) not in TEX:
+        MISSING.append(f"{where}: {label} {values}")
+    LINES.append(f"| {where}, {label.replace(chr(92) + 'quad ', '').replace(chr(92), '')} | "
+                 f"{'; '.join(values).replace('$-$', '-').replace('--', ' to ')} | `paper/results/{name}` | {key} (* = {', '.join(columns)}) |")
+
+
+count = lambda r: f"{r['k']}/{r['n']}"
+span = lambda r: f"{r[0]:.1f}--{r[1]:.1f}"
+to = lambda r: f"{one(r[0])} to {one(r[1])}"
+pair = lambda r: f"{r[0]}/{r[1]}"
+
+
+def main() -> None:
+    A = "annotators/A/"
+    ans, many = A + "answerable/", A + "several_rows/"
+
+    def block(where, label, base):
+        row(where, label, FOLLOW, base, count, POLICIES)
+        row(where, r"\quad percent", FOLLOW, base + "/percent", one, POLICIES)
+        if where == "Table 3" and base.endswith("/error"):
+            row(where, r"\quad Wilson 95\%", FOLLOW, base + "/wilson_95", span, POLICIES)
+        row(where, r"\quad cluster 95\%", FOLLOW, base + "/cluster_bootstrap_95", span, POLICIES)
+
+    pol = ans + "policies/*/"
+    block("Table 3", r"\textbf{Attribution error}, of answers", pol + "error")
+    row("Table 3", "Enzymes with an error, of 39", FOLLOW, pol + "error/enzymes_with_one", str, POLICIES)
+    block("Table 3", "Coverage, of queries with a usable row", pol + "coverage")
+    row("Table 3", "Refused, of 382", FOLLOW, pol + "refused", str, POLICIES)
+    row("Table 3", "False refusals", FOLLOW, pol + "false_refusals", str, POLICIES)
+    for key, label in (("wrong_organism", "Wrong organism"), ("wrong_compound", "Wrong compound"),
+                       ("variant", "Protein variant, not merely tagged"), ("tagged", "Tagged or fused protein"),
+                       ("altered", "Altered preparation or assay"), ("isozyme", "Isozyme-specific (not an error)")):
+        row("Table 3; Figure 3", label, FOLLOW, pol + "classes/" + key, str, POLICIES)
+    for key, label in (("error_without_tagged", "Tagged rows not errors"), ("error_with_isozyme", "Isozyme-specific rows errors"),
+                       ("error_with_unsure", "Unsure labels errors"), ("protocol_formula_any_non_usable", "Any label but usable an error"),
+                       ("coverage_isozyme_usable", "Coverage, isozyme rows usable")):
+        block("Table S2", label, pol + key)
+    row("Table S2", "False refusals, isozyme rows usable", FOLLOW, pol + "false_refusals_isozyme_usable", str, POLICIES)
+    block("Table S2, several rows", "Attribution error", many + "policies/*/error")
+    block("Table S2, several rows", "Coverage", many + "policies/*/coverage")
+
+    pairs = ("B3 minus B2", "C minus B2", "C minus B3")
+    p = ans + "paired/*/"
+    for key, label, form in (
+            ("both_answered", "Answered by both", str), ("both_in_error", "Both in error", str), ("neither", "Neither in error", str),
+            ("error_difference/points", r"\textbf{Difference in error}, points", one),
+            ("error_difference/cluster_bootstrap_95", r"\quad cluster bootstrap 95\%", to),
+            ("error_difference/bca_95", r"\quad BCa cluster bootstrap 95\%", to),
+            ("error_difference/leave_one_enzyme_out_range", r"\quad range, leaving out one enzyme", to),
+            ("coverage_difference/points", "Difference in coverage, points", one),
+            ("coverage_difference/cluster_bootstrap_95", r"\quad cluster bootstrap 95\%", to)):
+        row("Table 4", label, FOLLOW, p + key, form, pairs)
+    for a, b in (("B3", "B2"), ("C", "B2"), ("C", "B3")):
+        for who in (a, b):
+            add(f"Table 4, {a} minus {b}, only {who} in error", FOLLOW, f"{ans}paired/{a} minus {b}/only_{who}_in_error")
+
+    f, s = lambda w, k, fo=str, t="{}": add(w, FOLLOW, k, fo, t), lambda w, k, fo=str, t="{}": add(w, SUMMARY, k, fo, t)
+    c3 = ans + "paired/C minus B3/"
+    f("Abstract", c3 + "both_answered", str, "On the {} queries both answered")
+    f("Abstract", c3 + "error_difference/points", one, "keyword filter was $+{}$ points ($-0.6$ to 1.3)")
+    f("Conclusion", c3 + "error_difference/points", one, "difference {} points, $-0.6$ to 1.3")
+    f("5.2, several rows", many + "paired/C minus B3/error_difference/points", one, "the difference was {} point")
+    f("5.2, several rows", many + "paired/C minus B3/error_difference/cluster_bootstrap_95", lambda r: f"$-{abs(r[0]):.1f}$ to {r[1]:.1f}", "({})")
+    f("5.4, isozyme as error, C minus B3", c3 + "error_with_isozyme_difference/points", one, "difference {}, $-1.1$ to 1.1")
+    f("5.2, median ablation", A + "ablation_median_row_without_commentary", lambda r: f"{r['k']} errors in {r['n']}")
+    for who in ("B3", "C"):
+        for (start, name) in (("usable", "Usable row"), ("error", "Attribution error"), ("isozyme", "Isozyme-specific row"), ("unsure", "Unsure label")):
+            table = get(FOLLOW, A + "fate_of_B2_answers/" + who)
+            values = [table.get(f"{start} -> {end}", 0) for end in ("usable", "error", "refused", "isozyme", "unsure")]
+            printed = f"{name} & {sum(values)} & " + " & ".join(map(str, values)) + r" \\"
+            if printed not in TEX:
+                MISSING.append("Table S3: " + printed)
+            LINES.append(f"| Table S3, {who}, {name} | {sum(values)}: {'; '.join(map(str, values))} | `paper/results/{FOLLOW}` | {A}fate_of_B2_answers/{who}/{start} -> * |")
+        single = get(FOLLOW, f"{A}fate_of_B2_answers_single_row/{who}")
+        assert (single["error -> refused"], single["usable -> refused"], single["error -> error"]) == (4, 2, 1)
+        LINES.append(f"| 5.2, single-row queries, {who} | 4 of B2's 5 errors refused, 2 usable rows refused | `paper/results/{FOLLOW}` | {A}fate_of_B2_answers_single_row/{who} |")
+    f("5.3, errors with a usable row on the page, C", A + "errors_with_a_usable_row_on_the_page/C/with", lambda x: str(len(x)), "For the other {} a usable row was there")
+    f("5.3, errors without one, C", A + "errors_with_a_usable_row_on_the_page/C/without", lambda x: str(len(x)), "For {} of Caterva's 17 errors")
+    assert [len(get(FOLLOW, A + "errors_with_a_usable_row_on_the_page/B3/" + k)) for k in ("without", "with")] == [11, 5]
+    LINES.append(f"| 5.3, the same split for B3 | 11 and 5 | `paper/results/{FOLLOW}` | {A}errors_with_a_usable_row_on_the_page/B3 |")
+    f("5.3, tagged answers of C", A + "C_tagged_answers/all", str, "Of its {} tagged answers")
+    f("5.3, without a note", A + "C_tagged_answers/without_a_note", str, "answers, {} carried no note")
+    LINES.append(f"| 5.4, causes of the 14 refusals | 6; 4; 2; 1; 1 | `paper/results/{FOLLOW}`, `heldout_rows.csv` | {A}refusals/C (query and source), read with the rows of each query |")
+    k = A + "kcat_rows_below_the_floor_not_marked_mutant/"
+    f("5.4, rows below the kcat bound", k + "rows", str, "The pages hold {} ")
+    f("5.4, their EC numbers", k + "ec_numbers", lambda x: str(len(x)), "from {} EC numbers")
+    k = A + "fold_between_B2_error_and_usable_row_of_C/"
+    f("5.5, fold, pairs", k + "pairs", str, "For the {} queries where Caterva replaced")
+    f("5.5, fold, up to 2", k + "up_to_2_fold", str, "at most 2-fold in {}")
+    f("5.5, fold, above 300", k + "above_300_fold", str, "more than 300-fold in {}")
+    k = A + "spread_among_usable_rows_of_one_query/"
+    f("5.5, spread, queries", k + "queries_with_two_or_more", str, "{} queries have two or more usable rows")
+    f("5.5, spread, median", k + "median_fold", lambda x: f"{x:.1f}", "a median of {}-fold")
+    f("5.5, spread, above 100", k + "above_100_fold", str, "exceeds 100-fold in {}")
+    k = A + "what_the_labels_rest_on/"
+    f("4, rows labelled variant", k + "rows_labelled_variant", str, "Of the {} distinct rows")
+    f("4, matching B3's words", k + "of_them_matching_B3_words", str, "{} contain one of the words")
+    f("4, usable, no commentary", k + "of_them_empty_commentary", str, "{} have no commentary at all")
+    f("4, usable, wild or native", k + "of_them_saying_wild_type_or_native", str, "only {} say")
+    f("7, several accessions", k + "of_them_several_uniprot_accessions_for_that_EC_and_organism", str, "For {} of Caterva's 344")
+    k = A + "page_rule_queries/"
+    for who in ("B2", "B3", "C"):
+        f(f"5.5, page rule, {who}", k + f"error/{who}", lambda r: f"{r['k']} of {r['n']}")
+        f(f"5.5, page rule, {who}, percent and interval", k + f"error/{who}", lambda r: rf"{r['percent']:.1f}\%, {span(r['cluster_bootstrap_95'])}")
+    f("5.5, page rule, C minus B3", k + "C minus B3/points", one, "Caterva minus B3 was {} points ($-0.8$ to 1.5)")
+    for run in "AB":
+        got = [get(FOLLOW, f"annotators/{run}/supplement/error/{w}")["k"] for w in ("B2", "B3", "C")]
+        assert got == {"A": [3, 2, 2], "B": [2, 1, 0]}[run]
+        LINES.append(f"| 5.5, the 23 queries alone, run {run}, B2; B3; C | {got[0]}; {got[1]}; {got[2]} | `paper/results/{FOLLOW}` | annotators/{run}/supplement/error |")
+        for w in POLICIES:
+            assert get(FOLLOW, f"annotators/{run}/answerable/policies/{w}/error")["k"] == get(FOLLOW, f"{ans}policies/{w}/error")["k"]
+    LINES.append(f"| 5.1, run B gives the same error counts | checked for {', '.join(POLICIES)} | `paper/results/{FOLLOW}` | annotators/B/answerable/policies/*/error |")
+    for q, qn in (("km", "Km"), ("kcat", "kcat"), ("ki", "Ki")):
+        for who in ("B2", "B3", "C"):
+            f(f"S2, by quantity, {qn}, {who}", f"{A}errors_by_quantity/{q}/{who}", pair)
+    f("S2, four enzymes with most errors, C", A + "errors_in_the_4_enzymes_with_most/C", str, "Four enzymes supply {} of Caterva's 17")
+    f("Figure S1, enzymes not shown", A + "enzymes_without_error/and_without_refusal", str, "The {} enzymes with no error")
+    f("4, ascending order on the page", "page_order/first_row_has_the_lowest_value", str, "On all {} queries with several rows")
+    for key, words in (("answers", "Of Caterva's {} answers"), ("only_row_remaining", "{} were the only row left"),
+                       ("lower_of_two_middle", "In {} the lower of two middle rows"), ("median_of_odd_number", "in {} the median of an odd number"),
+                       ("nearest_pH_7.4_of_two_middle", "in {} the row nearer pH"), ("control_over_treated_arm", "untreated arm acted in {} answers"),
+                       ("native_source_over_recombinant", "native source in {}")):
+        f("S1, reason given", "C_reason_given/" + key, str, words)
+    f("4, resamples", "draws", lambda n: f"{n // 1000}\\,{n % 1000:03d}", "{} resamples")
+
+    s("4, queries in all", "input_checks/queries", str, "({} queries)")
+    s("4, labelling tasks", "input_checks/tasks_in_index", str, "labelling task: {} in all")
+    s("5.5, unanswerable, B2", "unanswerable/by_policy/B2/returned_a_value", lambda r: count(r) if isinstance(r, dict) else str(r), "{}")
+    s("5.5, repeatability", "agreement/A vs B/all_three_fields_equal", lambda r: f"{r['k']} of {r['n']}" if isinstance(r, dict) else str(r), "{}")
+    for who in ("B1", "B2", "C"):
+        s(f"S2, tool labels, {who}", f"results/tool/answerable queries/{who}/of_answered/protocol_error", count)
+    pages = "heldout_page_enumeration.json"
+    for key in ("page_rows_with_value", "not_yielded_with_value", "rows_with_organism_or_compound_misread", "page_rule_answerable",
+                "page_rule_answerable_never_asked", "asked_answerable_not_page_rule", "asked_unanswerable"):
+        add("5.5; Table S4, row 3", pages, "counts/" + key)
+    add("Table S4, row 5", "heldout_run_meta.json", "network/not_sent_host_refuses_this_address")
+    add("Table S4, row 5", "heldout_run_meta.json", "queries_with_a_failed_request_by_host/pubchem.ncbi.nlm.nih.gov")
+    for who in "bc":
+        add(f"S3, development set, {who.upper()}", "devset_summary.json", {"b": "overall/b2", "c": "overall/c"}[who] + "/of_answered/primary_error",
+            lambda r: f"{r['k']} of {r['n']}")
+    add("S3, refusals", "devset_summary.json", "overall/c/refused", lambda r: str(r["k"]), "8 of its {} refusals")
+    add("S3, false refusals", "devset_summary.json", "overall/c/with_usable_row/refused_lost_coverage", lambda r: str(r["k"]), "{} of its 21 refusals")
+
+    held = {(q["query_id"], q["policy"]): q for q in csv.DictReader((RESULTS / "heldout_queries.csv").open(encoding="utf-8"))}
+    sources = {}
+    for (q, who), line in held.items():
+        if who == "C" and line["status"] == "refused":
+            sources[line["c_source"]] = sources.get(line["c_source"], 0) + 1
+    for label, n in sorted(sources.items(), key=lambda t: -t[1]):
+        if not re.search(re.escape("\\src{" + label + "} & " + str(n) + " &"), TEX):
+            MISSING.append(f"Table 2: {label} {n}")
+        LINES.append(f"| Table 2, {label} | {n} | `paper/results/heldout_queries.csv` | lines with policy C, status refused, by c_source |")
+
+    if MISSING:
+        raise SystemExit("not found in main.tex:\n" + "\n".join(MISSING))
+    by_hand = [
+        ("Table 1", "0.00035; 0.47; 3.9; 3.9; 18 rows; reference 737675", "paper/results/heldout_rows.csv", "rows of 2.7.1.130, kcat, Aquifex aeolicus, ATP; answers in heldout_queries.csv and heldout_keyword_baselines.json"),
+        ("4, B4 returned the same row as B3", "-", "paper/results/heldout_keyword_baselines.json", "B4 and B3 blocks"),
+        ("4, population; ranked", "8472; 7453", "paper/heldout/PROTOCOL.md; paper/heldout/ranking.tsv", "Population; lines under the header"),
+        ("4, eligibility and limits", "10; 40; 200; 5", "paper/heldout/PROTOCOL.md", "Sampling rule; Queries"),
+        ("4, enzymes", "39", "paper/heldout/fetch_log.tsv", "lines with eligible = yes"),
+        ("4, protocol commit to first page", "13 s", "git log of 9123eea; paper/heldout/fetch_log.tsv", "2026-12-24T19:26:44Z; 19:26:57Z"),
+        ("4, code commit to results commit", "more than 29 h", "git log of d324f2e and 3d131bd", "2026-12-24T21:28:59Z; 2026-12-26T03:00:20Z"),
+        ("4, earlier run", "one row identifier", "paper/heldout/AUDIT.md", "check 4"),
+        ("4, single-row queries", "270", "paper/results/heldout_queries.csv", "382 less the 112 with several rows"),
+        ("5.4, values", "0.00016; 0.0005; G57A", "paper/results/heldout_rows.csv", "rows of 2.7.1.82, 3.1.26.3 (kcat r1 to r3) and 6.1.1.16 (kcat)"),
+        ("5.5, pH pairs", "0.011 and 0.96; 0.05 and 1.83", "paper/results/heldout_followup.json", "C_reason_given/pH_choices"),
+        ("6, aldose-6-phosphate reductase", "202-fold", "paper/results/heldout_queries.csv", "1.1.1.200:kcat:a1, c_chosen_because (0.0011 and 0.222)"),
+        ("7, Km of ADP", "0.036; 0.26; 0.49", "paper/results/heldout_rows.csv", "6.3.1.21:km:r5 to r7"),
+        ("7, answers arguably another quantity", "3", "paper/results/heldout_summary.md", "1.21.99.4:km:a2, 7.2.2.13:km:a1, 7.2.2.13:ki:a2"),
+        ("2, Davidi et al.", "r2 0.62; 3.5-fold", "paper/related_work_notes.md", "abstract, PMID 26951675"),
+        ("3 and Table S1, bounds", "kcat 1e-3 to 1e8 1/s; Km 1e-7 to 1e4 mM", "Tests/fallback_logic.py", "PLAUSIBLE_FOR_SELECTION"),
+        ("S3, guard removal", "225; 211; 203; 7; 1; 14; 75 of 203", "paper/results/ablation_summary.md", "Totals; By error class"),
+        ("S3, development set", "12 pages; 5 enzymes; 413 queries", "paper/results/devset_summary.md", "page table; overall"),
+        ("Table S4, row 1; row 2", "82; 196 of 200", "paper/heldout/DEVIATIONS.md", "entries 1 and 2"),
+        ("Table S4, row 5, answered", "44 of 45", "paper/heldout/DEVIATIONS.md", "entry 5"),
+        ("Version", "0.7.1", "CITATION.cff", "version"),
+    ]
+    head = ["# Source of the numbers in main.tex", "",
+            "Written by `paper/manuscript/make_numbers.py`; do not edit by hand. Paths are relative to the repository root.",
+            "`annotators/A` is label run A (provisional, not adjudicated). Percentages are rounded to one decimal.", "",
+            f"**Every cluster-bootstrap, BCa and leave-one-enzyme-out figure comes from `paper/results/{FOLLOW}`** "
+            "(`paper/heldout/followup_analyses.py`, 10,000 draws). `heldout_summary.json` has intervals for the same quantities from another set of "
+            "draws, which differ by a few tenths of a point; the manuscript does not quote them.", "",
+            "## Checked by the script", "", "Each value was read from the file and found in main.tex.", "",
+            "| Where | Number | File | Key |", "|---|---|---|---|"]
+    tail = ["", "## Read by eye", "", "| Where | Number | File | Where in the file |", "|---|---|---|---|"]
+    tail += [f"| {a} | {b} | `{c}` | {d} |" for a, b, c, d in by_hand]
+    (HERE / "NUMBERS.md").write_text("\n".join(head + LINES + tail) + "\n", encoding="utf-8")
+    print(len(LINES), "entries checked against main.tex;", len(by_hand), "read by eye")
+
+
+if __name__ == "__main__":
+    main()

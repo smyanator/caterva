@@ -91,6 +91,12 @@ DOCS = [
     "docs/INBOUND_LICENSE.md",
     "docs/PRIVACY.md",
     "docs/README.md",
+    # The pages the root README's long sections moved to on 2026-12-24.
+    # They are what its links lead to, so their own links are held too.
+    "docs/INSTALL.md",
+    "docs/DOMAINS.md",
+    "docs/guides/TYPESCRIPT_CLI.md",
+    "DOCUMENTATION_INDEX.md",
     "docs/FIRST_TASKS.md",
     "docs/REPO_MAP.md",
     "docs/AGENT_BRIEF.md",
@@ -126,8 +132,11 @@ SKIP_PREFIXES = ("http://", "https://", "mailto:", "#", "<")
 #: External URLs stay out of scope: fetching them would make the build
 #: depend on somebody else's uptime. This resolves against the local tree
 #: and touches the network never.
+#: `smyanator/caterva` is the repository (links were moved to it on
+#: 2026-12-24); `math12345678/caterva` is its earlier address, still written
+#: in dated records, and a link under either name is a claim about a file here.
 SELF_URL = re.compile(
-    r"^https://github\.com/math12345678/caterva/(?:blob|tree)/[^/]+/(.+)$"
+    r"^https://github\.com/(?:smyanator|math12345678)/caterva/(?:blob|tree)/[^/]+/(.+)$"
 )
 
 #: Below this the extractor is broken rather than the docs being sparse.

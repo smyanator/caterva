@@ -1,0 +1,56 @@
+id	ec	enzyme_name	quantity	query_organism	query_compound	row_organism	row_compound	row_value	row_commentary
+Lb68301f740a82911	3.2.1.131	xylan alpha-1,2-glucuronosidase	kcat	uncultured bacterium	aldouronic acid	Pseudothermotoga thermarum	aldouronic acids	117.0 1/s	at pH 6.0 and 80°C
+Le4d5149a8cdccd36	1.1.3.17	choline oxidase	Km	Fusarium oxysporum	Betaine aldehyde	Arthrobacter globiformis	Betaine aldehyde	0.11 mM	mutant S101C, pH 10, 25°C
+L959e61ea551044cb	1.21.99.4	thyroxine 5'-deiodinase	kcat	Rattus sp.	3,3',5'-triiodothyronine	Rattus sp.	3,3',5'-triiodothyronine	0.00107 1/s	in hypothyroid medium
+L7782979598e18551	1.1.3.17	choline oxidase	kcat	Alcaligenes sp.	choline	Arthrobacter globiformis	choline	0.02 1/s	pH 7.0, 25°C, mutant N510L
+L08fd285fd7146e50	1.14.12.18	biphenyl 2,3-dioxygenase	kcat	Pseudomonas sp.	biphenyl	Paraburkholderia xenovorans	2,2',6,6'-tetrachlorobiphenyl	0.3 1/s	mutant enzyme S283M, at 37°C, pH not specified in the publication
+L61614bcd8ad80ac3	1.1.1.122	D-threo-aldose 1-dehydrogenase	Km	Sus scrofa	6-deoxy-L-galactose	Ovis aries aries	6-deoxy-L-galactose	0.07 mM	at pH 8.6
+La100cae725116203	6.1.1.16	cysteine--tRNA ligase	kcat	Halobacterium sp.	tRNACys	Halobacterium sp.	tRNACys	0.03 1/s	pH 7.5, 40°C, recombinant mutant D435A/D436A
+L6a970bf7aa059454	1.1.3.17	choline oxidase	Km	Cylindrocarpon didymum	Betaine aldehyde	Arthrobacter globiformis	Betaine aldehyde	0.11 mM	mutant S101C, pH 10, 25°C
+L101a28b40ace5290	2.7.1.82	ethanolamine kinase	Ki	Plasmodium falciparum 3D7	3,3'-dodecane-1,12-diylbis[5-(2-hydroxyethyl)-4-methyl-1,3-thiazol-3-ium]	Plasmodium falciparum 3D7	3,3'-dodecane-1,12-diylbis[5-(2-hydroxyethyl)-4-methyl-1,3-thiazol-3-ium]	0.73 mM	
+Le042ca3b46d22df5	6.1.1.16	cysteine--tRNA ligase	kcat	Halobacterium sp.	tRNACys	Halobacterium sp.	tRNACys	0.11 1/s	pH 7.5, 40°C, recombinant wild-type enzyme
+L2534e34122a1ab75	1.21.99.4	thyroxine 5'-deiodinase	Km	Rattus sp.	thyroxine	Rattus sp.	thyroxine	0.003 mM	
+L200cef406f25b44b	3.1.3.26	4-phytase	Km	Enterobacter sp. ACSS	myo-inositol hexakisphosphate	Papiliotrema laurentii	myo-inositol hexakisphosphate	0.00098 mM	
+Ld2e644b5fe13e417	2.7.4.14	UMP/CMP kinase	kcat	Dictyostelium sp.	UMP	Homo sapiens	dUMP	5.8 1/s	pH and temperature not specified in the publication, recombinant wild-type enzyme
+L4e5a318b911347cb	1.1.1.122	D-threo-aldose 1-dehydrogenase	Km	Sus scrofa	6-deoxy-L-galactose	Sus scrofa	6-deoxy-L-galactose	0.32 mM	
+L16a12f955303700e	3.2.1.131	xylan alpha-1,2-glucuronosidase	kcat	uncultured bacterium	aldouronic acid	uncultured bacterium	aldouronic acid	1.48 1/s	presence of Mg2+, pH 6, 37Â°C
+Ld145de058f5b324d	1.14.12.18	biphenyl 2,3-dioxygenase	kcat	Pseudomonas sp.	biphenyl	Pseudomonas sp.	biphenyl	2.2 1/s	10°C
+L41635c1b94e3ef56	6.3.1.21	phosphoribosylglycinamide formyltransferase 2	Km	Escherichia coli	Carbamoyl phosphate	Escherichia coli	Carbamoyl phosphate	1.17 mM	recombinant enzyme, pH 8.0, 25°C, reaction with ADP
+Le55fa08013c75a9e	2.7.1.82	ethanolamine kinase	Km	Achromobacter sp.	ATP	Achromobacter sp.	ATP	0.5 mM	
+L0fafa7b93e534cd5	6.1.1.16	cysteine--tRNA ligase	Km	Vigna radiata var. radiata	Cys	Vigna radiata var. radiata	Cys	0.062 mM	ATP-diphosphate exchange
+L71d0c9a1cf8e3c0b	1.1.3.17	choline oxidase	kcat	Alcaligenes sp.	choline	Alcaligenes sp.	choline	2.83 1/s	enzyme immobilized in polyethylenimine-coated silica-monolith, apparent value, pH and temperature not specified in the publication
+Lb15f55aa88d687d4	1.14.12.18	biphenyl 2,3-dioxygenase	Km	Pseudomonas sp.	NADPH	Pseudomonas sp.	NADPH	0.156 mM	recombinant, purified NADH: ferredoxin oxidoreductase component
+L2226212791a575bf	2.7.4.14	UMP/CMP kinase	kcat	Dictyostelium sp.	UMP	Dictyostelium sp.	UMP	217.0 1/s	pH 7.4, 37°C
+L2ee5ee853f17e269	1.1.3.17	choline oxidase	kcat	Alcaligenes sp.	choline	Alcaligenes sp.	choline	3.0 1/s	free enzyme, apparent value, pH and temperature not specified in the publication
+L26b5ef03c784594a	1.1.3.17	choline oxidase	Km	Cylindrocarpon didymum	Betaine aldehyde	Cylindrocarpon didymum	Betaine aldehyde	5.8 mM	
+L734059e3f8808d74	3.2.1.54	cyclomaltodextrinase	kcat	Flavobacterium sp. 92	beta-cyclodextrin	Palaeococcus pacificus	beta-cyclodextrin	1.17 1/s	pH 6.0, 95°C
+Lad0dda4c9a190256	3.1.3.26	4-phytase	kcat	Shigella sp. CD2	myo-inositol hexakisphosphate	Shigella sp. CD2	myo-inositol hexakisphosphate	720.0 1/s	pH 5.5, 37°C, recombinant glycosylated enzyme expressed from Pichia pastoris
+L36ccdbb55bcf2437	7.2.2.13	Na(+)/K(+)-exchanging ATPase	kcat	Pareledone sp.	Na+/in	Pareledone sp.	Na+/in	25.5 1/s	maximum turnover rate per pump, pH not specified in the publication, 22°C
+Le4797798ae0fd48b	1.14.12.18	biphenyl 2,3-dioxygenase	kcat	Pseudomonas sp.	biphenyl	Pseudomonas sp.	biphenyl	1.1 1/s	4°C
+L557e22216af08d94	2.7.1.82	ethanolamine kinase	Km	Mus musculus	ATP	Trypanosoma brucei	ATP	0.0206 mM	pH 7.8
+Lefac4802c49a34ae	3.1.3.26	4-phytase	kcat	Shigella sp. CD2	myo-inositol hexakisphosphate	Aspergillus niger	myo-inositol hexakisphosphate	0.52-0.7 1/s	mutant enzyme E228K, in 0.2 M glycine-HCl buffer at pH 3.5 and 37°C
+L734ba3bf4ca89ef3	3.2.1.54	cyclomaltodextrinase	kcat	Flavobacterium sp. 92	beta-cyclodextrin	Flavobacterium sp. 92	beta-cyclodextrin	26.5 1/s	wild-type
+L0712cb65dcc551b2	3.2.1.131	xylan alpha-1,2-glucuronosidase	kcat	uncultured bacterium	aldouronic acid	uncultured bacterium	aldouronic acid	1.3 1/s	pH 6, 37Â°C
+L62e9e5a53e0267b8	1.14.12.18	biphenyl 2,3-dioxygenase	kcat	Pseudomonas sp.	biphenyl	Pseudomonas sp.	biphenyl	4.6 1/s	25°C
+Ld9c523663e2b7a56	1.21.99.4	thyroxine 5'-deiodinase	kcat	Rattus sp.	3,3',5'-triiodothyronine	Rattus sp.	3,3',5'-triiodothyronine	0.000467 1/s	
+L2c449c3117510c8f	1.21.99.4	thyroxine 5'-deiodinase	Km	Rattus sp.	thyroxine	Homo sapiens	L-thyroxine	1.7e-09 mM	mutant P135S type 2 iodothyronine deiodinase, with 20 mM glutathione as cofactor, in Tris-EDTA buffer (pH 7.5), at 37°C
+L49e0aa9ed1e6cd00	1.21.99.4	thyroxine 5'-deiodinase	kcat	Homo sapiens	3,3',5'-triiodothyronine	Rattus sp.	3,3',5'-triiodothyronine	0.000467 1/s	
+Lc3d1897c0070e227	2.7.1.82	ethanolamine kinase	Km	Plasmodium falciparum 3D7	ethanolamine	Plasmodium falciparum 3D7	ethanolamine	0.4757 mM	
+La514f8f494a19622	7.2.2.13	Na(+)/K(+)-exchanging ATPase	kcat	Pareledone sp.	Na+/in	Octopus bimaculatus	Na+/in	20.1 1/s	maximum turnover rate per pump, pH not specified in the publication, 22°C
+La44e222b07636f04	6.1.1.16	cysteine--tRNA ligase	kcat	Halobacterium sp.	tRNACys	Halobacterium sp.	tRNACys	0.06 1/s	pH 7.5, 40°C, recombinant mutant D239A/D240A
+Lcf4c17bce7f811d0	6.1.1.16	cysteine--tRNA ligase	kcat	Halobacterium sp.	tRNACys	Halobacterium sp.	tRNACys	0.014 1/s	pH 7.5, 40°C, recombinant mutant D417A/E420A
+L513c028d4c997ed6	3.2.1.54	cyclomaltodextrinase	Km	Bacillus sp. (in: firmicutes)	soluble starch	Bacillus sp. (in: firmicutes)	soluble starch	3.01 mM	
+L1d146bf1fc5cb9a5	2.7.1.82	ethanolamine kinase	Ki	Homo sapiens	3,3'-dodecane-1,12-diylbis[5-(2-hydroxyethyl)-4-methyl-1,3-thiazol-3-ium]	Plasmodium falciparum 3D7	3,3'-dodecane-1,12-diylbis[5-(2-hydroxyethyl)-4-methyl-1,3-thiazol-3-ium]	0.73 mM	
+La1193cf44fd8d52d	1.1.3.17	choline oxidase	Km	Fusarium oxysporum	Betaine aldehyde	Fusarium oxysporum	Betaine aldehyde	0.39 mM	pH 9.5, 25°C
+La133a5b94afb0e8a	2.7.1.82	ethanolamine kinase	Km	Plasmodium falciparum 3D7	ethanolamine	Glycine max	ethanolamine	0.008 mM	pH 8.5
+L84045554df08be08	1.21.99.4	thyroxine 5'-deiodinase	Km	Rattus sp.	thyroxine	Rattus sp.	L-thyroxine	0.009 mM	DTT 20 mM
+Le545c1e1e4dd7469	6.1.1.16	cysteine--tRNA ligase	Km	Vigna radiata var. radiata	Cys	Paracoccus denitrificans	L-Cys	0.0125 mM	ATP-diphosphate exchange
+L657bcc31e59975f6	3.1.26.3	ribonuclease III	Ki	Escherichia coli	Ethidium bromide	Escherichia coli	Ethidium bromide	0.0017 mM	pH 8.0, 37°C
+Lf1b1f033fb97c52a	3.1.3.26	4-phytase	Km	Enterobacter sp. ACSS	myo-inositol hexakisphosphate	Enterobacter sp. ACSS	myo-inositol hexakisphosphate	0.21 mM	pH 2.5, 60°C
+L8ad8c5ecc50050fd	1.1.3.17	choline oxidase	kcat	Homo sapiens	choline	Arthrobacter globiformis	choline	0.02 1/s	pH 7.0, 25°C, mutant N510L
+L14b4581203c6f7f4	6.1.1.16	cysteine--tRNA ligase	kcat	Halobacterium sp.	tRNACys	Escherichia coli	L-Cysteinyl-tRNACys	0.017 1/s	
+L9b42b706cf62a23b	3.1.3.26	4-phytase	Km	Oryza sativa Japonica Group	myo-inositol-1,2,3,4,5,6-hexakisphosphate	Oryza sativa Japonica Group	myo-inositol-1,2,3,4,5,6-hexakisphosphate	0.054 mM	recombinant isozyme b, pH 5.0, 36°C
+Lf0f2548f8ae0c814	1.21.99.4	thyroxine 5'-deiodinase	Km	Escherichia coli	thyroxine	Homo sapiens	L-thyroxine	1.7e-09 mM	mutant P135S type 2 iodothyronine deiodinase, with 20 mM glutathione as cofactor, in Tris-EDTA buffer (pH 7.5), at 37°C
+Lf18f1e6499805064	3.1.26.3	ribonuclease III	Ki	Homo sapiens	Ethidium bromide	Escherichia coli	Ethidium bromide	0.0017 mM	pH 8.0, 37°C
+L530cf09aec6fccb4	2.7.1.82	ethanolamine kinase	Km	Achromobacter sp.	ATP	Trypanosoma brucei	ATP	0.0206 mM	pH 7.8
+L4b32971aa31da6a8	3.1.3.26	4-phytase	kcat	Shigella sp. CD2	myo-inositol hexakisphosphate	Shigella sp. CD2	myo-inositol hexakisphosphate	2230.0 1/s	pH 5.5, 37°C, recombinant nonglycosylated enzyme expressed from Escherichia coli

@@ -1,0 +1,150 @@
+id	ec	enzyme_name	quantity	query_organism	query_compound	row_organism	row_compound	row_value	row_commentary
+L41535446222fe79c	1.13.12.22	deoxynogalonate monooxygenase	kcat	Streptomyces nogalater	O2	Streptomyces nogalater	O2	1.83 1/s	at pH 9.8 and 20°C
+Lf4636d4e1d3bbfb0	2.3.1.274	phosphate acyltransferase	kcat	Bacillus subtilis	phosphate	Bacillus subtilis	phosphate	0.0033 1/s	pH 7.5, 37°C, mutant K233A
+L5607c8c875a2bea1	1.1.3.17	choline oxidase	kcat	Arthrobacter globiformis	choline	Arthrobacter globiformis	choline	12.5 1/s	mutant enzyme M62A, at pH 7.0 and 25°C
+L059765349c87d1e0	2.7.4.14	UMP/CMP kinase	Ki	Homo sapiens	UMP	Homo sapiens	UMP	1.5 mM	pH 7.4, 37°C, His-tagged UMP/CMP kinase
+Ldbdca11ff31651dd	3.1.26.3	ribonuclease III	Km	Escherichia coli	R1.1 RNA	Escherichia coli	R1.1 RNA	0.00011 mM	wild-type enzyme, pH 7.5, 37°C, in presence of Mn2+
+L19ec0889cc0fb7d4	1.13.12.22	deoxynogalonate monooxygenase	kcat	Streptomyces nogalater	[4,5-dihydroxy-10-oxo-3-(3-oxobutanoyl)-9,10-dihydroanthracen-2-yl]acetate	Streptomyces nogalater	[4,5-dihydroxy-10-oxo-3-(3-oxobutanoyl)-9,10-dihydroanthracen-2-yl]acetate	0.3 1/s	pH 7.0, 22°C, mutant enzyme H49A
+Lcbfc5b11a8529556	2.3.1.274	phosphate acyltransferase	Km	Bacillus subtilis	palmitoyl-[acyl-carrier protein]	Bacillus subtilis	palmitoyl-[acyl-carrier protein]	0.00202 mM	pH 7.5, 37°C, mutant K184Q
+L60c6c323a0ce8550	3.1.26.3	ribonuclease III	kcat	Escherichia coli	R1.1 RNA	Escherichia coli	R1.1 RNA	0.052 1/s	recombinant enzyme mutant RNase III[DELTAdsRBD], 37°C, in presence of 25 mM Mg2+
+L6f2b4874d39870d5	1.14.12.18	biphenyl 2,3-dioxygenase	kcat	Paraburkholderia xenovorans	biphenyl	Paraburkholderia xenovorans	biphenyl	2.2 1/s	mutant enzyme S283M, at 37°C, pH not specified in the publication
+L9d4607e65845a25f	1.1.1.286	isocitrate--homoisocitrate dehydrogenase	kcat	Thermococcus kodakarensis	3-isopropylmalate	Thermococcus kodakarensis	3-isopropylmalate	1.5 1/s	pH 8.0, 60°C, recombinant His6-tagged mutant L81P
+L6dd3c0a8871ccf63	1.14.12.18	biphenyl 2,3-dioxygenase	Km	Ectopseudomonas oleovorans	biphenyl	Ectopseudomonas oleovorans	biphenyl	0.00342 mM	Pseudomonas pseudoalcaligenes strain KF707
+Lcd9c603710cebef8	3.6.1.12	dCTP diphosphatase	kcat	Mus musculus	5-iodo-dCTP	Homo sapiens	5-iodo-dCTP	0.000864 1/s	in 50 mM Tris, pH 8.0, 100 mM KCl, 5 mM MgCl2, 100 mg/ml bovine serum albumin, 1 mM dithiothreitol, at 37°C
+Lfce80b08bd5ae216	1.13.12.22	deoxynogalonate monooxygenase	Km	Streptomyces nogalater	[4,5-dihydroxy-10-oxo-3-(3-oxobutanoyl)-9,10-dihydroanthracen-2-yl]acetate	Streptomyces nogalater	[4,5-dihydroxy-10-oxo-3-(3-oxobutanoyl)-9,10-dihydroanthracen-2-yl]acetate	0.12 mM	pH 7.0, 22°C, mutant enzyme N18A
+Lac2510ab98253a8d	1.3.1.124	2,4-dienoyl-CoA reductase [(3E)-enoyl-CoA-producing]	kcat	Rattus norvegicus	2-trans,4-trans-hexadienoyl-CoA	Rattus norvegicus	2-trans,4-trans-hexadienoyl-CoA	2.1 1/s	
+L836dc36b320f842e	1.13.12.22	deoxynogalonate monooxygenase	Km	Streptomyces nogalater	dithranol	Streptomyces nogalater	dithranol	0.22 mM	at pH 6.3 and 20°C
+L586c5f36462aad9e	1.1.3.17	choline oxidase	kcat	Arthrobacter globiformis	choline	Arthrobacter globiformis	choline	3.4 1/s	pH 10.0, 25°C, mutant N510H
+Lc1c6695888dbfa2f	2.7.4.14	UMP/CMP kinase	Km	Mus musculus	beta-D-2'-azido-2'-dCMP	Homo sapiens	beta-D-2'-azido-2'-dCMP	0.36 mM	
+L2cf2baf9aea4a8ea	6.1.1.16	cysteine--tRNA ligase	Km	Astragalus racemosus	Cys	Astragalus racemosus	Cys	0.06 mM	ATP-diphosphate exchange
+L64d2490323e4651d	3.5.4.2	adenine deaminase	kcat	Alteromonas macleodii	adenine	Alteromonas macleodii	adenine	62.0 1/s	pH and temperature not specified in the publication
+L35421d9a56b2194e	2.7.1.130	tetraacyldisaccharide 4'-kinase	kcat	Aquifex aeolicus	(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-beta-D-glucosaminyl)-(1->6)-(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosaminyl phosphate)	Aquifex aeolicus	(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-beta-D-glucosaminyl)-(1->6)-(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosaminyl phosphate)	0.0138 1/s	pH 8.5, 30°C, recombinant mutant R171A
+Lff25898fc4db9403	2.7.1.165	glycerate 2-kinase	kcat	Saccharolobus solfataricus	ATP	Saccharolobus solfataricus	ATP	35.1 1/s	pH 6.5, 80°C, substrate-inhibition model
+L58b690f35411e701	1.3.1.3	Delta(4)-3-oxosteroid 5beta-reductase	Ki	Homo sapiens	testosterone	Homo sapiens	testosterone	0.0145 mM	wild-type, pH not specified in the publication, temperature not specified in the publication
+Lc2cd9efdeac4ac36	3.6.1.55	8-oxo-dGTP diphosphatase	Ki	Homo sapiens	8-bromo-7-deaza-dGTP	Homo sapiens	8-bromo-7-deaza-dGTP	6.17e-05 mM	at pH 7.5 and 37°C
+L829909b381feed63	1.14.12.18	biphenyl 2,3-dioxygenase	kcat	Paraburkholderia xenovorans	biphenyl	Paraburkholderia xenovorans	biphenyl	3.5 1/s	mutant enzyme S283M, at 37°C, pH not specified in the publication
+L6efb95c85a86a51f	1.1.1.286	isocitrate--homoisocitrate dehydrogenase	Km	Deinococcus radiodurans	homoisocitrate	Deinococcus radiodurans	homoisocitrate	0.819 mM	30°C, pH 7.8, A80 deletion mutant
+Lc92816adbc1059d6	1.2.1.103	[amino-group carrier protein]-6-phospho-L-2-aminoadipate reductase	Km	Thermus thermophilus	phosphate	Thermus thermophilus	phosphate	12.0 mM	wild type enzyme, at pH 9.5 and 60°C
+L5768ec29b54e6198	1.2.1.103	[amino-group carrier protein]-6-phospho-L-2-aminoadipate reductase	Km	Thermus thermophilus	[amino group carrier protein LysW]-gamma-aminoadipic semialdehyde	Thermus thermophilus	[amino group carrier protein LysW]-gamma-aminoadipic semialdehyde	0.0078 mM	mutant enzyme H209A, at pH 7.5 and 60°C
+L17ce75edb20dbf17	1.14.12.18	biphenyl 2,3-dioxygenase	kcat	Ectopseudomonas oleovorans	Toluene	Ectopseudomonas oleovorans	Toluene	0.115 1/s	Pseudomonas pseudoalcaligenes strain 1072
+L8a1983ba15f60c07	3.5.1.3	omega-amidase	Km	Rattus norvegicus	p-chlorophenyl glutarate	Rattus norvegicus	p-chlorophenyl glutarate	3.7 mM	hydrolysis
+L97d6768fe1508905	2.7.1.82	ethanolamine kinase	Km	Microbacterium arborescens	ATP	Trypanosoma brucei	ATP	0.0206 mM	pH 7.8
+L453806f248ebdf62	2.7.4.14	UMP/CMP kinase	kcat	Mus musculus	dUMP	Homo sapiens	dUMP	5.8 1/s	pH and temperature not specified in the publication, recombinant wild-type enzyme
+L47519e634d54d67f	3.4.24.25	vibriolysin	Km	Vibrio proteolyticus	Benzyloxycarbonyl-Gly-Val-NH2	Vibrio proteolyticus	Benzyloxycarbonyl-Gly-Val-NH2	1.9 mM	
+L8a06a9e7634be483	6.2.1.15	arachidonate--CoA ligase	Km	Homo sapiens	CoA	Homo sapiens	CoA	0.13 mM	
+L624e12db67eada33	3.6.1.12	dCTP diphosphatase	kcat	Mus musculus	5-chloro-dCTP	Mus musculus	5-chloro-dCTP	1.5 1/s	pH 8.0, 30°C
+L50414d1e89f279c3	7.2.2.13	Na(+)/K(+)-exchanging ATPase	kcat	Octopus bimaculatus	Na+/in	Octopus bimaculatus	Na+/in	20.1 1/s	maximum turnover rate per pump, pH not specified in the publication, 22°C
+L6ce775bcf22184b7	2.7.1.130	tetraacyldisaccharide 4'-kinase	kcat	Aquifex aeolicus	ATP	Aquifex aeolicus	ATP	0.00048 1/s	pH 8.5, 30°C, recombinant mutant D139A
+Lee80e216ba0cd44a	1.1.1.286	isocitrate--homoisocitrate dehydrogenase	Ki	Saccharomyces cerevisiae	NADH	Saccharomyces cerevisiae	NADH	2.7 mM	
+L44b6b6fc526444e5	2.7.4.14	UMP/CMP kinase	Km	Homo sapiens	D-CMP	Homo sapiens	D-CMP	0.02 mM	pH 7.4, 37°C
+L167fa6947e647870	3.1.3.26	4-phytase	Km	Klebsiella aerogenes	myo-inositol hexakisphosphate	Papiliotrema laurentii	myo-inositol hexakisphosphate	0.00098 mM	
+Lb4022aa4720dcc35	3.5.4.38	single-stranded DNA cytosine deaminase	kcat	Homo sapiens	TTCA	Homo sapiens	TTCA	0.0145 1/s	APOBEC3A loop 1 lengthening, pH 7.5, 37°C
+L2850c36c6e94da7e	7.2.2.13	Na(+)/K(+)-exchanging ATPase	Km	Rattus norvegicus	K+	Rattus norvegicus	K+	0.7 mM	oxidative fiber, sarcolemmal membrane
+Lc13508ab24e6929f	1.3.1.124	2,4-dienoyl-CoA reductase [(3E)-enoyl-CoA-producing]	Km	Mus musculus	2,4,7,10,13,16,19-docosaheptaenoyl-CoA	Mus musculus	2,4,7,10,13,16,19-docosaheptaenoyl-CoA	0.155 mM	
+L17c0f740f9caab2e	3.5.4.38	single-stranded DNA cytosine deaminase	Km	Homo sapiens	TTCA	Homo sapiens	TTCA	0.01 mM	APOBEC3A loop 1 lengthening, pH 7.5, 37°C
+Ld6909dc5454eb292	1.1.1.200	aldose-6-phosphate reductase (NADPH)	kcat	Malus domestica	D-glucitol-6-phosphate	Malus domestica	D-glucitol-6-phosphate	0.0011 1/s	C-term tagged enzyme
+L3cb9d4117c0676c6	3.2.1.54	cyclomaltodextrinase	kcat	Laceyella sacchari	pullulan	Anoxybacillus flavithermus	pullulan	3.6 1/s	pH 6.5, 55°C
+Lee57f362660ea260	1.1.3.17	choline oxidase	kcat	Arthrobacter globiformis	choline	Arthrobacter globiformis	choline	0.7 1/s	pH 10.0, 25°C, mutant H466A, presence of imidazole
+L73ada99bd65c55f4	2.7.1.130	tetraacyldisaccharide 4'-kinase	kcat	Aquifex aeolicus	ATP	Aquifex aeolicus	ATP	3.9 1/s	pH 8.5, 30°C, recombinant mutant S49A
+L677e58a4842f3240	2.3.1.35	glutamate N-acetyltransferase	Km	Methanocaldococcus jannaschii	L-glutamate	Chlamydomonas reinhardtii	L-glutamate	0.13 mM	
+Lc0fd014d6f9e4d2f	2.7.7.5	sulfate adenylyltransferase (ADP)	Ki	Saccharomyces cerevisiae	sulfate	Saccharomyces cerevisiae	sulfate	167.0 mM	4 mM adenosine 5'-phosphosulfate, 30°C, pH 8
+Lfefa3692bda1715e	1.1.99.29	pyranose dehydrogenase (acceptor)	Km	Chlorophyllum rhacodes	D-glucose	Macropsalliota meleagris	2-deoxy-D-glucose	0.65 mM	0.1 M ethanolamine buffer at pH 9.4
+Le8e9fab6fe843ad4	1.3.1.124	2,4-dienoyl-CoA reductase [(3E)-enoyl-CoA-producing]	Km	Homo sapiens	(2E,4E)-2,4-hexadienoyl-CoA	Homo sapiens	(2E,4E)-2,4-hexadienoyl-CoA	0.0265 mM	pH 6.0, 23°C
+Lb7d6634bcd1505df	1.2.1.103	[amino-group carrier protein]-6-phospho-L-2-aminoadipate reductase	kcat	Thermus thermophilus	[amino group carrier protein LysW]-gamma-aminoadipic semialdehyde	Thermus thermophilus	[amino group carrier protein LysW]-gamma-aminoadipic semialdehyde	0.011 1/s	wild type enzyme, at pH 7.5 and 60°C
+L48dd5257c6f59bd3	2.3.1.274	phosphate acyltransferase	Km	Bacillus subtilis	phosphate	Bacillus subtilis	phosphate	0.136 mM	pH 7.5, 37°C, mutant K233A
+L7422078eed287d72	7.1.2.1	P-type H(+)-exporting transporter	Km	Homo sapiens	ATP	Saccharomyces cerevisiae	ATP	0.161 mM	enzyme in vesicles from pH 7.0-grown cells, pH and temperature not specified in the publication
+Ld510a4bdec0f868a	6.2.1.15	arachidonate--CoA ligase	Km	Rattus norvegicus	ATP	Mus musculus	ATP	0.029 mM	
+Lb668e7b6099a23ba	1.1.1.200	aldose-6-phosphate reductase (NADPH)	kcat	Malus domestica	D-glucose 6-phosphate	Malus domestica	D-glucose 6-phosphate	0.009 1/s	C-term tagged enzyme
+L49e72158f68b145a	2.7.1.165	glycerate 2-kinase	kcat	Saccharolobus solfataricus	D-glycerate	Saccharolobus solfataricus	D-glycerate	24.5 1/s	pH 6.5, 80°C, Hill equation
+Lc41c16b7144f5e6a	6.3.2.17	tetrahydrofolate synthase	Km	Homo sapiens	5,6,7,8-tetrahydropteroyl-Glu2	Lacticaseibacillus casei	5,10-methylene-5,6,7,8-tetrahydropteroyl-Glu2	0.0023 mM	
+Lacab69c340795cbc	1.1.3.17	choline oxidase	Km	Cylindrocarpon didymum	choline	Cylindrocarpon didymum	choline	1.3 mM	
+Lef53870ba6277e24	1.1.3.17	choline oxidase	Ki	Homo sapiens	N,N-dimethylglycine	Arthrobacter globiformis	N,N-dimethylglycine	57.0 mM	pH 8.0, 25°C
+L34523ad976b3a936	2.7.4.14	UMP/CMP kinase	Ki	Homo sapiens	UMP	Homo sapiens	UMP	0.5 mM	pH 7.4, 37°C, GST fusion UMP/CMP kinase
+L9189ab679a697cf8	3.1.26.3	ribonuclease III	kcat	Escherichia coli	RNA	Escherichia coli	RNA	7.7 1/s	37°C
+L8e60eceb83b9c4b6	7.2.2.13	Na(+)/K(+)-exchanging ATPase	Km	Callinectes danae	K+	Callinectes danae	K+	1.92 mM	apparent dissociation constant in the presence of 2 mM spermidine
+L0528a64b1981e56e	1.1.99.29	pyranose dehydrogenase (acceptor)	Km	Macropsalliota meleagris	D-mannose	Macropsalliota meleagris	D-mannose	83.7 mM	mutant enzyme N252Q, at pH 7.5 and 30°C
+L22e67c3850477b39	1.1.1.45	L-gulonate 3-dehydrogenase	Km	Sus scrofa	L-gulonate	Sus scrofa	L-gulonate	5.1 mM	cofactor NAD+, pH 8.5
+Ld42e44ff81588720	3.4.24.25	vibriolysin	kcat	Vibrio proteolyticus	Benzyloxycarbonyl-Gly-norvaline-NH2	Vibrio proteolyticus	Benzyloxycarbonyl-Gly-norvaline-NH2	4.0 1/s	
+Ld4bf61667da4b869	1.1.3.17	choline oxidase	kcat	Homo sapiens	N,N-dimethylethanolamine	Arthrobacter globiformis	N,N-dimethylethanolamine	5.9 1/s	pH 8.0, 25°C
+Ld8387d2570201701	2.7.1.130	tetraacyldisaccharide 4'-kinase	Km	Aquifex aeolicus	(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-beta-D-glucosaminyl)-(1->6)-(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosaminyl phosphate)	Aquifex aeolicus	(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-beta-D-glucosaminyl)-(1->6)-(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosaminyl phosphate)	0.014 mM	pH 8.5, 30°C, recombinant mutant D139N
+L1d55716ebbc34148	1.1.1.286	isocitrate--homoisocitrate dehydrogenase	Km	Deinococcus radiodurans	homoisocitrate	Deinococcus radiodurans	homoisocitrate	1.0 mM	30°C, pH 7.8, mutant R87V
+Lfcff962075be66d7	3.1.26.3	ribonuclease III	Km	Escherichia coli	Mn2+	Escherichia coli	Mn2+	38.0 mM	mutant E117D, pH 7.5, 37°C
+L5bd97785d2fd6129	3.5.4.2	adenine deaminase	Km	Pseudomonas synxantha	6-Chloropurine	Pseudomonas synxantha	6-Chloropurine	1.0 mM	
+Lb9c6a5f28958fff7	3.2.1.131	xylan alpha-1,2-glucuronosidase	kcat	Bacteroides ovatus	Xyl-beta-(1->4)-[4-O-Me-GlcA-alpha-(1->2)]-Xyl-beta(1->4)-Xyl	Bacteroides ovatus	Xyl-beta-(1->4)-[4-O-Me-GlcA-alpha-(1->2)]-Xyl-beta(1->4)-Xyl	53.9 1/s	in 50 mM sodium phosphate, 12 mM citrate buffer, pH 6.5, at 37°C
+Le194944d9f758117	1.1.1.200	aldose-6-phosphate reductase (NADPH)	Km	Prunus persica	D-glucose 6-phosphate	Prunus persica	D-glucose 6-phosphate	11.0 mM	at pH 8.0 and 25°C
+L57622acd23f19ccc	3.6.1.12	dCTP diphosphatase	Km	Mus musculus	dTTP	Homo sapiens	dTTP	0.065 mM	pH 8.0, 25°C
+L86855a4b442241aa	1.1.1.200	aldose-6-phosphate reductase (NADPH)	Ki	Malus domestica	phosphate	Malus domestica	phosphate	0.42 mM	pH 9.0
+L791d45933545b4f5	2.7.1.130	tetraacyldisaccharide 4'-kinase	kcat	Aquifex aeolicus	ATP	Aquifex aeolicus	ATP	0.057 1/s	pH 8.5, 30°C, recombinant mutant D138N
+Lde9aee5144fad5b0	2.1.1.35	tRNA (uracil(54)-C(5))-methyltransferase	Km	Escherichia coli	methyl deficient tRNA	Escherichia coli	methyl deficient tRNA	0.025 mM	
+Ld9fcf116c1de20c0	2.3.1.274	phosphate acyltransferase	Km	Streptococcus pneumoniae	hexadecanoyl-[acyl-carrier protein]	Streptococcus pneumoniae	hexadecanoyl-[acyl-carrier protein]	0.3 mM	pH 7.4, 37°C
+L4b98f5dbbdc4da04	2.7.1.130	tetraacyldisaccharide 4'-kinase	kcat	Aquifex aeolicus	ATP	Aquifex aeolicus	ATP	0.0013 1/s	pH 8.5, 30°C, recombinant mutant T52A
+L3dd83630214c0c63	3.1.3.26	4-phytase	Ki	Peniophora lycii	myo-inositol hexasulfate	Aspergillus ficuum	myo-inositol hexasulfate	8e-05 mM	pH 5.0, 58°C, recombinant enzyme
+L25854264d0e22c63	1.1.99.29	pyranose dehydrogenase (acceptor)	Km	Macropsalliota meleagris	D-mannose	Macropsalliota meleagris	D-mannose	34.9 mM	isoform PDH2, with ferrocenium ion as cosubstrate, at pH 7.5 and 30°C
+L9324322765d81a2e	2.3.1.274	phosphate acyltransferase	kcat	Bacillus subtilis	palmitoyl-[acyl-carrier protein]	Bacillus subtilis	palmitoyl-[acyl-carrier protein]	0.0067 1/s	pH 7.5, 37°C, mutant K184R
+L28db4cfb45521de2	1.1.3.17	choline oxidase	kcat	Arthrobacter globiformis	betaine-aldehyde	Arthrobacter globiformis	betaine-aldehyde	11.6 1/s	pH 7.0, 25°C
+L73f2e870ece9213b	6.1.1.16	cysteine--tRNA ligase	kcat	Escherichia coli	L-cysteine	Escherichia coli	L-cysteine	0.082 1/s	mutant enzyme E354Q, pH and temperature not specified in the publication
+L687826c3a9b20b77	3.4.24.25	vibriolysin	Km	Homo sapiens	furylacryloyl-Gly-Phe-NH2	Vibrio proteolyticus	furylacryloyl-Gly-Phe-NH2	0.32 mM	
+Lf0f78ad0a33c5313	1.1.1.286	isocitrate--homoisocitrate dehydrogenase	Ki	Saccharomyces cerevisiae	3-carboxypropylidenemalate	Saccharomyces cerevisiae	3-carboxypropylidenemalate	0.043 mM	pH 8.0, 25°C, versus homoisocitrate
+L6dfefc9e200d6cad	6.1.1.16	cysteine--tRNA ligase	Km	Paracoccus denitrificans	diphosphate	Paracoccus denitrificans	diphosphate	0.3 mM	ATP-diphosphate exchange
+L2b18ecadd8346d97	2.7.1.82	ethanolamine kinase	Km	Saccharomyces cerevisiae	ethanolamine	Glycine max	ethanolamine	0.008 mM	pH 8.5
+L8261956314b44982	1.1.1.45	L-gulonate 3-dehydrogenase	kcat	Drosophila melanogaster	L-gulonate	Drosophila melanogaster	L-gulonate	7.4 1/s	
+L09dbbcbef4d6462f	2.7.7.5	sulfate adenylyltransferase (ADP)	Km	Homo sapiens	adenosine 5'-phosphosulfate	Prosthecochloris vibrioformis	adenosine 5'-phosphosulfate	0.25 mM	
+L34f102f572043340	1.1.1.286	isocitrate--homoisocitrate dehydrogenase	kcat	Thermococcus kodakarensis	3-isopropylmalate	Thermococcus kodakarensis	3-isopropylmalate	9.4 1/s	pH 8.0, 60°C, recombinant His6-tagged mutant T71V
+La7318d44033d37b5	1.3.1.3	Delta(4)-3-oxosteroid 5beta-reductase	Km	Homo sapiens	Epitestosterone	Homo sapiens	Epitestosterone	0.0029 mM	pH 6.0, 37°C
+Lc18b6d2deca38c94	3.2.1.131	xylan alpha-1,2-glucuronosidase	Km	Homo sapiens	4-O-Me-GlcA-alpha-(1->2)-Xyl-beta(1->4)-Xyl	Bacteroides ovatus	4-O-Me-GlcA-alpha-(1->2)-Xyl-beta(1->4)-Xyl	19.5 mM	in 50 mM sodium phosphate, 12 mM citrate buffer, pH 6.5, at 37°C
+Laa4b5d2f9bf2d0d3	3.5.1.3	omega-amidase	Km	Rattus norvegicus	2-Oxoglutaramate	Rattus norvegicus	2-Oxoglutaramate	0.01 mM	true Km of omega-amidase for alpha-ketoglutaramate open-chain structure may be of the order of 0.01 mM
+L134e84ba99bf785f	1.1.1.286	isocitrate--homoisocitrate dehydrogenase	kcat	Thermus thermophilus	homoisocitrate	Thermus thermophilus	homoisocitrate	33.0 1/s	pH 8.0, 60°C, recombinant enzyme
+Lac7ee1e61ff42133	1.1.1.200	aldose-6-phosphate reductase (NADPH)	Ki	Prunus persica	phosphate	Prunus persica	D-fructose 1,6-bisphosphate	26.0 mM	at pH 8.0 and 25°C
+Lfe050ff78e147b2d	1.1.99.29	pyranose dehydrogenase (acceptor)	Km	Macropsalliota meleagris	D-mannose	Macropsalliota meleagris	D-mannose	227.0 mM	mutant enzyme N75G, at pH 7.5 and 30°C
+L7f025e3876c113c5	2.7.1.130	tetraacyldisaccharide 4'-kinase	Km	Aquifex aeolicus	ATP	Aquifex aeolicus	ATP	0.004 mM	pH 8.5, 30°C, recombinant mutant D138A
+L02d5255a1c88ef56	6.3.2.17	tetrahydrofolate synthase	Km	Bos taurus	methotrexate	Bos taurus	methotrexate	0.1 mM	
+L3101691bbc63ab12	2.7.7.5	sulfate adenylyltransferase (ADP)	Km	Caenorhabditis elegans	adenosine 5'-phosphosulfate	Caenorhabditis elegans	adenosine 5'-phosphosulfate	26.0 mM	in 0.1 M HEPES/KOH buffer (pH 6.8), 0.1 M potassium phosphate (pH 6.8), 0.1 M KH2PO4 (pH 4.2), at 30°C
+L888d9b4c9d29d700	1.14.12.18	biphenyl 2,3-dioxygenase	kcat	Paraburkholderia xenovorans	2,3',4,4'-tetrachlorobiphenyl	Paraburkholderia xenovorans	2,3',4,4'-tetrachlorobiphenyl	1.0 1/s	mutant enzyme S283M, at 37°C, pH not specified in the publication
+L203b93ddda6c43eb	3.6.1.12	dCTP diphosphatase	Ki	Homo sapiens	triptolide	Homo sapiens	triptolide	0.168 mM	in 50 mM Tris, pH 8.0, 100 mM KCl, 5 mM MgCl2, 100 mg/ml bovine serum albumin, 1 mM dithiothreitol, at 37°C
+Lc104289ebedbf9ff	3.6.1.55	8-oxo-dGTP diphosphatase	kcat	Homo sapiens	8-oxo-dGTP	Ciona intestinalis	8-oxo-dGTP	2.55 1/s	pH 9.5, 30°C
+L04127cab820641c4	2.3.1.274	phosphate acyltransferase	kcat	Bacillus subtilis	palmitoyl-[acyl-carrier protein]	Bacillus subtilis	palmitoyl-[acyl-carrier protein]	0.0045 1/s	pH 7.5, 37°C, mutant E181A
+Lb0b0f5f9519c70f1	6.1.1.16	cysteine--tRNA ligase	kcat	Escherichia coli	L-cysteine	Escherichia coli	L-cysteine	2.5 1/s	steady-state
+L31c646a16f666c59	3.6.1.12	dCTP diphosphatase	Ki	Homo sapiens	triptriolide	Homo sapiens	triptriolide	0.085 mM	in 50 mM Tris, pH 8.0, 100 mM KCl, 5 mM MgCl2, 100 mg/ml bovine serum albumin, 1 mM dithiothreitol, at 37°C
+Lb4ccb39904f3101f	6.1.1.16	cysteine--tRNA ligase	kcat	Escherichia coli	L-cysteine	Escherichia coli	L-cysteine	35.0 1/s	ATP-diphosphate exchange reaction, recombinant His-tagged Co2+-wild-type enzyme
+Lbd87b0201737d0f3	1.13.12.22	deoxynogalonate monooxygenase	kcat	Streptomyces nogalater	[4,5-dihydroxy-10-oxo-3-(3-oxobutanoyl)-9,10-dihydroanthracen-2-yl]acetate	Streptomyces nogalater	[4,5-dihydroxy-10-oxo-3-(3-oxobutanoyl)-9,10-dihydroanthracen-2-yl]acetate	0.03 1/s	pH 7.0, 22°C, mutant enzyme N18A
+L47fe1a0169a9c27a	6.3.1.21	phosphoribosylglycinamide formyltransferase 2	Km	Escherichia coli	formyl phosphate	Escherichia coli	formyl phosphate	1.3 mM	recombinant enzyme, pH 8.0, 25°C, reaction with ADP
+L38e1d7246b5db23a	2.7.1.165	glycerate 2-kinase	Km	Thermoproteus tenax	ATP	Thermoproteus tenax	ATP	0.03 mM	
+L456b3abd2697b607	7.1.2.1	P-type H(+)-exporting transporter	kcat	Homo sapiens	ATP	Kluyveromyces lactis	ATP	3.0-6.0 1/s	pH 6.8, 25°C
+L87387b674d7f4374	2.7.1.82	ethanolamine kinase	Km	Homo sapiens	ethanolamine	Homo sapiens	ethanolamine	0.25 mM	37°C, pH 8.5
+L49a3d8bba588af4b	2.3.1.35	glutamate N-acetyltransferase	Km	Saccharomyces cerevisiae	N-acetylglutamate	Saccharomyces cerevisiae	N-acetylglutamate	17.1 mM	
+L241f512b5ab5287a	7.1.2.1	P-type H(+)-exporting transporter	Ki	Saccharomyces cerevisiae	vanadate	Saccharomyces cerevisiae	vanadate	0.0043 mM	mutant D720A, pH 5.7, 30°C
+L09b192230397aa87	3.1.26.5	ribonuclease P	Km	Arabidopsis thaliana	RNase P riboswitch A	Arabidopsis thaliana	RNase P riboswitch A	0.0064 mM	presence of theophylline, pH 7.6, 37°C
+L770d8a2652a8788f	7.1.2.1	P-type H(+)-exporting transporter	Km	Arabidopsis thaliana	ATP	Saccharomyces cerevisiae	ATP	0.161 mM	enzyme in vesicles from pH 7.0-grown cells, pH and temperature not specified in the publication
+Lc08822966bb3c78e	3.4.24.25	vibriolysin	kcat	Vibrio proteolyticus	Benzyloxycarbonyl-Gly-Tyr-NH2	Vibrio proteolyticus	Benzyloxycarbonyl-Gly-Tyr-NH2	0.5 1/s	
+Lc3cad95e91f0cdb6	2.1.1.35	tRNA (uracil(54)-C(5))-methyltransferase	kcat	Escherichia coli	uracil54 in unmodified E. coli tRNA1-Val	Escherichia coli	uracil54 in unmodified E. coli tRNA1-Val	0.048 1/s	
+L83315e4b38e9593f	2.7.1.165	glycerate 2-kinase	kcat	Pyrococcus horikoshii	D-glycerate	Thermotoga maritima	D-glycerate	0.054 1/s	recombinant enzyme, pH 7.0, 37°C
+L155d4054dc92713d	1.3.1.124	2,4-dienoyl-CoA reductase [(3E)-enoyl-CoA-producing]	Km	Homo sapiens	(2E,4E)-2,4-hexadienoyl-CoA	Homo sapiens	(2E,4E)-2,4-hexadienoyl-CoA	0.059 mM	presence of 0.1% albumin, pH 7.4, 30°C
+Lf21fe19f0911b6bf	3.5.4.2	adenine deaminase	kcat	Paenarthrobacter aurescens	adenine	Paenarthrobacter aurescens	adenine	61.0 1/s	pH and temperature not specified in the publication
+Lcc60f47e6025699c	2.7.1.165	glycerate 2-kinase	Ki	Saccharolobus solfataricus	ATP	Saccharolobus solfataricus	ATP	61.0 mM	pH 6.5, 80°C
+L393990295ccf8fc8	2.3.1.274	phosphate acyltransferase	kcat	Bacillus subtilis	phosphate	Bacillus subtilis	phosphate	0.0023 1/s	pH 7.5, 37°C, mutant K184A
+Le727cb993ee0940b	6.1.1.16	cysteine--tRNA ligase	kcat	Escherichia coli	L-cysteine	Escherichia coli	L-cysteine	0.16 1/s	mutant enzyme H297A, pH and temperature not specified in the publication
+L53b01c54167fcd84	2.7.1.130	tetraacyldisaccharide 4'-kinase	kcat	Aquifex aeolicus	ATP	Aquifex aeolicus	ATP	0.00035 1/s	pH 8.5, 30°C, recombinant mutant D99N
+L8254bf9e828447d2	2.7.4.14	UMP/CMP kinase	Km	Tetrahymena pyriformis	ATP	Arabidopsis thaliana	ATP	0.029 mM	pH 6.5, when UMP is the other substrate
+L4ba1abce4693643f	1.1.99.29	pyranose dehydrogenase (acceptor)	kcat	Agaricus campestris	lactose	Agaricus campestris	D-galactose	5.23 1/s	with ferrocenium ion as cosubstrate, at pH 7.5 and 30°C
+Lc2b831901336a019	1.1.3.17	choline oxidase	Ki	Arthrobacter globiformis	tetramethylamine	Arthrobacter globiformis	tetramethylamine	11.0 mM	pH 8.0, 25°C
+L477ef980ab0ff3b9	2.7.1.130	tetraacyldisaccharide 4'-kinase	kcat	Homo sapiens	ATP	Aquifex aeolicus	ATP	0.00035 1/s	pH 8.5, 30°C, recombinant mutant D99N
+L1f6e070ff1a0d101	6.1.1.16	cysteine--tRNA ligase	Km	Paracoccus denitrificans	diphosphate	Rattus norvegicus	diphosphate	0.16 mM	
+Lba9deb2b2f61d029	1.1.3.17	choline oxidase	kcat	Arthrobacter globiformis	choline	Arthrobacter globiformis	choline	9.02 1/s	mutant M359R, 30°C, pH 8
+Le56d35e36bc1297d	2.3.1.274	phosphate acyltransferase	kcat	Bacillus subtilis	phosphate	Bacillus subtilis	phosphate	0.0033 1/s	pH 7.5, 37°C, mutant E209A
+Lfd3e2d1593a1d010	7.2.2.13	Na(+)/K(+)-exchanging ATPase	Km	Callinectes sapidus	Na+/in	Callinectes sapidus	Na+/in	21.3 mM	anterior gill, sub-adult crab acclimated to dilute seawater of 150 mOsm, pH 7.4
+Ld361fecd12a847e6	3.6.1.12	dCTP diphosphatase	Km	Homo sapiens	dCTP	Homo sapiens	dCTP	0.0476 mM	pH 8.0, 25°C
+L8cac2560d2ad82ad	3.5.4.2	adenine deaminase	Ki	Leishmania donovani	2'-deoxycoformycin	Leishmania donovani	2'-deoxycoformycin	0.0231 mM	pH 7.0, 25°C
+L5b4f0eadc5547a09	2.7.1.130	tetraacyldisaccharide 4'-kinase	kcat	Aquifex aeolicus	ATP	Aquifex aeolicus	ATP	3.9 1/s	pH 8.5, 30°C, recombinant wild-type enzyme
+L9fca8678ba8b5079	2.3.1.274	phosphate acyltransferase	kcat	Bacillus subtilis	phosphate	Bacillus subtilis	phosphate	0.123 1/s	pH 7.5, 37°C, mutant R120A
+Lb326981626d50f14	2.3.1.35	glutamate N-acetyltransferase	Km	Methanocaldococcus jannaschii	alpha-N-acetyl-L-ornithine	Methanocaldococcus jannaschii	alpha-N-acetyl-L-ornithine	9.6 mM	
+L0dfcd58c58cfafe8	1.1.3.17	choline oxidase	Km	Arthrobacter globiformis	betaine-aldehyde	Arthrobacter globiformis	betaine-aldehyde	2.3 mM	pH 7.0, 25°C
+L02eb888c789f9308	2.3.1.274	phosphate acyltransferase	Km	Bacillus subtilis	holo-[acyl-carrier protein]	Bacillus subtilis	holo-[acyl-carrier protein]	0.00039 mM	pH 7.5, 37°C, recombinant wild-type enzyme
+Ld330db0cd3c0bc90	3.4.24.25	vibriolysin	kcat	Vibrio proteolyticus	benzyloxycarbonyl-Gly-Phe-Gly-NH2	Vibrio proteolyticus	benzyloxycarbonyl-Gly-Phe-Gly-NH2	1150.0 1/s	
+L38ea25297ad198db	1.1.1.200	aldose-6-phosphate reductase (NADPH)	kcat	Malus domestica	D-glucitol-6-phosphate	Malus domestica	D-glucitol-6-phosphate	0.222 1/s	N-term tagged enzyme
+L5f023bb8a3adc31b	7.1.2.1	P-type H(+)-exporting transporter	Km	Oryza sativa	ATP	Saccharomyces cerevisiae	ATP	0.161 mM	enzyme in vesicles from pH 7.0-grown cells, pH and temperature not specified in the publication
+L81df1d7bce486ef1	3.6.1.12	dCTP diphosphatase	Km	Homo sapiens	dUTP	Mus musculus	5-fluoro-dUTP	0.034 mM	pH 8.0, 30°C
+Lae15b3ca030f9389	1.1.99.29	pyranose dehydrogenase (acceptor)	Km	Macropsalliota meleagris	D-mannose	Macropsalliota meleagris	D-mannose	355.0 mM	mutant enzyme N75G/N175Q, at pH 7.5 and 30°C
+L456cdf8e866f28b7	3.2.1.54	cyclomaltodextrinase	kcat	Anoxybacillus flavithermus	alpha-cyclodextrin	Palaeococcus pacificus	alpha-cyclodextrin	1.375 1/s	pH 6.0, 95°C
+Lf58dbef65c70086f	2.7.1.130	tetraacyldisaccharide 4'-kinase	Km	Aquifex aeolicus	(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-beta-D-glucosaminyl)-(1->6)-(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosaminyl phosphate)	Aquifex aeolicus	(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-beta-D-glucosaminyl)-(1->6)-(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosaminyl phosphate)	0.007 mM	pH 8.5, 30°C, recombinant wild-type enzyme
+Lc99a2477056e602c	3.5.4.38	single-stranded DNA cytosine deaminase	kcat	Homo sapiens	CCCA	Homo sapiens	CCCA	0.0125 1/s	APOBEC3A loop 1 lengthening, pH 7.5, 37°C
+L2d0aaabd6e4b92b9	1.13.12.22	deoxynogalonate monooxygenase	kcat	Streptomyces nogalater	dithranol	Streptomyces nogalater	dithranol	1.0 1/s	at pH 9.8 and 20°C

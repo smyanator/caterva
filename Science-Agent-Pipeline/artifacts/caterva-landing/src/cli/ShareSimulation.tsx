@@ -148,7 +148,7 @@ export default function ShareSimulation({
 
     const text = `I just ran a ${domain} simulation on Caterva: "${query}". ${provenanceClaim} ${url}`;
 
-    const embed = `[**Caterva**](https://github.com/math12345678/caterva)\n\n**${domain} simulation**: ${query}\n\n> Run on [Caterva](https://github.com/math12345678/caterva) — ${embedProvenanceClaim}.`;
+    const embed = `[**Caterva**](https://github.com/smyanator/caterva)\n\n**${domain} simulation**: ${query}\n\n> Run on [Caterva](https://github.com/smyanator/caterva) — ${embedProvenanceClaim}.`;
 
     return { shareUrl: url, shareText: text, embedMarkdown: embed };
   }, [query, domain, citationCount, hasFlags]);

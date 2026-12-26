@@ -75,7 +75,8 @@ SHARED_DATA_MODULES = ("Tests/golden_set.py",)
 #: matched the TAIL of longer paths: `advanced_analysis/scripts/
 #: generate_figures.py` was reported as a missing `scripts/
 #: generate_figures.py`, and the file exists exactly where the docs say it
-#: does. A guard's first run producing a confident false accusation is a
+#: does. (That directory is `legacy/advanced_analysis/` since 2026-12-24;
+#: the sentence describes the path as it was.) A guard's first run producing a confident false accusation is a
 #: pattern this repository has now seen four times, and the cause is always
 #: the same -- the checker understood less of the world than it believed.
 #:
@@ -163,6 +164,11 @@ _SKIP_DIRS = {
 _HISTORICAL_DOCS = {
     "docs/EXPERT_FEEDBACK.md",
     "docs/ARCHIVE_TRIAGE.md",
+    # Added 2026-12-24. The ablation experiment's raw record stores the tail
+    # of each test run, and pytest prints paths relative to the directory it
+    # ran in (`../scripts/report_lab.py:111: TypeError`), behind a JSON `\n`.
+    # That is a quoted traceback, not a command anyone is told to run.
+    "paper/results/ablation.json",
 }
 
 #: Blocks `import pytest` from inside a subprocess, so a module that needs
@@ -239,8 +245,8 @@ def _normalise(match: str) -> str:
     second run, all of them scripts that exist and are wired into CI.
 
     Only leading segments that CANNOT be directories are stripped. A real
-    prefix like `advanced_analysis/` is kept, because
-    `advanced_analysis/scripts/generate_figures.py` and
+    prefix like `legacy/advanced_analysis/` is kept, because
+    `legacy/advanced_analysis/scripts/generate_figures.py` and
     `scripts/generate_figures.py` are different claims and only one of them
     is true.
     """

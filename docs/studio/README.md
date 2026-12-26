@@ -162,11 +162,26 @@ Pages. Each release carries its own `appcast.xml` with one item (the release).
 
 | who | feed |
 |---|---|
-| everyone (Info.plist `SUFeedURL`) | `https://github.com/math12345678/caterva/releases/latest/download/appcast.xml`, which GitHub redirects to the newest release that is not a prerelease |
-| Include prereleases on | the `appcast.xml` of the newest release of any kind, its address read from `GET https://api.github.com/repos/math12345678/caterva/releases` (unauthenticated, so the answer is kept for an hour; a failure keeps the last good address and says so in Settings, and with none the app checks stable releases only) |
+| everyone (Info.plist `SUFeedURL`) | `https://github.com/smyanator/caterva/releases/latest/download/appcast.xml`, which GitHub redirects to the newest release that is not a prerelease |
+| Include prereleases on | the `appcast.xml` of the newest release of any kind, its address read from `GET https://api.github.com/repos/smyanator/caterva/releases` (unauthenticated, so the answer is kept for an hour; a failure keeps the last good address and says so in Settings, and with none the app checks stable releases only) |
 
-The address the API names is followed only if it is `https://github.com/math12345678/caterva/releases/download/<tag>/appcast.xml`
+The address the API names is followed only if it is `https://github.com/smyanator/caterva/releases/download/<tag>/appcast.xml`
 (`ReleaseFeed.isAcceptable`, exercised by `Caterva --updater-selftest`).
+**The earlier address (noted 2026-12-24).** Caterva.app 0.7.1 and earlier
+were built with `math12345678/caterva` in `SUFeedURL` and in
+`ReleaseFeed.repository`, and they keep checking that address. On 2026-12-24
+`https://github.com/math12345678/caterva/releases/latest/download/appcast.xml`
+answered with a 301 to the same path under `smyanator/caterva`, so their
+stable updates arrive through GitHub's redirect; that lasts only as long as
+no other repository takes the old address, which this repository cannot
+enforce. Their "Include prereleases" setting is expected to fall back to
+stable releases (not tried on a Mac): the Releases API now names
+`smyanator/caterva` addresses and those builds follow only
+`math12345678/caterva` ones. Builds made from this tree
+read `smyanator/caterva` directly. Two things stay as they are so that an
+update still installs over an older copy: the bundle identifier
+(`io.github.math12345678.caterva`) and the EdDSA public key.
+
 Versions are compared by `CFBundleVersion`, the build number (the commit
 count at the tag), so `0.5.1-rc.1` and `0.5.1` are ordered by when they were
 built.
@@ -221,7 +236,7 @@ Setting the key up, once, on your Mac (the secret is read from standard input,
 so it is not in `ps` or your shell history):
 
 ```sh
-gh secret set SPARKLE_ED_PRIVATE_KEY --repo math12345678/caterva < /path/to/the-private-key-file
+gh secret set SPARKLE_ED_PRIVATE_KEY --repo smyanator/caterva < /path/to/the-private-key-file
 python3 scripts/fetch_sparkle.py --out dist/sparkle
 # keep a copy in the login keychain (Sparkle's own import; no key on a command line)
 dist/sparkle/Sparkle-2.10.0/bin/generate_keys --account caterva-updates -f /path/to/the-private-key-file

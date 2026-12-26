@@ -47,6 +47,7 @@ past them.
 from __future__ import annotations
 
 import pathlib
+import gzip
 import re
 import sys
 
@@ -57,6 +58,10 @@ _NAMED_SURFACES = (
     "README.md",
     "docs/DESIGN.md",
     "CONTRIBUTING.md",
+    # The TypeScript CLI walkthrough, with its example citations, was the
+    # README's "Using it" section until 2026-12-24. Moving a citation off
+    # the front page must not move it out from under this guard.
+    "docs/guides/TYPESCRIPT_CLI.md",
 )
 
 #: The front page of every PUBLISHED repository, DISCOVERED rather than listed.
@@ -95,12 +100,78 @@ FIXTURE_DIR = REPO_ROOT / "Tests" / "fixtures"
 CITATION_RE = re.compile(r"\bBRENDA\s+ref(?:erence)?\s+(\d{3,})\b", re.IGNORECASE)
 
 
+#: Whole BRENDA enzyme pages, recorded unmodified and gzipped.
+#:
+#: Added 2026-12-24, when the README's headline example became the human
+#: hexokinase one (`reaction_Km` 6.3 mM, BRENDA ref 739603). That reference
+#: is real and committed -- `Tests/fixtures/recorded/brenda_2.7.1.1.html.gz`
+#: is BRENDA's page for EC 2.7.1.1, with its SHA-256 in the README beside it
+#: -- but this guard read only `Tests/fixtures/*.html`, so the one corpus that
+#: holds a whole real page was the one it could not see.
+#:
+#: Read more narrowly than the row fixtures, on purpose. A whole page is
+#: megabytes and carries hundreds of six-digit numbers that are not BRENDA
+#: reference ids (PubMed ids, sequence positions). Taking every one would
+#: make almost any invented id "known". Only the ids BRENDA itself links as
+#: references -- `literature.php?e=<ec>&r=<id>` -- are taken, and the EC
+#: number comes from the file's name, not from every EC the page mentions.
+RECORDED_DIR = FIXTURE_DIR / "recorded"
+_RECORDED_PAGE = re.compile(r"^brenda_(\d+\.\d+\.\d+\.\d+)\.html\.gz$")
+_REFERENCE_LINK = re.compile(r"literature\.php\?[^\"'<>\s]*?[?&;]r=(\d{6,})\b")
+
+
+def recorded_enzyme_pages() -> dict[str, tuple[str, str, set[str]]]:
+    """file name -> (EC number, page text, the reference ids it links).
+
+    Empty when the directory is absent, which is the case in the scratch
+    trees the guard's own tests build; the row fixtures are then the whole
+    corpus, as they were before.
+    """
+    pages: dict[str, tuple[str, str, set[str]]] = {}
+    if not RECORDED_DIR.is_dir():
+        return pages
+    for path in sorted(RECORDED_DIR.glob("brenda_*.html.gz")):
+        match = _RECORDED_PAGE.match(path.name)
+        if not match:
+            continue  # brenda_reference_<ec>_<ref>: a literature page, not rows
+        with gzip.open(path, "rt", encoding="utf-8", errors="replace") as handle:
+            text = handle.read()
+        pages[path.name] = (match.group(1), text, set(_REFERENCE_LINK.findall(text)))
+    return pages
+
+
+_ROW_CELL = re.compile(r'<div id="(tab\d+r\d+sr\d+)c(\d+)"[^>]*>(.*?)</div>', re.S)
+_TAG = re.compile(r"<[^>]+>")
+
+
+def recorded_rows_by_reference(text: str) -> dict[str, list[list[str]]]:
+    """reference id -> the table rows of a recorded page that cite it.
+
+    Each row is its cells as plain text, in page order (value, substrate or
+    inhibitor, organism, UniProt, commentary, references). BRENDA gives every
+    cell of one row the same id prefix (`tab12r13sr114c0` ... `c5`), which is
+    what makes a row recoverable without guessing where it starts.
+    """
+    rows: dict[str, dict[int, str]] = {}
+    linked: dict[str, set[str]] = {}
+    for key, column, body in _ROW_CELL.findall(text):
+        rows.setdefault(key, {})[int(column)] = _TAG.sub("", body).strip()
+        for ref in _REFERENCE_LINK.findall(body):
+            linked.setdefault(ref, set()).add(key)
+    return {
+        ref: [[rows[key][c] for c in sorted(rows[key])] for key in sorted(keys)]
+        for ref, keys in linked.items()
+    }
+
+
 def known_reference_ids() -> set[str]:
     """Every reference id occurring in a committed BRENDA fixture."""
     found: set[str] = set()
     for path in sorted(FIXTURE_DIR.glob("*.html")):
         text = path.read_text(encoding="utf-8", errors="replace")
         found.update(re.findall(r"\b(\d{6,})\b", text))
+    for _ec, _text, linked in recorded_enzyme_pages().values():
+        found.update(linked)
     return found
 
 

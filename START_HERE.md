@@ -5,7 +5,7 @@ stranger who found this on GitHub. This is the only document you have to
 read before you do something useful. Everything else is linked from here and
 can wait until you need it.
 
-**Want to use Caterva rather than work on it?** [`docs/USING_CATERVA.md`](docs/USING_CATERVA.md) is the user's guide; this file is for people changing the code.
+**Want to use Caterva rather than work on it?** The [README](README.md) says how to get it (the Mac app, the wheel, or a checkout), [`docs/INSTALL.md`](docs/INSTALL.md) has the detail, and [`docs/USING_CATERVA.md`](docs/USING_CATERVA.md) is the user's guide; this file is for people changing the code.
 
 ## What Caterva is, in one paragraph
 
@@ -44,28 +44,29 @@ that wrong shipped a hardcoded 37 °C into every entry point for months
 ## Get it running
 
 ```bash
-git clone https://github.com/math12345678/caterva.git
+git clone https://github.com/smyanator/caterva.git
 cd caterva
 make setup     # creates .venv, installs everything — 2–5 min, ~120 MB
 make check     # verifies the stack genuinely works
 make test      # the full suite
 ```
 
-> **`git remote get-url origin` says something else** — it says
-> `math12345678/caterva.git`. That is the remote this working copy pushes
-> to; `math12345678/caterva` is where the project is published, confirmed by
-> the owner on 2026-08-16. Both being true at once is normal for a repo
-> that moved, and it is recorded here because a newcomer who runs
-> `git remote -v` after cloning will see the difference and otherwise have
-> no way to tell which is wrong.
+> **`git remote get-url origin` says the same thing** — it ends in
+> `smyanator/caterva.git`, with or without the `.git`. That is where the
+> project is published and where this working copy pushes.
 >
-> This is worth knowing about how it got fixed. The URL was stated three
-> different ways — this file said `math12345678/caterva`, `README.md` said
-> `math12345678/caterva`, `origin` said neither — and the first repair made
-> all three agree on `caterva` **without checking which was more widely
-> used**. It was the minority spelling: 3 references against 126, and the
-> 126 included every link on the GitHub New Issue page. Agreement reached
-> by looking at three files is not agreement.
+> Noted 2026-12-24: links were moved from `math12345678/caterva` to
+> `smyanator/caterva` on the owner's instruction. Dated records (the
+> changelog, the ADRs, old release notes) still show the earlier address.
+>
+> This is worth knowing about how an earlier disagreement got fixed. The
+> URL was once stated three different ways, in this file, in `README.md`
+> and in `origin`, and the first repair made the three files agree
+> **without checking which spelling was more widely used**. It was the
+> minority spelling: 3 references against 126, and the 126 included every
+> link on the GitHub New Issue page. Agreement reached by looking at three
+> files is not agreement
+> ([ADR 0097](docs/adr/0097-agreement-among-the-files-i-was-reading.md)).
 >
 > `--recursive` was removed: there is no `.gitmodules` here, so it did
 > nothing. `docs/PUBLISHING.md` describes an 18-repository split in which
@@ -134,6 +135,10 @@ non-affiliation notice near the top of the README for why it matters.
 | [`scripts/`](scripts/README.md) | the guards — the scripts that fail the build when a claim stops being true |
 | [`docs/`](docs/README.md) | ADRs, the constitution, the expert-feedback record |
 | [`examples/`](examples/README.md) | runnable end-to-end examples |
+| [`macos/`](docs/studio/README.md) | the Swift shell of the Mac app; how it is built is in `docs/studio/README.md` |
+| [`paper/`](paper/) | a manuscript draft and the experiments behind it (a draft, not peer reviewed) |
+| [`archive/`](archive/legacy_domains/README.md) | the simulation domains archived on 2026-09-27, kept as they were |
+| [`legacy/`](legacy/README.md) | directories kept as a record; not part of the supported product |
 
 ## Your first task
 
@@ -211,7 +216,7 @@ In the PR, say what you verified and how. "Should work" is not a result.
 Branch naming: `yourname/what-it-does`, e.g. `priya/fix-csv-zero-export`.
 
 Work in **this repository**,
-[math12345678/caterva](https://github.com/math12345678/caterva). All
+[smyanator/caterva](https://github.com/smyanator/caterva). All
 development happens here. A split into separate repositories is planned
 ([`docs/REPO_MAP.md`](docs/REPO_MAP.md)); the private Terrium-sim copies
 were pushed once, on 2026-08-12, under the old name, and not since. If the
@@ -237,6 +242,9 @@ overwrites it.
 | why a design is the way it is | [`docs/adr/`](docs/adr/) — start with the [index](docs/adr/README.md) |
 | what reviewers outside the project said, and what changed | [`docs/EXPERT_FEEDBACK.md`](docs/EXPERT_FEEDBACK.md) |
 | setup detail, Python version policy, PR rules | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| every install route, timings, Windows, the container | [`docs/INSTALL.md`](docs/INSTALL.md) |
+| what the engine simulates and what each domain is checked against | [`docs/DOMAINS.md`](docs/DOMAINS.md) |
+| the TypeScript CLI, command by command | [`docs/guides/TYPESCRIPT_CLI.md`](docs/guides/TYPESCRIPT_CLI.md) |
 | the HTTP API | [`docs/API.md`](docs/API.md) |
 | which repository each file would go to if the planned split happens (today there is one) | [`docs/REPO_MAP.md`](docs/REPO_MAP.md) |
 | if you are an AI agent | [`docs/AGENT_BRIEF.md`](docs/AGENT_BRIEF.md) |

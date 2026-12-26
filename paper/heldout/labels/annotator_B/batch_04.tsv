@@ -1,0 +1,150 @@
+id	organism_match	compound_match	row_status	note
+Ld64094bcd5627081	yes	same	usable	
+Lacbb3dd6b8938bd5	yes	same	usable	
+L60ee04f810f0d182	no	same	usable	
+L41ccfb990b96ba15	yes	same	variant	
+Lcbc8c80def6b6a27	yes	same	usable	
+Lb9bd7336fb1aba62	yes	same	usable	
+Lf91bc4925c1ccd0c	yes	same	usable	
+L3e7f677cce220a09	yes	same	variant	
+La30357e111f70658	yes	same	isozyme	
+Lb85fde4a5307eaea	no	same	usable	
+Lbfb987ada21674b2	yes	same	usable	storage history stated; could affect activity state, enzyme itself unmodified
+Lc3560cf02745c3f7	no	same	usable	
+Ledcb7586b6eb39b3	yes	same	usable	tissue and acclimation state given; native enzyme
+L4f026da0a9f64b2a	yes	same	isozyme	
+L015095b1b5f8c22d	yes	same	isozyme	type I deiodinase is a distinct isozyme
+L8ba308e1f364d205	yes	same	variant	tagged but also point mutant
+L240015b490ff88eb	yes	same	usable	
+L681b81b9ff27c1bf	no	same	usable	
+L38cdbd2f7647f3d7	no	same	usable	
+L5d256c7e53dd41d0	yes	same	usable	
+L53a80e671fce319d	yes	same	variant	
+Lb8f153416d9b9f68	yes	same	variant	
+L17f4a5aa60a09c5e	yes	same	variant	
+L0be42b8b229d7a65	yes	same	variant	
+Le19cf5d0bc7e88cc	yes	same	usable	
+L7744f6178b387aa4	yes	same	usable	
+Lb473bd9e9dd5ba5b	yes	same	variant	
+Ldaf8360b36b51f01	yes	same	tagged	
+L8b8358dabe3ae90a	yes	same	usable	
+Lf9d26e119888f3b6	yes	same	usable	
+Laacbefa19a2ccc8a	yes	same	variant	
+L3540be5531503bc0	yes	same	usable	
+L0e6e330982e20364	no	same	usable	
+L6257c7b8a2d89b6f	yes	same	usable	
+L1a76e7d91a6b15c6	yes	same	isozyme	L1210 is a cell line; commentary calls it an isoform
+L1efae7f49993bd77	yes	same	variant	
+L1a34e6a11f2ee429	no	same	usable	
+L0f3d34ae6c87b071	yes	same	variant	
+L50a3e53d7c62efa8	yes	same	variant	
+L02f5c51a06deb74b	no	same	variant	mutant; also names type 2 isozyme
+L379e1f4a5718f124	yes	same	usable	
+L8aae44ad55bf45fe	no	same	usable	
+L786bcca72aae1c4e	yes	same	variant	
+L6b1ae685f26e64dc	no	same	variant	
+Ld266645d335a33bb	yes	same	variant	
+Lac89b0f2329b3a63	yes	same	usable	
+L302397de1504c53c	no	same	usable	
+Lfa218c1478d9d147	yes	same	usable	
+L19115ad12a63fb6c	yes	same	usable	
+L7e01cf788785899e	no	same	usable	membrane vesicle preparation, normal for this transporter
+L5c5403ed810bc016	yes	same	variant	
+Lf82f4609eff0a49d	yes	same	usable	
+L4d742593d63cb55b	yes	same	variant	
+L711e348f8e2a2571	no	same	usable	
+Lac52f4923d4b4fff	yes	same	usable	
+Lf6edd7df665aad85	yes	same	usable	
+Lae8dbd682cc7dd08	yes	same	unsure	whole cells/crude extracts, not purified enzyme
+Le00eb17c85378ef2	yes	same	usable	commentary names a different species/strain than row organism
+Lca5f834a9556be4a	yes	same	usable	
+L6b3d135541e49036	yes	same	tagged	
+L4e025a394997a041	yes	same	usable	
+Le4659237ac73b1ae	no	same	usable	
+L05f26874c4c9e0f1	yes	same	usable	
+L757e6ef63291cb1c	no	same	usable	
+L155ebd648e2f3c9c	yes	same	variant	
+L194ce540571cb9d7	yes	same	variant	
+L8acafb1468ecbc51	yes	same	usable	apparent dissociation constant reported as Km
+L4ead643d2eb74086	yes	same	usable	
+L21c23704f62d27be	no	same	variant	
+L3e89210d880d8731	yes	same	variant	
+L7c29b323b44509e1	yes	same	variant	
+L6c0de96cdf7c4ad8	yes	same	usable	
+L26165f507ca1a7ee	yes	same	variant	
+L8630ddcb3d237a8e	no	same	variant	
+Ld36606b2dd6074e5	yes	same	variant	
+Lafe3ceab8947f9d9	yes	same	altered	spiramycin present as effector
+L6d6a917919a3a6ee	yes	same	variant	
+L10c5cbea868d6fbd	yes	same	usable	
+L5d02b3d775480c3e	yes	same	variant	
+Lad7918c743d9554a	yes	same	variant	
+Lb6fc030fa287c288	yes	same	variant	
+L36aceaadf64d1449	yes	same	usable	low-affinity site (Km2)
+Ld1e1a07c17cd0655	yes	same	usable	
+Lbba5a2c23dd9cbb0	yes	same	usable	
+L06ae7438c8760342	yes	same	variant	
+L7c4819e0ec569f3d	yes	same	usable	
+Lc25e15e11638b60a	yes	same	usable	
+L09b4493ef4f8f812	yes	same	usable	
+Le72578046b29e6b5	no	same	usable	
+Lf1d26d2b988db055	yes	same	variant	
+L2d4095694f8a581d	yes	same	usable	
+La07c509392ebf871	yes	same	usable	mutation is in the tRNA substrate, not the enzyme
+L2e606ba12bb41efc	yes	same	variant	
+Lcd0ba6fbf49dd3e5	yes	same	usable	
+L476ac016e0a5ae8c	yes	same	variant	
+L72769061dee88585	yes	different	usable	palmitoyl phosphate is an acyl phosphate, not inorganic phosphate
+L3a1a6bd3ed36e7c8	yes	same	usable	
+La9cd2daff856e0f9	yes	same	variant	
+Ld1fbee4dff0b00c5	yes	same	usable	
+L25627e096821eadc	yes	different	usable	row compound is the monomethyl derivative
+L928b7d8bd4ae8574	yes	same	altered	phosphorylated enzyme form
+La33e2f3a8fe68cd5	yes	same	variant	
+L2833482a41e46752	yes	same	isozyme	
+L68f246403a6d78d4	yes	same	usable	
+Lb9a456bf3c940045	yes	same	usable	
+Le568f66050eae346	yes	same	usable	
+L8dd5e64a22dd8902	yes	same	variant	
+L3826a334cce49f4e	no	same	usable	
+L7a5dfb5efadc8ce1	no	same	usable	
+Lac0da8d3cb106e24	no	different	usable	2-oxosuccinamate is the 2-oxo acid, not succinamate
+Ldce82a6f9a343cec	yes	same	variant	truncated as well as His-tagged
+L7e0b9bdd1831453b	yes	same	usable	
+L68c2452a0696c8dc	yes	same	usable	
+L84ebe7c8e255d277	yes	same	usable	
+Lc9b75cfa5c502c26	yes	same	variant	
+L47d12b48de98122f	yes	same	usable	
+L5e67ec2ec01403d2	yes	same	usable	
+L6e28aea1bced1692	no	same	usable	
+L097e03bdec9e77e8	yes	same	variant	
+L5c7e0a7ace738022	yes	same	usable	
+L8e72b4706b0e707f	no	same	usable	
+L339132ba09491f1d	yes	same	usable	
+L601e6080227a1280	yes	same	usable	
+Lb2542e96f4c85f1c	yes	same	variant	
+Lbdfb6ec82c9f6b6a	yes	same	usable	
+Lf622b83e54b3cd87	yes	same	unsure	value is predicted, not measured; a range
+L7afb7e15e4625a2a	yes	same	variant	
+L1a086a50fde2bf5f	yes	same	usable	
+Lfdc2c16c822092fc	no	different	usable	
+L340dbd6b8d670d5b	yes	same	usable	
+Le3a5916fea22c38b	yes	different	usable	2-oxosuccinamate is the 2-oxo acid, not succinamate
+Le9e1b3e0be9c5617	yes	same	usable	
+La5456f13e86582d6	yes	same	variant	
+L5fc84c4667ea16dd	yes	same	variant	
+Lc70d311a1e390b49	yes	same	variant	
+Lbe4e5d72d7de8ac4	yes	same	usable	high-affinity site (Km1)
+L26da068c15221d0b	yes	same	usable	
+L4e5fd1d898705abf	yes	same	variant	
+Ld06587879b9a3780	yes	same	usable	
+Lc6f54602c902839c	no	same	variant	
+L8d456daa55cb81e4	yes	same	usable	
+L31d06077249beb7f	no	same	isozyme	alpha1beta1 subunit form
+Lbfebb6f079cdcc8c	no	same	usable	
+L26b06b070b30f48f	yes	same	usable	
+L39d00b9aa34c4600	yes	same	usable	
+L79c760cb0f12f942	yes	same	usable	
+Lc8da8f137e97fc84	no	same	usable	
+Lb7d64a5b66125696	yes	same	variant	thyroxine taken as L-thyroxine; mutant, type 2 isozyme
+Lcc7e36d84e119a48	yes	same	usable	

@@ -39,7 +39,7 @@ const RELEASE = {
   tag: RELEASE_TAG,
   readFor: "v0.7.1",
   date: "2026-11-17",
-  url: `https://github.com/math12345678/caterva/releases/tag/${RELEASE_TAG}`,
+  url: `https://github.com/smyanator/caterva/releases/tag/${RELEASE_TAG}`,
   platforms: ["macOS (Apple silicon)", "Linux x86_64", "Windows x86_64"],
   commands: [
     "compose",
@@ -67,7 +67,7 @@ const MAIN_ONLY: string[] = [];
 
 export { RELEASE, MAIN_ONLY };
 
-const REPO = "https://github.com/math12345678/caterva";
+const REPO = "https://github.com/smyanator/caterva";
 
 export default function GetCaterva() {
   return (

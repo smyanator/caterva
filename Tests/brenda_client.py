@@ -47,6 +47,7 @@ pass every known spelling variant for a substrate name when they have one.
 
 from __future__ import annotations
 
+import functools
 import re
 from typing import List
 
@@ -300,6 +301,49 @@ UNIPROT_CELL_PATTERN = re.compile(rf"^{_UNIPROT_ACCESSION}(?:\s*,\s*{_UNIPROT_AC
 _SHOW_TABLE_HREF_PATTERN = re.compile(r"showTable\('(tab\d+)'\)")
 
 
+@functools.lru_cache(maxsize=1)
+def page_soup(html: str) -> BeautifulSoup:
+    """The page parsed once, for every reader of one page. READ ONLY.
+
+    One hexokinase Km lookup built the tree of the same page three times
+    (its Km rows, its Ki table's inhibitors, its papers' isoforms), about
+    3 s each, and searched it again for every table: 19 s of processor time
+    with no request made (profiled 2026-12-26 on the recorded page). On a CI
+    runner that passed 60 s, and gapClassification.test.ts timed out.
+
+    One page is kept, not more: a tree is far larger than its HTML and a
+    lookup reads one page at a time. Nothing may modify what this returns;
+    a caller that needs to must parse its own.
+    """
+    return BeautifulSoup(html, "lxml")
+
+
+def _table_index(soup: BeautifulSoup) -> dict:
+    """{lower-cased navigation label: container}, read in one pass and kept
+    on the tree itself, so it lives exactly as long as the tree does. For a
+    label linked more than once, the first link whose container exists."""
+    # soup.__dict__, not getattr: a Tag answers an unknown attribute with
+    # a search of the tree.
+    index = soup.__dict__.get("_caterva_table_index")
+    if index is None:
+        links = []
+        by_id: dict = {}
+        for tag in soup.find_all(True):
+            tag_id = tag.attrs.get("id")
+            if tag_id is not None:
+                by_id.setdefault(tag_id, tag)
+            if tag.name == "a" and "href" in tag.attrs:
+                match = _SHOW_TABLE_HREF_PATTERN.search(str(tag.attrs["href"]))
+                if match:
+                    links.append((tag.get_text(strip=True).strip().lower(), match.group(1)))
+        index = {}
+        for label, tab_id in links:
+            if tab_id in by_id:
+                index.setdefault(label, by_id[tab_id])
+        soup.__dict__["_caterva_table_index"] = index
+    return index
+
+
 def _find_table_container(soup: BeautifulSoup, label: str):
     """Find the HTML container for a specific BRENDA data table by its
     navigation label (e.g. "KM Values", "Ki Values", "Turnover Numbers").
@@ -325,20 +369,7 @@ def _find_table_container(soup: BeautifulSoup, label: str):
     Returns the container Tag if found, else None (caller should fall
     back to whole-page scanning and treat results as less trustworthy).
     """
-    for a in soup.find_all("a", href=True):
-        if a.get_text(strip=True).strip().lower() != label.lower():
-            continue
-        href = a["href"]
-        if isinstance(href, list):
-            href = href[0] if href else ""
-        match = _SHOW_TABLE_HREF_PATTERN.search(str(href))
-        if not match:
-            continue
-        tab_id = match.group(1)
-        container = soup.find(id=tab_id)
-        if container is not None:
-            return container
-    return None
+    return _table_index(soup).get(label.lower())
 
 
 def has_data_table(html: str, table_label: str) -> bool:
@@ -656,7 +687,7 @@ def parse_brenda_km_html(
         _quantity, _unit = "Km", "mM"
         _min_value, _max_value = KM_PLAUSIBLE_MIN_MM, KM_PLAUSIBLE_MAX_MM
 
-    soup = BeautifulSoup(html, "lxml")
+    soup = page_soup(html)
 
     km_table = _find_table_container(soup, table_label)
     if km_table is not None:

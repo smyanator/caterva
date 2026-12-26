@@ -762,7 +762,7 @@ export default function CliApp() {
               <li>
                 Open{" "}
                 <a
-                  href="https://github.com/math12345678/caterva"
+                  href="https://github.com/smyanator/caterva"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-signal hover:underline underline-offset-4"
@@ -780,10 +780,10 @@ export default function CliApp() {
             <p className="text-[11px] text-fg/66 font-mono">
               or follow the feed:{" "}
               <a
-                href="https://github.com/math12345678/caterva/releases.atom"
+                href="https://github.com/smyanator/caterva/releases.atom"
                 className="text-signal hover:underline underline-offset-4 break-all"
               >
-                github.com/math12345678/caterva/releases.atom
+                github.com/smyanator/caterva/releases.atom
               </a>
             </p>
           </TerminalWindow>
@@ -826,7 +826,7 @@ export default function CliApp() {
                 get caterva
               </a>
               <a
-                href="https://github.com/math12345678/caterva"
+                href="https://github.com/smyanator/caterva"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-fg/66 hover:text-fg/76 transition-colors"

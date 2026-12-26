@@ -2,7 +2,7 @@
 
 WHY THIS FILE EXISTS
 --------------------
-`advanced_analysis/README.md` describes a four-component system. Three of
+`legacy/advanced_analysis/README.md` describes a four-component system. Three of
 the four are plans written in the present tense, and the eleven paths in
 its *Directory Structure* section do not exist -- checked one by one on
 2026-08-23. A notice at the top of that file now says so.
@@ -43,7 +43,7 @@ import pathlib
 import pytest
 
 REPO = pathlib.Path(__file__).resolve().parent.parent.parent
-AA = REPO / "advanced_analysis"
+AA = REPO / "legacy" / "advanced_analysis"
 README = AA / "README.md"
 
 #: The paths the README's structure diagram names and the notice calls
@@ -87,7 +87,7 @@ def test_the_paths_called_unbuilt_are_actually_absent() -> None:
     built = [rel for rel in CLAIMED_ABSENT if (AA / rel).exists()]
 
     assert not built, (
-        "advanced_analysis/README.md says these paths do not exist, and "
+        "legacy/advanced_analysis/README.md says these paths do not exist, and "
         f"they now do:\n\n  " + "\n  ".join(built) + "\n\n"
         "This is the good failure. Somebody built part of the system the "
         "README describes, and the notice at the top of that file is now "

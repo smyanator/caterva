@@ -153,7 +153,7 @@ app.get("/", (_req: Request, res: Response) => {
       <div class="endpoint"><span class="method">GET</span><span class="path">/api/waitlist/count</span><span class="ok">waitlist signup count</span></div>
     </div>
     <p style="margin-top:2rem;font-size:0.75rem">
-      source and documentation: <a href="https://github.com/math12345678/caterva">github.com/math12345678/caterva</a>
+      source and documentation: <a href="https://github.com/smyanator/caterva">github.com/smyanator/caterva</a>
     </p>
   </div>
 </body>

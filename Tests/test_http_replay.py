@@ -70,6 +70,9 @@ COMMITTED_RECORDINGS = (
     HTTP_RECORDED,
     TESTS.parent / "caterva" / "tests" / "fixtures" / "compose_claims" / "http",
     TESTS.parent / "caterva" / "tests" / "fixtures" / "studio_kinetics" / "http",
+    # The answers the paper's held-out benchmark got from UniProt and NCBI,
+    # so it can be re-run offline (paper/heldout/run_heldout.py --offline).
+    TESTS.parent / "paper" / "heldout" / "http_cache",
 )
 
 #: How http_retry.recording_name names a recording: the key's sha256.

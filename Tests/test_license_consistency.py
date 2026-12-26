@@ -178,7 +178,8 @@ def test_a_pyproject_with_no_licence_fails(tmp_path) -> None:
 
 
 def test_a_generator_config_is_not_read_as_a_spec(tmp_path) -> None:
-    """`openapitools.json` is tracked and empty; parsing it would exit 3."""
+    """`openapitools.json` was tracked, and empty, until 2026-12-24; parsing one
+    like it would exit 3."""
     root = _repo(tmp_path, {"openapitools.json": "", "openapi.yaml": APACHE_SPEC})
     assert [p.name for p in guard.openapi_specs(root)] == ["openapi.yaml"]
 

@@ -319,7 +319,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "107 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "109 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -450,10 +450,20 @@ export const TEST_SUITES: TestSuite[] = [
         // Measured 2026-11-14 (ADR 0182, the sixth round's polish) on
         // fix/studio-real-values, Tests/ with pytest-xdist (-n 8): 2001
         // tests, 2001 passed, 0 skipped, 0 failed, 183 s, in one run.
-        passed: 2001,
+        //
+        // Measured 2026-12-26 on claude/intelligent-ramanujan-pz2xyi, Tests/
+        // with pytest-xdist (-n 10): 2009 collected, 2007 passed, 2 failed,
+        // 0 skipped, 788 s, in one run. The two were
+        // test_every_directory_of_recordings_is_scanned and
+        // test_only_readers_test_configuration_tests_and_docs_name_them: the
+        // paper's benchmark scripts and their response cache were not
+        // registered with them. They are now, and both files' tests then
+        // passed (100 of 100 with test_page_is_parsed_once.py, 15 s). The
+        // whole suite was not run again after that change.
+        passed: 2009,
         skipped: 0,
         failed: 0,
-        collected: 2001,
+        collected: 2009,
       },
     ],
   },

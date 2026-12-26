@@ -39,6 +39,10 @@ Every tracked file that names one of the three variables must be one of:
   * scripts/build_app.py, whose smoke check of the frozen folder sets the
     replay variables for one child process, to run the literature search
     offline;
+  * the paper's two benchmark scripts: paper/benchmark/run_devset.py, which
+    sets a replay variable for its own process when asked to, and
+    paper/heldout/run_heldout.py, which only clears them and must never set
+    one;
   * a test (test_*.py, *.test.ts, caterva/tests/), or documentation (*.md).
 
 Naming is checked rather than setting, deliberately: "sets" has a dozen
@@ -70,8 +74,15 @@ RECORDER = "scripts/record_http_fixtures.py"
 #: that child's environment only; they are never written into the folder.
 FREEZE_SMOKE = "scripts/build_app.py"
 
+#: The paper's development-set benchmark, a script no product code imports and
+#: the package does not include. It replays answers in its own process, and
+#: only when run with a recordings directory named on its command line.
+DEVSET_BENCHMARK = "paper/benchmark/run_devset.py"
 #: Test configuration and tooling allowed to set them.
-SETTERS = {VITEST_CONFIG, RECORDER, FREEZE_SMOKE}
+SETTERS = {VITEST_CONFIG, RECORDER, FREEZE_SMOKE, DEVSET_BENCHMARK}
+#: Files that name the variables only to remove them from their environment:
+#: the held-out benchmark must run the resolver as the product does.
+CLEARERS = {"paper/heldout/run_heldout.py"}
 
 _NAME_PATTERN = re.compile(r"CATERVA_(?:BRENDA_RECORDED|HTTP_RECORDED|HTTP_RECORD)\b")
 
@@ -123,7 +134,8 @@ def test_only_readers_test_configuration_tests_and_docs_name_them() -> None:
     )
     offenders = sorted(
         rel for rel in _files_naming_a_variable()
-        if rel not in READERS and rel not in SETTERS and not _is_test_or_doc(rel)
+        if rel not in READERS and rel not in SETTERS and rel not in CLEARERS
+        and not _is_test_or_doc(rel)
     )
     assert not offenders, (
         f"{offenders} name a recorded-answer variable ({', '.join(NAMES)}). "
@@ -144,6 +156,13 @@ def test_the_readers_only_read() -> None:
         assert not _ASSIGNMENT.search(text), (
             f"{rel} assigns to os.environ. A module that reads a recorded-answer "
             "variable must never set one."
+        )
+    for rel in CLEARERS:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert _NAME_PATTERN.search(text), f"{rel} no longer names a variable; drop it from CLEARERS"
+        assert not _ASSIGNMENT.search(text), (
+            f"{rel} is listed as only clearing the recorded-answer variables, "
+            "and it assigns to os.environ."
         )
 
 

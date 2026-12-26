@@ -1,7 +1,7 @@
 # Rename plan
 
 **Status: done, 2026-09-27.** The project, repository, command and Python
-package are now **Caterva** (the repository is `math12345678/caterva`; the
+package are now **Caterva** (the repository is `smyanator/caterva`; the
 old `terrium` command is kept as an alias). This document is kept as the
 record of why. Its tables below were written against the old names and have
 been passed through the same rename, so they read oddly: the two spellings
@@ -119,13 +119,19 @@ link, a stale count or an unrunnable command.
 
 | what | note |
 |---|---|
-| GitHub org and repo URLs | Published at `math12345678/caterva` (owner-confirmed 2026-08-16); `origin` is `math12345678/caterva`. Both true — see below |
+| GitHub org and repo URLs | Published at `smyanator/caterva`, which is also `origin` (2026-12-24) — see below |
 | PyPI / npm names | Not published. Nothing to migrate **today** |
 | Domain, landing site | `caterva-site/`, `landing/` |
 | Binary artefacts | `caterva_pitch_deck.pptx`, five `.docx` files under `Docw/` — hand edits, not scriptable |
 | Anyone already emailed | The outreach that caused the incident |
 
 ## The URL disagreement — resolved 2026-08-16
+
+> **Noted 2026-12-24.** Links were moved from `math12345678/caterva` to
+> `smyanator/caterva` on the owner's instruction. `origin` and the published
+> home are now the same address, <https://github.com/smyanator/caterva>, and
+> `Tests/test_clone_instructions_agree.py` pins it. What follows is the
+> record as it was written, under the address of the time.
 
 **`https://github.com/math12345678/caterva` is the published location**,
 confirmed by the owner. `git remote get-url origin` says

@@ -26,6 +26,6 @@ enum MacOSRequirement {
             detail: "This Mac is running macOS \(running.majorVersion).\(running.minorVersion). "
                 + "The scientific libraries inside Caterva are built for macOS \(minimum.majorVersion) and later, "
                 + "so the app cannot run here. Update macOS, or run Caterva from its source on this Mac "
-                + "(github.com/math12345678/caterva).")
+                + "(github.com/smyanator/caterva).")
     }
 }

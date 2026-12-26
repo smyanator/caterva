@@ -6,7 +6,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10,<3.14"
-authors = [{ name = "Caterva contributors" }]
+authors = [{ name = "Smyan Reddy" }]
 keywords = ["systems-biology", "enzyme-kinetics", "sbml", "simulation", "teaching"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -37,10 +37,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/math12345678/caterva"
-Repository = "https://github.com/math12345678/caterva"
-Issues = "https://github.com/math12345678/caterva/issues"
-Changelog = "https://github.com/math12345678/caterva/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/smyanator/caterva"
+Repository = "https://github.com/smyanator/caterva"
+Issues = "https://github.com/smyanator/caterva/issues"
+Changelog = "https://github.com/smyanator/caterva/blob/main/CHANGELOG.md"
 
 # The app. Two commands, because the repository has two front doors and a
 # capability nobody can reach is not a capability (ADR 0090):

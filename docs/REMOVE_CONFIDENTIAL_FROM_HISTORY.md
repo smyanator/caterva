@@ -126,7 +126,7 @@ git rev-list --objects --all | grep -i 'caterva_spec\|caterva_full' | head
 Then, and only after reading Step 2:
 
 ```bash
-git remote add origin https://github.com/math12345678/caterva.git
+git remote add origin https://github.com/smyanator/caterva.git
 git push --force --all origin
 git push --force --tags origin
 ```

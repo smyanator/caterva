@@ -55,7 +55,7 @@ KIND = "rates"
 PROG = "caterva rates"
 DATASET_FILE = "dataset.csv"
 SIGMA_SOURCES = ("column", "replicates", "residuals")
-REPOSITORY = "https://github.com/math12345678/caterva"
+REPOSITORY = "https://github.com/smyanator/caterva"
 
 _KEYS = frozenset((
     "dataset", "sigma_from", "error_model", "model", "level", "significance", "ec", "organism", "substrate",

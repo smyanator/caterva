@@ -1,0 +1,535 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xurl}
+\usepackage{lineno}
+\usepackage[hidelinks,pdftitle={Attribution errors in BRENDA lookups of enzyme kinetic constants},pdfauthor={Smyan Reddy}]{hyperref}
+\graphicspath{{../figures/}}
+\newcommand{\Km}{\ensuremath{K_\mathrm{m}}}
+\newcommand{\kcat}{\ensuremath{k_\mathrm{cat}}}
+\newcommand{\Ki}{\ensuremath{K_\mathrm{i}}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{2em}
+\linenumbers
+
+\title{Attribution errors in BRENDA lookups of enzyme kinetic constants: a keyword filter on the commentary removes most, and a rule-based resolver showed no measurable advantage over it}
+\author{Smyan Reddy\\[2pt]\normalsize Lambert High School}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Programs that fill kinetic models from BRENDA can return a constant measured on a mutant, a tagged construct or an altered preparation as if it described the unmodified enzyme. That such rows exist is known. How often a lookup returns them is less documented.
+
+\noindent\textbf{Methods.} I put 382 answerable queries on 39 enzymes, sampled by a rule fixed before any page was fetched, to an exact organism-and-compound filter and to Caterva, a rule-based resolver that reads each row's commentary and selects a row or refuses. A keyword filter, added post hoc, drops rows saying ``mutant'', ``mutation'', ``mutated'' or ``variant''. An AI annotator, blind to policy, labelled rows from the commentary. No expert has checked the labels.
+
+\noindent\textbf{Results.} The exact filter returned a wrongly attributed row in 43 of 382 answers (11.3\%; enzyme-cluster bootstrap 95\% interval 6.9--16.3), of which 33 were variants. The keyword filter did so in 16 of 376 (4.3\%, 1.9--6.9) and Caterva in 17 of 368 (4.6\%, 1.9--7.9). On the 367 queries both answered, Caterva minus keyword filter was $+0.3$ points ($-0.6$ to 1.3). They gave 346 and 344 usable answers where 354 were possible. Tagged or fused proteins were 11 of the remaining errors under each; if tags are not counted as errors, the three rates are 9.4\%, 1.3\% and 1.9\%. The keyword filter refused 6 queries and Caterva 14; each refused 2 that had a usable row. These analyses are exploratory.
+
+\noindent\textbf{Conclusions.} Reading the commentary at all accounts for the whole measured gain. On these pages the resolver showed no measurable advantage over a one-line keyword filter, though the data do not establish that the two are equivalent. The labels rest largely on the words the filter looks for, and the accuracy of the constants was not tested.
+\end{abstract}
+
+\section{Introduction}
+
+A kinetic model of an enzyme needs numbers: a Michaelis constant \Km, a turnover number \kcat, sometimes an inhibition constant \Ki. BRENDA collects such values from the literature \citep{Chang2021BRENDA,Hauenstein2026BRENDA}, and it is natural to let a program look them up. A BRENDA row holds a value, an organism, a compound, a reference and a free-text commentary. The commentary is often the only place that says the protein was a mutant, carried a tag, or was assayed with something unusual present. A program that skips it can return a real, correctly cited number that describes a different protein from the one intended.
+
+I call this an \emph{attribution error}: the value is a measurement of something other than what the user is assumed to want. It differs from measurement error and from variation between laboratories. It is hard to see afterwards, because the citation is genuine.
+
+Table~\ref{tab:example} shows one case. The page lists the rows of this query in ascending order of value, so a lookup that takes the first match returns the slowest mutant.
+
+\begin{table}[tb]
+\centering\small
+\caption{\textbf{One held-out query.} \kcat{} of tetraacyldisaccharide 4\textquotesingle-kinase (EC 2.7.1.130) from \emph{Aquifex aeolicus} for ATP. BRENDA has 18 matching rows, all from its reference 737675; four are shown.}
+\label{tab:example}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Value, s$^{-1}$ & Commentary & Returned by \\
+\midrule
+0.00035 & pH 8.5, 30\,\textdegree C, recombinant mutant D99N & exact filter (B2) \\
+0.47 & pH 8.5, 30\,\textdegree C, recombinant mutant S53A & \\
+3.9 & pH 8.5, 30\,\textdegree C, recombinant wild-type enzyme & keyword filter (B3), Caterva \\
+3.9 & pH 8.5, 30\,\textdegree C, recombinant mutant S49A & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Caterva is an open-source program that builds enzyme-kinetics models and fills their constants from BRENDA. Its literature resolver applies a list of rules to the rows, then returns one real row or refuses and gives the reason. The study set out to test the claim that the resolver converts wrongly attributed constants into explicit refusals at a measured cost in coverage. \textbf{The held-out data do not support that claim.} Most of the improvement over an exact filter came from choosing a different row, not from refusing, and a one-line keyword filter improved as much. What remains is a measurement: how often a lookup that ignores the commentary returns a wrongly attributed row, of which kinds, and how far simple reading helps.
+
+I make no claim about the accuracy of the returned constants, the validity of models built from them, performance relative to machine-learning predictors, or databases other than BRENDA.
+
+\section{Related work}
+
+This section rests on the abstracts of the cited papers. The full text was consulted only for \citet{Domenzain2022GECKO2}.
+
+\paragraph{The hazard is known, and filtering is existing practice.} Groups that train predictors on BRENDA data handle mutants openly. \citet{Kroll2023TurNuP} restrict their model to natural reactions of wild-type enzymes, whereas \citet{Li2021DLKcatPreprint} and \citet{Qiu2026SAEKP} keep mutants on purpose. \citet{Kroll2024DLKcatCritique} report that one such model captured none of the variation among mutants that were not in its training data, and \citet{Rousset2026Biases} that simple baselines match or exceed published models when variants of one enzyme are pooled. No predictor is evaluated here.
+
+The closest precedents for automatic retrieval build enzyme-constrained metabolic models. GECKO retrieves kinetic parameters from BRENDA automatically \citep{Sanchez2017GECKO,Domenzain2022GECKO2}, and its second version took the entries for \emph{non-mutant} enzymes and, where the organism had none, those of the phylogenetically closest organism \citep{Domenzain2022GECKO2}. AutoPACMEN reads enzymatic data from several databases automatically \citep{Bekiaris2020AutoPACMEN}. SKiD combines \kcat{} and \Km{} data by program and resolves erroneous entries by hand \citep{Krishnan2025SKiD}. Dropping mutant rows is therefore not new, and none of these pipelines was run here.
+
+\paragraph{Reporting standards.} The STRENDA effort asks authors to report the conditions a constant depends on \citep{Apweiler2005Uniformity,Gardossi2010Guidelines}, and STRENDA DB validates submissions \citep{Swainston2018STRENDADB}. \citet{Halling2018Missing} found critical information missing in published papers. EnzymeML carries measurements and conditions between programs \citep{Range2022EnzymeML,Lauterbach2023EnzymeML}. SABIO-RK stores experimental conditions with its entries \citep{Wittig2018SABIORK,Rey2026SABIORK}, and its curators have described how incomplete source papers can be \citep{Wittig2014Challenges}.
+
+\paragraph{Correctly attributed values also vary.} Assay medium changes measured values \citep{vanEunen2010InVivoLike,GarciaContreras2012InVivo}. Against maximal rates inferred \emph{in vivo}, \emph{in vitro} turnover numbers of \emph{Escherichia coli} generally concur, with $r^2 = 0.62$ on a log scale and a root mean square difference of 3.5-fold \citep{Davidi2016InVivo}. An attribution error can be smaller than such differences.
+
+\paragraph{Abstention.} Selective prediction reports error together with coverage, because a system that refuses everything makes no errors \citep{Geifman2017Selective,Wen2024Abstention}. I follow that practice.
+
+\paragraph{What is new.} In the searches recorded in the repository I found no study that measures the attribution errors of an automated BRENDA lookup by type together with the coverage lost by refusing. Those searches were few and one search tool failed, so this absence is weak evidence only.
+
+\section{The resolver}
+\label{sec:resolver}
+
+Caterva is written mainly in Python, runs simulations on libRoadRunner \citep{Welsh2023libRoadRunner2} and generates models in Antimony \citep{Smith2009Antimony}. Only its literature resolver is evaluated here. A query is an EC number, an organism, a compound and one quantity (\Km, \kcat{} or \Ki). The resolver contains no learned component.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{fig1_resolver}
+\caption{\textbf{Decision flow of the resolver in its default configuration.} White: steps. Orange: refusals, with the label the program returns. Blue: an answer. Steps that run only on request are omitted: narrowing to a named isoform, mutant or inhibition mode, and the cross-species answer.}
+\label{fig:resolver}
+\end{figure}
+
+Figure~\ref{fig:resolver} shows the order of the checks, and Table~\ref{tab:rules} in the supplement lists the rules. In outline, rows with a predicted value are dropped. Rows whose commentary names a mutant or an isozyme are removed \emph{before} a value is chosen, because substitutions are often made to change kinetics. A row that says nothing about its protein is kept, so an unlabelled mutant passes. The remaining rows are ordered by preference, for example native enzyme before constructs, and rows stating pH and temperature before rows that do not. Each preference applies only if it leaves a row. The median row of what remains is returned; it is always a real row. With an even number it is the lower of the two middle rows, with two exceptions: if the two come from one paper and differ only in pH, the one nearer pH~7.4 is taken, and if they differ by about a thousandfold, as a unit slip would make them, the one closer to the other rows is taken.
+
+Tagged and altered preparations are thus disfavoured, not refused. If the only rows are of a His-tagged protein, one of them is returned.
+
+A \kcat{} outside $10^{-3}$ to $10^{8}$~s$^{-1}$ or a \Km{} outside $10^{-7}$ to $10^{4}$~mM is set aside as implausible. These bounds are heuristics, and the lower \kcat{} bound rejects real measurements (Section~\ref{sec:refusals}).
+
+If no row matches the organism, the resolver refuses by default and names the organisms that have data. A user may opt in to other organisms, which must share at least a taxonomic class with the one requested. Outside advice on this point was divided. The default and the cut-off are the author's design choices.
+
+An answer carries the value, unit, organism, reference, verbatim commentary, a plain-language reason for the choice and a log of the steps. Table~\ref{tab:refusals} lists the refusals seen in the held-out run.
+
+\begin{table}[tb]
+\centering\small
+\caption{\textbf{Refusals in the held-out run} (473 queries). Other labels exist for requests that were not made here.}
+\label{tab:refusals}
+\begin{tabularx}{\linewidth}{@{}P{4.4cm}rL@{}}
+\toprule
+Label & Times & Meaning \\
+\midrule
+\src{cross_species_withheld} & 91 & Rows exist only for other organisms, which are named \\
+\src{variant_withheld} & 11 & Every matching row was read as a mutant or a named isozyme \\
+\src{implausible_withheld} & 2 & Every matching value is outside the plausible range \\
+\src{not_found} & 1 & No measured row was found. The program also returns this when rows exist but are all predicted values, as here, without saying so \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Methods}
+\label{sec:methods}
+
+\paragraph{What was fixed in advance.} A protocol with the sampling rule, queries, policies B1, B2 and C, error classes and scores was committed to version control 13 seconds before the first page was fetched, by the repository's own clock. It is not registered elsewhere. Only those items are time-stamped before the data. The harness, the labels and the first scores entered version control together, more than 29 hours after the commit of the code that was run, so the repository cannot prove that labelling preceded scoring. The labelling guide was added later still. An earlier complete run exists; the audit in the repository found that it differs from the reported one in a single row identifier and in no decision. Section~\ref{sec:deviations} lists the deviations.
+
+\paragraph{What is exploratory.} The protocol named no primary comparison, no hypothesis test and no correction for multiplicity. The restriction to answerable queries, the cluster intervals, the paired comparisons, the subsets, the sensitivity analyses and the keyword filters were all added after results were known. No correction was made and no $p$-value is given.
+
+\paragraph{Sample.} The population was the 8472 EC numbers in the enzyme index shipped with Caterva. EC numbers mentioned anywhere in the repository were excluded, leaving 7453. These were ranked by a hash of a fixed string and the EC number, and their BRENDA pages were read in that order. A page was eligible if Caterva's parser read at least 10 \Km{} rows. Reading stopped at the 200-page limit, before the target of 40 eligible enzymes, giving \textbf{39 enzymes}.
+
+\paragraph{Queries.} For each enzyme and quantity, up to five organism--compound pairs were taken in hash order, spelled as on the page. This gave 382 answerable queries; 270 have one matching row and 112 have several. For each enzyme and quantity with data, one further query named a common organism without rows for that quantity. The correct response to these 91 \emph{unanswerable} queries is no value.
+
+\paragraph{Policies.} Each is applied to the rows Caterva's parser yields, in page order.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \textbf{B1, first hit}: the first row whose compound name contains the requested name, for any organism.
+\item \textbf{B2, exact filter}: the first row whose organism and compound equal the request. It does not read the commentary.
+\item \textbf{B3, keyword filter}: B2 after dropping rows whose commentary contains ``mutant'', ``mutation'', ``mutated'' or ``variant'' (or a plural). It refuses if no row is left.
+\item \textbf{B4}: B3, also dropping substitution codes such as Y124C. It returned the same row as B3 for every query and is not shown separately.
+\item \textbf{B5, construct filter}: B4, also dropping ``tag'', ``tagged'', ``fusion'', ``fused'' and ``immobilised''.
+\item \textbf{C, Caterva}: the resolver of version 0.7.1 at commit \texttt{d324f2e}, with default settings and the PubMed search turned off.
+\end{itemize}
+B1 and B2 are in the protocol. \textbf{B3 and B4 are post hoc}: their rules were fixed in code before they were first run, but after the results for B2 and C were known. \textbf{B5 is informed by the results}: its extra words were chosen knowing which rows the resolver had missed. It shows what was reachable on these pages and is not a fair competitor. All are baselines written for this study, not measurements of existing tools.
+
+On all 112 queries with several rows, the page lists the values in ascending order. B2 therefore returns the lowest matching value and B3 the lowest of the rows it keeps, whereas Caterva returns a median. The scores below judge what a row describes, not its value, and so do not see this difference.
+
+\paragraph{Default target.} A query does not say ``wild-type''. The labels assume that the user wants the natural, untagged enzyme in an ordinary assay. This is a convention of the study.
+
+\paragraph{Labels.} Every returned row, and every row matching a query's organism and compound, became a labelling task: 1044 in all. B3 to B5 can only return rows that were already labelled, so no label was added for them. A task showed the query and the text of one row, with no policy, resolver status, tool label or UniProt accession. An AI annotator, working from a written guide, marked whether organism and compound matched and gave the row one status:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \emph{variant}: not the natural sequence (point mutant, deletion, insertion, truncation, chimera, fusion);
+\item \emph{tagged}: the only stated alteration is an affinity or fusion tag;
+\item \emph{isozyme}: the commentary names a specific isozyme, isoform or subunit form;
+\item \emph{altered}: a non-standard assay or preparation that changes the constant, such as an immobilised or chemically modified enzyme, a co-solvent, an inhibitor or an activator;
+\item \emph{usable}: wild-type, native or recombinant enzyme, only ordinary conditions, or no commentary;
+\item \emph{unsure}.
+\end{itemize}
+The guide names fusions under both of the first two classes; the annotator filed GST fusions as tagged. The labelling was done twice (runs A and B) with the same guide. Run A is used unless stated.
+
+\textbf{All labels are provisional, and no human has adjudicated them.} The protocol says that ``a human biochemist's adjudication against the primary papers is required before any of these numbers is submitted to a journal''. That has not been done, so by its own protocol this manuscript is not ready for submission.
+
+\paragraph{Labels and filters read the same words.} Of the 280 distinct rows labelled \emph{variant}, 273 contain one of the words B3 looks for. The labels come from the commentary, so the benchmark largely measures whether a policy acts on what the commentary says. It cannot see a mutant the commentary does not mention. Of Caterva's 344 answers labelled usable, 89 have no commentary at all and only 43 say ``wild'' or ``native''. ``Usable'' means that nothing objectionable is written, not that the protein was wild-type. The error rates are therefore rates of \emph{declared} attribution error. The undeclared part is unknown.
+
+\paragraph{Scores.} An attribution error is a returned row labelled wrong organism, wrong compound, variant, tagged or altered. This is the protocol's class set, which counts tagged protein as a variant. The error rate is errors over queries answered. Isozyme-specific rows and rows with an unsure field are not counted as errors. \emph{Coverage} is queries answered with a usable row over queries for which the page has one. A \emph{false refusal} is a refusal where a usable row exists. Table~\ref{tab:sens} gives the results under other readings of these rules.
+
+\paragraph{Intervals.} The cluster bootstrap resamples the 39 enzymes (10\,000 resamples). All cluster intervals come from one file, \src{paper/results/heldout_followup.json}, and share one set of resamples. Wilson intervals, which the protocol names, treat queries as independent and are given for the headline only. Errors sit in few enzymes, so for differences a bias-corrected and accelerated (BCa) interval and the range on leaving out one enzyme are also given.
+
+\section{Results}
+
+\subsection{How often each policy returned a wrongly attributed row}
+
+\begin{table}[tb]
+\centering\small
+\caption{\textbf{Held-out results on the 382 answerable queries} (annotator run A; provisional labels). Cluster: enzyme-cluster bootstrap. B3 is post hoc. B5 was chosen knowing the results.}
+\label{tab:headline}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & B1 & B2 & B3 & B5 & C \\
+ & first hit & exact & keyword & construct & Caterva \\
+\midrule
+\textbf{Attribution error}, of answers & 174/382 & 43/382 & 16/376 & 4/364 & 17/368 \\
+\quad percent & 45.5 & 11.3 & 4.3 & 1.1 & 4.6 \\
+\quad Wilson 95\% & 40.6--50.6 & 8.5--14.8 & 2.6--6.8 & 0.4--2.8 & 2.9--7.3 \\
+\quad cluster 95\% & 38.1--53.0 & 6.9--16.3 & 1.9--6.9 & 0.3--2.3 & 1.9--7.9 \\
+Enzymes with an error, of 39 & 35 & 18 & 10 & 4 & 9 \\
+Coverage, of queries with a usable row & 198/354 & 325/354 & 346/354 & 346/354 & 344/354 \\
+\quad percent & 55.9 & 91.8 & 97.7 & 97.7 & 97.2 \\
+\quad cluster 95\% & 48.1--63.7 & 87.1--95.7 & 95.8--99.4 & 95.8--99.4 & 94.8--98.9 \\
+Refused, of 382 & 0 & 0 & 6 & 18 & 14 \\
+False refusals & 0 & 0 & 2 & 3 & 2 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Error classes among answers} (a row can have more than one)}\\
+Wrong organism & 126 & 0 & 0 & 0 & 0 \\
+Wrong compound & 40 & 0 & 0 & 0 & 1 \\
+Protein variant, not merely tagged & 43 & 33 & 2 & 1 & 2 \\
+Tagged or fused protein & 11 & 7 & 11 & 0 & 11 \\
+Altered preparation or assay & 2 & 3 & 3 & 3 & 4 \\
+Isozyme-specific (not an error) & 12 & 11 & 11 & 11 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{fig2_error_coverage}
+\caption{\textbf{Error, coverage and paired differences} on held-out answerable queries (annotator run A; provisional labels). (A) Attribution error among answers. (B) Coverage; the axis starts at 50\%. (C) Difference in error on the queries both policies answered; left of zero favours the policy named first. Lines: enzyme-cluster bootstrap 95\% intervals. Filled: all 382 queries. Open: the 112 with several matching rows. B1 is not drawn (45.5\% error, 55.9\% coverage).}
+\label{fig:rates}
+\end{figure}
+
+An exact filter that ignores the commentary returned a wrongly attributed row in 43 of 382 answers (11.3\%, cluster interval 6.9--16.3; Table~\ref{tab:headline}, Figure~\ref{fig:rates}). Where the page had several matching rows the rate was 38 of 112 (33.9\%, 21.6--46.5). Of the 43 rows, 33 were variants, 7 tagged and 3 altered. A lookup that ignores the organism as well, B1, was wrong in 174 of 382 (45.5\%), mostly on the organism.
+
+Dropping rows that say ``mutant'' or a related word brought the error to 16 of 376 (4.3\%, 1.9--6.9). Caterva's was 17 of 368 (4.6\%, 1.9--7.9). Both raised coverage over B2, from 325 usable answers to 346 and 344, because they looked past the mutant to a usable row. Run B gives the same error counts for every policy.
+
+\subsection{Paired comparisons}
+
+\begin{table}[tb]
+\centering\small
+\caption{\textbf{Paired comparisons on queries both policies answered} (post hoc; annotator run A; provisional labels). Coverage differences use all 354 queries with a usable row.}
+\label{tab:paired}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & B3 minus B2 & C minus B2 & C minus B3 \\
+\midrule
+Answered by both & 376 & 368 & 367 \\
+Both in error & 16 & 16 & 14 \\
+Only the first in error & 0 & 1 & 3 \\
+Only the second in error & 23 & 23 & 2 \\
+Neither in error & 337 & 328 & 348 \\
+\textbf{Difference in error}, points & $-$6.1 & $-$6.0 & 0.3 \\
+\quad cluster bootstrap 95\% & $-$9.9 to $-$3.0 & $-$9.7 to $-$2.9 & $-$0.6 to 1.3 \\
+\quad BCa cluster bootstrap 95\% & $-$10.5 to $-$3.3 & $-$10.3 to $-$3.2 & $-$0.6 to 1.3 \\
+\quad range, leaving out one enzyme & $-$6.4 to $-$5.2 & $-$6.2 to $-$5.0 & 0.0 to 0.6 \\
+Difference in coverage, points & 5.9 & 5.4 & $-$0.6 \\
+\quad cluster bootstrap 95\% & 2.5 to 10.0 & 2.1 to 9.2 & $-$2.0 to 0.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The keyword filter reproduces the whole gain} (Table~\ref{tab:paired}). Against B2 the error fell by 6.1 points with B3 and by 6.0 with Caterva. The fate of B2's 43 errors is the same in number under both: 23 were replaced by a usable row, 4 were refused, and 16 were answered with another or the same erroneous row.
+
+\textbf{Between Caterva and the keyword filter no difference was detected.} Caterva's error was 0.3 points higher, with an interval from 0.6 lower to 1.3 higher. Three queries were wrong only under Caterva and two only under B3. On the 112 queries with several rows the difference was 1.0 point, with a wider interval ($-2.2$ to 4.2). No margin of equivalence was set in advance, so this is an absence of a detected difference and not proof of equivalence.
+
+The differences from B2 come only from queries with several rows. That is by construction: with one matching row, a policy can only return it or refuse, and refusals leave the paired set. On the 270 single-row queries B2 was wrong on 5. Both B3 and Caterva refused 4 of those 5 and wrongly refused 2 usable rows; Caterva also refused 1 isozyme-specific row.
+
+Taking the median matching row without reading the commentary gave 43 errors in 382, as many as B2. The gain is therefore not due to choosing a median instead of the first row.
+
+\subsection{What remains}
+\label{sec:remains}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.78\linewidth]{fig3_classes}
+\caption{\textbf{Kinds of attribution error} among answers to the 382 answerable queries (annotator run A; provisional labels). One Caterva answer drawn as tagged is also a wrong compound.}
+\label{fig:classes}
+\end{figure}
+
+The gain is confined to variants (Figure~\ref{fig:classes}). Tagged rows \emph{rose} from 7 under B2 to 11 under both B3 and Caterva, because the row that replaced a mutant was sometimes a tagged wild-type one. Altered rows went from 3 to 3 and 4.
+
+\textbf{Tagged and fused constructs are most of what is left, and the resolver misses them too.} It is built to rank tagged rows last and to add a note when it returns one. Of its 11 tagged answers, 8 carried no note: the phrases ``GST fusion'' (4), ``C-term tagged'' (2) and ``N-terminal polyhistidine tag'' (2) were not recognised. For the last two the stated reason was wrong as well. It says that a row ``with a His tag added'' was passed over for ``the same paper's control without it'', but the row kept was itself the tagged one. The correctness of the stated reasons was not audited beyond this.
+
+For 11 of Caterva's 17 errors the page had no usable row, so only a refusal would have been right. For the other 6 a usable row was there. They include a phosphorylated ribonuclease III (twice), a Dicer-2 assayed with its partner protein R2D2, and an enzyme from plants exposed to simulated acid rain. For B3 the split is 11 and 5.
+
+The construct filter B5, whose words were picked with these rows in view, made 4 errors in 364 (1.1\%) with the same 346 usable answers as B3. This shows that the words were there to be read. It says nothing about how B5 would do on new pages.
+
+\subsection{Refusals and their cost}
+\label{sec:refusals}
+
+B3 refused 6 of 382 queries and Caterva 14. For each, 2 refusals were false by the strict definition. Caterva's count depends on isozymes, which its rules remove but which the protocol does not call errors. If an isozyme-specific row counts as usable, 9 of its 14 refusals are false, against 2 of 6 for B3, and coverage is 95.3\% against 98.1\%. If it counts as an error instead, the error rates are 5.4\% for Caterva and 7.2\% for B3, and on the queries both answered they are equal (difference 0.0, $-1.1$ to 1.1). Neither reading favours Caterva on both measures.
+
+The 14 refusals had these causes: only isozyme-specific rows (6), only mutants (4), the lower \kcat{} bound (2), a mutation in the substrate read as one in the enzyme (1), and only predicted values (1).
+
+The \kcat{} bound is a design fault. It withheld the only value for ethanolamine kinase (0.00016~s$^{-1}$) and a value for \emph{Drosophila} Dicer-2 that the page repeats in two further rows with partner proteins present (0.0005~s$^{-1}$). The pages hold 10 \kcat{} rows below the bound that are not marked as mutants, from 4 EC numbers. The substrate mutation was G57A in a transfer RNA. B3 fails on the same row and on one more like it, for the same reason.
+
+\subsection{Other checks}
+
+\paragraph{Unanswerable queries.} Neither B2 nor Caterva returned a value for any of the 91 (0/91, Wilson 0.0--4.1\%), and B3 cannot, since it only removes rows from B2. An exact filter thus refuses as well as the resolver when the organism has no data. B1 returned a value for all 91, by its definition.
+
+\paragraph{Wrong organism and wrong compound were hardly tested.} Queries use BRENDA's own spelling, so B2 and B3 cannot return either on an answerable query. Caterva can, because it accepts alternative names, and did once: a query for D-CMP was answered with a row for dCMP.
+
+\paragraph{Queries by the page rule.} Queries were drawn from the rows Caterva's parser yields, not from the page as the protocol says. The parser missed 172 of 3363 rows with a value. The headline does not count these as failures of Caterva, although the protocol says that parser failures count against it. An audit found 23 answerable queries that the page rule gives but that were never asked. They were run and labelled afterwards. On the 386 queries of the page rule (363 shared with the main run, plus the 23), errors were 46 of 386 for B2 (11.9\%, 7.3--17.1), 18 of 381 for B3 (4.7\%, 2.4--7.3) and 19 of 371 for Caterva (5.1\%, 2.4--8.5). Caterva minus B3 was 0.3 points ($-0.8$ to 1.5). The 23 were labelled with a reworded guide, so this line mixes two guides. On those 23 alone, runs A and B counted 3 and 2 errors for B2, 2 and 1 for B3, and 2 and 0 for Caterva.
+
+\paragraph{How far apart the values are.} For the 23 queries where Caterva replaced an erroneous row of B2 by a usable one, the two values differ by at most 2-fold in 12 and by more than 300-fold in 6. Some pairs also differ in pH or temperature. For comparison, 66 queries have two or more usable rows; the spread among those has a median of 2.9-fold and exceeds 100-fold in 7. A usable label thus does not settle which value to use.
+
+\paragraph{Conditions are not scored.} The pH~7.4 rule decided 9 answers. For a \emph{Thermus thermophilus} reductase it returned a \kcat{} of 0.011~s$^{-1}$ at pH~7.5 where the same paper gives 0.96 at pH~9.5, and for deoxynogalonate monooxygenase 0.05 at pH~6.3 where the paper gives 1.83 at pH~9.8. Both count as correct here. For enzymes with an alkaline optimum the rule is hard to defend.
+
+\paragraph{Repeatability of the labels.} Runs A and B agreed on all fields in 1041 of 1044 tasks. Both are the same kind of AI annotator with the same guide. This shows that the annotator repeats itself, not that the labels are right.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the data support.} On these 39 pages, a lookup that matched organism and compound exactly but ignored the commentary returned a row for a mutant, a construct or an altered preparation in about one answer in nine, and in about one in three when it had several rows to choose from. Reading the commentary at all accounts for the whole measured gain. Looking for four words did as much as the resolver's full list of rules, within an interval of about a point either way. Anyone who takes values from BRENDA by program should at least do that, as some pipelines already do.
+
+\paragraph{What they do not support.} They do not show that Caterva's resolver is better than a keyword filter, and they do not show that it is equivalent to one. The claim the study set out to test fails. Against B2 only 4 of 43 errors became refusals, the keyword filter refused the same number, and where no usable row existed the resolver answered 11 times when it should have refused.
+
+\paragraph{What was not tested.} The resolver also does things this benchmark did not exercise. It resolves compound names other than BRENDA's spelling, accepts requests for a named isoform, gives a reason when it refuses a value from another species, and keeps a record of how each value was chosen. Whether any of these helps a user is unknown. In the one place where the stated reasons were checked, two were false. I list these functions as untested, not as advantages.
+
+\paragraph{Refusing cost little here.} B3 and Caterva each refused 2 of the 354 queries that had a usable row, by the strict definition. For Caterva the cost is higher if isozyme-specific rows are acceptable, and its \kcat{} bound rejects real values.
+
+\paragraph{Practical reading.} The remaining errors are mainly tagged and fused proteins. Whether a tag matters depends on the enzyme. For aldose-6-phosphate reductase the two rows of one query, both of tagged enzyme, differ 202-fold. Counting tagged protein as an error follows the protocol, but a reader who does not mind tags should use the lower rates in Table~\ref{tab:sens}. The findings suggest changes to the resolver: recognise fusion and polyhistidine tags, warn or refuse when only tagged rows exist, read what a mutation refers to, lower the \kcat{} bound, and say when only predicted values were found. None has been made in the version evaluated. Any change needs a new sample, with the keyword filter as the comparator fixed in advance.
+
+\section{Limitations}
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \textbf{Labels.} They were made by an AI annotator, and no human has checked them. A systematic misreading would appear in both runs. The guide is in the repository (\src{paper/heldout/labels/GUIDE.md}), but it was added after labelling and scoring.
+\item \textbf{Shared words.} Labels, keyword filters and the resolver all read the same commentary, which favours any policy that reads it. The size of the hidden error could only be found by checking rows against the primary papers.
+\item \textbf{BRENDA is a secondary source.} The commentary may be wrong or silent. No row was checked against its paper.
+\item \textbf{Post hoc comparison.} The keyword filters were specified after the main results were known, and on the same pages.
+\item \textbf{Few enzymes.} The errors come from 18 enzymes under B2, 10 under B3 and 9 under Caterva. Another sample could give other rates, and the sample was not sized to show equivalence.
+\item \textbf{Under-specified queries.} An EC number and an organism do not identify one protein. For 27 of Caterva's 344 usable answers, the page lists more than one UniProt accession for that EC number and organism. The annotator was not shown accessions.
+\item \textbf{Error kinds not counted.} The classes do not cover a different co-substrate, metal ion or binding site, or a value that is not the constant asked for. For \emph{E. coli} phosphoribosylglycinamide formyltransferase~2 (EC 6.3.1.21), the \Km{} for ADP is 0.036, 0.26 or 0.49~mM depending on the phosphate donor, and all count as usable. Three usable answers of Caterva are arguably another quantity, for example an apparent dissociation constant listed as a \Km. A \Km{} for one substrate is apparent unless the others are saturating, which was not checked.
+\item \textbf{The parser shaped the sample.} Eligibility and queries depend on rows Caterva's parser could read, and all policies in the main run read its output. Pages found ineligible were not stored, so eligibility cannot be re-derived.
+\item \textbf{PubChem was unavailable} during the run, so the resolver was not tested in its normal state.
+\item \textbf{Simple baselines only.} No existing pipeline and no other retrieval tool was run.
+\item \textbf{No downstream test.} I did not test whether any of these errors changes the result of a model.
+\item \textbf{One author.} The same person directed the software, the protocol, the baselines and the analysis.
+\end{itemize}
+
+\section{Conclusion}
+
+On 39 held-out BRENDA pages, ignoring the commentary led an exact lookup to a wrongly attributed row in 43 of 382 answers. Reading it at all removed most of these errors, and this accounts for the whole measured gain. A rule-based resolver showed no measurable advantage over a one-line keyword filter (difference 0.3 points, $-0.6$ to 1.3). Tagged and fused proteins are most of what remains, and both miss them. These rates need expert adjudication, and the comparison needs a new sample, before either is relied on.
+
+\section{Availability and reproduction}
+
+Caterva is at \url{https://github.com/smyanator/caterva} under the Apache License 2.0. The version evaluated is 0.7.1, at commit \texttt{d324f2e}. The data, labels, scripts and results belong to the \src{paper/} directory of the same repository. When this was written that directory was not yet on the public default branch and no archived snapshot with a DOI existed. Both are needed before publication. From the repository root, after \src{make setup}:
+
+\begin{quote}\small
+\begin{verbatim}
+P=.venv/bin/python
+# held-out runs from saved pages and saved web answers
+$P paper/heldout/run_heldout.py --offline --out replay
+$P paper/heldout/run_supplement.py --offline --out replay
+# scores; these overwrite the saved files in paper/results
+$P paper/heldout/score_heldout.py
+$P paper/heldout/keyword_baselines.py
+$P paper/heldout/followup_analyses.py
+# development set (overwrites its saved files)
+$P paper/benchmark/run_devset.py
+# guard removal: summary only, from the saved results
+$P paper/experiments/run_ablation.py --summarize
+\end{verbatim}
+\end{quote}
+
+\noindent Two files of the resolver were edited after the run, to parse each page once per lookup. Both held-out replays were repeated with the edited files (commit \texttt{11c4ae9}) and gave the same decision on every line; only run times and network-request counters differed. The full guard-removal run was not repeated. Commands for the figures and the PDF are in \src{paper/README.md}, and \src{paper/manuscript/NUMBERS.md} gives the source of each number.
+
+\section*{Data attribution}
+
+Kinetic values, commentary and reference identifiers come from BRENDA (\url{https://www.brenda-enzymes.org}) and are used and redistributed under the Creative Commons Attribution 4.0 licence \citep{Chang2021BRENDA}. Rows were parsed, selected and labelled for this study. BRENDA's authors have not endorsed this work.
+
+\section*{Use of AI tools}
+
+An AI coding assistant wrote substantial parts of the software, the experiment and analysis code and the draft of this manuscript, under the author's direction. The held-out labels were made by AI annotators and are provisional. The referee-style reviews that led to this revision were also produced by AI. The author takes responsibility for the content.
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\section*{Supplementary material}
+
+\section{Rules of the resolver}
+
+Table~\ref{tab:rules} is drawn from the source at the run commit. The code has further special cases within these rules.
+
+\small
+\begin{longtable}{@{}rP{4.2cm}P{10.4cm}@{}}
+\caption{Rules applied by default to rows of the requested organism and compound, in order. From rule 3 to rule 13, a rule applies only if it leaves at least one row.\label{tab:rules}}\\
+\toprule
+ & Rule & Detail \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\small\emph{Table~\ref{tab:rules}, continued}}\\
+\toprule
+ & Rule & Detail \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & Drop unusable rows & Values the parser flags as impossible, and values whose commentary says they were predicted, docked or simulated. \\
+2 & Remove variants & Rows naming a mutant, a substitution code or an isozyme; a row that repeats a mutant's value from the same paper without saying so; a row whose UniProt accession is another enzyme filed under the same EC number. An isozyme that is the organism's only protein for the EC number is kept. If nothing is left: \src{variant_withheld}. \\
+3 & Plausible value & \kcat{} within $10^{-3}$ to $10^{8}$~s$^{-1}$, \Km{} within $10^{-7}$ to $10^{4}$~mM. No such rule for \Ki. If every row is outside: \src{implausible_withheld}. \\
+4 & No inhibitor or effector & Rows measured without one before rows measured with one. \\
+5 & Control over treated arm & Where one paper measured with and without a compound, the row without it. An activating ion is the exception: the row with it is preferred. \\
+6 & Reversible \Ki & Before inactivation constants (Kitz--Wilson). \\
+7 & Referenced rows & Before rows without a reference. \\
+8 & Labelled wild-type & Before an unlabelled row of the same paper under the same stated conditions. \\
+9 & Adult and native source & Adult before developing forms; enzyme from its own source before a recombinant or transgenic preparation in the same paper. \\
+10 & Overall reaction & Before the formation of one product, in the same paper. \\
+11 & Native enzyme & Before a construct, a modified or immobilised enzyme, or an assay with a co-solvent. \\
+12 & True \Km & Before a half-saturation constant ($K_{0.5}$). \\
+13 & pH and temperature stated & Before rows stating one, then none. Three exceptions keep the other rows when those stating both are few or lie far from the rest. \\
+14 & Median row & With an even number, the lower of the two middle rows, unless they look like a unit slip, or come from one paper and differ only in pH, when the one nearer pH~7.4 is taken. \\
+\end{longtable}
+\normalsize
+
+Of Caterva's 368 answers, 299 were the only row left. In 45 the lower of two middle rows was taken, in 15 the median of an odd number, and in 9 the row nearer pH~7.4. The preference for the untreated arm acted in 6 answers and that for the native source in 3. One query, for betaine aldehyde and choline oxidase, was answered from a row that the parser had read without a compound name.
+
+\section{Further held-out results}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig4_per_enzyme}
+\caption{\textbf{Few enzymes carry the errors.} Answerable queries per enzyme (light grey), and those with an attribution error or a refusal (annotator run A; provisional labels). EC numbers in brackets. The 17 enzymes with no error under B2, B3 or Caterva and no refusal are not shown.}
+\label{fig:enzymes}
+\end{figure}
+
+\begin{table}[htb]
+\centering\small
+\caption{\textbf{Sensitivity to the scoring rules, and the several-row subset} (382 answerable queries unless stated; annotator run A; provisional labels). The protocol's formula, ``returned rows with a non-usable label'', read literally, is the fourth block.}
+\label{tab:sens}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & B1 & B2 & B3 & B5 & C \\
+\midrule
+Tagged rows not errors & 168/382 & 36/382 & 5/376 & 4/364 & 7/368 \\
+\quad percent & 44.0 & 9.4 & 1.3 & 1.1 & 1.9 \\
+\quad cluster 95\% & 36.5--51.6 & 5.6--14.2 & 0.3--2.6 & 0.3--2.3 & 0.5--4.1 \\
+Isozyme-specific rows errors & 182/382 & 54/382 & 27/376 & 15/364 & 20/368 \\
+\quad percent & 47.6 & 14.1 & 7.2 & 4.1 & 5.4 \\
+\quad cluster 95\% & 40.1--55.1 & 9.6--19.3 & 4.3--10.3 & 1.9--6.6 & 2.7--8.7 \\
+Unsure labels errors & 176/382 & 46/382 & 19/376 & 7/364 & 21/368 \\
+\quad percent & 46.1 & 12.0 & 5.1 & 1.9 & 5.7 \\
+\quad cluster 95\% & 38.7--53.3 & 7.7--16.9 & 2.7--7.6 & 0.8--3.3 & 3.0--8.9 \\
+Any label but usable an error & 184/382 & 57/382 & 30/376 & 18/364 & 24/368 \\
+\quad percent & 48.2 & 14.9 & 8.0 & 4.9 & 6.5 \\
+\quad cluster 95\% & 40.6--55.6 & 10.3--20.2 & 4.9--11.3 & 2.4--7.9 & 3.8--9.6 \\
+\midrule
+Coverage, isozyme rows usable & 206/364 & 336/364 & 357/364 & 357/364 & 347/364 \\
+\quad percent & 56.6 & 92.3 & 98.1 & 98.1 & 95.3 \\
+\quad cluster 95\% & 49.0--64.1 & 87.7--96.1 & 96.2--99.5 & 96.2--99.5 & 92.3--97.8 \\
+False refusals, isozyme rows usable & 0 & 0 & 2 & 3 & 9 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{The 112 queries with several matching rows}}\\
+Attribution error & 73/112 & 38/112 & 15/112 & 4/102 & 16/105 \\
+\quad percent & 65.2 & 33.9 & 13.4 & 3.9 & 15.2 \\
+\quad cluster 95\% & 55.0--74.8 & 21.6--46.5 & 6.2--20.9 & 0.9--7.8 & 6.2--25.0 \\
+Coverage & 31/94 & 65/94 & 88/94 & 89/94 & 86/94 \\
+\quad percent & 33.0 & 69.1 & 93.6 & 94.7 & 91.5 \\
+\quad cluster 95\% & 21.9--45.7 & 54.5--82.6 & 87.8--98.1 & 90.2--98.7 & 83.8--97.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\centering\small
+\caption{\textbf{What B3 and Caterva did with each kind of B2 result} (382 answerable queries; annotator run A; provisional labels).}
+\label{tab:fate}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+B2 returned & Queries & Usable & Error & Refused & Isozyme-specific & Unsure \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Under the keyword filter (B3)}}\\
+Usable row & 325 & 323 & 0 & 2 & 0 & 0 \\
+Attribution error & 43 & 23 & 16 & 4 & 0 & 0 \\
+Isozyme-specific row & 11 & 0 & 0 & 0 & 11 & 0 \\
+Unsure label & 3 & 0 & 0 & 0 & 0 & 3 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Under Caterva}}\\
+Usable row & 325 & 320 & 1 & 2 & 0 & 2 \\
+Attribution error & 43 & 23 & 16 & 4 & 0 & 0 \\
+Isozyme-specific row & 11 & 1 & 0 & 7 & 3 & 0 \\
+Unsure label & 3 & 0 & 0 & 1 & 0 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{By quantity.} Errors were 19/185 (B2), 7/181 (B3) and 8/180 (C) for \Km; 21/127, 7/125 and 7/119 for \kcat; and 3/70, 2/70 and 2/69 for \Ki. Four enzymes supply 11 of Caterva's 17 errors (Figure~\ref{fig:enzymes}).
+
+\paragraph{Tool labels.} The protocol also asked for scores under Caterva's own row classifiers. They are circular for Caterva. They give 171/382 for B1, 40/382 for B2 and 9/368 for C, about half of C's rate under the annotator. Such labels should not be used to judge the tool that made them.
+
+\section{Development set and guard removal}
+
+\paragraph{Development set.} The resolver was built on 12 saved pages covering five enzymes. On the 413 queries those pages can answer, with rows judged by Caterva's own classifiers, B2 returned an error in 24 of 413 and Caterva in 1 of 392, and 8 of its 21 refusals were false, all from the plausibility range. The resolver was tuned on these pages and the labels are circular. The numbers are no evidence of performance.
+
+\paragraph{Guard removal.} The project records 225 source edits that each remove one of its rules, with a test that should then fail. The edit still applied for 211: 203 were caught, 7 were not and 1 gave no verdict. The project wrote both edits and tests, and 75 of the 203 concern repository upkeep. The edit that disables the variant filter for exact matches is among the 14 that no longer applied, so the experiment gives no evidence about the rule that matters most here.
+
+\section{Deviations from the protocol}
+\label{sec:deviations}
+
+Table~\ref{tab:deviations} lists the seven entries of the repository's record and three further points that the record does not number.
+
+\small
+\begin{longtable}{@{}P{3.5cm}P{6.9cm}P{4.9cm}@{}}
+\caption{Deviations from the held-out protocol.\label{tab:deviations}}\\
+\toprule
+Deviation & What happened & Consequence \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\small\emph{Table~\ref{tab:deviations}, continued}}\\
+\toprule
+Deviation & What happened & Consequence \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\emph{Recorded before any policy was run}}\\*[2pt]
+1. Failed connections & The first pass counted 82 failed attempts as pages read. The walk was repeated from the top with retries. & The final sample follows the ranking. Only \Km{} row counts had been seen. \\
+\addlinespace[4pt]
+2. Pages that do not exist & BRENDA had no page for EC 1.14.2.2, which was counted as read and ineligible. & The audit later found four such numbers, not one, so 196 of the 200 pages had content. \\
+\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Recorded after the results were seen}}\\*[2pt]
+3. Queries drawn from parsed rows & Candidate pairs came from Caterva's parser, not from the page. The parser missed 172 of 3363 rows with a value and misread a cell in 25. & Favours C. Of 386 page-rule queries, 23 were never asked; 19 of the 382 asked are not page-rule queries. One asks for a garbled organism name and was kept. The 23, and 6 unanswerable ones, were run later. \\
+\addlinespace[4pt]
+4. Tagged and isozyme rows split off & The labelling guide and scorer gave them their own classes and left both out of the first headline, giving C 7/368 and B2 36/382. & The headline here restores tagged rows, as the protocol says. Table~\ref{tab:sens} has the other readings. \\
+\addlinespace[4pt]
+5. PubChem unavailable & PubChem, used to identify buffer compounds, refused the first request. The other 291 lookups were then not sent. & 45 C queries were affected, 44 of them answered. Whether any answer would change is unknown. \\
+\addlinespace[4pt]
+6. Annotators not independent & Both label sets come from the same kind of AI annotator. & Agreement is reported as repeatability only. \\
+\addlinespace[4pt]
+7. Supplement labelled with a reworded guide & The guide for the later queries was rewritten, not copied. It files fusions and isolated domains under ``tagged'', counts an apparent value in whole cells as ``altered'', and says that a mutation in the substrate is not an enzyme variant. Its annotator B was also told to work in reverse order and as a sceptical reviewer. & The headline counts variant and tagged alike, so the first change does not affect it. The two labels on which runs A and B differ may depend on the wording, and that difference is not a test of repeatability. The substrate wording was added after the main results. \\
+\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Not numbered in the repository's record}}\\*[2pt]
+8. Additional analyses & The protocol names pooled rates with Wilson intervals. The answerable-only headline, all cluster intervals, the paired comparisons, the subsets and the sensitivity analyses were added. & These are exploratory. For B2 and C the pooled and answerable-only error rates are the same. \\
+\addlinespace[4pt]
+9. Keyword filters & B3, B4 and B5 are not in the protocol. & Post hoc; B5 is informed by the results. \\
+\addlinespace[4pt]
+10. Code version not logged & The run did not record its commit. It was reconstructed from version control and an offline replay. & The replay reproduced every line except run times. \\
+\end{longtable}
+\normalsize
+
+\end{document}

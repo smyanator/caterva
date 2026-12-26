@@ -223,7 +223,7 @@ def test_the_uncertainty_is_named_with_the_sentence_that_says_why_it_matters(pur
 def test_the_cite_line_names_the_version_and_the_repository_and_nothing_invented(puromycin):
     outcome, *_ = puromycin
     cite = outcome.result["cite"]
-    assert report._version() in cite and "https://github.com/math12345678/caterva" in cite and "caterva.app" not in cite
+    assert report._version() in cite and "https://github.com/smyanator/caterva" in cite and "caterva.app" not in cite
     assert "doi" not in cite.lower()
 
 

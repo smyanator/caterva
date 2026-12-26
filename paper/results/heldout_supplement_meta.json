@@ -1,0 +1,296 @@
+{
+ "written": "2026-12-24 (UTC), after the held-out results were seen; see paper/heldout/DEVIATIONS.md, entry 3",
+ "script": "paper/heldout/run_supplement.py",
+ "queries": 29,
+ "queries_answerable": 23,
+ "queries_unanswerable": 6,
+ "query_list": [
+  {
+   "query_id": "3.2.1.131:kcat:s2",
+   "kind": "answerable",
+   "organism": "uncultured bacterium",
+   "compound": "aldouronic acid"
+  },
+  {
+   "query_id": "6.3.1.21:km:s3",
+   "kind": "answerable",
+   "organism": "Escherichia coli",
+   "compound": "Carbamoyl phosphate"
+  },
+  {
+   "query_id": "1.14.12.18:km:s2",
+   "kind": "answerable",
+   "organism": "Pseudomonas sp.",
+   "compound": "NADPH"
+  },
+  {
+   "query_id": "1.14.12.18:kcat:s3",
+   "kind": "answerable",
+   "organism": "Pseudomonas sp.",
+   "compound": "biphenyl"
+  },
+  {
+   "query_id": "1.1.3.17:km:s2",
+   "kind": "answerable",
+   "organism": "Cylindrocarpon didymum",
+   "compound": "Betaine aldehyde"
+  },
+  {
+   "query_id": "1.1.3.17:km:s5",
+   "kind": "answerable",
+   "organism": "Fusarium oxysporum",
+   "compound": "Betaine aldehyde"
+  },
+  {
+   "query_id": "1.1.3.17:kcat:s1",
+   "kind": "answerable",
+   "organism": "Alcaligenes sp.",
+   "compound": "choline"
+  },
+  {
+   "query_id": "1.1.3.17:kcat:su",
+   "kind": "unanswerable",
+   "organism": "Homo sapiens",
+   "compound": "choline"
+  },
+  {
+   "query_id": "1.21.99.4:km:s1",
+   "kind": "answerable",
+   "organism": "Rattus sp.",
+   "compound": "thyroxine"
+  },
+  {
+   "query_id": "1.21.99.4:km:su",
+   "kind": "unanswerable",
+   "organism": "Escherichia coli",
+   "compound": "thyroxine"
+  },
+  {
+   "query_id": "1.21.99.4:kcat:s1",
+   "kind": "answerable",
+   "organism": "Rattus sp.",
+   "compound": "3,3',5'-triiodothyronine"
+  },
+  {
+   "query_id": "1.21.99.4:kcat:su",
+   "kind": "unanswerable",
+   "organism": "Homo sapiens",
+   "compound": "3,3',5'-triiodothyronine"
+  },
+  {
+   "query_id": "3.1.3.26:km:s2",
+   "kind": "answerable",
+   "organism": "Enterobacter sp. ACSS",
+   "compound": "myo-inositol hexakisphosphate"
+  },
+  {
+   "query_id": "3.1.3.26:km:s5",
+   "kind": "answerable",
+   "organism": "Oryza sativa Japonica Group",
+   "compound": "myo-inositol-1,2,3,4,5,6-hexakisphosphate"
+  },
+  {
+   "query_id": "3.1.3.26:kcat:s4",
+   "kind": "answerable",
+   "organism": "Shigella sp. CD2",
+   "compound": "myo-inositol hexakisphosphate"
+  },
+  {
+   "query_id": "2.7.4.14:kcat:s5",
+   "kind": "answerable",
+   "organism": "Dictyostelium sp.",
+   "compound": "UMP"
+  },
+  {
+   "query_id": "2.7.1.82:km:s1",
+   "kind": "answerable",
+   "organism": "Achromobacter sp.",
+   "compound": "ATP"
+  },
+  {
+   "query_id": "2.7.1.82:km:s4",
+   "kind": "answerable",
+   "organism": "Plasmodium falciparum 3D7",
+   "compound": "ethanolamine"
+  },
+  {
+   "query_id": "2.7.1.82:km:su",
+   "kind": "unanswerable",
+   "organism": "Mus musculus",
+   "compound": "ATP"
+  },
+  {
+   "query_id": "2.7.1.82:ki:s1",
+   "kind": "answerable",
+   "organism": "Plasmodium falciparum 3D7",
+   "compound": "3,3'-dodecane-1,12-diylbis[5-(2-hydroxyethyl)-4-methyl-1,3-thiazol-3-ium]"
+  },
+  {
+   "query_id": "2.7.1.82:ki:su",
+   "kind": "unanswerable",
+   "organism": "Homo sapiens",
+   "compound": "3,3'-dodecane-1,12-diylbis[5-(2-hydroxyethyl)-4-methyl-1,3-thiazol-3-ium]"
+  },
+  {
+   "query_id": "3.1.26.3:ki:s1",
+   "kind": "answerable",
+   "organism": "Escherichia coli",
+   "compound": "Ethidium bromide"
+  },
+  {
+   "query_id": "3.1.26.3:ki:su",
+   "kind": "unanswerable",
+   "organism": "Homo sapiens",
+   "compound": "Ethidium bromide"
+  },
+  {
+   "query_id": "6.1.1.16:km:s3",
+   "kind": "answerable",
+   "organism": "Vigna radiata var. radiata",
+   "compound": "Cys"
+  },
+  {
+   "query_id": "6.1.1.16:kcat:s5",
+   "kind": "answerable",
+   "organism": "Halobacterium sp.",
+   "compound": "tRNACys"
+  },
+  {
+   "query_id": "1.1.1.122:km:s5",
+   "kind": "answerable",
+   "organism": "Sus scrofa",
+   "compound": "6-deoxy-L-galactose"
+  },
+  {
+   "query_id": "7.2.2.13:kcat:s3",
+   "kind": "answerable",
+   "organism": "Pareledone sp.",
+   "compound": "Na+/in"
+  },
+  {
+   "query_id": "3.2.1.54:km:s4",
+   "kind": "answerable",
+   "organism": "Bacillus sp. (in: firmicutes)",
+   "compound": "soluble starch"
+  },
+  {
+   "query_id": "3.2.1.54:kcat:s5",
+   "kind": "answerable",
+   "organism": "Flavobacterium sp. 92",
+   "compound": "beta-cyclodextrin"
+  }
+ ],
+ "offline": false,
+ "counts": {
+  "queries_by_quantity_and_kind": {
+   "km": {
+    "answerable": 12,
+    "unanswerable": 2
+   },
+   "kcat": {
+    "answerable": 9,
+    "unanswerable": 2
+   },
+   "ki": {
+    "answerable": 2,
+    "unanswerable": 2
+   }
+  },
+  "status_by_policy": {
+   "B1": {
+    "answered": 29
+   },
+   "B2": {
+    "answered": 23,
+    "refused": 6
+   },
+   "C": {
+    "answered": 22,
+    "refused": 7
+   }
+  },
+  "status_by_policy_and_kind": {
+   "B1": {
+    "answerable": {
+     "answered": 23
+    },
+    "unanswerable": {
+     "answered": 6
+    }
+   },
+   "B2": {
+    "answerable": {
+     "answered": 23
+    },
+    "unanswerable": {
+     "refused": 6
+    }
+   },
+   "C": {
+    "answerable": {
+     "answered": 22,
+     "refused": 1
+    },
+    "unanswerable": {
+     "refused": 6
+    }
+   }
+  },
+  "c_refusal_sources": {
+   "cross_species_withheld": 4,
+   "not_found": 2,
+   "variant_withheld": 1
+  },
+  "c_row_match": {
+   "exact": 22
+  },
+  "b1_b2_tool_entry_source": {
+   "built_from_page_cells_parser_yields_no_entry": 2,
+   "parser_entry_any_organism_parse": 13,
+   "parser_entry_for_the_rows_organism": 18,
+   "parser_entry_for_the_rows_organism_compound_cell_differs": 5
+  }
+ },
+ "label_tasks": 55,
+ "label_batch_files": [
+  "paper/heldout/labels/supplement_tasks/batch_01.tsv"
+ ],
+ "c_answers_not_on_a_page_row": [],
+ "organism_rewritten_by_normalise_organism": [
+  {
+   "query_id": "3.2.1.131:kcat:s2",
+   "asked": "uncultured bacterium",
+   "sent": "Uncultured bacterium",
+   "note": "--organism 'uncultured bacterium' is not an organism Caterva knows; it was searched as 'Uncultured bacterium', written as BRENDA writes a binomial (genus capitalised, epithet lower case). If it is a common name, pass the binomial instead (for example --organism \"Electrophorus electricus\" for electric eel)."
+  }
+ ],
+ "pubchem": "no request was sent to pubchem.ncbi.nlm.nih.gov; the refusal the main run recorded (paper/results/heldout_run_meta.json) was handed back for every request to it that is not in the cache",
+ "network": {
+  "live": 35,
+  "cached": 15,
+  "uncacheable": 0,
+  "failed": 0,
+  "offline_miss": 0,
+  "transport_retries": 0,
+  "http_not_definitive": 1,
+  "not_sent_host_refuses_this_address": 8
+ },
+ "queries_with_a_failed_request_by_host": {
+  "pubchem.ncbi.nlm.nih.gov": 2
+ },
+ "network_failures": [
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Oryza sativa Japonica Group[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"<network address removed>\",\"count\":\"4\",\"limit\":\"3\"}"
+  }
+ ],
+ "hosts_asked": {
+  "eutils.ncbi.nlm.nih.gov": 25,
+  "pubchem.ncbi.nlm.nih.gov": 8,
+  "rest.uniprot.org": 25
+ },
+ "http_cache_files": 339,
+ "runtime_seconds": 226
+}
