@@ -1,0 +1,1045 @@
+{
+ "seed": 20261226,
+ "draws": 10000,
+ "enzymes": 80,
+ "analyses": {
+  "primary: annotator A": {
+   "queries": 800,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 800,
+     "wrong": 117,
+     "usable": 650,
+     "wrong_per_query": 14.62,
+     "wrong_per_query_95": [
+      10.63,
+      19.07
+     ],
+     "usable_per_query": 81.25,
+     "usable_per_query_95": [
+      76.3,
+      85.82
+     ],
+     "wrong_of_answered": 14.62,
+     "wrong_of_answered_95": [
+      10.63,
+      19.07
+     ]
+    },
+    "B3": {
+     "answered": 783,
+     "wrong": 30,
+     "usable": 717,
+     "wrong_per_query": 3.75,
+     "wrong_per_query_95": [
+      1.93,
+      5.94
+     ],
+     "usable_per_query": 89.62,
+     "usable_per_query_95": [
+      85.43,
+      93.32
+     ],
+     "wrong_of_answered": 3.83,
+     "wrong_of_answered_95": [
+      1.98,
+      6.05
+     ]
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 19,
+     "usable": 718,
+     "wrong_per_query": 2.38,
+     "wrong_per_query_95": [
+      0.89,
+      4.41
+     ],
+     "usable_per_query": 89.75,
+     "usable_per_query_95": [
+      85.54,
+      93.45
+     ],
+     "wrong_of_answered": 2.45,
+     "wrong_of_answered_95": [
+      0.92,
+      4.55
+     ]
+    },
+    "C": {
+     "answered": 786,
+     "wrong": 40,
+     "usable": 716,
+     "wrong_per_query": 5.0,
+     "wrong_per_query_95": [
+      2.36,
+      8.37
+     ],
+     "usable_per_query": 89.5,
+     "usable_per_query_95": [
+      85.28,
+      93.27
+     ],
+     "wrong_of_answered": 5.09,
+     "wrong_of_answered_95": [
+      2.4,
+      8.51
+     ]
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 786,
+    "only_C_wrong": 4,
+    "only_this_wrong": 81,
+    "only_C_usable": 72,
+    "only_this_usable": 6,
+    "wrong_per_query": -9.62,
+    "wrong_per_query_95": [
+     -12.81,
+     -6.7
+    ],
+    "usable_per_query": 8.25,
+    "usable_per_query_95": [
+     5.47,
+     11.31
+    ],
+    "wrong_both_answered": -8.52,
+    "wrong_both_answered_95": [
+     -11.6,
+     -5.78
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 776,
+    "only_C_wrong": 14,
+    "only_this_wrong": 4,
+    "only_C_usable": 6,
+    "only_this_usable": 7,
+    "wrong_per_query": 1.25,
+    "wrong_per_query_95": [
+     -0.51,
+     4.15
+    ],
+    "usable_per_query": -0.12,
+    "usable_per_query_95": [
+     -1.02,
+     0.75
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     -0.72,
+     0.74
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 767,
+    "only_C_wrong": 23,
+    "only_this_wrong": 2,
+    "only_C_usable": 5,
+    "only_this_usable": 7,
+    "wrong_per_query": 2.62,
+    "wrong_per_query_95": [
+     0.51,
+     5.7
+    ],
+    "usable_per_query": -0.25,
+    "usable_per_query_95": [
+     -1.12,
+     0.61
+    ],
+    "wrong_both_answered": 0.26,
+    "wrong_both_answered_95": [
+     -0.38,
+     0.92
+    ]
+   }
+  },
+  "annotator B": {
+   "queries": 800,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 800,
+     "wrong": 113,
+     "usable": 654,
+     "wrong_per_query": 14.12,
+     "wrong_per_query_95": [
+      10.76,
+      17.72
+     ],
+     "usable_per_query": 81.75,
+     "usable_per_query_95": [
+      77.53,
+      85.84
+     ],
+     "wrong_of_answered": 14.12,
+     "wrong_of_answered_95": [
+      10.76,
+      17.72
+     ]
+    },
+    "B3": {
+     "answered": 783,
+     "wrong": 34,
+     "usable": 713,
+     "wrong_per_query": 4.25,
+     "wrong_per_query_95": [
+      2.44,
+      6.4
+     ],
+     "usable_per_query": 89.12,
+     "usable_per_query_95": [
+      85.04,
+      92.73
+     ],
+     "wrong_of_answered": 4.34,
+     "wrong_of_answered_95": [
+      2.51,
+      6.53
+     ]
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 23,
+     "usable": 714,
+     "wrong_per_query": 2.88,
+     "wrong_per_query_95": [
+      1.36,
+      4.86
+     ],
+     "usable_per_query": 89.25,
+     "usable_per_query_95": [
+      85.18,
+      92.86
+     ],
+     "wrong_of_answered": 2.97,
+     "wrong_of_answered_95": [
+      1.4,
+      5.02
+     ]
+    },
+    "C": {
+     "answered": 786,
+     "wrong": 40,
+     "usable": 716,
+     "wrong_per_query": 5.0,
+     "wrong_per_query_95": [
+      2.89,
+      7.41
+     ],
+     "usable_per_query": 89.5,
+     "usable_per_query_95": [
+      86.01,
+      92.73
+     ],
+     "wrong_of_answered": 5.09,
+     "wrong_of_answered_95": [
+      2.94,
+      7.53
+     ]
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 786,
+    "only_C_wrong": 4,
+    "only_this_wrong": 77,
+    "only_C_usable": 68,
+    "only_this_usable": 6,
+    "wrong_per_query": -9.12,
+    "wrong_per_query_95": [
+     -12.16,
+     -6.31
+    ],
+    "usable_per_query": 7.75,
+    "usable_per_query_95": [
+     5.11,
+     10.64
+    ],
+    "wrong_both_answered": -8.02,
+    "wrong_both_answered_95": [
+     -10.92,
+     -5.41
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 776,
+    "only_C_wrong": 9,
+    "only_this_wrong": 3,
+    "only_C_usable": 10,
+    "only_this_usable": 7,
+    "wrong_per_query": 0.75,
+    "wrong_per_query_95": [
+     -0.37,
+     2.32
+    ],
+    "usable_per_query": 0.38,
+    "usable_per_query_95": [
+     -0.88,
+     1.98
+    ],
+    "wrong_both_answered": 0.13,
+    "wrong_both_answered_95": [
+     -0.52,
+     0.81
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 767,
+    "only_C_wrong": 18,
+    "only_this_wrong": 1,
+    "only_C_usable": 9,
+    "only_this_usable": 7,
+    "wrong_per_query": 2.12,
+    "wrong_per_query_95": [
+     0.64,
+     3.91
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     -0.95,
+     1.84
+    ],
+    "wrong_both_answered": 0.39,
+    "wrong_both_answered_95": [
+     -0.13,
+     1.0
+    ]
+   }
+  },
+  "wrong only if both annotators say so": {
+   "queries": 800,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 800,
+     "wrong": 108,
+     "usable": 645,
+     "wrong_per_query": 13.5,
+     "wrong_per_query_95": [
+      10.05,
+      17.12
+     ],
+     "usable_per_query": 80.62,
+     "usable_per_query_95": [
+      75.79,
+      85.18
+     ],
+     "wrong_of_answered": 13.5,
+     "wrong_of_answered_95": [
+      10.05,
+      17.12
+     ]
+    },
+    "B3": {
+     "answered": 783,
+     "wrong": 29,
+     "usable": 711,
+     "wrong_per_query": 3.62,
+     "wrong_per_query_95": [
+      1.84,
+      5.8
+     ],
+     "usable_per_query": 88.88,
+     "usable_per_query_95": [
+      84.73,
+      92.55
+     ],
+     "wrong_of_answered": 3.7,
+     "wrong_of_answered_95": [
+      1.88,
+      5.91
+     ]
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 18,
+     "usable": 712,
+     "wrong_per_query": 2.25,
+     "wrong_per_query_95": [
+      0.78,
+      4.26
+     ],
+     "usable_per_query": 89.0,
+     "usable_per_query_95": [
+      84.83,
+      92.71
+     ],
+     "wrong_of_answered": 2.33,
+     "wrong_of_answered_95": [
+      0.8,
+      4.41
+     ]
+    },
+    "C": {
+     "answered": 786,
+     "wrong": 34,
+     "usable": 709,
+     "wrong_per_query": 4.25,
+     "wrong_per_query_95": [
+      2.18,
+      6.67
+     ],
+     "usable_per_query": 88.62,
+     "usable_per_query_95": [
+      84.4,
+      92.38
+     ],
+     "wrong_of_answered": 4.33,
+     "wrong_of_answered_95": [
+      2.22,
+      6.77
+     ]
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 786,
+    "only_C_wrong": 4,
+    "only_this_wrong": 78,
+    "only_C_usable": 70,
+    "only_this_usable": 6,
+    "wrong_per_query": -9.25,
+    "wrong_per_query_95": [
+     -12.34,
+     -6.39
+    ],
+    "usable_per_query": 8.0,
+    "usable_per_query_95": [
+     5.28,
+     11.0
+    ],
+    "wrong_both_answered": -8.14,
+    "wrong_both_answered_95": [
+     -11.11,
+     -5.5
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 776,
+    "only_C_wrong": 9,
+    "only_this_wrong": 4,
+    "only_C_usable": 5,
+    "only_this_usable": 7,
+    "wrong_per_query": 0.62,
+    "wrong_per_query_95": [
+     -0.51,
+     2.21
+    ],
+    "usable_per_query": -0.25,
+    "usable_per_query_95": [
+     -1.13,
+     0.6
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     -0.72,
+     0.74
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 767,
+    "only_C_wrong": 18,
+    "only_this_wrong": 2,
+    "only_C_usable": 4,
+    "only_this_usable": 7,
+    "wrong_per_query": 2.0,
+    "wrong_per_query_95": [
+     0.5,
+     3.79
+    ],
+    "usable_per_query": -0.38,
+    "usable_per_query_95": [
+     -1.21,
+     0.39
+    ],
+    "wrong_both_answered": 0.26,
+    "wrong_both_answered_95": [
+     -0.38,
+     0.92
+    ]
+   }
+  },
+  "A, unsure or computed counted as wrong": {
+   "queries": 800,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 800,
+     "wrong": 118,
+     "usable": 650,
+     "wrong_per_query": 14.75,
+     "wrong_per_query_95": [
+      10.76,
+      19.18
+     ],
+     "usable_per_query": 81.25,
+     "usable_per_query_95": [
+      76.3,
+      85.82
+     ],
+     "wrong_of_answered": 14.75,
+     "wrong_of_answered_95": [
+      10.76,
+      19.18
+     ]
+    },
+    "B3": {
+     "answered": 783,
+     "wrong": 31,
+     "usable": 717,
+     "wrong_per_query": 3.88,
+     "wrong_per_query_95": [
+      2.06,
+      6.06
+     ],
+     "usable_per_query": 89.62,
+     "usable_per_query_95": [
+      85.43,
+      93.32
+     ],
+     "wrong_of_answered": 3.96,
+     "wrong_of_answered_95": [
+      2.1,
+      6.16
+     ]
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 20,
+     "usable": 718,
+     "wrong_per_query": 2.5,
+     "wrong_per_query_95": [
+      1.0,
+      4.51
+     ],
+     "usable_per_query": 89.75,
+     "usable_per_query_95": [
+      85.54,
+      93.45
+     ],
+     "wrong_of_answered": 2.58,
+     "wrong_of_answered_95": [
+      1.04,
+      4.65
+     ]
+    },
+    "C": {
+     "answered": 786,
+     "wrong": 41,
+     "usable": 716,
+     "wrong_per_query": 5.12,
+     "wrong_per_query_95": [
+      2.46,
+      8.5
+     ],
+     "usable_per_query": 89.5,
+     "usable_per_query_95": [
+      85.28,
+      93.27
+     ],
+     "wrong_of_answered": 5.22,
+     "wrong_of_answered_95": [
+      2.5,
+      8.66
+     ]
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 786,
+    "only_C_wrong": 4,
+    "only_this_wrong": 81,
+    "only_C_usable": 72,
+    "only_this_usable": 6,
+    "wrong_per_query": -9.62,
+    "wrong_per_query_95": [
+     -12.81,
+     -6.7
+    ],
+    "usable_per_query": 8.25,
+    "usable_per_query_95": [
+     5.47,
+     11.31
+    ],
+    "wrong_both_answered": -8.52,
+    "wrong_both_answered_95": [
+     -11.6,
+     -5.78
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 776,
+    "only_C_wrong": 14,
+    "only_this_wrong": 4,
+    "only_C_usable": 6,
+    "only_this_usable": 7,
+    "wrong_per_query": 1.25,
+    "wrong_per_query_95": [
+     -0.51,
+     4.15
+    ],
+    "usable_per_query": -0.12,
+    "usable_per_query_95": [
+     -1.02,
+     0.75
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     -0.72,
+     0.74
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 767,
+    "only_C_wrong": 23,
+    "only_this_wrong": 2,
+    "only_C_usable": 5,
+    "only_this_usable": 7,
+    "wrong_per_query": 2.62,
+    "wrong_per_query_95": [
+     0.51,
+     5.7
+    ],
+    "usable_per_query": -0.25,
+    "usable_per_query_95": [
+     -1.12,
+     0.61
+    ],
+    "wrong_both_answered": 0.26,
+    "wrong_both_answered_95": [
+     -0.38,
+     0.92
+    ]
+   }
+  },
+  "A, tagged counted as usable": {
+   "queries": 800,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 800,
+     "wrong": 113,
+     "usable": 654,
+     "wrong_per_query": 14.12,
+     "wrong_per_query_95": [
+      10.17,
+      18.59
+     ],
+     "usable_per_query": 81.75,
+     "usable_per_query_95": [
+      76.82,
+      86.33
+     ],
+     "wrong_of_answered": 14.12,
+     "wrong_of_answered_95": [
+      10.17,
+      18.59
+     ]
+    },
+    "B3": {
+     "answered": 783,
+     "wrong": 26,
+     "usable": 721,
+     "wrong_per_query": 3.25,
+     "wrong_per_query_95": [
+      1.51,
+      5.38
+     ],
+     "usable_per_query": 90.12,
+     "usable_per_query_95": [
+      85.94,
+      93.78
+     ],
+     "wrong_of_answered": 3.32,
+     "wrong_of_answered_95": [
+      1.54,
+      5.49
+     ]
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 18,
+     "usable": 719,
+     "wrong_per_query": 2.25,
+     "wrong_per_query_95": [
+      0.78,
+      4.26
+     ],
+     "usable_per_query": 89.88,
+     "usable_per_query_95": [
+      85.64,
+      93.6
+     ],
+     "wrong_of_answered": 2.33,
+     "wrong_of_answered_95": [
+      0.8,
+      4.41
+     ]
+    },
+    "C": {
+     "answered": 786,
+     "wrong": 36,
+     "usable": 720,
+     "wrong_per_query": 4.5,
+     "wrong_per_query_95": [
+      1.9,
+      7.86
+     ],
+     "usable_per_query": 90.0,
+     "usable_per_query_95": [
+      85.75,
+      93.73
+     ],
+     "wrong_of_answered": 4.58,
+     "wrong_of_answered_95": [
+      1.94,
+      7.99
+     ]
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 786,
+    "only_C_wrong": 4,
+    "only_this_wrong": 81,
+    "only_C_usable": 72,
+    "only_this_usable": 6,
+    "wrong_per_query": -9.62,
+    "wrong_per_query_95": [
+     -12.81,
+     -6.7
+    ],
+    "usable_per_query": 8.25,
+    "usable_per_query_95": [
+     5.47,
+     11.31
+    ],
+    "wrong_both_answered": -8.52,
+    "wrong_both_answered_95": [
+     -11.6,
+     -5.78
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 776,
+    "only_C_wrong": 14,
+    "only_this_wrong": 4,
+    "only_C_usable": 6,
+    "only_this_usable": 7,
+    "wrong_per_query": 1.25,
+    "wrong_per_query_95": [
+     -0.51,
+     4.15
+    ],
+    "usable_per_query": -0.12,
+    "usable_per_query_95": [
+     -1.02,
+     0.75
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     -0.72,
+     0.74
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 767,
+    "only_C_wrong": 20,
+    "only_this_wrong": 2,
+    "only_C_usable": 8,
+    "only_this_usable": 7,
+    "wrong_per_query": 2.25,
+    "wrong_per_query_95": [
+     0.25,
+     5.29
+    ],
+    "usable_per_query": 0.12,
+    "usable_per_query_95": [
+     -0.87,
+     1.14
+    ],
+    "wrong_both_answered": 0.26,
+    "wrong_both_answered_95": [
+     -0.38,
+     0.92
+    ]
+   }
+  },
+  "A, queries with several matching rows": {
+   "queries": 267,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 267,
+     "wrong": 97,
+     "usable": 149,
+     "wrong_per_query": 36.33,
+     "wrong_per_query_95": [
+      28.69,
+      43.69
+     ],
+     "usable_per_query": 55.81,
+     "usable_per_query_95": [
+      48.29,
+      64.23
+     ],
+     "wrong_of_answered": 36.33,
+     "wrong_of_answered_95": [
+      28.69,
+      43.69
+     ]
+    },
+    "B3": {
+     "answered": 256,
+     "wrong": 16,
+     "usable": 216,
+     "wrong_per_query": 5.99,
+     "wrong_per_query_95": [
+      2.95,
+      9.62
+     ],
+     "usable_per_query": 80.9,
+     "usable_per_query_95": [
+      72.79,
+      88.46
+     ],
+     "wrong_of_answered": 6.25,
+     "wrong_of_answered_95": [
+      3.1,
+      10.04
+     ]
+    },
+    "B5": {
+     "answered": 253,
+     "wrong": 11,
+     "usable": 217,
+     "wrong_per_query": 4.12,
+     "wrong_per_query_95": [
+      1.62,
+      7.34
+     ],
+     "usable_per_query": 81.27,
+     "usable_per_query_95": [
+      73.19,
+      88.84
+     ],
+     "wrong_of_answered": 4.35,
+     "wrong_of_answered_95": [
+      1.71,
+      7.73
+     ]
+    },
+    "C": {
+     "answered": 257,
+     "wrong": 21,
+     "usable": 215,
+     "wrong_per_query": 7.87,
+     "wrong_per_query_95": [
+      3.26,
+      13.36
+     ],
+     "usable_per_query": 80.52,
+     "usable_per_query_95": [
+      72.49,
+      88.14
+     ],
+     "wrong_of_answered": 8.17,
+     "wrong_of_answered_95": [
+      3.4,
+      13.85
+     ]
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 257,
+    "only_C_wrong": 4,
+    "only_this_wrong": 80,
+    "only_C_usable": 71,
+    "only_this_usable": 5,
+    "wrong_per_query": -28.46,
+    "wrong_per_query_95": [
+     -35.64,
+     -21.12
+    ],
+    "usable_per_query": 24.72,
+    "usable_per_query_95": [
+     17.62,
+     31.62
+    ],
+    "wrong_both_answered": -26.07,
+    "wrong_both_answered_95": [
+     -32.94,
+     -19.13
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 252,
+    "only_C_wrong": 9,
+    "only_this_wrong": 4,
+    "only_C_usable": 5,
+    "only_this_usable": 6,
+    "wrong_per_query": 1.87,
+    "wrong_per_query_95": [
+     -1.61,
+     6.46
+    ],
+    "usable_per_query": -0.37,
+    "usable_per_query_95": [
+     -2.81,
+     2.12
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     -2.2,
+     2.22
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 249,
+    "only_C_wrong": 12,
+    "only_this_wrong": 2,
+    "only_C_usable": 4,
+    "only_this_usable": 6,
+    "wrong_per_query": 3.75,
+    "wrong_per_query_95": [
+     0.0,
+     8.36
+    ],
+    "usable_per_query": -0.75,
+    "usable_per_query_95": [
+     -3.06,
+     1.61
+    ],
+    "wrong_both_answered": 0.8,
+    "wrong_both_answered_95": [
+     -1.18,
+     2.77
+    ]
+   }
+  }
+ },
+ "undisclosed_errors": {
+  "annotator A": {
+   "B2": {
+    "undisclosed": 117,
+    "queries": 800
+   },
+   "B3": {
+    "undisclosed": 30,
+    "queries": 800
+   },
+   "B5": {
+    "undisclosed": 19,
+    "queries": 800
+   },
+   "C": {
+    "undisclosed": 25,
+    "queries": 800
+   },
+   "C_minus_B2": {
+    "points": -11.5,
+    "cluster_bootstrap_95": [
+     -14.91,
+     -8.27
+    ]
+   },
+   "C_minus_B3": {
+    "points": -0.62,
+    "cluster_bootstrap_95": [
+     -3.43,
+     2.71
+    ]
+   },
+   "C_minus_B5": {
+    "points": 0.75,
+    "cluster_bootstrap_95": [
+     -1.9,
+     4.0
+    ]
+   }
+  },
+  "annotator B": {
+   "B2": {
+    "undisclosed": 113,
+    "queries": 800
+   },
+   "B3": {
+    "undisclosed": 34,
+    "queries": 800
+   },
+   "B5": {
+    "undisclosed": 23,
+    "queries": 800
+   },
+   "C": {
+    "undisclosed": 25,
+    "queries": 800
+   },
+   "C_minus_B2": {
+    "points": -11.0,
+    "cluster_bootstrap_95": [
+     -14.3,
+     -7.89
+    ]
+   },
+   "C_minus_B3": {
+    "points": -1.12,
+    "cluster_bootstrap_95": [
+     -3.37,
+     1.02
+    ]
+   },
+   "C_minus_B5": {
+    "points": 0.25,
+    "cluster_bootstrap_95": [
+     -1.89,
+     2.15
+    ]
+   }
+  }
+ },
+ "agreement": {
+  "rows": 961,
+  "same_error_verdict": 946,
+  "both_error": 116,
+  "same_three_labels": 941
+ },
+ "error_classes_annotator_A": {
+  "B2": {
+   "variant": 96,
+   "altered": 17,
+   "tagged": 4
+  },
+  "B3": {
+   "altered": 17,
+   "tagged": 4,
+   "variant": 9
+  },
+  "B5": {
+   "altered": 16,
+   "variant": 2,
+   "tagged": 1
+  },
+  "C": {
+   "altered": 19,
+   "tagged": 4,
+   "variant": 17
+  }
+ },
+ "unanswerable": {
+  "B2": {
+   "queries": 191,
+   "answered": 0
+  },
+  "B3": {
+   "queries": 191,
+   "answered": 0
+  },
+  "B5": {
+   "queries": 191,
+   "answered": 0
+  },
+  "C": {
+   "queries": 191,
+   "answered": 0
+  }
+ }
+}
