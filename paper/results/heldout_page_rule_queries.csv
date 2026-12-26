@@ -1,0 +1,481 @@
+ec,quantity,kind,page_rank,hash,organism,compound,n_page_pairs,asked_as
+3.6.1.12,km,answerable,1,00a6bb9ad7c401470610e7b7ab1cad519f8d2803fe7908b386921cea583c94d1,Homo sapiens,5-formyl-dCTP,22,3.6.1.12:km:a1
+3.6.1.12,km,answerable,2,124980603935d51f0ca6345ceab501965320803931713b0822b6433256b6ebbf,Homo sapiens,dUTP,22,3.6.1.12:km:a2
+3.6.1.12,km,answerable,3,151879f664f80ddd2112caa7fb99517c3e3b0de91819a5102c8cc3a8bffd2178,Homo sapiens,dCTP,22,3.6.1.12:km:a3
+3.6.1.12,km,answerable,4,1e7872584efcda65f346aeaf470bbccc57d092cbb3d820d61404fa5145d8ca0c,Homo sapiens,5-hydroxymethyl-dCTP,22,3.6.1.12:km:a4
+3.6.1.12,km,answerable,5,2627266abb48324fbe1c7b4af2353fbd3566f9bd6a6455cbe56b88031e212d61,Mus musculus,dTTP,22,3.6.1.12:km:a5
+3.6.1.12,km,unanswerable,,,Rattus norvegicus,5-formyl-dCTP,22,3.6.1.12:km:u
+3.6.1.12,kcat,answerable,1,0c3bddbc9a91449eee39840c08c7b30f06024b0dfea7a41e1943f1f45164cfb6,Mus musculus,5-iodo-dCTP,22,3.6.1.12:kcat:a1
+3.6.1.12,kcat,answerable,2,1ac02635e1cfd1b93bc32ed285018465e5f1936e737c71ca561f1fe98612d770,Homo sapiens,5-Methyl-dCTP,22,3.6.1.12:kcat:a2
+3.6.1.12,kcat,answerable,3,265aec3b74c1b25b0ca423bf9aba01244b01c563fd5cf8e05f92c2146b5b1234,Mus musculus,5-hydroxy-dCTP,22,3.6.1.12:kcat:a3
+3.6.1.12,kcat,answerable,4,295b22d695f9849a496cbfc3a881e2df3b0dd0615fb45014f9c0e44ca5886755,Mus musculus,5-chloro-dCTP,22,3.6.1.12:kcat:a4
+3.6.1.12,kcat,answerable,5,3307e8a61705c1ec763e9c4647eaa114dc67a6d8c3b5c707ba08ba9a58805095,Homo sapiens,5-bromo-dCTP,22,3.6.1.12:kcat:a5
+3.6.1.12,kcat,unanswerable,,,Rattus norvegicus,5-iodo-dCTP,22,3.6.1.12:kcat:u
+3.6.1.12,ki,answerable,1,26fad980a04bca526cc49e76ebf4f25df1fa1beb68010c5fc99ab6a475130f4f,Homo sapiens,triptolide,4,3.6.1.12:ki:a1
+3.6.1.12,ki,answerable,2,4975d896a6a89572ba0a7858f77934c4bcdf37c4823e5d44966cfe581cc88e73,Homo sapiens,triptriolide,4,3.6.1.12:ki:a2
+3.6.1.12,ki,answerable,3,82f84bf993159f3583359e1c7a8cf50762bdb028d1340542ccba2f4192294f45,Homo sapiens,triptonide,4,3.6.1.12:ki:a3
+3.6.1.12,ki,answerable,4,84358c63906630c345f3ebec6f24a5b72c0ca0efa286e742d21d5d177257b451,Homo sapiens,5-hydroxytriptonide,4,3.6.1.12:ki:a4
+3.6.1.12,ki,unanswerable,,,Mus musculus,triptolide,4,3.6.1.12:ki:u
+1.2.1.103,km,answerable,1,2505e7a7a4e6ae2a3a75b38f53dbcb788f33496b1b4a3b48389d54a6cbd5cdc3,Thermus thermophilus,NADP+,3,1.2.1.103:km:a1
+1.2.1.103,km,answerable,2,5e8a1b6ff27677f747da3dc4eb41ec34343e55e80100a8ae6df65332be85b2c2,Thermus thermophilus,[amino group carrier protein LysW]-gamma-aminoadipic semialdehyde,3,1.2.1.103:km:a2
+1.2.1.103,km,answerable,3,6dbebd2013134ddf08d34818f262affb40eef01235115ca3933a2e0f6fd12cad,Thermus thermophilus,phosphate,3,1.2.1.103:km:a3
+1.2.1.103,km,unanswerable,,,Homo sapiens,NADP+,3,1.2.1.103:km:u
+1.2.1.103,kcat,answerable,1,970896bc06202c2f92b013d5516eee35452bed9d0c99f5b4eb29aedaa266a96d,Thermus thermophilus,NADP+,3,1.2.1.103:kcat:a1
+1.2.1.103,kcat,answerable,2,b43c973af45644eeac8c122cb4e0424609a11bae1b8cc23ce5c2f6c9fc7506ae,Thermus thermophilus,phosphate,3,1.2.1.103:kcat:a2
+1.2.1.103,kcat,answerable,3,f3bbc2d02b5fa970013932b989647b19365bd2cc20525b7c1902bedf7ae228fa,Thermus thermophilus,[amino group carrier protein LysW]-gamma-aminoadipic semialdehyde,3,1.2.1.103:kcat:a3
+1.2.1.103,kcat,unanswerable,,,Homo sapiens,NADP+,3,1.2.1.103:kcat:u
+1.1.1.200,km,answerable,1,029fd65080485e3621e3bb39f5c87c05daea9f16faff2a22b34a234e88132332,Prunus persica,NADP+,9,1.1.1.200:km:a1
+1.1.1.200,km,answerable,2,1b289ac18511e1f47e46ecaceedfbf35273d01bc98a868b60ab504e46e03bec3,Oryza sativa,D-glucose 6-phosphate,9,1.1.1.200:km:a2
+1.1.1.200,km,answerable,3,2ce40af693674d215c2268ebf7c88f3e21c96afe5cd1a4e7b7a548eff4ee04f3,Prunus persica,D-glucose 6-phosphate,9,1.1.1.200:km:a3
+1.1.1.200,km,answerable,4,7145c6f48895e50585417860f36e73ea66b049dfe1ea427f31a67a391e160a97,Malus domestica,D-sorbitol 6-phosphate,9,1.1.1.200:km:a4
+1.1.1.200,km,answerable,5,7843d9e72db50ae111fe7431eb827e31f67b9b8f13f1e808335f170fcd37e20a,Malus domestica,D-Glucose-6-phosphate,9,1.1.1.200:km:a5
+1.1.1.200,km,unanswerable,,,Homo sapiens,NADP+,9,1.1.1.200:km:u
+1.1.1.200,kcat,answerable,1,2d43ba3ba590c67f24ceaa40c4722b8c87ab184604a0836680291bbbc6852c71,Malus domestica,D-glucitol-6-phosphate,2,1.1.1.200:kcat:a1
+1.1.1.200,kcat,answerable,2,64387606c14b47a2b1997c06b566a5e949432dc807d1d524627147e460f1bb2c,Malus domestica,D-glucose 6-phosphate,2,1.1.1.200:kcat:a2
+1.1.1.200,kcat,unanswerable,,,Homo sapiens,D-glucitol-6-phosphate,2,1.1.1.200:kcat:u
+1.1.1.200,ki,answerable,1,404eed693fe1c321aa05c5f41a1abd38a4307bebb97ad8a34c0e5df2dbea6821,Prunus persica,phosphate,5,1.1.1.200:ki:a1
+1.1.1.200,ki,answerable,2,849c9300d50b1cdb78db00555c67edacd4b7e1d71799cf2ff1b8d8b9ec29ac14,Prunus persica,D-glucose 1-phosphate,5,1.1.1.200:ki:a2
+1.1.1.200,ki,answerable,3,cb5520d5db2ad7cd28c165ba588c21e2b20c406665515683c45be487bfa83578,Prunus persica,"D-fructose 1,6-bisphosphate",5,1.1.1.200:ki:a3
+1.1.1.200,ki,answerable,4,de7ae18f2afff488f79dd88ad186e7cf60af115e34a07f2142a53d5996590f26,Prunus persica,D-fructose 6-phosphate,5,1.1.1.200:ki:a4
+1.1.1.200,ki,answerable,5,e764ff27284091cae4fe9f8de5ecddb76933c50a58b0efb984c5706d128edebc,Malus domestica,phosphate,5,1.1.1.200:ki:a5
+1.1.1.200,ki,unanswerable,,,Homo sapiens,phosphate,5,1.1.1.200:ki:u
+2.7.7.5,km,answerable,1,03b765ff0d30b89bd49b4d40ff18d8b313da93a1e0271a2c86764d5b431b7b24,Caenorhabditis elegans,adenosine 5'-phosphosulfate,13,2.7.7.5:km:a1
+2.7.7.5,km,answerable,2,0668a426601599c6aa80ff7a4a96ffd5e7c9a2058282c6854d8d9fa14665dc39,Saccharomyces cerevisiae,adenosine 5'-phosphosulfate,13,2.7.7.5:km:a2
+2.7.7.5,km,answerable,3,0f4d274b0fdb7acbb17b34db8479cf22aceda09a81ad33593a36ba01150d4bc3,Prosthecochloris vibrioformis,phosphate,13,2.7.7.5:km:a3
+2.7.7.5,km,answerable,4,1a3e59fd1541b856cb51fc93e64206ca46f01618afc8c5cdd734eba89b733d87,Arabidopsis thaliana,adenosine 5'-phosphosulfate,13,2.7.7.5:km:a4
+2.7.7.5,km,answerable,5,3bf799167450e1d7101a64674c618b9e0b99036dd50f0a0602716910363c657b,Saccharomyces fragilis,phosphate,13,2.7.7.5:km:a5
+2.7.7.5,km,unanswerable,,,Homo sapiens,adenosine 5'-phosphosulfate,13,2.7.7.5:km:u
+2.7.7.5,kcat,answerable,1,650e6963cfae9c62b72fed6ce0d67122455ce262458dc952a840b0125bf909d6,Caenorhabditis elegans,adenosine 5'-phosphosulfate,2,2.7.7.5:kcat:a1
+2.7.7.5,kcat,answerable,2,73bc3dba918eff07a19cb163499437bc9191391f440baf104e8f9c5c0a7f14ed,Arabidopsis thaliana,adenosine 5'-phosphosulfate,2,2.7.7.5:kcat:a2
+2.7.7.5,kcat,unanswerable,,,Homo sapiens,adenosine 5'-phosphosulfate,2,2.7.7.5:kcat:u
+2.7.7.5,ki,answerable,1,4b4dc192381fefe3e8fe0c15adf4af03269349069804cc05d12e9ddf08b965d4,Saccharomyces cerevisiae,sulfate,2,2.7.7.5:ki:a1
+2.7.7.5,ki,answerable,2,bbd7ed22e8487ff250a18c4440b4fcdf67b9a34215ef29aae476f8af22e4c4f9,Saccharomyces cerevisiae,phosphate,2,2.7.7.5:ki:a2
+2.7.7.5,ki,unanswerable,,,Homo sapiens,sulfate,2,2.7.7.5:ki:u
+2.7.8.2,km,answerable,1,0978bd651ab9d58a5cf6153ee3596ba4d92320b6e15ff74ce35928785ef88020,Homo sapiens,CDP-choline,26,2.7.8.2:km:a1
+2.7.8.2,km,answerable,2,0da4273d0e79dae0adca31695e6d06d61a258d56d7f6ef41c8d752c69b132401,Rattus norvegicus,1-heptadecanoyl-2-oleoyl-sn-glycerol,26,2.7.8.2:km:a2
+2.7.8.2,km,answerable,3,1c924ffc8651c1a9b00f5aa4a3dd87b9f50b63e3783f833f450349f387e1af77,Rattus norvegicus,1-arachidoyl-2-oleoyl-sn-glycerol,26,2.7.8.2:km:a3
+2.7.8.2,km,answerable,4,24b7c9773aee1f28efbd4c15c8cbc6819347a5ba6abe592a006f3555aee1dc70,Phytophthora infestans,CDP-choline,26,2.7.8.2:km:a4
+2.7.8.2,km,answerable,5,3ab27e3d12dcca3974486961111eb2072539a1fff5316037670e32d9d3650771,Rattus norvegicus,1-hexadecyl-2-octadecenoyl-sn-glycerol,26,2.7.8.2:km:a5
+2.7.8.2,km,unanswerable,,,Mus musculus,CDP-choline,26,2.7.8.2:km:u
+3.2.1.131,km,answerable,1,05895ae8ed5f9a3c7206fabf98e09d682813a16839431be643459d38ab30dbda,Bacteroides ovatus,4-O-Me-GlcA-alpha-(1->2)-Xyl-beta(1->4)-Xyl,11,3.2.1.131:km:a1
+3.2.1.131,km,answerable,2,0a48d53fba9f66e62937693a700038858ca13a446f3c177bf2050a3b42f60fbb,Bacteroides ovatus,beechwood xylan,11,3.2.1.131:km:a2
+3.2.1.131,km,answerable,3,3241ffa329e60a2045cadbb945a1b2c6f7154c9755ddf7cab7d629712dbb310a,Bacteroides ovatus,Xyl-beta-(1->4)-[4-O-Me-GlcA-alpha-(1->2)]-Xyl-beta(1->4)-Xyl,11,3.2.1.131:km:a3
+3.2.1.131,km,answerable,4,4a4d2c6e5b4d4fdb74a081eaee3e0b1968a754e72d50cab20b0fa1f80fdd670a,Pseudothermotoga thermarum,aldouronic acids,11,3.2.1.131:km:a4
+3.2.1.131,km,answerable,5,546eeb6bcd2b9bcdb5ff481ecca1b5d395b19352b80a0dc03ce6057c71e56f59,Pseudothermotoga thermarum,4-O-methyl-beta-D-glucopyranuetaronosyl-(1->2)-b-D-xylopyranosyl-(1->4)-beta-D-xylopyranosyl-(1->4)-beta-D-xylopyranose,11,3.2.1.131:km:a5
+3.2.1.131,km,unanswerable,,,Homo sapiens,4-O-Me-GlcA-alpha-(1->2)-Xyl-beta(1->4)-Xyl,11,3.2.1.131:km:u
+3.2.1.131,kcat,answerable,1,0d403effbf33ac13af50351cd5fb52900dcca04de7f81a7c5ebb18d3b0864b02,Cellvibrio japonicus,aldopentaouronic acid,18,3.2.1.131:kcat:a1
+3.2.1.131,kcat,answerable,2,1e0e6e7c77f5d6be9309501344e9b5e430503640ccdc8e35b539669e14029ebf,uncultured bacterium,aldouronic acid,18,
+3.2.1.131,kcat,answerable,3,2ffaf99ede26c1bdfe1beeaf2054660cc352bd764ffadafdb7b542d13985e345,Amphibacillus xylanus,4-O-methyl-alpha-D-glucopyranosyl-(1->2)-[beta-D-xylopyranosyl-(1->4)]-beta-D-xylopyranosyl-(1->4)-beta-D-xylopyranosyl-(1->4)-D-xylopyranose,18,3.2.1.131:kcat:a2
+3.2.1.131,kcat,answerable,4,41cde8dfb0a25e3c868680809728155f6743450efb661e2d90786402c9f9dcf7,Cellvibrio japonicus,aldobiouronic acid,18,3.2.1.131:kcat:a3
+3.2.1.131,kcat,answerable,5,574b041b9239b892679510e5ee0c76d4e35bc71f71368e959667430b30095003,Bacteroides ovatus,Xyl-beta-(1->4)-[4-O-Me-GlcA-alpha-(1->2)]-Xyl-beta(1->4)-Xyl,18,3.2.1.131:kcat:a4
+3.2.1.131,kcat,unanswerable,,,Homo sapiens,aldopentaouronic acid,18,3.2.1.131:kcat:u
+1.3.1.124,km,answerable,1,004cc8cf224f1186845b7642741d39a4025ecf93103a696d2db96599465d8a3d,Mus musculus,"2,4-decadienoyl-CoA",14,1.3.1.124:km:a1
+1.3.1.124,km,answerable,2,0fd022dd8a8e0ab2af19f5bc402154bb53db7cf015801a0bc7eabc49d158ea10,Mus musculus,"2,4,7,10,13,16,19-docosaheptaenoyl-CoA",14,1.3.1.124:km:a2
+1.3.1.124,km,answerable,3,2663c7c38ce7883e4b99c9538f14194dbb9ffd8f16ce8819101aa70842d429d7,Homo sapiens,"2-fluoro-trans-trans-2,4-octadienoyl-CoA",14,1.3.1.124:km:a3
+1.3.1.124,km,answerable,4,4714bb88aff32eb5b9e2689ec57a8e4250a4cd091e3340f37e60c6428333102d,Homo sapiens,"(2E,4E)-2,4-hexadienoyl-CoA",14,1.3.1.124:km:a4
+1.3.1.124,km,answerable,5,5cc898fc8ea0529bd931b991d5453b5db4fcf8c87e95edddfb1c9f95c176dd9e,Rattus norvegicus,"(2E,4E)-2,4-octadienoyl-CoA",14,1.3.1.124:km:a5
+1.3.1.124,km,unanswerable,,,Escherichia coli,"2,4-decadienoyl-CoA",14,1.3.1.124:km:u
+1.3.1.124,kcat,answerable,1,9354edbebb6f59c35a6efcaf500920980ec85d519be4cd7764d6ae1bd446e62d,Rattus norvegicus,"2-trans,4-trans-hexadienoyl-CoA",1,1.3.1.124:kcat:a1
+1.3.1.124,kcat,unanswerable,,,Homo sapiens,"2-trans,4-trans-hexadienoyl-CoA",1,1.3.1.124:kcat:u
+3.5.4.2,km,answerable,1,0245c2694fc63a7fc5694b4699dee6714078986ccf75145f0826930b82f055b5,Paenarthrobacter aurescens,adenine,36,3.5.4.2:km:a1
+3.5.4.2,km,answerable,2,048c7e99ff03d7395559f353a072bf01250c1dc7b13be4e835f6e914785b66fc,Pseudomonas synxantha,6-Chloropurine,36,3.5.4.2:km:a2
+3.5.4.2,km,answerable,3,07cd3b1ad0690c4066719d654f32cdf5b80b58eb913cd4421805c4693001102e,Bacillus subtilis,adenine,36,3.5.4.2:km:a3
+3.5.4.2,km,answerable,4,10e717cc462e2337fa330a2b4cb04a6f02707ac5fbecf2d5fb59a7ceac0acbbd,Blastobotrys adeninivorans,"2,6-diaminopurine",36,3.5.4.2:km:a4
+3.5.4.2,km,answerable,5,21b298fe9c3ffbdb2c62b88dfd7a9b28bfe8ef4c1fd04c29c44cc4bd375e7936,Pseudomonas synxantha,"2,6-diaminopurine",36,3.5.4.2:km:a5
+3.5.4.2,km,unanswerable,,,Homo sapiens,adenine,36,3.5.4.2:km:u
+3.5.4.2,kcat,answerable,1,04b3a7edf4735725f49130f29b3a33fbe7b768a2de611cd45749f7f69126a82b,Schizosaccharomyces pombe,adenine,24,3.5.4.2:kcat:a1
+3.5.4.2,kcat,answerable,2,1d2325efbb240733f79b754b75d78abba8cac2abdd92debacb207562c733eab9,Paenarthrobacter aurescens,adenine,24,3.5.4.2:kcat:a2
+3.5.4.2,kcat,answerable,3,21dc94d45949b3f805e8508a3eedd4c11023909ed452103c327be641a2ff9f5f,Methanocaldococcus jannaschii,adenine,24,3.5.4.2:kcat:a3
+3.5.4.2,kcat,answerable,4,224afa79f0d7eb02af7e4eb6c2a17da54d049fa9141e35c8444d1e3b4b07c8bc,Alteromonas macleodii,adenine,24,3.5.4.2:kcat:a4
+3.5.4.2,kcat,answerable,5,2d78b250b75039e096bf113600398c4151e2583cda3d74be75a71d2809a1f653,Leishmania donovani,adenine,24,3.5.4.2:kcat:a5
+3.5.4.2,kcat,unanswerable,,,Homo sapiens,adenine,24,3.5.4.2:kcat:u
+3.5.4.2,ki,answerable,1,1a6fb2db48129414fe67be438c4714dcbacf91f7491138dd289af0901d103197,Escherichia coli,6-Chloropurine,3,3.5.4.2:ki:a1
+3.5.4.2,ki,answerable,2,33bdd3a5b4cce1abf3afc5ee0244d3615cd115b15030df4578e2b901399b2a70,Leishmania donovani,2'-deoxycoformycin,3,3.5.4.2:ki:a2
+3.5.4.2,ki,answerable,3,586d8fb584317033016b50207eb9a771f269cd52c56346611ff23b3a2f64a97c,Crithidia fasciculata,hypoxanthine,3,3.5.4.2:ki:a3
+3.5.4.2,ki,unanswerable,,,Homo sapiens,6-Chloropurine,3,3.5.4.2:ki:u
+2.7.1.165,km,answerable,1,03fb56feba1b06f40e740f727a5a1ea01b03c6f3f1843313eadaa4c6c9bdcf22,Thermoplasma acidophilum,(R)-glycerate,18,2.7.1.165:km:a1
+2.7.1.165,km,answerable,2,12f13f19cdfde7e22c7f226418ca172518be819189157187d15c854badaaa046,Thermotoga maritima,D-glycerate,18,2.7.1.165:km:a2
+2.7.1.165,km,answerable,3,1d6fe6740f30c50b32a1b16a07058bfe52e9bfa8f06e6144e3ece6adb4c8ddc3,Pyrococcus horikoshii,ATP,18,2.7.1.165:km:a3
+2.7.1.165,km,answerable,4,255b3628ff90e4fd98905676c31b064f2015ac1f8984b82a242402439f563ad8,Picrophilus oshimae,ATP,18,2.7.1.165:km:a4
+2.7.1.165,km,answerable,5,2e6a0cb49ecfe95eecbb7dbd6d547fbcd1fab0bea26a62f1e65f550c4b669771,Thermoproteus tenax,ATP,18,2.7.1.165:km:a5
+2.7.1.165,km,unanswerable,,,Homo sapiens,(R)-glycerate,18,2.7.1.165:km:u
+2.7.1.165,kcat,answerable,1,06386b44106aa778408feb51d339804714fbac77137ef1324e74c21318dbff9d,Pyrococcus horikoshii,(R)-glycerate,10,2.7.1.165:kcat:a1
+2.7.1.165,kcat,answerable,2,41dd8113a3e591e7c7fa7e0400e6623e15cba9c4ead12151ed1a4c3254accc02,Pyrococcus horikoshii,D-glycerate,10,2.7.1.165:kcat:a2
+2.7.1.165,kcat,answerable,3,42a20f0515b41bc60c005e72a5f90c500167ba9d2f3bcf3f75a0d23d4faf594f,Pyrococcus horikoshii,ATP,10,2.7.1.165:kcat:a3
+2.7.1.165,kcat,answerable,4,4fa6f1261e5f7f3c45ede5e4b1881e05a5654c39f0362b2657c6cd5c0be1238c,Saccharolobus solfataricus,ATP,10,2.7.1.165:kcat:a4
+2.7.1.165,kcat,answerable,5,6ef95c5de7ce6fbb70db454ff711d25d992c63054949bfd198b027fbbb85e5bc,Saccharolobus solfataricus,D-glycerate,10,2.7.1.165:kcat:a5
+2.7.1.165,kcat,unanswerable,,,Homo sapiens,(R)-glycerate,10,2.7.1.165:kcat:u
+2.7.1.165,ki,answerable,1,3e03859e6f7d3c04dc46d3bc06e1ba85a03e5c2aee09512dfa7365572b1f4308,Saccharolobus solfataricus,D-glycerate,2,2.7.1.165:ki:a1
+2.7.1.165,ki,answerable,2,8dd9339e9845d3fa7facdadae2e8134a3b7da4b763e7d3467b07deeb07573196,Saccharolobus solfataricus,ATP,2,2.7.1.165:ki:a2
+2.7.1.165,ki,unanswerable,,,Homo sapiens,D-glycerate,2,2.7.1.165:ki:u
+1.1.1.286,km,answerable,1,0b221bf98c875f0874c83827d09196c7817efde6a29b89c46915f04e1fae0401,Deinococcus radiodurans,isocitrate,15,1.1.1.286:km:a1
+1.1.1.286,km,answerable,2,110b8111f2b10f79acb3a68806fd904eae8fe3d92c05f5d7d0e7b2250ce8d9ab,Pyrococcus horikoshii,isocitrate,15,1.1.1.286:km:a2
+1.1.1.286,km,answerable,3,32be8766f2321530d385496e5f7f51905eec12806cb658fe2738bc9c2484f636,Thermococcus kodakarensis,homoisocitrate,15,1.1.1.286:km:a3
+1.1.1.286,km,answerable,4,5c99a01f435c55fc4e4a34d61c25ac744abcb24f3ee5c2e97e4179270479026f,Pyrococcus horikoshii,NAD+,15,1.1.1.286:km:a4
+1.1.1.286,km,answerable,5,6789ad60b59de3976b863cb37cb36895571631568cbc7754f29afcbf4b953237,Deinococcus radiodurans,homoisocitrate,15,1.1.1.286:km:a5
+1.1.1.286,km,unanswerable,,,Homo sapiens,isocitrate,15,1.1.1.286:km:u
+1.1.1.286,kcat,answerable,1,023f514683ac3eede30d7ece57265c05f011dad741dfe3ace10087c52cd11606,Deinococcus radiodurans,3-isopropylmalate,14,1.1.1.286:kcat:a1
+1.1.1.286,kcat,answerable,2,1501809266419b232f339a2b4f9694f4180816b3bba0c012fa3d5dbcf893ba88,Pyrococcus horikoshii,homoisocitrate,14,1.1.1.286:kcat:a2
+1.1.1.286,kcat,answerable,3,2335a3cc4d5439f10c2843ae61285e6504f7c7d5bb26365a975976d5374b95f6,Thermococcus kodakarensis,3-isopropylmalate,14,1.1.1.286:kcat:a3
+1.1.1.286,kcat,answerable,4,45fe8205d9f805f6ee4af3460e7d9bbc999ef04fa2597bda28ac213bcd2c6ae7,Thermus thermophilus,homoisocitrate,14,1.1.1.286:kcat:a4
+1.1.1.286,kcat,answerable,5,6c80e99e49b2c83d071f7f85246c2baff33d8e2e4ced0d1917aadbc3b904f0e6,Sulfolobus acidocaldarius,homoisocitrate,14,1.1.1.286:kcat:a5
+1.1.1.286,kcat,unanswerable,,,Homo sapiens,3-isopropylmalate,14,1.1.1.286:kcat:u
+1.1.1.286,ki,answerable,1,783825d3939ad03de59a2cad7963b43012586b724d9938abdf16086c5e071717,Saccharomyces cerevisiae,Cl-,4,1.1.1.286:ki:a1
+1.1.1.286,ki,answerable,2,bb048a77ecffad61a506db7bbcc79f74f177664185ee738330fdd4a90dd51151,Saccharomyces cerevisiae,3-carboxypropylidenemalate,4,1.1.1.286:ki:a2
+1.1.1.286,ki,answerable,3,d900579b97f05130b116b77e667cee3439f415e59ff71c0e6f8ff1690e2ef283,Saccharomyces cerevisiae,potassium acetate,4,1.1.1.286:ki:a3
+1.1.1.286,ki,answerable,4,f6b2e715d61b88e6fa21768b70fc6e669cf726717bedf642670784de1a0a7c03,Saccharomyces cerevisiae,NADH,4,1.1.1.286:ki:a4
+1.1.1.286,ki,unanswerable,,,Homo sapiens,Cl-,4,1.1.1.286:ki:u
+6.3.2.17,km,answerable,1,00204cb8686d88169325290d75072bf2aa9f7519024e8fa5b262c76a546f6e53,Sus scrofa,5-methyl-H4-homofolate,121,6.3.2.17:km:a1
+6.3.2.17,km,answerable,2,0c0b56edf90ccf8cf2d638f6244df943fb44074ee19903bb7b90bfac159d3dfb,Sus scrofa,"5,6,7,8-tetrahydropteroyl-Glu3",121,6.3.2.17:km:a2
+6.3.2.17,km,answerable,3,0db23c39129e3ae6281d0ddef346256febb39be6f849634a5cb9f55677616ff2,Homo sapiens,"5,6,7,8-tetrahydropteroyl-Glu2",121,6.3.2.17:km:a3
+6.3.2.17,km,answerable,4,102201ff4fc7d5209a1eeb8fa7ae24b9fc8dd9ec11f7f9047bfebff184e67762,Plasmodium falciparum,"5,6,7,8-tetrahydrofolate",121,6.3.2.17:km:a4
+6.3.2.17,km,answerable,5,144e9e81ad7a06c9f365f3be51db22357a74b1692323a9f4bff6edfdf21dbe99,Bos taurus,methotrexate,121,6.3.2.17:km:a5
+6.3.2.17,km,unanswerable,,,Saccharomyces cerevisiae,5-methyl-H4-homofolate,121,6.3.2.17:km:u
+6.3.2.17,kcat,answerable,1,0ce8bc19a2e51a99312319e9e460d04c51edcfb73d0bf6277356c0781f4f2162,Homo sapiens,"7,8-dihydropteroyl-Glu",18,6.3.2.17:kcat:a1
+6.3.2.17,kcat,answerable,2,13a79fd489f443a23139044ea37d2c7fc9c6989708ce202a8045cae6184af8e7,Sus scrofa,L-Glu,18,6.3.2.17:kcat:a2
+6.3.2.17,kcat,answerable,3,1ca0b84c2047fcece5125b782902d6822db6d0476ca0a44d106a6d49412abcca,Mus musculus,"5,10-dideazatetrahydrofolic acid",18,6.3.2.17:kcat:a3
+6.3.2.17,kcat,answerable,4,1dfcc0e39462fc185fef78eab50f6e8329d28df5a07c70afcc7c7a98f783e464,Homo sapiens,"5,6,7,8-tetrahydropteroyl-Glu",18,6.3.2.17:kcat:a4
+6.3.2.17,kcat,answerable,5,2858fc63ff0b55f9f69502b758ca040cc32e65a5b1bbf4820a806a2d73e647f8,Mus musculus,aminopterin,18,6.3.2.17:kcat:a5
+6.3.2.17,kcat,unanswerable,,,Rattus norvegicus,"7,8-dihydropteroyl-Glu",18,6.3.2.17:kcat:u
+6.3.2.17,ki,answerable,1,009a766b8ad805af75f95dc5d373afa6fc4952c3d25d37984e83dd6c43feee62,Sus scrofa,"Nalpha-(4-amino-4-deoxy-5,chloropteroyl)-L-ornithine",21,6.3.2.17:ki:a1
+6.3.2.17,ki,answerable,2,10f396c9015864270da202f0e173ac2af1d61cb11876e03be2f6167c5b68e413,Mus musculus,"Nalpha-(5,8-dideazapteroyl)-L-ornithine",21,6.3.2.17:ki:a2
+6.3.2.17,ki,answerable,3,1186154c5355a28c4c90315397c9b8924fbaf82b40a38c924f5d9351bb4015e9,Mus musculus,4-amino-4-deoxypteroyl-L-ornithine,21,6.3.2.17:ki:a3
+6.3.2.17,ki,answerable,4,177da3cb03ed564f7ff0aec7dee03a2a59f3a61fb0446e9fcc140a6bfd563556,Homo sapiens,"(6S)-5,10-dideaza-5,6,7,8-tetrahydrofolate",21,6.3.2.17:ki:a4
+6.3.2.17,ki,answerable,5,24efb682e445e6a927221a41d71305830f09afd2fa7ab095524c9f9ef9e5430a,Mus musculus,"(6S)-5,10-methylene-5,6,7,8-tetrahydropteroylpentaglutamate",21,6.3.2.17:ki:a5
+6.3.2.17,ki,unanswerable,,,Rattus norvegicus,"Nalpha-(4-amino-4-deoxy-5,chloropteroyl)-L-ornithine",21,6.3.2.17:ki:u
+2.3.1.274,km,answerable,1,561534735e846896135d69e4edbe794f2347a44eb4ecc6a21f88e25e9d8bf963,Bacillus subtilis,palmitoyl phosphate,6,2.3.1.274:km:a1
+2.3.1.274,km,answerable,2,7e3b28061b994ba2a9ff124a75cb3fbf210d75b183ddf26d97dea3a0dc4f2621,Streptococcus pneumoniae,hexadecanoyl-[acyl-carrier protein],6,2.3.1.274:km:a2
+2.3.1.274,km,answerable,3,7e6f9a175e60ab18ecc0908b9f9d40b89444fbda4c44d08d41ac17dcfb8aebca,Bacillus subtilis,holo-[acyl-carrier protein],6,2.3.1.274:km:a3
+2.3.1.274,km,answerable,4,db7d1adaeccbaf2b8741078c244c6ab0edfa62b88628f402cefd195007499be8,Bacillus subtilis,palmitoyl-[acyl-carrier protein],6,2.3.1.274:km:a4
+2.3.1.274,km,answerable,5,e07fa0dded9015a68587a54a976620bb1d147defb05d9a2066d6b41c62d9e4cc,Bacillus subtilis,phosphate,6,2.3.1.274:km:a5
+2.3.1.274,km,unanswerable,,,Homo sapiens,palmitoyl phosphate,6,2.3.1.274:km:u
+2.3.1.274,kcat,answerable,1,269fa78be296e70fff5ff2e3fda2127e62554c0e9db76f8c3439aceb655cb9b5,Bacillus subtilis,palmitoyl phosphate,4,2.3.1.274:kcat:a1
+2.3.1.274,kcat,answerable,2,8b3ca94e139eca9f68d117a0cb4a47f8c0a73dcb4f6979ab157b6cf09229abc3,Bacillus subtilis,holo-[acyl-carrier protein],4,2.3.1.274:kcat:a2
+2.3.1.274,kcat,answerable,3,e14ca2034392ea535eeab8eaa9d4191882ceff37828bce4c8b6f3f323cdfa0e4,Bacillus subtilis,palmitoyl-[acyl-carrier protein],4,2.3.1.274:kcat:a3
+2.3.1.274,kcat,answerable,4,f7b49a8e6a0322b23e22523152dd99469e407963dd117a74dbbe9ca0bbe71db5,Bacillus subtilis,phosphate,4,2.3.1.274:kcat:a4
+2.3.1.274,kcat,unanswerable,,,Homo sapiens,palmitoyl phosphate,4,2.3.1.274:kcat:u
+2.7.1.130,km,answerable,1,10f07ba61722b6ef018ef66ad9c01f884d7de2db8bbc4a120ade8803f02611e7,Aquifex aeolicus,"(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-beta-D-glucosaminyl)-(1->6)-(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosaminyl phosphate)",2,2.7.1.130:km:a1
+2.7.1.130,km,answerable,2,126f932ad267f03723cda9e530a1ca58082847781fca3d7e57ce0bc40dbe11e0,Aquifex aeolicus,ATP,2,2.7.1.130:km:a2
+2.7.1.130,km,unanswerable,,,Homo sapiens,"(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-beta-D-glucosaminyl)-(1->6)-(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosaminyl phosphate)",2,2.7.1.130:km:u
+2.7.1.130,kcat,answerable,1,1f2370b6c2bd4eb939161fab97e368527663bf46fca7a07ca671a32e25490abc,Aquifex aeolicus,ATP,2,2.7.1.130:kcat:a1
+2.7.1.130,kcat,answerable,2,877ad2daff2a84dec4dc052056f91b5fa2fa3f47c3b9a7d88f73594e6c3cd5c1,Aquifex aeolicus,"(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-beta-D-glucosaminyl)-(1->6)-(2-N,3-O-bis[(3R)-3-hydroxytetradecanoyl]-alpha-D-glucosaminyl phosphate)",2,2.7.1.130:kcat:a2
+2.7.1.130,kcat,unanswerable,,,Homo sapiens,ATP,2,2.7.1.130:kcat:u
+3.5.4.38,km,answerable,1,7949ea96046ad69ae3d0ed9cbeb819b63203c3a0656e921e9c8db238ce1ae3b2,Homo sapiens,TTCA,2,3.5.4.38:km:a1
+3.5.4.38,km,answerable,2,b32ae689e5bf84379b9983c7d89bdec077e1794b5fd18b4b10b7a4e6751e0db7,Homo sapiens,CCCA,2,3.5.4.38:km:a2
+3.5.4.38,km,unanswerable,,,Mus musculus,TTCA,2,3.5.4.38:km:u
+3.5.4.38,kcat,answerable,1,4061c6bc3b11ddec03cfbb945604841e12ec72fdda560c1b49aa11722e28c8ed,Homo sapiens,TTCA,2,3.5.4.38:kcat:a1
+3.5.4.38,kcat,answerable,2,dec872ff82836bc46af8828c149335c4210b55a6d3c66c62eddd79aa5acefebe,Homo sapiens,CCCA,2,3.5.4.38:kcat:a2
+3.5.4.38,kcat,unanswerable,,,Mus musculus,TTCA,2,3.5.4.38:kcat:u
+6.3.1.21,km,answerable,1,466fe6fdcb24de21403ebc0a239a5f710033d6fbec18631b064acc64d34540e1,Escherichia coli,ADP,7,6.3.1.21:km:a1
+6.3.1.21,km,answerable,2,a65c91a45010b916c23f4b2f27cce961709a6a696b4e8bee26ea617a70a94f4a,Escherichia coli,ATP,7,6.3.1.21:km:a2
+6.3.1.21,km,answerable,3,b356c6e856015bb4a5b6c66018cf419f8fbde898d60fec32dc72b29ab3dc9581,Escherichia coli,Carbamoyl phosphate,7,
+6.3.1.21,km,answerable,4,d20945c70ead3aaedb1a0cae4519fa7e08ad3609df968041f8b7beb820544e98,Escherichia coli,acetyl phosphate,7,6.3.1.21:km:a3
+6.3.1.21,km,answerable,5,d43d841ea9feff5512eb0d53192b838822f788bc16cbc843dab5174ee3bb5392,Escherichia coli,formate,7,6.3.1.21:km:a4
+6.3.1.21,km,unanswerable,,,Homo sapiens,ADP,7,6.3.1.21:km:u
+6.3.1.21,kcat,answerable,1,9d06243378bde975f2c837b6f63294ece9d29141e9c2e688b272ba97959ea771,Escherichia coli,formate,1,6.3.1.21:kcat:a1
+6.3.1.21,kcat,unanswerable,,,Homo sapiens,formate,1,6.3.1.21:kcat:u
+3.5.1.3,km,answerable,1,00a7c62d407a4b9c6370bb2785fd445e3034510fc10f58caecb398ab17611617,Rattus norvegicus,p-methoxyphenyl glutarate,37,3.5.1.3:km:a1
+3.5.1.3,km,answerable,2,054403fef28c51aba8a0267670305d7c2ce56799fed59747c27bcee27400e086,Homo sapiens,2-Oxoglutaramate,37,3.5.1.3:km:a2
+3.5.1.3,km,answerable,3,066dace51a6af9fc4fb5eb53c1c17b417dbaba717b48d30e0f07030bca2dd44c,Rattus norvegicus,p-chlorophenyl glutarate,37,3.5.1.3:km:a3
+3.5.1.3,km,answerable,4,093cd013f4141b954e8f9b4f88517f4b190b72c1ea8148d4f1eef646a28969b7,Rattus norvegicus,Glutaramate,37,3.5.1.3:km:a4
+3.5.1.3,km,answerable,5,215ab622d8ac91448d58c9a499ebcbc99ba5b2bd5407ed081ba65375f63dbc49,Rattus norvegicus,2-Oxoglutaramate,37,3.5.1.3:km:a5
+3.5.1.3,km,unanswerable,,,Escherichia coli,p-methoxyphenyl glutarate,37,3.5.1.3:km:u
+3.5.1.3,kcat,answerable,1,0217db074ca37b2b56ab427b372382a150cf7251fde66ce730dd49f2d12900de,Mus musculus,succinamate,7,3.5.1.3:kcat:a1
+3.5.1.3,kcat,answerable,2,174ccc3dcf5b9dbc9c4686f2ebf8f4efe30069be9fd1ab446699e489604e8a73,Mus musculus,Glutaramate,7,3.5.1.3:kcat:a2
+3.5.1.3,kcat,answerable,3,2101bf6f19e0118343b573d378d4eb4834cd59585b86ae980e4573c0115ff596,Mus musculus,gamma-monomethyl-2-oxoglutaramate,7,3.5.1.3:kcat:a3
+3.5.1.3,kcat,answerable,4,2d6e6d42f874d261199a4c27ea6f53f1df9258fc14c76bf6d5c0adb682796cee,Mus musculus,2-Oxoglutaramate,7,3.5.1.3:kcat:a4
+3.5.1.3,kcat,answerable,5,62e16eb8c3070eaf23a805f007c1f878d06f6b8e9cb320c2c36bb4914bcb5130,Zea mays,2-Oxoglutaramate,7,3.5.1.3:kcat:a5
+3.5.1.3,kcat,unanswerable,,,Homo sapiens,succinamate,7,3.5.1.3:kcat:u
+2.3.1.35,km,answerable,1,1e518cf8b0ee9c97a041911dc85f9f077a2b644e7f02f5ce98abbfaca3c64539,Geobacillus stearothermophilus,L-glutamate,21,2.3.1.35:km:a1
+2.3.1.35,km,answerable,2,2ec9a289d4a01a2ec6b7d9c344115a9f82a281cf79a9a33732eadcd516e711b6,Methanocaldococcus jannaschii,alpha-N-acetyl-L-ornithine,21,2.3.1.35:km:a2
+2.3.1.35,km,answerable,3,43a7352072fcbae0adf7fa2bcaad3342c2fa90c3e2670020b1384786d5b68423,Methanocaldococcus jannaschii,L-glutamate,21,2.3.1.35:km:a3
+2.3.1.35,km,answerable,4,4a758c58c0c7a04915513d7c6cce051c54bb5ee7acd7b7bc24a4d012ca212ecd,Saccharomyces cerevisiae,N-acetylglutamate,21,2.3.1.35:km:a4
+2.3.1.35,km,answerable,5,55610f8e1fce20d2360d34ba276bfbf87f6fe4e3b66a87ab5cb6ce057dbc94f6,Citrullus lanatus,L-glutamate,21,2.3.1.35:km:a5
+2.3.1.35,km,unanswerable,,,Homo sapiens,L-glutamate,21,2.3.1.35:km:u
+2.3.1.35,ki,answerable,1,5905414397006116f08cfa5542ba7a9e4ec4e9370326932c3bbf41b0ee7b60c8,Mycobacterium tuberculosis,pranlukast,2,2.3.1.35:ki:a1
+2.3.1.35,ki,answerable,2,7cbfdf2e57cf44149a6b87d377c49274456f34fcc78a5a2bb5ca67829d17a005,Mycobacterium tuberculosis,sorafenib,2,2.3.1.35:ki:a2
+2.3.1.35,ki,unanswerable,,,Homo sapiens,pranlukast,2,2.3.1.35:ki:u
+1.14.12.18,km,answerable,1,1c551308bb704abf3870bbe53ff028ace501932db8652ab7311cd08bbd0c4215,Paraburkholderia xenovorans,"2,3',4,4'-tetrachlorobiphenyl",16,1.14.12.18:km:a1
+1.14.12.18,km,answerable,2,1d1807f13266d95551bb741ea467457951b843dd0145583e46cf18f19ff953d0,Pseudomonas sp.,NADPH,16,
+1.14.12.18,km,answerable,3,24fb96fa9d2d387510438ef166078d2ef97c99c67f1f8fbf0d110b449bb7c06b,Ectopseudomonas oleovorans,biphenyl,16,1.14.12.18:km:a2
+1.14.12.18,km,answerable,4,383ad0c2301a3c12d290dbe15a32bd8de9126cc32b64b2efcdad3835c3097d18,Ectopseudomonas oleovorans,Toluene,16,1.14.12.18:km:a3
+1.14.12.18,km,answerable,5,5e71f24c421ce732fcbc5ba4bce0267a795593562437e043fcae1ab239f1f45c,Paraburkholderia xenovorans,"2,3',4,4',5-pentachlorobiphenyl",16,1.14.12.18:km:a4
+1.14.12.18,km,unanswerable,,,Homo sapiens,"2,3',4,4'-tetrachlorobiphenyl",16,1.14.12.18:km:u
+1.14.12.18,kcat,answerable,1,03a5ea9a62db7acde62264d3b21f030e4680e6dce360e87d7b59ac2cda969b78,Paraburkholderia xenovorans,biphenyl,10,1.14.12.18:kcat:a1
+1.14.12.18,kcat,answerable,2,2ec04f38086fee410f380e0d226144eef315109c5b216fb2b015b6bf08191c02,Pandoraea pnomenusa,biphenyl,10,1.14.12.18:kcat:a2
+1.14.12.18,kcat,answerable,3,3ce6683ee51c258878509568a56acbc3dba6620ae5c1136f7f7375d569a6d6a9,Pseudomonas sp.,biphenyl,10,
+1.14.12.18,kcat,answerable,4,59abb8fd4f3dbde87bee8b05dab16f929e9a3f05498427543dc45ca63f6b675e,Paraburkholderia xenovorans,"2,3',4,4'-tetrachlorobiphenyl",10,1.14.12.18:kcat:a3
+1.14.12.18,kcat,answerable,5,5dfc185d4c22cf0bf37728c29caf97e6db68bd0bc75287593f6dc95a322bedea,Ectopseudomonas oleovorans,ethylbenzene,10,1.14.12.18:kcat:a4
+1.14.12.18,kcat,unanswerable,,,Homo sapiens,biphenyl,10,1.14.12.18:kcat:u
+1.13.12.22,km,answerable,1,0d190203f94bf240cda4bb1dbb8d5029b9c238ec48ca3c6f0a210a5286295072,Streptomyces nogalater,"[4,5-dihydroxy-10-oxo-3-(3-oxobutanoyl)-9,10-dihydroanthracen-2-yl]acetate",3,1.13.12.22:km:a1
+1.13.12.22,km,answerable,2,2f6eb34850ce93c74582cd0d7314654d74d50fcbb5d381c1b7c39b078b12ae10,Streptomyces nogalater,dithranol,3,1.13.12.22:km:a2
+1.13.12.22,km,answerable,3,f6d73068d33caeb4225b5925e5c46dbfb98077e080bca41941a007b3defded88,Streptomyces nogalater,O2,3,1.13.12.22:km:a3
+1.13.12.22,km,unanswerable,,,Homo sapiens,"[4,5-dihydroxy-10-oxo-3-(3-oxobutanoyl)-9,10-dihydroanthracen-2-yl]acetate",3,1.13.12.22:km:u
+1.13.12.22,kcat,answerable,1,77a1ea1a2a143bf4793464b7e4ddcd689b987050f2956d9e3c1f2befb292c640,Streptomyces nogalater,dithranol,3,1.13.12.22:kcat:a1
+1.13.12.22,kcat,answerable,2,a9ba81c8c81af694e8979c7646bcc8395963b3600b478fe2d52aa1bc8447b098,Streptomyces nogalater,"[4,5-dihydroxy-10-oxo-3-(3-oxobutanoyl)-9,10-dihydroanthracen-2-yl]acetate",3,1.13.12.22:kcat:a2
+1.13.12.22,kcat,answerable,3,e445c27f6de7cb79c88445ed2dc31ea0dea90c71eba916a1c8b4f37b38aa0df8,Streptomyces nogalater,O2,3,1.13.12.22:kcat:a3
+1.13.12.22,kcat,unanswerable,,,Homo sapiens,dithranol,3,1.13.12.22:kcat:u
+1.1.3.17,km,answerable,1,064233423ef4d5efe3c64db6be974e9a7e02973ca1359479b7292ba0de554bf2,Arthrobacter globiformis,betaine-aldehyde,15,1.1.3.17:km:a1
+1.1.3.17,km,answerable,2,0e3362ca62e649deba7446d5ecdc3562d795a47c39451b0584bf0e63f03c6888,Cylindrocarpon didymum,Betaine aldehyde,15,
+1.1.3.17,km,answerable,3,3aa071544c343ba8a0753f8c663874cdc75805789d429c39ae7a245171242934,Arthrobacter globiformis,"3,3-dimethyl-1-butanol",15,1.1.3.17:km:a2
+1.1.3.17,km,answerable,4,3eadfc546c5ebee6843cd0ffc3d87b60f647439d92bd4bc6aa12775e1728d56f,Arthrobacter globiformis,O2,15,1.1.3.17:km:a3
+1.1.3.17,km,answerable,5,4297e092a36ab669b0147a10ebdbc594bdb010205fb77e2aa2f16e3e2ff56fe0,Fusarium oxysporum,Betaine aldehyde,15,
+1.1.3.17,km,unanswerable,,,Homo sapiens,betaine-aldehyde,15,1.1.3.17:km:u
+1.1.3.17,kcat,answerable,1,050d371f327a7862046e8c42f32c0e6912e4dc3ac52412da622a721b13ca14f7,Alcaligenes sp.,choline,8,
+1.1.3.17,kcat,answerable,2,235fcff73a64141f669badd2eccda3871c0994bf0bc867cd47885da16a8f22df,Arthrobacter globiformis,"N,N-dimethylethanolamine",8,1.1.3.17:kcat:a1
+1.1.3.17,kcat,answerable,3,2587296839714c936b502199806edb90225cd64a0ad52517f9d8f1c27599b8c6,Arthrobacter globiformis,N-Methylethanolamine,8,1.1.3.17:kcat:a2
+1.1.3.17,kcat,answerable,4,41aac0bd9f19b6d7319a005c9a45fb6964460d8aad3edaa5098db2415e5930c1,Arthrobacter globiformis,betaine-aldehyde,8,1.1.3.17:kcat:a3
+1.1.3.17,kcat,answerable,5,57dc1f2edcf63abb113c0a216d1b53f0735e4646b83d4732a009e7cac890748b,Arthrobacter globiformis,choline,8,1.1.3.17:kcat:a4
+1.1.3.17,kcat,unanswerable,,,Homo sapiens,choline,8,
+1.1.3.17,ki,answerable,1,2d04b027efa92247152066ae2170941bdca20d2ef6167fef899f6413b306ed9a,Arthrobacter globiformis,"N,N-dimethylglycine",15,1.1.3.17:ki:a1
+1.1.3.17,ki,answerable,2,626ca9537695a3194cd9614c82c7957b58c088c164d0c5f24845ed80988938eb,Arthrobacter globiformis,tetramethylamine,15,1.1.3.17:ki:a2
+1.1.3.17,ki,answerable,3,6cab46a66cf216f0064789e4182084e462a38818104dd65f19e56edddc9f63e2,Arthrobacter globiformis,glycine betaine,15,1.1.3.17:ki:a3
+1.1.3.17,ki,answerable,4,890622dd7d9572bfef834c633e37370dceb43e8940eb353c587d2c96ba34737e,Arthrobacter globiformis,diethylmethylamine,15,1.1.3.17:ki:a4
+1.1.3.17,ki,answerable,5,95ba676f4d1732d2d802d34267e3a4b8690c4cdcff775be937ec78985b542082,Arthrobacter globiformis,trimethylamine,15,1.1.3.17:ki:a5
+1.1.3.17,ki,unanswerable,,,Homo sapiens,"N,N-dimethylglycine",15,1.1.3.17:ki:u
+2.1.1.35,km,answerable,1,07258ab774e2c3bb2ce75887faf110451db5c719a2d50ed5a174bca60adae730,Escherichia coli,uridine54 in tRNA,17,2.1.1.35:km:a1
+2.1.1.35,km,answerable,2,0bdc752bf140d255e27a045b374be4dad93b41dd1e5859b194c33a38551acab8,Homo sapiens,uracil54 in tRNAPhe,17,2.1.1.35:km:a2
+2.1.1.35,km,answerable,3,11400bcbf27b46724f64b87e4c3280eeafaa32060bd2574355d9e9fcd4000824,Escherichia coli,uracil54 in unmodified E. coli tRNA1-Val,17,2.1.1.35:km:a3
+2.1.1.35,km,answerable,4,2cebfc01ac84aa04c3b1460effa7fb0ca28b6426fb8439b19b6ba25b876c6c8d,Escherichia coli,uracil54 in yeast tRNA1-Phe,17,2.1.1.35:km:a4
+2.1.1.35,km,answerable,5,3b6e7307d0ac5cc4feb5628e1697829a5384dd7b713d42fa0235c5bac6ec7bce,Escherichia coli,methyl deficient tRNA,17,2.1.1.35:km:a5
+2.1.1.35,km,unanswerable,,,Mus musculus,uridine54 in tRNA,17,2.1.1.35:km:u
+2.1.1.35,kcat,answerable,1,3e1706b14adfec5c31edfabfc7db927ffee8a3fd91ad34ac813b0145aac57159,Escherichia coli,uridine54 in tRNA,5,2.1.1.35:kcat:a1
+2.1.1.35,kcat,answerable,2,8299474f37c312439455c1381964059659e296be7456e8551e712f78a249742b,Escherichia coli,uracil54 in 11mer of the T-arm of E. coli tRNA1-Val,5,2.1.1.35:kcat:a2
+2.1.1.35,kcat,answerable,3,a30b05df489443957d640c5b9bb3de52838f755d6f0ba9fa7c01f6e239cc759a,Escherichia coli,uracil54 in 17mer of the T-arm of E. coli tRNA1-Val,5,2.1.1.35:kcat:a3
+2.1.1.35,kcat,answerable,4,c3dea0dbd8498186535ef3e8cef12a207990bd520b80cb9d561116a1d7603343,Escherichia coli,uracil54 in unmodified E. coli tRNA1-Val,5,2.1.1.35:kcat:a4
+2.1.1.35,kcat,answerable,5,f4770270f0ed26d954918bd90ca5df828a7e8d5a9b7ee8563a89541c3d4e5e89,Escherichia coli,uracil54 in yeast tRNA1-Phe,5,2.1.1.35:kcat:a5
+2.1.1.35,kcat,unanswerable,,,Homo sapiens,uridine54 in tRNA,5,2.1.1.35:kcat:u
+2.1.1.35,ki,answerable,1,689ea88dab007002b7a5ce859b028f7d8d49a965445b3fa41c1c0c86e4582ee2,Escherichia coli,NO2Ura-tRNA,3,2.1.1.35:ki:a1
+2.1.1.35,ki,answerable,2,bbdb6dc84b74554db9748b171d81662f2eb8f6c06ccb1d84d9a0e6bbe6c31964,Escherichia coli,S-adenosyl-L-homocysteine,3,2.1.1.35:ki:a2
+2.1.1.35,ki,answerable,3,deebaf7045b10513c5c4214d7916bb89040326f12010e066d3da46e6ac63112e,Escherichia coli,mature tRNA,3,2.1.1.35:ki:a3
+2.1.1.35,ki,unanswerable,,,Homo sapiens,NO2Ura-tRNA,3,2.1.1.35:ki:u
+1.21.99.4,km,answerable,1,2f51a588f597eb7a911cc48bd1c91e1682420e330f59a4f88e84827b994483bb,Rattus sp.,thyroxine,24,
+1.21.99.4,km,answerable,2,380236f3e723fe4652309e16d9dc08a833820e375af3a992ab6e4c9892397938,Sus scrofa,"3,3',5'-triiodothyronine",24,1.21.99.4:km:a1
+1.21.99.4,km,answerable,3,4509c13bc308fe832f8a19e1b24b6acbc0195d1b380666c29f78c54ddd658df6,Homo sapiens,thyroxine,24,1.21.99.4:km:a2
+1.21.99.4,km,answerable,4,4f6e7cb5d21ae39e3ca2d57ac2fff6025f4c67d2e1173977abe19cabf2be3ba2,Gallus gallus,"3,3',5'-triiodothyronine",24,1.21.99.4:km:a3
+1.21.99.4,km,answerable,5,5b3487da9cfd79f02c00d201f7e105b6521e47ecf5af676939784055c86d9d40,Crocodylus porosus,"3,3',5-triiodothyronine",24,1.21.99.4:km:a4
+1.21.99.4,km,unanswerable,,,Escherichia coli,thyroxine,24,
+1.21.99.4,kcat,answerable,1,e3afdbcd1fa3c573b43004fe8f2f37f9224a2216df655a34683706c10d4a7749,Rattus sp.,"3,3',5'-triiodothyronine",1,
+1.21.99.4,kcat,unanswerable,,,Homo sapiens,"3,3',5'-triiodothyronine",1,
+3.1.3.26,km,answerable,1,029aac2718a0a0013abb3ccf13019eea44ba8e9cdbcaa29be18f52b37bef89af,Debaryomyces castellii,myo-inositol hexakisphosphate,105,3.1.3.26:km:a1
+3.1.3.26,km,answerable,2,0499839df3d73d82ed5d8ac834b9dfcbdd74db20f8305805e2907e75ea5402cf,Enterobacter sp. ACSS,myo-inositol hexakisphosphate,105,
+3.1.3.26,km,answerable,3,07233f28ebe70a77ba4809e5f251f75314b4537a78355abd56cd6534fe66b72f,Corylus avellana,D-ribose 5-phosphate,105,3.1.3.26:km:a2
+3.1.3.26,km,answerable,4,07599f6a2037b4fc1df17fa87eb1739ecc524c297f21d37ec0ff98d82fdff6d7,Hordeum vulgare,myo-inositol hexakisphosphate,105,3.1.3.26:km:a3
+3.1.3.26,km,answerable,5,08ecaf173e265c20d87c349f3e694f05c8e886ba6df098dde84366f95e85ce19,Oryza sativa Japonica Group,"myo-inositol-1,2,3,4,5,6-hexakisphosphate",105,
+3.1.3.26,km,unanswerable,,,Homo sapiens,myo-inositol hexakisphosphate,105,3.1.3.26:km:u
+3.1.3.26,kcat,answerable,1,13cb575712b25e60579eae53491fd7c134a8ea38e1531ae981ca71ba977585d7,Avena sativa,1-naphthyl phosphate,37,3.1.3.26:kcat:a1
+3.1.3.26,kcat,answerable,2,1956240465cea38c74c6541b1468792d114bbcac5e472455e476de17f6877546,Aspergillus ficuum,myo-inositol hexakisphosphate,37,3.1.3.26:kcat:a2
+3.1.3.26,kcat,answerable,3,1c65c421b43c67d453e6f83770183b8f2fa88be75ea96741abaa6fef081c4354,Yersinia pestis,myo-inositol hexakisphosphate,37,3.1.3.26:kcat:a3
+3.1.3.26,kcat,answerable,4,1cc00ac7d6504c23ea0102210beccb4a0cb91773ec6fc48119cbf192c43f42a0,Shigella sp. CD2,myo-inositol hexakisphosphate,37,
+3.1.3.26,kcat,answerable,5,1efb41f55b36543d0c868e7bda79aaab3cab0c25b239e7f0c8dc76c7b70ef08b,Avena sativa,O-phospho-L-Ser,37,3.1.3.26:kcat:a4
+3.1.3.26,kcat,unanswerable,,,Homo sapiens,1-naphthyl phosphate,37,3.1.3.26:kcat:u
+3.1.3.26,ki,answerable,1,1c162ced1a2f00568252bee0579b919ec10a0c1f7105975f5445c352a1980fdf,Aspergillus niger,phosphate,10,3.1.3.26:ki:a1
+3.1.3.26,ki,answerable,2,28c57d5a3d9341e2fbc227d516fd920ad77f4e2d9451a0a9a94ca46695c3b464,Aspergillus niger,myo-inositol hexakissulfate,10,3.1.3.26:ki:a2
+3.1.3.26,ki,answerable,3,31f1212d30b14a55479da1932f5bef96f0a7a19770a34d6bd33465ef62f77444,Peniophora lycii,myo-inositol hexasulfate,10,3.1.3.26:ki:a3
+3.1.3.26,ki,answerable,4,38908efe51608516950baa58d3ff9dbd7282aecfcb62b48a1aec2d5d351187ab,Aspergillus fumigatus,myo-inositol hexasulfate,10,3.1.3.26:ki:a4
+3.1.3.26,ki,answerable,5,39d3a68201bef12e40074b9639edeabc36d8eae4b9d9104029834011ca33be4b,Corylus avellana,F-,10,3.1.3.26:ki:a5
+3.1.3.26,ki,unanswerable,,,Homo sapiens,phosphate,10,3.1.3.26:ki:u
+2.7.4.14,km,answerable,1,07d5d5cc92efd5b0234a58f3aba631fd44318e64c9f0ba9e66f45c5fe151164e,Homo sapiens,beta-D-2'-azido-2'-dCMP,59,2.7.4.14:km:a1
+2.7.4.14,km,answerable,2,12b95dc5230b3997b9ec8ca74f63e408ba89f2c73960e4389d3a355262c563d7,Homo sapiens,"2',2'-difluorodeoxycytidine",59,2.7.4.14:km:a2
+2.7.4.14,km,answerable,3,1844735aabb11ad71b872edfe591e9dae51480292e047a557a99cc3ff7d1bb97,Homo sapiens,D-CMP,59,2.7.4.14:km:a3
+2.7.4.14,km,answerable,4,1a2d27f27c13168d0b74b40d13679a381657fb849befbf20f0b52da43e40e069,Arabidopsis thaliana,CMP,59,2.7.4.14:km:a4
+2.7.4.14,km,answerable,5,1e6a705aabcd799fd823fd840d142fa78be09fe92123cc220bb0b77e70b835b3,Tetrahymena pyriformis,ATP,59,2.7.4.14:km:a5
+2.7.4.14,km,unanswerable,,,Mus musculus,beta-D-2'-azido-2'-dCMP,59,2.7.4.14:km:u
+2.7.4.14,kcat,answerable,1,06f17cac26f58fd721592ec20c373f3a4daaa1517071834d5ff2f4b29197a3a2,Homo sapiens,dUMP,16,2.7.4.14:kcat:a1
+2.7.4.14,kcat,answerable,2,1cd15e1335f8463262cee358d0ea3e618fc0ec05781e87c0a396a2fca1e4e645,Homo sapiens,ara-CMP,16,2.7.4.14:kcat:a2
+2.7.4.14,kcat,answerable,3,2eef99d9ee03449a5e7a5c4533c070e2cbfd1f8e2ef52cf058c8988055133f59,Homo sapiens,cytarabine,16,2.7.4.14:kcat:a3
+2.7.4.14,kcat,answerable,4,33e8c38fc0973591e90560112294601bc364108d7a707b3878c4c77372ed184f,Homo sapiens,5-aza-cidofovir,16,2.7.4.14:kcat:a4
+2.7.4.14,kcat,answerable,5,347db4489faea4e8e6b3061af07665a9f36d1f5852c3df6f79540b14c10d645d,Dictyostelium sp.,UMP,16,
+2.7.4.14,kcat,unanswerable,,,Mus musculus,dUMP,16,2.7.4.14:kcat:u
+2.7.4.14,ki,answerable,1,3ab679c48735f73b3c2cb2bc1241ecb1b7ab540102aad17075180186a6010b28,Homo sapiens,CMP,7,2.7.4.14:ki:a1
+2.7.4.14,ki,answerable,2,45459df50853d93e50131b1d816fb0a1e9c29f24d5b552e6577d7b72ae2c0253,Homo sapiens,5-Br-uracil vinylphosphonate,7,2.7.4.14:ki:a2
+2.7.4.14,ki,answerable,3,472aaaa752068d3281e75d0442b3a3406a7b30688c96e859417a6aab93fc0fed,Homo sapiens,5-Phe-S-uracil vinylphosphonate,7,2.7.4.14:ki:a3
+2.7.4.14,ki,answerable,4,6558314eebf7f4997d533544f847aefbfe43eb8bc5fa8023571b10b918a02914,Homo sapiens,UMP,7,2.7.4.14:ki:a4
+2.7.4.14,ki,answerable,5,b8d97c4b3c9dd92e05155e613d08436b059cf7c6fcf7974fc0e00db98741ad17,Arabidopsis thaliana,"P1,P5-di(adenosine-5') pentaphosphate",7,2.7.4.14:ki:a5
+2.7.4.14,ki,unanswerable,,,Mus musculus,CMP,7,2.7.4.14:ki:u
+1.3.1.3,km,answerable,1,02d01ca2b70b9cbe1394ebf86a5a43e14c9670ae53adde419bd3a23570920ef2,Homo sapiens,Epitestosterone,44,1.3.1.3:km:a1
+1.3.1.3,km,answerable,2,081b41fa1c3ce8a9bf8561047928ccb6d0a6c164949c9073978994c4aa7c5a51,Digitalis canariensis,NADPH,44,1.3.1.3:km:a2
+1.3.1.3,km,answerable,3,097632b38d241c0ed4f03723ec6ef8ca318cb229f5ed3e4b16b15801c84c232c,Pelophylax lessonae,NADPH,44,1.3.1.3:km:a3
+1.3.1.3,km,answerable,4,0eebc959a8152374cdea3588aae36f876a35b5c7baa5282a6c3e7cf5bd97566b,Capsella rubella,2-cyclohexen-1-one,44,1.3.1.3:km:a4
+1.3.1.3,km,answerable,5,1e1e8659474a74ddf7b90100f4a77640bed740b74901369ad8387c7fba7b5240,Arabidopsis thaliana,2-cyclohexen-1-one,44,1.3.1.3:km:a5
+1.3.1.3,km,unanswerable,,,Escherichia coli,Epitestosterone,44,1.3.1.3:km:u
+1.3.1.3,kcat,answerable,1,07b8c4f5159e41781f7eeb79376a7233dc939a24303f047cef9d5a5f4c17a003,Mus musculus,cortisol,27,1.3.1.3:kcat:a1
+1.3.1.3,kcat,answerable,2,0a45cf75168b1ea4c08c62bdb8d7486d0caf0ad533d12638f08668fd7ae23390,Homo sapiens,corticosterone,27,1.3.1.3:kcat:a2
+1.3.1.3,kcat,answerable,3,1eb4c6512362457588ac697980999c88e20a988a4f86c34218abb3875d7b3d7e,Homo sapiens,cortisol,27,1.3.1.3:kcat:a3
+1.3.1.3,kcat,answerable,4,1f7452c8ca284d7be4ca0b2e14de1d8a97232f2bb8bd7e241349788f3961a4fa,Homo sapiens,"1,4-androstadien-17beta-ol-3-one",27,1.3.1.3:kcat:a4
+1.3.1.3,kcat,answerable,5,2b6d1d12b603323e518adf1c01f3cc04d7a1479a500afd94a746ebbe194183c1,Arabidopsis thaliana,progesterone,27,1.3.1.3:kcat:a5
+1.3.1.3,kcat,unanswerable,,,Escherichia coli,cortisol,27,1.3.1.3:kcat:u
+1.3.1.3,ki,answerable,1,776c57d02a065f24346fbe1af267e77f41834943f5ff5e5b09cd507052463d1e,Rattus norvegicus,chenodeoxycholic acid,3,1.3.1.3:ki:a1
+1.3.1.3,ki,answerable,2,99dfe51083f81870f0553af9fac6a67f17669bc25c782c16cb474fd0299e9a19,Pelophylax lessonae,progesterone,3,1.3.1.3:ki:a2
+1.3.1.3,ki,answerable,3,dc4dcd960ff56577483639e6c8644ca697a2ac1568527593252fbed2e7b02707,Homo sapiens,testosterone,3,1.3.1.3:ki:a3
+1.3.1.3,ki,unanswerable,,,Mus musculus,chenodeoxycholic acid,3,1.3.1.3:ki:u
+2.7.1.82,km,answerable,1,104d0906d4799c4e0cea61f5c52fcd5e8c078ea85c55f2fec906cb1c9d6697a0,Achromobacter sp.,ATP,17,
+2.7.1.82,km,answerable,2,1a9b898e2bc47d7128087e28999e43adbf01bd7e9568bc8f90eb1260eb16160e,Saccharomyces cerevisiae,ethanolamine,17,2.7.1.82:km:a1
+2.7.1.82,km,answerable,3,31b23519e028a609ab9800f770541400616a8a0143c0232b4ccdc31c81f61f41,Plasmodium falciparum,ethanolamine,17,2.7.1.82:km:a2
+2.7.1.82,km,answerable,4,3fb67cb9f92c5c425286410d2d14c6b19b0093203333af8c55137a21535af34f,Plasmodium falciparum 3D7,ethanolamine,17,
+2.7.1.82,km,answerable,5,5b69177a71bdc907e6667967f95980eb7b7929963951626d7eafbbdafe2bb9f6,Microbacterium arborescens,ATP,17,2.7.1.82:km:a3
+2.7.1.82,km,unanswerable,,,Mus musculus,ATP,17,
+2.7.1.82,kcat,answerable,1,1274f63355519fb585b080d8b6efddf24efe4eaa971f2b35ddac4767f037ec00,Trypanosoma brucei,ethanolamine,2,2.7.1.82:kcat:a1
+2.7.1.82,kcat,answerable,2,d96014e7e014b90d07c6bea8fe25dccc96945aba67295357b24406d6103a4d0c,Homo sapiens,ethanolamine,2,2.7.1.82:kcat:a2
+2.7.1.82,kcat,unanswerable,,,Mus musculus,ethanolamine,2,2.7.1.82:kcat:u
+2.7.1.82,ki,answerable,1,bf25fe8276709944ae0523855cdd9eac7d1e38c7e55223d43a75014139d1842c,Plasmodium falciparum 3D7,"3,3'-dodecane-1,12-diylbis[5-(2-hydroxyethyl)-4-methyl-1,3-thiazol-3-ium]",1,
+2.7.1.82,ki,unanswerable,,,Homo sapiens,"3,3'-dodecane-1,12-diylbis[5-(2-hydroxyethyl)-4-methyl-1,3-thiazol-3-ium]",1,
+3.1.26.3,km,answerable,1,12bdc6ce9fdebadef1cea6549df56c7c9de03763bd38abc7cc8ceb0d9c7854aa,Saccharomyces cerevisiae,RNA,7,3.1.26.3:km:a1
+3.1.26.3,km,answerable,2,362f25ee7012a005a7bc7bd11c0c98ac1e55767c24c3928ed8d5c40e997fc6ff,Aquifex aeolicus,Aa-[16S[micro-hp]RNA],7,3.1.26.3:km:a2
+3.1.26.3,km,answerable,3,491ad1e48a1fbcdce4f5efdec3175f16016e513a519fb10982f8a24408422cce,Escherichia coli,R1.1 RNA,7,3.1.26.3:km:a3
+3.1.26.3,km,answerable,4,8aa53f3a3e31cccce6320456cfdc73927e62aa51517b4e1c1e5a98543cd9bbee,Drosophila melanogaster,515 bp dsRNA,7,3.1.26.3:km:a4
+3.1.26.3,km,answerable,5,c3b661d0b694d002af07eb8a4e5284b3f5cd0761343df0004e2a71ba8d45e93e,Escherichia coli,Mn2+,7,3.1.26.3:km:a5
+3.1.26.3,km,unanswerable,,,Homo sapiens,RNA,7,3.1.26.3:km:u
+3.1.26.3,kcat,answerable,1,3a82d53809db72b25e7672d4c4dc894bd85e3c33b1ef7bf83ac9385a440060cd,Escherichia coli,R1.1 RNA,5,3.1.26.3:kcat:a1
+3.1.26.3,kcat,answerable,2,3ee3b608d4842f41e029bccc02b74d4b6892e37407d8965ae1c9a55736017df9,Aquifex aeolicus,Aa-[16S[micro-hp]RNA],5,3.1.26.3:kcat:a2
+3.1.26.3,kcat,answerable,3,40eaae7d12664b8561990729d0d03027e5d3ca79df3f468017810caf77afd087,Drosophila melanogaster,515 bp dsRNA,5,3.1.26.3:kcat:a3
+3.1.26.3,kcat,answerable,4,8a292761e76162e3a663b70f36e47bb7235593ae76cc487974a13f42c2ceb696,Saccharomyces cerevisiae,RNA,5,3.1.26.3:kcat:a4
+3.1.26.3,kcat,answerable,5,d6cb5d79a89abede89fa8192274affe9894ebe93966a5c1b93bd2e0941d9365f,Escherichia coli,RNA,5,3.1.26.3:kcat:a5
+3.1.26.3,kcat,unanswerable,,,Homo sapiens,R1.1 RNA,5,3.1.26.3:kcat:u
+3.1.26.3,ki,answerable,1,f331f1f84c069da2000afec933b0e7a31bf8d7cb4d55dbf3e5b4796e86c48292,Escherichia coli,Ethidium bromide,1,
+3.1.26.3,ki,unanswerable,,,Homo sapiens,Ethidium bromide,1,
+6.1.1.16,km,answerable,1,0403d8866c84d2166d8fa546110547d0e933525ae42cc79e1b0057cfbfc808f6,Paracoccus denitrificans,diphosphate,43,6.1.1.16:km:a1
+6.1.1.16,km,answerable,2,06948fcdaf69fc6c51ddc54d18a046cd358b6e377aa9ab1d74fad81ad46d646b,Astragalus racemosus,selenocysteine,43,6.1.1.16:km:a2
+6.1.1.16,km,answerable,3,069fbb6fd5ca603273da9df5d160d34f08efd9a945cdcade529c7a5061511b62,Vigna radiata var. radiata,Cys,43,
+6.1.1.16,km,answerable,4,0a864689c50f6d98eff4d3c8492d1bb3d8b2d009dd807dd12505d468cb351629,Astragalus racemosus,Cys,43,6.1.1.16:km:a3
+6.1.1.16,km,answerable,5,14298193cc81bfd4eca64b5a51dc799645c08150e1ae4f2a9bb5d2bde5330e9b,Rattus norvegicus,Cys,43,6.1.1.16:km:a4
+6.1.1.16,km,unanswerable,,,Mus musculus,diphosphate,43,6.1.1.16:km:u
+6.1.1.16,kcat,answerable,1,23f199eb77146ee0e5dd90c30c753208c2022b4b97f37847e35aa35692a90cf3,Escherichia coli,L-cysteine,17,6.1.1.16:kcat:a1
+6.1.1.16,kcat,answerable,2,3f5a9efc5d67f3ab4482e8a7a5f0800b8e47378314ba116fe4f76f6ae6456754,Methanosarcina mazei,tRNA3CysG57A,17,6.1.1.16:kcat:a2
+6.1.1.16,kcat,answerable,3,429221c49f20737511c44aac600dd3b7b036b1dda269c4b14ded05afb7932a61,Escherichia coli,L-Cysteinyl-tRNACys,17,6.1.1.16:kcat:a3
+6.1.1.16,kcat,answerable,4,42bfab158eccc76b82172080064003193f670fed310428ee1ea1fbd8bbb0d49b,Homo sapiens,tRNACys,17,6.1.1.16:kcat:a4
+6.1.1.16,kcat,answerable,5,4c5f81d44a43345d5583c84188f0fce868764673c51611f0d63890f589aeee16,Halobacterium sp.,tRNACys,17,
+6.1.1.16,kcat,unanswerable,,,Mus musculus,L-cysteine,17,6.1.1.16:kcat:u
+1.1.1.122,km,answerable,1,06710d2bd521d60cff6765be0813a3c8edd68b04554bfaa2f8b088840d5ad73d,Trinickia caryophylli,L-Glucose,30,1.1.1.122:km:a1
+1.1.1.122,km,answerable,2,197b5000fdc26bd13c9e435bf6592f9b23f62671706ca58fed04321949c1a4c2,Oryctolagus cuniculus,D-arabinose,30,1.1.1.122:km:a2
+1.1.1.122,km,answerable,3,1ead72473de466a7b5cce19a650c388022e5744f68220a7d6d2eacba67a9f21b,Sus scrofa,L-galactose,30,1.1.1.122:km:a3
+1.1.1.122,km,answerable,4,21c5b122ae4000c9060cb18d6785ec3cdc216b0dad0356486367b32f7648a769,Sus scrofa,D-Lyxose,30,1.1.1.122:km:a4
+1.1.1.122,km,answerable,5,24153124858c0afdec979dd9d12ec5cf501b84958b51259ef568c745ee520a01,Sus scrofa,6-deoxy-L-galactose,30,
+1.1.1.122,km,unanswerable,,,Homo sapiens,L-Glucose,30,1.1.1.122:km:u
+3.6.1.55,km,answerable,1,07bb003479a39c1b94295ec486f524f807d7c529161f9a58ebcf2e67211357ad,Escherichia coli,8-oxo-GDP,11,3.6.1.55:km:a1
+3.6.1.55,km,answerable,2,0a9ca7e5cc9f918fcd454adeb0c078bedec366a2c3b49034587895816f834990,Escherichia coli,GTP,11,3.6.1.55:km:a2
+3.6.1.55,km,answerable,3,24c1adf43c151b1fc19d8765b3df9a4b9cc95fd1f8193c73ab8b896ef4100793,Escherichia coli,dGTP,11,3.6.1.55:km:a3
+3.6.1.55,km,answerable,4,3e22991aa3c6feb69556772330b459cfa71919e706841fbbc8f51cadfbab4b6a,Homo sapiens,8-oxo-GDP,11,3.6.1.55:km:a4
+3.6.1.55,km,answerable,5,4b3f32895bc732a4dd89a4c0634fe6ee146631a442d4b3263d78efe1685be886,Escherichia coli,8-oxo-dGTP,11,3.6.1.55:km:a5
+3.6.1.55,km,unanswerable,,,Mus musculus,8-oxo-GDP,11,3.6.1.55:km:u
+3.6.1.55,kcat,answerable,1,2838abd8fdb47c13cd9ab1857e0a2abbe91b47d6eb97c6b6f588a6203d9461f5,Ciona intestinalis,8-oxo-dGTP,2,3.6.1.55:kcat:a1
+3.6.1.55,kcat,answerable,2,80c26ef047ab8277afd20c80112f6215b8def2f84cddff3fe1c8c9d1d496d25a,Homo sapiens,8-oxo-dGTP,2,3.6.1.55:kcat:a2
+3.6.1.55,kcat,unanswerable,,,Mus musculus,8-oxo-dGTP,2,3.6.1.55:kcat:u
+3.6.1.55,ki,answerable,1,2c345ea61a8f49e8531b6709e3d9a3f831cd41de9264fd0d1b921e5b700b7161,Escherichia coli,dGMP,9,3.6.1.55:ki:a1
+3.6.1.55,ki,answerable,2,39fda4eb3a24f4ff27cb3ab00d3f3318d1eda35fea9decdecc5d09914599aa09,Homo sapiens,7-deaza-dGTP,9,3.6.1.55:ki:a2
+3.6.1.55,ki,answerable,3,8b0b58595c0bdb59be1b6cdfbb3950d3e0b190f0c2fbfd20a179809fec7940e0,Homo sapiens,7-iodo-7-deaza-dGTP,9,3.6.1.55:ki:a3
+3.6.1.55,ki,answerable,4,91469017b2a9eaec7921f9cfe2e272e165068e2e1c1a50e9a3bab080b38814d5,Homo sapiens,8-bromo-7-deaza-dGTP,9,3.6.1.55:ki:a4
+3.6.1.55,ki,answerable,5,974eed001bcc09d134b77ab9d72ecb5a0758a1903db3f672512d76ae03588bad,Homo sapiens,"6-(2,3-dichlorophenyl)-N4-methylpyrimidine-2,4-diamine",9,3.6.1.55:ki:a5
+3.6.1.55,ki,unanswerable,,,Mus musculus,dGMP,9,3.6.1.55:ki:u
+7.2.2.13,km,answerable,1,2bacfc8cf83b860756f6d73985e05c4c121d1c84c97b7244ce90a69900a9b9f4,Callinectes danae,K+,13,7.2.2.13:km:a1
+7.2.2.13,km,answerable,2,3e9d076a271e954befe87b05988c34928ca8fd907f0b4fabf1c3715e5526c832,Callinectes sapidus,Na+/in,13,7.2.2.13:km:a2
+7.2.2.13,km,answerable,3,59eb50c99aad7d8d875ae8a81a8c33eb8f6005bdd0df4a7c6f734b27b8f37f06,Clibanarius vittatus,ATP,13,7.2.2.13:km:a3
+7.2.2.13,km,answerable,4,67cb13d35a3447c41bd563bf41be4e8dff5296efb309fcad6bb1efe811f77469,Sus scrofa,ATP,13,7.2.2.13:km:a4
+7.2.2.13,km,answerable,5,797e6f78476232433ec83ca5456e5263993fb4a9ffdf8fb4b75e87dfb12b7c24,Rattus norvegicus,K+,13,7.2.2.13:km:a5
+7.2.2.13,km,unanswerable,,,Homo sapiens,K+,13,7.2.2.13:km:u
+7.2.2.13,kcat,answerable,1,820bb9ce637ff18d6c0b9739bfa4dce56895d570bfdd0721a822536241eaaa13,Octopus bimaculatus,Na+/in,3,7.2.2.13:kcat:a1
+7.2.2.13,kcat,answerable,2,c2719e32ddd3fb225838b2647781c58e4326b731b810be57a0840250019f4b5f,Oryctolagus cuniculus,K+,3,7.2.2.13:kcat:a2
+7.2.2.13,kcat,answerable,3,d97f71d5485755ef99fb675e6943df778b571425b1b5ebf143df192bbb980eff,Pareledone sp.,Na+/in,3,
+7.2.2.13,kcat,unanswerable,,,Homo sapiens,Na+/in,3,7.2.2.13:kcat:u
+7.2.2.13,ki,answerable,1,0c1879033ca39fe317e2dba0a2be910773c831eb34e4ae75c66c8d737adf0b40,Sus scrofa,"3beta-[N-[[(1-hydroxy-2,2,6,6-tetramethylpiperidin-4-yl)oxy]acetyl]-beta-alanyl]cinobufagin",20,7.2.2.13:ki:a1
+7.2.2.13,ki,answerable,2,1a8485dbc59286349856e40f185106888e9391505d27ca3b613baf0906ca7e99,Rattus norvegicus,tetraethylammonium chloride,20,7.2.2.13:ki:a2
+7.2.2.13,ki,answerable,3,1ca17945c129b9fde05cf821ce8ddde99b8d0cecb9851c29ebecde3cc124bb5c,Sus scrofa,"3beta-[N-[[(1-hydroxy-2,2,6,6-tetramethylpiperidin-4-yl)oxy]acetyl]glycyl]cinobufagin",20,7.2.2.13:ki:a3
+7.2.2.13,ki,answerable,4,2392c58da34fe92d25a3fe52dba9e8ed108711c935438c14791573933666e927,Clibanarius vittatus,Ouabain,20,7.2.2.13:ki:a4
+7.2.2.13,ki,answerable,5,34080520ed2855515bab442e89a29f70b3ab512d227efe8d64bcd1522c431e15,Sus scrofa,"16beta-(acetyloxy)-3beta-[(4-[2-[(1-hydroxy-2,2,6,6-tetramethylpiperidin-4-yl)oxy]-2-oxoethoxy]-4-oxobutanoyl)oxy]-15beta-14,15-epoxybufa-20,22-dienolide",20,7.2.2.13:ki:a5
+7.2.2.13,ki,unanswerable,,,Escherichia coli,"3beta-[N-[[(1-hydroxy-2,2,6,6-tetramethylpiperidin-4-yl)oxy]acetyl]-beta-alanyl]cinobufagin",20,7.2.2.13:ki:u
+1.1.1.45,km,answerable,1,07a18dc240467b8c3e77a46db8be4bb09f3a32d21c1368da9c5890c24de1fada,Sus scrofa,beta-keto-L-gulonate,20,1.1.1.45:km:a1
+1.1.1.45,km,answerable,2,112cab7e3e38a72c19583c45c7a6aa5f1a2607fe7c722e057cd062e4d6c02aa9,Sus scrofa,L-gulonate,20,1.1.1.45:km:a2
+1.1.1.45,km,answerable,3,12f8e591ec7abbb5404514b01d0cfc4776223aa7839e51f5cf97b97458896208,Sus scrofa,L-3-hydroxybutanoate,20,1.1.1.45:km:a3
+1.1.1.45,km,answerable,4,3b84c2e5214a8718ea7dec2975f6bc1ec016135ba39186e4816dd351567df212,Sus scrofa,acetoacetate,20,1.1.1.45:km:a4
+1.1.1.45,km,answerable,5,4d1b45051532d37fb539e7a9003d086f202256a61f287f00bdadfc3e96156c45,Sus scrofa,NAD+,20,1.1.1.45:km:a5
+1.1.1.45,km,unanswerable,,,Homo sapiens,beta-keto-L-gulonate,20,1.1.1.45:km:u
+1.1.1.45,kcat,answerable,1,2af96edb8d0a9fa4734330a234230a1b5d384f01a510053e3ae84fdb6c6d1ad9,Drosophila melanogaster,DL-3-hydroxybutanoate,2,1.1.1.45:kcat:a1
+1.1.1.45,kcat,answerable,2,cd43338bd68152c483b4b1ae2e5de42f7d437732b671ff337a3fa6af6fae5728,Drosophila melanogaster,L-gulonate,2,1.1.1.45:kcat:a2
+1.1.1.45,kcat,unanswerable,,,Homo sapiens,DL-3-hydroxybutanoate,2,1.1.1.45:kcat:u
+6.2.1.15,km,answerable,1,02eae05b284a91ea41959a5669f2db4c3d8c94362f2794dbf900557592e47f99,Rattus norvegicus,arachidonate,13,6.2.1.15:km:a1
+6.2.1.15,km,answerable,2,12bf2152f8799f2cbb9d3de30f7651062fff5351af4720ff350485347424b8ee,Homo sapiens,arachidonate,13,6.2.1.15:km:a2
+6.2.1.15,km,answerable,3,4baa41109fbef1a82b78931c1519856ef0a1dce6fc5d72805a5e420bc306f2ae,Rattus norvegicus,ATP,13,6.2.1.15:km:a3
+6.2.1.15,km,answerable,4,4ccea771374d62342677e03400d6bbc0a0a5a2164c5dff3078ccabbf09fd266d,Mus musculus,ATP,13,6.2.1.15:km:a4
+6.2.1.15,km,answerable,5,4e531bad276cd525b53e7eea01808bc8de42bb11db4c38dec06229bc5f5dff15,Homo sapiens,CoA,13,6.2.1.15:km:a5
+6.2.1.15,km,unanswerable,,,Escherichia coli,arachidonate,13,6.2.1.15:km:u
+7.1.2.1,km,answerable,1,06e6ce412f28eac133a98eac8069eeac73cc184cef5e06d09d268e08dd57f804,Arabidopsis thaliana,ATP,12,7.1.2.1:km:a1
+7.1.2.1,km,answerable,2,17038ebee56ee3aa738c13277d2b895c9fbfe5ddcdde5d717a6569804d34a50c,Neurospora crassa,ATP,12,7.1.2.1:km:a2
+7.1.2.1,km,answerable,3,199098a6572b417eccbc5b87b50942a922af44f86bab8bceccfb391e4ef23a8d,Arabidopsis thaliana,vanadate,12,7.1.2.1:km:a3
+7.1.2.1,km,answerable,4,3e953b790bbe3d9ab86e0628370674028b21cf061de117ffe8ad446aa47d6135,Oryza sativa,ATP,12,7.1.2.1:km:a4
+7.1.2.1,km,answerable,5,432bfa0926053b11eb9f8fe62c74ea3f28b73dc0c56eb30765724e00b17086cf,Schizosaccharomyces pombe,ATP,12,7.1.2.1:km:a5
+7.1.2.1,km,unanswerable,,,Homo sapiens,ATP,12,7.1.2.1:km:u
+7.1.2.1,kcat,answerable,1,1539b8e864ba04a63db947e8a5a0d44dabb84449690a44118ab62c966eb53afd,Kluyveromyces lactis,ATP,2,7.1.2.1:kcat:a1
+7.1.2.1,kcat,answerable,2,b186c979ee59009f392d5b508bcac669b28378283e7f85eaf3c1c51b94ee8886,Arabidopsis thaliana,ATP,2,7.1.2.1:kcat:a2
+7.1.2.1,kcat,unanswerable,,,Homo sapiens,ATP,2,7.1.2.1:kcat:u
+7.1.2.1,ki,answerable,1,2b256949d523a015ac256e33e37b6399884b327b4d13c6fae0894fad70c90060,Arabidopsis thaliana,vanadate,2,7.1.2.1:ki:a1
+7.1.2.1,ki,answerable,2,a72faaf61880f1b756b828d0e38897cf96cd431e8c38b9710b44475abfb8dffb,Saccharomyces cerevisiae,vanadate,2,7.1.2.1:ki:a2
+7.1.2.1,ki,unanswerable,,,Homo sapiens,vanadate,2,7.1.2.1:ki:u
+2.8.2.15,km,answerable,1,011e87b96e973657744b0ed62263dcbb5d68970a45f2f5f96f5bee869b1a6cba,Homo sapiens,"4-hydroxy-3,3'-dichlorobiphenyl",45,2.8.2.15:km:a1
+2.8.2.15,km,answerable,2,028361d763eb1b8b91de39f2520872a778a61ea03b635d6d7b05c448a2e82422,Rattus norvegicus,estradiol,45,2.8.2.15:km:a2
+2.8.2.15,km,answerable,3,0bfd3856a94272440494fd3951e33be5e1cde189b5ab67e7e162fdd1294d29d8,Mus musculus,"3,4-dihydroxyphenylacetic acid",45,2.8.2.15:km:a3
+2.8.2.15,km,answerable,4,0e70bbae43000d48fd2de20708ddc37d857a3a268b87b86e82eb2a6dafc3d660,Homo sapiens,17beta-estradiol,45,2.8.2.15:km:a4
+2.8.2.15,km,answerable,5,18a3a8cda6a30a8febcbe6a8ab750ba0a7cb93eeb15351e0b2117114673207aa,Brassica napus,dehydroepiandrosterone,45,2.8.2.15:km:a5
+2.8.2.15,km,unanswerable,,,Escherichia coli,"4-hydroxy-3,3'-dichlorobiphenyl",45,2.8.2.15:km:u
+2.8.2.15,kcat,answerable,1,a76c15be37b9ea254408525a1b9fa0b66662a1ab7bfb5b1ef0bf348e8fcc6c5f,Homo sapiens,androsterone,2,2.8.2.15:kcat:a1
+2.8.2.15,kcat,answerable,2,af7309595445de4e55c6ca7fea1174639b33b0cc6da7059d58a07ff2bb78de1f,Homo sapiens,dehydroepiandrosterone,2,2.8.2.15:kcat:a2
+2.8.2.15,kcat,unanswerable,,,Mus musculus,androsterone,2,2.8.2.15:kcat:u
+2.8.2.15,ki,answerable,1,3cf51b2e98d57895fc98c625d4977d916e83b932b95e06316ea98191159adbcd,Homo sapiens,endoxifen,8,2.8.2.15:ki:a1
+2.8.2.15,ki,answerable,2,3e4a531352c398139094c4b6651ec1670ddee74a7d60c370c45a92916fe93750,Homo sapiens,androsterone,8,2.8.2.15:ki:a2
+2.8.2.15,ki,answerable,3,7fe6be47958e64b0470615c5c53fdb6067cb4711300004a612cd0593cfdde985,Homo sapiens,dehydroepiandrosterone,8,2.8.2.15:ki:a3
+2.8.2.15,ki,answerable,4,8c8fc46dde8ebdb8001298cf912576aa98473eae515b4ac3e60f703443450aa3,Homo sapiens,"adenosine 3',5'-bisphosphate",8,2.8.2.15:ki:a4
+2.8.2.15,ki,answerable,5,9881c9721610e34185c03807c6b2a3f3c19c0040637103c242900c2ed14c6253,Homo sapiens,N-demethyltamoxifen,8,2.8.2.15:ki:a5
+2.8.2.15,ki,unanswerable,,,Mus musculus,endoxifen,8,2.8.2.15:ki:u
+3.4.24.25,km,answerable,1,05842657ff884c5c7ca75d84273ea7eedd42038c28e990c916e455d498dfd56a,Vibrio proteolyticus,furylacryloyl-Gly-Phe-NH2,10,3.4.24.25:km:a1
+3.4.24.25,km,answerable,2,1094e02b956010ce8bb374f744478bbf03d4d319840a06838a73261c5b7593dc,Vibrio proteolyticus,benzyloxycarbonyl-Gly-Phe-Gly-NH2,10,3.4.24.25:km:a2
+3.4.24.25,km,answerable,3,43cf8be9b18c8d600699372782aa3a2ad5df0aacdcd5191327af5072aba26ee2,Vibrio proteolyticus,Benzyloxycarbonyl-Gly-Ile-NH2,10,3.4.24.25:km:a3
+3.4.24.25,km,answerable,4,6ab94a41903a963d48956f3223e694b5a9a3dce50aec6f1d3097c64bcb009d00,Vibrio proteolyticus,Benzyloxycarbonyl-Gly-Phe-NH2,10,3.4.24.25:km:a4
+3.4.24.25,km,answerable,5,859a38f38e8864803bcecc402a6b5d1785425f8aae4093fc6beef22f3876b929,Vibrio proteolyticus,Benzyloxycarbonyl-Gly-Val-NH2,10,3.4.24.25:km:a5
+3.4.24.25,km,unanswerable,,,Homo sapiens,furylacryloyl-Gly-Phe-NH2,10,3.4.24.25:km:u
+3.4.24.25,kcat,answerable,1,1e84cd4418b3bba2170194d216a01ed9a13c4c791cdcf9fff56683802304a7e0,Vibrio proteolyticus,Benzyloxycarbonyl-Gly-Tyr,7,3.4.24.25:kcat:a1
+3.4.24.25,kcat,answerable,2,4483e00307bc68d2e07c02f07e70a70868dc109c76fb0d8429c91f776de474a1,Vibrio proteolyticus,Benzyloxycarbonyl-Gly-Tyr-NH2,7,3.4.24.25:kcat:a2
+3.4.24.25,kcat,answerable,3,481293e73c334fd5892b129545060a1be00823e2017b8a7c61b186a7728eb1bd,Vibrio proteolyticus,Benzyloxycarbonyl-Gly-Leu-NH2,7,3.4.24.25:kcat:a3
+3.4.24.25,kcat,answerable,4,9730baafc9a5f7294fe68f087ad855e39cc265bf4f0df3780abb782ffc8b6b26,Vibrio proteolyticus,Benzyloxycarbonyl-Gly-norvaline-NH2,7,3.4.24.25:kcat:a4
+3.4.24.25,kcat,answerable,5,be5cebd8aecccd2c3f7f1f866721b346d2b04129bafca8ca194685d51b996f08,Vibrio proteolyticus,benzyloxycarbonyl-Gly-Phe-Gly-NH2,7,3.4.24.25:kcat:a5
+3.4.24.25,kcat,unanswerable,,,Homo sapiens,Benzyloxycarbonyl-Gly-Tyr,7,3.4.24.25:kcat:u
+3.1.26.5,km,answerable,1,12c80bfa84866e49f41efa69df5f34cad31b983f9af8840d219aceb9b82d9e14,Arabidopsis thaliana,pre-tRNA-Asp,27,3.1.26.5:km:a1
+3.1.26.5,km,answerable,2,25b01e6b57eda1a31216d01a3e465e10e0f39356ea3354e3e6f2c8198176097c,Saccharomyces cerevisiae,tRNA precursor,27,3.1.26.5:km:a2
+3.1.26.5,km,answerable,3,2786726cc8b6b80be33df7168af18f138cbb1c306db565537601fb5b2e63504f,Arabidopsis thaliana,RNase P riboswitch A,27,3.1.26.5:km:a3
+3.1.26.5,km,answerable,4,31a59d32f3e7b37e20f4592664f2a1714c566da62abb32bb58501255602a74fb,Methanothermobacter thermautotrophicus,tRNA precursor,27,3.1.26.5:km:a4
+3.1.26.5,km,answerable,5,4035dc5fd0c967d1e528d03d08aa11a10c377f5bd0338444e64d64c56abc2334,Methanocaldococcus jannaschii,tRNA precursor,27,3.1.26.5:km:a5
+3.1.26.5,km,unanswerable,,,Mus musculus,pre-tRNA-Asp,27,3.1.26.5:km:u
+3.1.26.5,kcat,answerable,1,0d5173a489552b6037010d220d1080fdf361b47e382cd1c0bd5539bc26791dac,Escherichia coli,pre-tRNA,27,3.1.26.5:kcat:a1
+3.1.26.5,kcat,answerable,2,0f6136509d09c84e64ef275aaca23c1d9c076ecd5621d40756e66d810773b8a5,Escherichia coli,pre-tRNA(AU-D3),27,3.1.26.5:kcat:a2
+3.1.26.5,kcat,answerable,3,1055685a684b30aae57bcbad211f90e056c8705fb6a3e659fa52a800f8b4b543,Arabidopsis thaliana,pre-tRNA-Asp,27,3.1.26.5:kcat:a3
+3.1.26.5,kcat,answerable,4,22de6217be09cd3c0c61a0639458cf34d9c150272ebce2cd68bd614f2f9b7589,Arabidopsis thaliana,pre-tRNA-Cys,27,3.1.26.5:kcat:a4
+3.1.26.5,kcat,answerable,5,270d54368f9926ab40ea6d6dfb69575e1dfb876e69d2eba867c07682f1715f71,Pyrococcus horikoshii,pre-tRNATyr,27,3.1.26.5:kcat:a5
+3.1.26.5,kcat,unanswerable,,,Homo sapiens,pre-tRNA,27,3.1.26.5:kcat:u
+3.1.26.5,ki,answerable,1,0d3747bd9098a944a2b04084d3f02ea09f606bffe1cf598fd2f53507b1effa7b,Dictyostelium discoideum,acitretin,18,3.1.26.5:ki:a1
+3.1.26.5,ki,answerable,2,275732f9ff62acc631adfc789f2cde655dcfb28fb4c6324bfda3e6d635421ea0,Dictyostelium discoideum,"N1,N12-bis(all-trans-retinoyl)spermine",18,3.1.26.5:ki:a2
+3.1.26.5,ki,answerable,3,43f3e1f79a25decc9e199b0c4f6dc4f23518f1014cd53998329d25311a78039d,Dictyostelium discoideum,Ro 15-0778,18,3.1.26.5:ki:a3
+3.1.26.5,ki,answerable,4,4859ce9a9e102a7db1321ea82719b541bfdfbafe38e3dc39704aeac6d875a88e,Dictyostelium discoideum,Ro 15-1570,18,3.1.26.5:ki:a4
+3.1.26.5,ki,answerable,5,4df7f107205a7ffc3897e1ad4033d722fcd478b8d67ad70ab404492e7cbd6fcc,Dictyostelium discoideum,N1-(all-trans-retinoyl)spermine,18,3.1.26.5:ki:a5
+3.1.26.5,ki,unanswerable,,,Mus musculus,acitretin,18,3.1.26.5:ki:u
+1.1.99.29,km,answerable,1,00c372d063e9226d1373394f2478f8d8f0aec020869ca099140bc91706ed11b2,Chlorophyllum rhacodes,D-glucose,91,1.1.99.29:km:a1
+1.1.99.29,km,answerable,2,096c5adeda24d414ca70738c85b57a59f277bb617dd850a3e89a4801c3994424,Agaricus xanthodermus,L-arabinose,91,1.1.99.29:km:a2
+1.1.99.29,km,answerable,3,10cfb4531b41169bebbdd368e82b9df82965b4fe01211d6fa5e5fee175fd6d21,Agaricus xanthodermus,lactose,91,1.1.99.29:km:a3
+1.1.99.29,km,answerable,4,13711f055447b145dffb033e9089f5514fdaee576c62af37360645481f41eefa,Agaricus campestris,ferrocenium ion,91,1.1.99.29:km:a4
+1.1.99.29,km,answerable,5,13fdcfe41ee8e183e98b93ff54c6ea1b4ca32a9f3e0f8a443493796b5de11023,Macropsalliota meleagris,D-mannose,91,1.1.99.29:km:a5
+1.1.99.29,km,unanswerable,,,Homo sapiens,D-glucose,91,1.1.99.29:km:u
+1.1.99.29,kcat,answerable,1,0501a39d462155cd216833424a93f642cda4c403ec6e470c69fe4cbd0049bf76,Agaricus bisporus,D-mannose,53,1.1.99.29:kcat:a1
+1.1.99.29,kcat,answerable,2,0fe103e65e2e5c5d229c797f8cf868ed75f554439dca8c50a6f05214b9a687f7,Agaricus bisporus,ferrocenium ion,53,1.1.99.29:kcat:a2
+1.1.99.29,kcat,answerable,3,1bf017dd6d1bca511391e65839ec3f6eaa912ed650e15969d4174922e46b3b05,Agaricus campestris,lactose,53,1.1.99.29:kcat:a3
+1.1.99.29,kcat,answerable,4,20af615785a72873f809baf3df1a8f9ceecd99157a7b0027e630e1f4cb10e3ec,Macropsalliota meleagris,D-ribose,53,1.1.99.29:kcat:a4
+1.1.99.29,kcat,answerable,5,217b54c10a65d2ca200294b923fafcff98b0e1c6c46d1714752bb7255931c1c8,Agaricus campestris,L-arabinose,53,1.1.99.29:kcat:a5
+1.1.99.29,kcat,unanswerable,,,Homo sapiens,D-mannose,53,1.1.99.29:kcat:u
+3.2.1.54,km,answerable,1,02c69081aeadf29867139135dc4c8e16a98ecf2524c2b37026ca6dcbe482e56f,Thermotoga neapolitana,p-nitrophenyl-D-maltopentaoside,82,3.2.1.54:km:a1
+3.2.1.54,km,answerable,2,07e0c1d4f207058e51d6d029e6e86dd21a842e0b70a4e074a5dd65857f005401,Geobacillus thermopakistaniensis,alpha-cyclodextrin,82,3.2.1.54:km:a2
+3.2.1.54,km,answerable,3,0838d77b52238ec98a7cfda620b241252f2c9ba4c59d83583887c76249dc8fcf,Lysinibacillus sphaericus,gamma-cyclodextrin,82,3.2.1.54:km:a3
+3.2.1.54,km,answerable,4,0ba024f945bc91759154d10e1355c02a4d0fa65b1f9fe81c7257fd837a46ef8b,Bacillus sp. (in: firmicutes),soluble starch,82,
+3.2.1.54,km,answerable,5,0dd50c0f5942441d93e82c64be445136cd2808fd144d72f95d98179123ba9ce9,Thermoanaerobacter thermohydrosulfuricus,gamma-cyclodextrin,82,3.2.1.54:km:a4
+3.2.1.54,km,unanswerable,,,Homo sapiens,p-nitrophenyl-D-maltopentaoside,82,3.2.1.54:km:u
+3.2.1.54,kcat,answerable,1,1623682e7708eed0d8200f08ae1cb9f2e742b9893549acbdcbc2ede90437337a,Palaeococcus pacificus,alpha-cyclodextrin,43,3.2.1.54:kcat:a1
+3.2.1.54,kcat,answerable,2,187fc7c4d784bfeb80914adc8735516687546f38b2f99f2e74ca03321476968f,Evansella clarkii,gamma-cyclodextrin,43,3.2.1.54:kcat:a2
+3.2.1.54,kcat,answerable,3,1909a8d1cf1850c12913d05b21700b2246015a28f8675fd19b55e8f62756042d,Anoxybacillus flavithermus,gamma-cyclodextrin,43,3.2.1.54:kcat:a3
+3.2.1.54,kcat,answerable,4,1a46d06079360ed8422845b00f22cfd68af252ac4b00dfc173b435b77a5b8eb2,Anoxybacillus flavithermus,alpha-cyclodextrin,43,3.2.1.54:kcat:a4
+3.2.1.54,kcat,answerable,5,1af4a75ef3c33ddc6f05a47edcce8f514ec9604ba76c3df60207f7543c6bc2b5,Flavobacterium sp. 92,beta-cyclodextrin,43,
+3.2.1.54,kcat,unanswerable,,,Homo sapiens,alpha-cyclodextrin,43,3.2.1.54:kcat:u
