@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""Second held-out benchmark, as paper/heldout2/PROTOCOL.md states.
+
+    .venv/bin/python paper/heldout2/benchmark.py fetch            # BRENDA, 10 s apart, resumable
+    .venv/bin/python paper/heldout2/benchmark.py run              # policies, labelling tasks, no score
+    .venv/bin/python paper/heldout2/benchmark.py run --offline    # the same from the saved HTTP cache
+    .venv/bin/python paper/heldout2/benchmark.py score            # needs both annotators' labels
+
+--data DIR reads and writes another directory laid out like this one. The code
+was tried that way on the first benchmark's pages, which are development data.
+
+The queries and the keyword filters read the page through
+paper/heldout/page_reader.py, which shares no code with Caterva; only policy C
+runs the resolver. Its HTTP cache, query call and organism normalisation are
+run_heldout.py's, reused.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import csv
+import datetime as dt
+import gzip
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+FIRST = ROOT / "paper" / "heldout"
+sys.path.insert(0, str(FIRST))
+
+import enumerate_page_queries as epq  # noqa: E402
+import keyword_baselines as kb  # noqa: E402
+import page_reader as pr  # noqa: E402
+
+FIRST_RANK, TARGET, MAX_READ, MIN_KM_ROWS, WAIT_S = 201, 80, 450, 10, 10.0
+POLICIES = ("B2", "B3", "B5", "C")
+SEED, DRAWS = 20261226, 10_000
+BATCH = 220
+TASK_FIELDS = ["id", "ec", "enzyme_name", "quantity", "query_organism", "query_compound",
+               "row_organism", "row_compound", "row_value", "row_commentary"]
+
+
+def read_csv(path: Path, delimiter: str = ",") -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter=delimiter))
+
+
+def write_csv(path: Path, fields: list[str], rows: list[dict], delimiter: str = ",") -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        out = csv.DictWriter(fh, fields, delimiter=delimiter, lineterminator="\n", extrasaction="ignore")
+        out.writeheader()
+        out.writerows(rows)
+
+
+# ------------------------------------------------------------------ fetch ---
+
+def mentioned() -> set[str]:
+    """EC numbers written in a tracked file outside the enzyme index and paper/."""
+    text = subprocess.run(
+        ["git", "grep", "-I", "-o", "-h", "-E", r"[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+",
+         "--", ".", ":(exclude)caterva/enzymes/data", ":(exclude)paper"],
+        cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return set(text.split())
+
+
+def valued_km_rows(html: str) -> int:
+    from bs4 import BeautifulSoup
+    return sum(r["has_value"] for r in pr.read_table(BeautifulSoup(html, "lxml"), "km")["rows"])
+
+
+def fetch(data: Path) -> int:
+    seen = mentioned()
+    walk = [r["ec"] for r in read_csv(FIRST / "ranking.tsv", "\t")
+            if int(r["rank"]) >= FIRST_RANK and r["ec"] not in seen]
+    log, pages = data / "fetch_log.tsv", data / "pages"
+    pages.mkdir(parents=True, exist_ok=True)
+    fields = ["ec", "fetched_utc", "http_status", "bytes", "sha256", "km_rows", "eligible"]
+    if not log.exists():
+        write_csv(log, fields, [], "\t")
+    done = read_csv(log, "\t")
+    names, read = {r["ec"] for r in done}, len(done)
+    eligible = sum(r["eligible"] == "yes" for r in done)
+    for ec in walk:
+        if eligible >= TARGET or read >= MAX_READ:
+            break
+        if ec in names:
+            continue
+        request = urllib.request.Request(
+            f"https://www.brenda-enzymes.org/enzyme.php?ecno={ec}",
+            headers={"User-Agent": "kinetics-benchmark/1.0 (research; one page per 10 s)"})
+        body = None
+        for attempt in range(1, 5):
+            try:
+                with urllib.request.urlopen(request, timeout=300) as answer:
+                    body, status = answer.read(), answer.status
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code == 404:
+                    body, status = b"", 404
+                    break
+                what = f"HTTP {exc.code}"
+            except Exception as exc:  # noqa: BLE001 - logged, retried, then the walk stops
+                what = type(exc).__name__
+            print(f"{ec}: attempt {attempt} failed: {what}", flush=True)
+            time.sleep(WAIT_S * attempt)
+        if body is None:
+            print(f"STOP: {ec} not read in four attempts. Run again to go on from here.", flush=True)
+            return 1
+        n = valued_km_rows(body.decode("utf-8", "replace")) if body else 0
+        ok = n >= MIN_KM_ROWS
+        if ok:
+            (pages / f"brenda_{ec}.html.gz").write_bytes(gzip.compress(body, mtime=0))
+        with log.open("a", encoding="utf-8") as fh:
+            fh.write(f"{ec}\t{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}\t{status}\t{len(body)}\t"
+                     f"{hashlib.sha256(body).hexdigest()}\t{n}\t{'yes' if ok else 'no'}\n")
+        read += 1
+        eligible += ok
+        print(f"{read:3d} {ec:14s} km_rows={n:4d} ({eligible}/{TARGET})", flush=True)
+        time.sleep(WAIT_S)
+    print(f"DONE: read {read}, eligible {eligible}")
+    return 0
+
+
+# -------------------------------------------------------------------- run ---
+
+def same_row(entry, row: dict, compound: bool, commentary: bool) -> bool:
+    ns = epq.nospace
+    return (row["has_value"] and entry.km_value == pr.value_number(row)
+            and epq.first_reference(entry.reference_id) == epq.first_reference(row["reference"])
+            and ns(entry.organism) == ns(row["organism"])
+            and (not compound or ns(entry.substrate) == ns(row["compound"]))
+            and (not commentary or ns(entry.conditions) == ns(row["commentary"])))
+
+
+def page_index(entry, rows: list[dict]) -> tuple[int | None, str]:
+    for compound, commentary, how in ((True, True, "exact"), (False, True, "compound cell differs"),
+                                      (True, False, "commentary cell differs")):
+        hits = [r["index"] for r in rows if same_row(entry, r, compound, commentary)]
+        if hits:
+            return hits[0], how if len(hits) == 1 else f"{how}, first of {len(hits)} identical"
+    return None, "not found on the page"
+
+
+def run(data: Path, offline: bool) -> int:
+    import run_heldout as rh
+
+    rh.CACHE_DIR = data / "http_cache"
+    # PubChem refuses this network address (heldout_run_meta.json). It is not
+    # asked again; the resolver gets the refusal it gave.
+    rh.REFUSING_HOSTS["pubchem.ncbi.nlm.nih.gov"] = {"status": 503, "body": "{}"}
+    rh.install_http_cache(offline)
+    names = rh.enzyme_names()
+    sample = [r for r in read_csv(data / "fetch_log.tsv", "\t") if r["eligible"] == "yes"]
+    lines, tasks = [], {}
+    for n, rec in enumerate(sample, 1):
+        ec = rec["ec"]
+        raw = gzip.decompress((data / "pages" / f"brenda_{ec}.html.gz").read_bytes())
+        assert hashlib.sha256(raw).hexdigest() == rec["sha256"], f"{ec}: page is not the one logged"
+        html = raw.decode("utf-8", "replace")
+        rh.PAGES[ec] = {"html": html}
+        for q, table in pr.read_tables(html).items():
+            rows = table["rows"]
+            rh.ROWS[ec, q] = []          # resolve() maps to the parser's rows; not used here
+            rule = epq.page_rule(ec, q, rows)
+            asked = [(f"{ec}:{q}:a{x['page_rank']}", x) for x in rule["answerable"]]
+            if rule["unanswerable"]:
+                asked.append((f"{ec}:{q}:u", rule["unanswerable"]))
+            for qid, query in asked:
+                key = (pr.norm(query["organism"]), pr.norm(query["compound"]))
+                exact = [r for r in rows if r["has_value"] and (pr.norm(r["organism"]), pr.norm(r["compound"])) == key]
+                base = {"query_id": qid, "ec": ec, "quantity": q, "kind": query["kind"],
+                        "query_organism": query["organism"], "query_compound": query["compound"],
+                        "matching_rows": len(exact)}
+                picked = {p: next((r for r in exact if not kb.RULES[p](r["commentary"])), None)
+                          for p in ("B2", "B3", "B5")}
+                for policy, row in picked.items():
+                    lines.append(dict(base, policy=policy, status="answered" if row else "refused",
+                                      row_id=f"{ec}:{q}:p{row['index']}" if row else ""))
+                answer = rh.resolve(query)
+                entry = answer.get("entry")
+                line = dict(base, policy="C", status=answer["status"], row_id="",
+                            c_reason=rh.clean(answer.get("reason", "")), c_notes=rh.clean(answer.get("notes", "")),
+                            c_hosts_failed=answer["hosts_failed"])
+                if entry is not None:
+                    index, how = page_index(entry, rows)
+                    line["c_row_match"] = how
+                    if index is None:
+                        line["row_id"] = f"{ec}:{q}:x{qid.rsplit(':', 1)[1]}"
+                        picked["C"] = {"organism": entry.organism, "compound": entry.substrate,
+                                       "value_text": rh.value_text(entry), "commentary": entry.conditions or ""}
+                    else:
+                        line["row_id"] = f"{ec}:{q}:p{index}"
+                        picked["C"] = rows[index]
+                lines.append(line)
+                for line in lines[-len(POLICIES):]:
+                    row = picked.get(line["policy"])
+                    if row is None:
+                        continue
+                    line.update(row_value=row["value_text"], row_organism=row["organism"],
+                                row_compound=row["compound"], row_commentary=row["commentary"])
+                    task = "M" + hashlib.sha256(f"caterva-heldout2|{qid}|{line['row_id']}".encode()).hexdigest()[:16]
+                    tasks[task] = {
+                        "id": task, "ec": ec, "enzyme_name": names.get(ec, ""),
+                        "quantity": epq.PROTOCOL_SPELLING[q], "query_organism": query["organism"],
+                        "query_compound": query["compound"], "row_organism": row["organism"],
+                        "row_compound": row["compound"], "row_value": f"{row['value_text']} {pr.UNITS[q]}",
+                        "row_commentary": row["commentary"], "query_id": qid, "row_id": line["row_id"]}
+        print(f"[{n}/{len(sample)}] {ec}", flush=True)
+    write_csv(data / "queries.csv",
+              ["query_id", "ec", "quantity", "kind", "query_organism", "query_compound", "matching_rows",
+               "policy", "status", "row_id", "row_value", "row_organism", "row_compound", "row_commentary",
+               "c_reason", "c_notes", "c_row_match", "c_hosts_failed"], lines)
+    ordered = [tasks[t] for t in sorted(tasks, key=lambda t: hashlib.sha256(t.encode()).hexdigest())]
+    for old in (data / "labels" / "tasks").glob("batch_*.tsv"):
+        old.unlink()
+    for b in range(0, len(ordered), BATCH):
+        write_csv(data / "labels" / "tasks" / f"batch_{b // BATCH + 1:02d}.tsv", TASK_FIELDS, ordered[b:b + BATCH], "\t")
+    write_csv(data / "labels" / "task_index.tsv", ["id", "query_id", "row_id"], ordered, "\t")
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    c = [x for x in lines if x["policy"] == "C"]
+    meta = {"commit": commit, "enzymes": len(sample), "queries": len(c), "label_tasks": len(ordered),
+            "c_status": dict(collections.Counter(x["status"] for x in c)),
+            "c_row_match": dict(collections.Counter(x.get("c_row_match", "") for x in c)),
+            "network": rh.NET, "failures": rh.NET_FAILURES[:20]}
+    (data / "run_meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(meta, indent=1))
+    return 0
+
+
+# ------------------------------------------------------------------ score ---
+
+def load_labels(data: Path, who: str) -> dict:
+    index = {t["id"]: (t["query_id"], t["row_id"]) for t in read_csv(data / "labels" / "task_index.tsv", "\t")}
+    given = {}
+    for path in sorted((data / "labels" / f"annotator_{who}").glob("*.tsv")):
+        for line in read_csv(path, "\t"):
+            assert line["id"] in index and line["id"] not in given, f"{path.name}: {line['id']}"
+            assert line["organism_match"] in ("yes", "no", "unsure"), line
+            assert line["compound_match"] in ("same", "different", "unsure"), line
+            assert line["row_status"] in ("usable", "variant", "tagged", "isozyme", "altered", "computed", "unsure"), line
+            given[line["id"]] = line
+    missing = set(index) - set(given)
+    assert not missing, f"annotator {who}: {len(missing)} tasks without a label"
+    return {pair: given[t] for t, pair in index.items()}
+
+
+is_error, is_usable = kb.is_error, kb.is_usable
+
+
+def is_unsure(label: dict) -> bool:
+    return "unsure" in (label["organism_match"], label["compound_match"], label["row_status"])
+
+
+#: Caterva's own notes that a row is not the plain enzyme's (fallback_logic
+#: ._row_notes). An error of row status beside one of these was disclosed.
+DISCLOSED = re.compile(r"not the native enzyme|measured a mutant enzyme|present, an inhibitor or effector"
+                       r"|measured the phosphorylated form")
+
+
+def undisclosed(label: dict, notes: str) -> bool:
+    if not is_error(label):
+        return False
+    of_the_row_only = label["organism_match"] != "no" and label["compound_match"] != "different"
+    return not (of_the_row_only and DISCLOSED.search(notes))
+
+
+def summary(lines: list[dict], judge_error, judge_usable, enzymes: list[str], draws: np.ndarray) -> dict:
+    """judge_*(query_id, row_id) -> bool. Everything is per query asked unless named otherwise."""
+    at = {e: i for i, e in enumerate(enzymes)}
+    ec = {x["query_id"]: x["ec"] for x in lines}
+    row = {(x["query_id"], x["policy"]): x["row_id"] for x in lines}
+    ids = sorted(ec)
+    odd = [x for x in lines if x["status"] not in ("answered", "refused")]
+
+    def interval(num: dict, den: dict) -> tuple[float, list[float]]:
+        table = np.zeros((len(enzymes), 2))
+        for i in den:
+            table[at[ec[i]]] += (num.get(i, 0), den[i])
+        total = table[draws].sum(1)
+        ok = total[:, 1] > 0
+        ends = np.percentile(total[ok, 0] / total[ok, 1], [2.5, 97.5])
+        return round(100 * table[:, 0].sum() / table[:, 1].sum(), 2), [round(100 * float(x), 2) for x in ends]
+
+    wrong, good, out = {}, {}, {"queries": len(ids), "neither_answered_nor_refused": len(odd), "policies": {}}
+    for p in POLICIES:
+        got = [i for i in ids if row[i, p]]
+        wrong[p] = {i: int(bool(row[i, p]) and judge_error(i, row[i, p])) for i in ids}
+        good[p] = {i: int(bool(row[i, p]) and judge_usable(i, row[i, p])) for i in ids}
+        block = {"answered": len(got), "wrong": sum(wrong[p].values()), "usable": sum(good[p].values())}
+        for name, flags, over in (("wrong_per_query", wrong[p], ids), ("usable_per_query", good[p], ids),
+                                  ("wrong_of_answered", wrong[p], got)):
+            block[name], block[name + "_95"] = interval(flags, dict.fromkeys(over, 1))
+        out["policies"][p] = block
+    for p in ("B2", "B3", "B5"):
+        both = [i for i in ids if row[i, "C"] and row[i, p]]
+        block = {"both_answered": len(both),
+                 "only_C_wrong": sum(wrong["C"][i] > wrong[p][i] for i in ids),
+                 "only_this_wrong": sum(wrong["C"][i] < wrong[p][i] for i in ids),
+                 "only_C_usable": sum(good["C"][i] > good[p][i] for i in ids),
+                 "only_this_usable": sum(good["C"][i] < good[p][i] for i in ids)}
+        for name, flags, over in (("wrong_per_query", wrong, ids), ("usable_per_query", good, ids),
+                                  ("wrong_both_answered", wrong, both)):
+            diff = {i: flags["C"][i] - flags[p][i] for i in over}
+            block[name], block[name + "_95"] = interval(diff, dict.fromkeys(over, 1))
+        out["C_minus_" + p] = block
+    return out
+
+
+def score(data: Path) -> int:
+    lines = [x for x in read_csv(data / "queries.csv") if x["kind"] == "answerable"]
+    unanswerable = [x for x in read_csv(data / "queries.csv") if x["kind"] == "unanswerable"]
+    enzymes = sorted({x["ec"] for x in lines})
+    draws = np.random.default_rng(SEED).integers(0, len(enzymes), (DRAWS, len(enzymes)))
+    lab = {w: load_labels(data, w) for w in "AB"}
+    a, b = lab["A"], lab["B"]
+    out = {"seed": SEED, "draws": DRAWS, "enzymes": len(enzymes), "analyses": {}}
+    rules = {
+        "primary: annotator A": (lambda *k: is_error(a[k]), lambda *k: is_usable(a[k])),
+        "annotator B": (lambda *k: is_error(b[k]), lambda *k: is_usable(b[k])),
+        "wrong only if both annotators say so": (lambda *k: is_error(a[k]) and is_error(b[k]),
+                                                 lambda *k: is_usable(a[k]) and is_usable(b[k])),
+        "A, unsure or computed counted as wrong": (
+            lambda *k: is_error(a[k]) or is_unsure(a[k]) or a[k]["row_status"] == "computed", lambda *k: is_usable(a[k])),
+        "A, tagged counted as usable": (
+            lambda *k: is_error(dict(a[k], row_status="usable") if a[k]["row_status"] == "tagged" else a[k]),
+            lambda *k: is_usable(dict(a[k], row_status="usable") if a[k]["row_status"] == "tagged" else a[k])),
+    }
+    for name, (error, usable) in rules.items():
+        out["analyses"][name] = summary(lines, error, usable, enzymes, draws)
+    notes = {(x["query_id"], x["row_id"]): x["c_notes"] for x in lines if x["policy"] == "C"}
+    # Only Caterva writes notes. Where a filter and Caterva return the same row,
+    # the filter's error is still undisclosed: judged per policy below.
+    silent = {w: {p: {x["query_id"]: undisclosed(lab[w][x["query_id"], x["row_id"]],
+                                                 notes[x["query_id"], x["row_id"]] if p == "C" else "")
+                      for x in lines if x["policy"] == p and x["row_id"]} for p in POLICIES} for w in "AB"}
+    out["undisclosed_errors"] = {}
+    ec = {x["query_id"]: x["ec"] for x in lines}
+    for w in "AB":
+        block = {p: {"undisclosed": sum(silent[w][p].values()), "queries": len(ec)} for p in POLICIES}
+        for p in ("B2", "B3", "B5"):
+            table = np.zeros((len(enzymes), 2))
+            for i in ec:
+                table[enzymes.index(ec[i])] += (int(silent[w]["C"].get(i, False)) - int(silent[w][p].get(i, False)), 1)
+            total = table[draws].sum(1)
+            ends = np.percentile(100 * total[:, 0] / total[:, 1], [2.5, 97.5])
+            block["C_minus_" + p] = {"points": round(100 * table[:, 0].sum() / table[:, 1].sum(), 2),
+                                     "cluster_bootstrap_95": [round(float(x), 2) for x in ends]}
+        out["undisclosed_errors"]["annotator " + w] = block
+    many = [x for x in lines if int(x["matching_rows"]) > 1]
+    out["analyses"]["A, queries with several matching rows"] = summary(many, *rules["primary: annotator A"], enzymes, draws)
+    out["agreement"] = {
+        "rows": len(a), "same_error_verdict": sum(is_error(a[k]) == is_error(b[k]) for k in a),
+        "both_error": sum(is_error(a[k]) and is_error(b[k]) for k in a),
+        "same_three_labels": sum(all(a[k][f] == b[k][f] for f in ("organism_match", "compound_match", "row_status")) for k in a)}
+    out["error_classes_annotator_A"] = {
+        p: dict(collections.Counter(
+            "wrong organism" if v["organism_match"] == "no" else "wrong compound" if v["compound_match"] == "different"
+            else v["row_status"] for x in lines if x["policy"] == p and x["row_id"]
+            for v in [a[x["query_id"], x["row_id"]]] if is_error(v))) for p in POLICIES}
+    out["unanswerable"] = {p: {"queries": sum(x["policy"] == p for x in unanswerable),
+                               "answered": sum(x["policy"] == p and bool(x["row_id"]) for x in unanswerable)}
+                           for p in POLICIES}
+    (data / "summary.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    md = ["# Second held-out benchmark: scores", "",
+          "Written by `benchmark.py score`. AI labels, no human adjudication. Percent; brackets: 95% enzyme-cluster",
+          "bootstrap intervals. Rates are per query asked unless the column says otherwise.", ""]
+
+    def cell(block, name):
+        return f"{block[name]} [{block[name + '_95'][0]}, {block[name + '_95'][1]}]"
+
+    for name, s in out["analyses"].items():
+        md += [f"## {name} ({s['queries']} queries)", "",
+               "| policy | answered | wrong | wrong per query | usable per query | wrong, of answered |", "|---|---|---|---|---|---|"]
+        md += [f"| {p} | {v['answered']} | {v['wrong']} | {cell(v, 'wrong_per_query')} | {cell(v, 'usable_per_query')} | "
+               f"{cell(v, 'wrong_of_answered')} |" for p, v in s["policies"].items()]
+        md += ["", "| C minus | wrong per query | usable per query | wrong, both answered | only C wrong / only it wrong |",
+               "|---|---|---|---|---|"]
+        md += [f"| {p} | {cell(v, 'wrong_per_query')} | {cell(v, 'usable_per_query')} | {cell(v, 'wrong_both_answered')} | "
+               f"{v['only_C_wrong']} / {v['only_this_wrong']} |" for p in ("B2", "B3", "B5") for v in [s["C_minus_" + p]]]
+        md.append("")
+    for title in ("undisclosed_errors", "agreement", "error_classes_annotator_A", "unanswerable"):
+        md += [f"## {title.replace('_', ' ')}", "", "```", json.dumps(out[title], indent=1), "```", ""]
+    (data / "summary.md").write_text("\n".join(md), encoding="utf-8")
+    print("\n".join(md))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", choices=("fetch", "run", "score"))
+    ap.add_argument("--data", type=Path, default=HERE)
+    ap.add_argument("--offline", action="store_true")
+    args = ap.parse_args()
+    return {"fetch": lambda: fetch(args.data), "run": lambda: run(args.data, args.offline),
+            "score": lambda: score(args.data)}[args.step]()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
