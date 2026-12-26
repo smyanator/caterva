@@ -178,7 +178,8 @@ def profile(
         else "absent"
     )
 
-    verdict = getattr(entry, "variant", None) or classify(getattr(entry, "conditions", None))
+    verdict = getattr(entry, "variant", None) or classify(
+        getattr(entry, "conditions", None), getattr(entry, "substrate", None))
     statement = verdict.status
 
     row_organism = (getattr(entry, "organism", None) or "").strip().lower()

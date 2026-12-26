@@ -83,7 +83,8 @@ _IMMOBILISED_RE = re.compile(
 #: Affinity tags and fusion constructs. The tag is a peptide the native
 #: protein does not have.
 _TAGGED_RE = re.compile(
-    r"\bhis[- ]?tag(?:ged)?\b|\b(?:6x|hexa)[- ]?his\b|\bgst[- ]?(?:tag|fusion)"
+    r"\b(?:poly-?|hexa-?)?(?:his|histidine)\d*[- ]?tag+(?:g*ed)?\b|\b(?:6x|hexa)[- ]?his\b"
+    r"|\bgst[- ]?(?:tag|fusion)|\b[nc]-?term(?:inal(?:ly)?)?\.?\s+tag(?:g*ed)?\b"
     r"|\bmbp[- ]?fusion\b|\bstrep[- ]?tag\b|\bflag[- ]?tag\b"
     r"|\bfusion\s+protein\b",
     re.IGNORECASE,

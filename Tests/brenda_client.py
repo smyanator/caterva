@@ -426,6 +426,47 @@ def _has_table_navigation(soup: BeautifulSoup) -> bool:
 #: punctuation a commentary is written with.
 _ORGANISM_SUFFIX_MAX = 40
 _NOT_AN_ORGANISM_SUFFIX = re.compile(r"[,;:°]|\bpH\b|\bmutant\b", re.IGNORECASE)
+#: BRENDA's homonym note: "Bacillus sp. (in: firmicutes)".
+_HOMONYM_NOTE = re.compile(r"\s*\(in:\s*[^)]*\)\s*$", re.IGNORECASE)
+#: A name that says only the genus: "Bacillus sp.", "Paenibacillus spp".
+_UNNAMED_SPECIES = re.compile(r"^\S+\s+spp?\.?$", re.IGNORECASE)
+#: What a row's organism cell holds when it holds no organism. "unidentified"
+#: is BRENDA's word for a source nobody named: nothing to search or compare.
+_NO_ORGANISM = re.compile(r"^(?:|-|unidentified|unknown|\d+\s+entr(?:y|ies)|[\d.\s,-]+)$", re.IGNORECASE)
+
+
+def _cell_text(cell) -> str:
+    """A cell's text with its own spaces, collapsed. `get_text(strip=True)`
+    strips each text node and joins them with nothing, so "Ovis aries
+    <i>aries</i>" read as "Ovis ariesaries" and the sheep's rows were filed
+    under an organism that does not exist."""
+    return " ".join(cell.get_text().split())
+
+
+def _organism_of_row(cells: list) -> str | None:
+    """The organism of a row when every organism is accepted, read by the
+    row's layout: value | compound | organism | uniprot | commentary |
+    reference.
+
+    This recognised an organism by its SHAPE, a two- or three-word binomial,
+    and dropped the row when no cell had it. On the 39 pages of the held-out
+    benchmark that lost 172 of 3363 measurements without a word: every
+    "Bacillus sp.", "Escherichia coli K-12", "Vigna radiata var. radiata" and
+    "uncultured bacterium" (paper/results/heldout_parser_misreads.md). And
+    "Betaine aldehyde", a compound with a binomial's shape, was read as the
+    organism of an "Alcaligenes sp." row. A row of the full layout names its
+    organism in cell 2 whatever its shape. A shorter row, or one whose cell 2
+    holds none (EC 3.1.1.7's "0.0146 | Homo sapiens | - | hemolysate"), is
+    still read by shape."""
+    cells = [" ".join(c.split()) for c in cells]
+    third = cells[2] if len(cells) > 2 else ""
+    if (len(cells) >= 6 and not _NO_ORGANISM.match(third)
+            and not UNIPROT_CELL_PATTERN.match(third)):
+        return third
+    for cell in (third, cells[1] if len(cells) > 1 else ""):
+        if GENERIC_ORGANISM_PATTERN.fullmatch(cell):
+            return cell
+    return None
 
 
 def organism_matches(cell: str, target: str) -> bool:
@@ -457,6 +498,15 @@ def organism_matches(cell: str, target: str) -> bool:
         return False
     if c.lower() == t.lower():
         return True
+    # "Bacillus sp. (in: firmicutes)" is BRENDA's "Bacillus sp.", the note
+    # telling two genera of one name apart.
+    c, t = _HOMONYM_NOTE.sub("", c), _HOMONYM_NOTE.sub("", t)
+    if c.lower() == t.lower():
+        return True
+    if _UNNAMED_SPECIES.match(t):
+        # "sp." names no species, so "Bacillus sp. 1011" is not a strain of
+        # "Bacillus sp.": it is another organism.
+        return False
     if len(t.split()) < 2 or not c.lower().startswith(t.lower()):
         return False
     rest = c[len(t):]
@@ -481,7 +531,8 @@ def _row_organism_cell(cell_texts: list, target_organism: str) -> str | None:
     if len(cells) > 2 and organism_matches(cells[2], target_organism):
         return " ".join(cells[2].split())
     if len(cells) > 1 and organism_matches(cells[1], target_organism):
-        if len(cells) <= 2 or not GENERIC_ORGANISM_PATTERN.fullmatch(cells[2]):
+        if (len(cells) <= 2 or not GENERIC_ORGANISM_PATTERN.fullmatch(cells[2])) \
+                and _organism_of_row(cells) in (None, " ".join(cells[1].split())):
             return " ".join(cells[1].split())
     return None
 
@@ -742,7 +793,7 @@ def parse_brenda_km_html(
         cells = row.find_all("div", class_="cell")
         if len(cells) < 3:
             continue
-        cell_texts = [c.get_text(strip=True) for c in cells]
+        cell_texts = [_cell_text(c) for c in cells]
         full_text = " | ".join(cell_texts)
 
         # A falsy target_organism is "any organism", exactly like None. An
@@ -768,19 +819,13 @@ def parse_brenda_km_html(
             if row_organism is None:
                 continue
         else:
-            # By the layout, as `_row_organism_cell` reads it: cell 2, else
-            # cell 1 when cell 2 is not organism-shaped. This took the first
+            # By the layout (`_organism_of_row`). This once took the first
             # binomial-shaped cell, so a compound named like one
             # ("Phenolphthalein diphosphate", "Sodium diphosphate") became
             # the row's organism, and potato acid phosphatase's advice
             # listed them as the organisms to re-run in (fifth round's
             # review, N10).
-            row_organism = None
-            stripped = [c.strip() for c in cell_texts]
-            if len(stripped) > 2 and GENERIC_ORGANISM_PATTERN.fullmatch(stripped[2]):
-                row_organism = stripped[2]
-            elif len(stripped) > 1 and GENERIC_ORGANISM_PATTERN.fullmatch(stripped[1]):
-                row_organism = stripped[1]
+            row_organism = _organism_of_row(cell_texts)
             if row_organism is None:
                 continue
 
@@ -866,8 +911,13 @@ def parse_brenda_km_html(
                 # placeholders, and bare numbers (reference IDs) - before
                 # falling back to "unknown compound" rather than mislabeling
                 # a row with an organism name.
-                candidate = None
-                for cell in cell_texts[1:]:
+                #
+                # The row's own compound cell first, when it has one: "Betaine
+                # aldehyde" and "Ethidium bromide" have a binomial's shape,
+                # were skipped as organisms, and the row was labelled with its
+                # commentary ("pH 10, 25°C").
+                candidate = compound_cell
+                for cell in cell_texts[1:] if candidate is None else ():
                     cell_clean = cell.strip()
                     if not cell_clean or cell_clean == "-":
                         continue
@@ -1023,7 +1073,7 @@ def parse_brenda_km_html(
                 assay_temperature_c=parsed_conditions.temperature_c,
                 assay_buffer=parsed_conditions.buffer,
                 assay_unreported=parsed_conditions.explicitly_unreported,
-                variant=classify_variant(conditions),
+                variant=classify_variant(conditions, compound_cell),
                 # Extraction only. Identity resolution needs PubChem and is
                 # done by the runner, so parsing a fixture stays offline.
                 effectors=extract_effectors(conditions),

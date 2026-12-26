@@ -223,6 +223,10 @@ def to_parameter_source(
         available = list(getattr(result, "cross_species_organisms_available", []) or [])
         if available:
             reason += f" -- available in: {', '.join(sorted(available))}"
+        computed = list(getattr(result, "computed_values", []) or [])
+        if computed:
+            reason += (" -- the rows BRENDA has for this organism were predicted or modelled, not "
+                       f"measured, so none is used: {'; '.join(computed)}")
         field_name, what, sep = _WITHHELD_LISTS.get(source, (None, None, None))
         withheld = list(getattr(result, field_name, []) or []) if field_name else []
         if source == "variant_withheld" and getattr(result, "variant_isozymes_only", False) is True:

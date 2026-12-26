@@ -272,6 +272,13 @@ class KineticResult(BaseModel):
     #: none is reported as one.
     implausible_values: "list[str]" = []
 
+    #: Every row BRENDA holds for this enzyme, organism and compound, as
+    #: "2.0 1/s (BRENDA ref 698743)", when each says it was computed
+    #: ("predicted, in the presence of 5.6 mM external K+") and none was
+    #: measured. Set on a result that found nothing, so the refusal does not
+    #: read as "BRENDA has no such row" to someone looking at the row.
+    computed_values: "list[str]" = []
+
     #: Variant descriptors ("Y124C", "isozyme H4") for rows that WERE found
     #: and were withheld because they measure a variant rather than the
     #: enzyme. Populated only for source="variant_withheld".
@@ -662,6 +669,7 @@ def _brenda_entries(
     uniprot_provider: UniprotProvider,
     taxon_id_provider: TaxonIdProvider = enzyme_lookup.fetch_taxon_id,
     table_label: str = KM_TABLE_LABEL,
+    computed: "list | None" = None,
 ) -> list[BRENDAKmEntry]:
     html = html_provider(ec_number)
     fallback_uniprot = _resolve_fallback_uniprot(
@@ -700,7 +708,11 @@ def _brenda_entries(
     # they're data-quality problems, not answers.
     entries = [e for e in entries if not e.flagged]
     # Nor a computed value: "predicted Ki value" is no measurement
-    # (row_form.predicted; fifth round of the real-values review).
+    # (row_form.predicted; fifth round of the real-values review). The rows
+    # left out are kept where the caller asked for them, so a refusal can say
+    # that they are all there is.
+    if computed is not None:
+        computed.extend(e for e in entries if row_form.predicted(getattr(e, "conditions", None)))
     entries = [e for e in entries if not row_form.predicted(getattr(e, "conditions", None))]
     if table_label != KI_TABLE_LABEL and entries:
         inhibitors = _inhibitor_keys(ec_number, html) | _activator_keys(ec_number, html)
@@ -1199,16 +1211,38 @@ PLAUSIBLE_FOR_SELECTION = {
     "km": (1e-7, 1e4, "mM"),
 }
 
+
+#: The kcat below which a row is refused even with no other to prefer: less
+#: than one turnover a day (1/86400 s). Lower than the 1e-3 that sets a row
+#: aside, because the two questions differ. Beside an ordinary row, a kcat of
+#: 5e-4 is probably a unit slip and there is something better to carry. Alone,
+#: it is what the paper reports, and slow enzymes exist: human ethanolamine
+#: kinase 0.00016 1/s (BRENDA ref 642040), Drosophila Dicer-2 on a 515 bp RNA
+#: 0.0005 1/s (ref 716223). Both were refused as "a number no enzyme has"
+#: (held-out benchmark, 2026-12-24; ADR 0183). Such a value is carried with a
+#: note saying how slow it is (`_row_notes`).
+KCAT_WITHHOLD_BELOW_PER_S = 1.0 / 86400.0
+
+
+def _withhold_range(quantity):
+    """(low, high, unit) outside which a constant is refused, or None."""
+    bounds = PLAUSIBLE_FOR_SELECTION.get(quantity)
+    if bounds and quantity == "kcat":
+        return (KCAT_WITHHOLD_BELOW_PER_S, bounds[1], bounds[2])
+    return bounds
+
+
 def _implausible_withheld(best, rows, quantity, log, tier):
-    """A not-found result when the row chosen is outside the plausible range,
-    which `_best_evidenced` allows only when EVERY row is (it sets
-    implausible rows aside whenever a plausible one exists); None otherwise.
+    """A not-found result when the row chosen is outside the range a constant
+    can have (`_withhold_range`), which `_best_evidenced` allows only when
+    EVERY row is outside the plausible one (it sets implausible rows aside
+    whenever a plausible one exists); None otherwise.
 
     The carbonic anhydrase kcat of 1e-06 1/s was carried as GROUNDED while
     its rows had plausible company; with none, the choice would still be a
     number no enzyme has, so nothing is reported and the rows are named."""
     q = _quantity_of(rows, quantity)
-    bounds = PLAUSIBLE_FOR_SELECTION.get(q)
+    bounds = _withhold_range(q)
     if not bounds or best is None:
         return None
     low, high, unit = bounds
@@ -1216,7 +1250,7 @@ def _implausible_withheld(best, rows, quantity, log, tier):
         return None
     values = [f"{e.km_value:g} {getattr(e, 'unit', None) or unit} (BRENDA ref {_ref(e)})" for e in rows]
     log.append(f"{tier}: every candidate {q} row is outside the physically plausible range "
-               f"({low:g} to {high:g} {unit}): {'; '.join(values)}; none is reported as a "
+               f"({low:.2g} to {high:g} {unit}): {'; '.join(values)}; none is reported as a "
                f"measurement (a unit slip or a misfiled row is far likelier)")
     return KineticResult(
         found=False,
@@ -1489,6 +1523,13 @@ def _row_notes(entry, quantity) -> list:
                      + (f" (a Hill coefficient of {hill.group(1)})" if hill else "")
                      + ": the inhibitor binds at more than one site, as an allosteric inhibitor "
                        "does, and a one-site model of inhibition leaves that out")
+    slowest = PLAUSIBLE_FOR_SELECTION["kcat"][0]
+    if quantity == "kcat" and entry.km_value and entry.km_value < slowest:
+        hours = 1.0 / entry.km_value / 3600.0
+        notes.append(f"the turnover is very slow (one every {hours:.2g} hours; almost every enzyme is "
+                     f"faster than {slowest:g} 1/s): BRENDA has no faster row for this enzyme, organism "
+                     "and substrate, so it is carried as reported, but a unit slip (per minute, or a "
+                     "specific activity) would look the same, so check the paper")
     if _is_mutant(entry):
         # Carried only when asked for ("IDH1 R132H") or when no wild-type
         # row exists; either way the reader is told it is a mutant's.
@@ -3380,10 +3421,18 @@ def resolve_kinetic_value(
     model_substrate = model_substrate or None
 
     log.append(f"BRENDA exact: {enzyme_ec}, {organism}, {substrate} ({quantity})")
+    computed: list = []
     exact = _brenda_entries(
         enzyme_ec, organism, substrate, html_provider, uniprot_provider,
-        taxon_id_provider, table_label=table_label,
+        taxon_id_provider, table_label=table_label, computed=computed,
     )
+    # Only when they are all there is: beside a measured row they are noise.
+    computed_values = [] if exact else [
+        f"{e.km_value:g} {e.unit} (BRENDA ref {_ref(e)})" for e in computed]
+    if computed_values:
+        log.append(f"BRENDA's {len(computed_values)} {quantity} row(s) for {organism} and {substrate} "
+                   f"say they were predicted or modelled, not measured, and are not used: "
+                   + "; ".join(computed_values))
     if exclude_references and exact:
         excluded = {str(r) for r in exclude_references}
         kept = [e for e in exact if str(getattr(e, "reference_id", None)) not in excluded]
@@ -3815,6 +3864,7 @@ def resolve_kinetic_value(
             found=False,
             source="not_found",
             substrates_available=available,
+            computed_values=computed_values,
             search_log=log,
         )
 
@@ -3873,6 +3923,7 @@ def resolve_kinetic_value(
             literature_candidates=candidates,
             substrates_available=_nothing_matched(
                 enzyme_ec, substrate, html_provider, table_label, []),
+            computed_values=computed_values,
             search_log=log,
         )
 
@@ -3888,6 +3939,7 @@ def resolve_kinetic_value(
         found=False,
         source="not_found",
         substrates_available=available,
+        computed_values=computed_values,
         search_log=log,
     )
 

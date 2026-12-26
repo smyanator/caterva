@@ -56,7 +56,7 @@ def half_saturation(commentary: Optional[str]) -> Optional[str]:
 
 # -- Constructs and preparations -------------------------------------------------
 
-_NEGATED = re.compile(r"\b(?:without|absence\s+of|no)\b[^,;]*$", re.IGNORECASE)
+_NEGATED = re.compile(r"\b(?:without|absence\s+of|no|(?:removal|cleavage)\s+of)\b[^,;]*$", re.IGNORECASE)
 
 _COSOLVENTS = (r"methanol|ethanol|DMSO|dimethyl\s*sulfoxide|dimethylsulfoxide|glycerol|acetonitrile"
                r"|(?:iso)?propanol|dioxane|acetone|trifluoroethanol|dimethylformamide|DMF|formamide"
@@ -86,7 +86,11 @@ _CONSTRUCTS = (
      "a truncated or extended construct"),
     # "recombinant wild-type enzyme in fusion with Aga2" (glucose oxidase,
     # ref 743744): yeast surface display, the enzyme tethered to a protein.
+    # "GST fusion UMP-CMP kinase" (human CMPK1, EC 2.7.4.14): the partner
+    # first and the enzyme after, chosen as the native row over a His-tagged one.
     (re.compile(r"\bfusion\s+(?:protein|enzyme|construct)\b|\bfused\s+(?:to|with)\b"
+                r"|\b(?:GST|MBP|SUMO|GFP|thioredoxin|Trx|NusA|glutathione\s+S-transferase"
+                r"|maltose[- ]binding\s+protein)[- ](?:fusion|fused)\b"
                 r"|\bin\s+fusion\s+with\b|\bfusion\s+with\b|\bsurface[- ]displayed\b", re.IGNORECASE),
      "a fusion construct"),
     # "in complex with monomer from Trypanosoma cruzi, pH 7.4, 25°C"
@@ -104,6 +108,8 @@ _CONSTRUCTS = (
                 r"(?:enzyme|crystal|aggregate)", re.IGNORECASE),
      "an immobilised enzyme"),
     (re.compile(r"\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-modified\b|\bchemically\s+modified\b"
+                # "S-nitrosoglutathione treated enzyme" (EC 1.11 series).
+                r"|(?<!non-)(?<!non )(?<!not )\b(?!non-)[A-Za-z][\w-]*[- ]treated\s+(?:enzyme|protein)\b"
                 r"|\bmodified\s+enzyme\b|\bpegylat\w+|\bglycated\b|\bacetylated\s+enzyme\b"
                 # "enzyme with O-carboxymethyl-poly-beta-cyclodextrin attached
                 # to surface" (bovine trypsin and BAEE, ref 668032, beside its
@@ -135,7 +141,11 @@ _CONSTRUCTS = (
     # (0.0361 mM / 154 1/s) is the native enzyme's, and plain "trypsin" was
     # modelled on the mesotrypsin paper instead (sixth round, R5A2-04).
     (re.compile(r"\bcleaved\s+(?:enzyme|form|protein)\b"
-                r"|\bautolys(?:ed|is)\s+(?:enzyme|form)\b", re.IGNORECASE),
+                r"|\bautolys(?:ed|is)\s+(?:enzyme|form)\b"
+                # "recombinant phosphorylated enzyme" beside the same paper's
+                # "non-phosphorylated enzyme" (E. coli RNase III, EC 3.1.26.3).
+                r"|(?<!non-)(?<!non )(?<!not )\b(?:hyper|auto)?phosphorylated\s+"
+                r"(?:enzyme|form|protein|kinase)\b", re.IGNORECASE),
      "a modification state of the enzyme"),
     # The sulfated row is passed over for the same paper's nonsulfated row,
     # and is NOT called an alteration of a "native" enzyme: human trypsin as
@@ -173,14 +183,28 @@ _CONSTRUCTS = (
                 r"with\s+[^,;]{1,60}?\s+for\s+\d+\s*(?:days?|weeks?|months?)\b"
                 r"|\b(?:animals|mice|rats)\s+(?:were\s+)?treated\s+with\b", re.IGNORECASE),
      "the enzyme of animals treated in vivo"),
+    # "enzyme purified from plants exposed to simulated acid rain" (EC
+    # 7.1.2.1): the enzyme of a stressed organism, returned without a word.
+    (re.compile(r"\b(?:plants?|seedlings?|cells?|leaves|roots|animals|mice|rats|cultures?)\s+"
+                r"(?:were\s+)?(?:exposed|subjected)\s+to\b", re.IGNORECASE),
+     "the enzyme of an organism under an experimental treatment"),
+    # "wild-type Dicer-2 in presence of protein R2D2 at equimolar level"
+    # (EC 3.1.26.3): the enzyme with a partner protein, not the enzyme alone.
+    (re.compile(r"\b(?:in\s+(?:the\s+)?)?presence\s+of\s+(?:\S+\s+){0,2}?(?:partner\s+|accessory\s+"
+                r"|regulatory\s+|binding\s+)?protein\s+[A-Z][A-Za-z0-9-]*\d[A-Za-z0-9-]*\b"),
+     "the enzyme with another protein present"),
     # "recombinant His12-tagged wild type enzyme" (Streptomyces xylose
     # isomerase, ref 728730) beside the same paper's "native wild type
     # enzyme", whose kcat is 7-fold higher: a tagged construct (fifth
     # round, R5V1-12).
     # "His-taggged" (sic; human CES1, ref 752090) is a tag too: BRENDA's
     # typos are read, not trusted to miss (sixth round, NEW-08).
-    (re.compile(r"\b(?:His|histidine|hexahistidine|GST|MBP|FLAG|Strep|SUMO)\d*[- ]?(?:tag+(?:g*ed)?)\b"
-                r"|\b(?:N|C)-terminal(?:ly)?\s+(?:His|histidine)\d*[- ]?tag", re.IGNORECASE),
+    # "N-terminal polyhistidine tag" (EC 1.13.12.22) and "C-term tagged
+    # enzyme" (EC 1.1.1.200) are tags too, and were returned with no word of it.
+    (re.compile(r"\b(?:poly-?|hexa-?|deca-?|\d+x?-?)?(?:His|histidine|GST|MBP|FLAG|Strep|SUMO)"
+                r"\)?(?:x?\d+)?[- ]?(?:tag+(?:g*ed)?)\b(?![- ](?:(?:was\s+|is\s+)?(?:removed|cleaved)|free)\b)"
+                r"|\b[NC]-?term(?:inal(?:ly)?|inus)?\.?[- ]+(?:[\w()-]+[- ])?tag(?:s|g*ed)?\b",
+                re.IGNORECASE),
      "a tagged construct"),
     # "recombinant refolded His-taggged wild-type enzyme" (CES1, ref 752090):
     # an enzyme refolded from inclusion bodies is a preparation of its own,

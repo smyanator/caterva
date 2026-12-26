@@ -174,7 +174,12 @@ _ROLE_RE = re.compile(
 #: "with" describes the construct, not something added to the assay.
 _PROTEIN_CHANGE_RE = re.compile(
     r"\b(?:removed|deleted|deletion|addition|insertion|substitution|mutation|"
-    r"truncat\w*|helix|strand|loop|domain|terminal|residues?)\b",
+    r"truncat\w*|helix|strand|loop|domain|terminal|residues?|"
+    # "recombinant enzyme construct with a His tag at the C-terminus" (EC
+    # 1.13.12.22): the tag is the construct's, and it was read as a compound
+    # added to the assay, so the report said the tagged row had been passed
+    # over for "the same paper's control without it", another tagged row.
+    r"termin(?:us|i)|(?:poly-?)?(?:his|histidine)?-?tag(?:s|ged)?)\b",
     re.IGNORECASE,
 )
 

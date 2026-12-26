@@ -60,6 +60,7 @@ Run from the repository root after `make setup`. "Checked" says what was done wh
 Notes
 
 - `score_heldout.py`, `keyword_baselines.py`, `followup_analyses.py` and `run_devset.py` overwrite their files in `results/`.
+- The held-out commands above reproduce the saved results only with the resolver that was evaluated. The resolver has been changed since, to fix faults this benchmark found (`CHANGELOG.md`, Unreleased), so check out commit `b59a985` first; run on a later commit they answer some queries differently.
 - The version evaluated is commit `d324f2e`. `Tests/brenda_client.py` and `Tests/row_form.py` changed afterwards (see `results/heldout_code_provenance.json`).
 - The full ablation edits source files and restores them, so it needs a clean checkout with nobody else working in it.
 - `--out replay` creates a directory `replay/`; compare it with `paper/results/` and delete it. Without `--out` the saved results are overwritten.
