@@ -57,12 +57,24 @@ def half_saturation(commentary: Optional[str]) -> Optional[str]:
 # -- Constructs and preparations -------------------------------------------------
 
 _NEGATED = re.compile(r"\b(?:without|absence\s+of|no)\b[^,;]*$", re.IGNORECASE)
+#: "non-immobilized enzyme", "non-truncated", "un-tagged": the plain enzyme,
+#: usually a paper's own control beside the altered row (EC 1.5.8.3, ref
+#: 655081: "pH 7.5, 37°C, non-immobilized enzyme" beside its immobilized row).
+_NOT_THIS = re.compile(r"\b(?:non|not|un)[- ]?$", re.IGNORECASE)
+#: A tag or fusion partner the row says the enzyme does not have.
+_ABSENT = re.compile(r"\b(?:lacking|devoid\s+of|free\s+of|minus|after\s+removal\s+of)\b[^,;]*$"
+                     r"|\b(?:cleaved|released|eluted|separated)\s+from\s*$", re.IGNORECASE)
+#: "His-tagged enzyme, tag removed": said in a later clause of the row.
+_TAG_REMOVED_LATER = re.compile(
+    r"\b(?:tags?|fusion\s+partners?)\s+(?:was\s+|were\s+|is\s+|are\s+|has\s+been\s+)?"
+    r"(?:\w+ly\s+)?(?:removed|cleaved|cut\s+off|deleted)\b", re.IGNORECASE)
 #: "after removal of the His-tag": an untagged enzyme again. Read for a tag or
 #: a fusion partner only: "after removal of the C-terminal domain" is a
 #: truncated enzyme, and the removal is what made it one.
 _TAKEN_OFF = re.compile(r"\b(?:removal|cleavage|removing|cleaving)\s+(?:of\s+)?[^,;]*$", re.IGNORECASE)
 #: What follows a tag's name when it is no longer there.
-TAG_IS_GONE = r"(?![- ](?:(?:was\s+|is\s+|has\s+been\s+)?(?:removed|cleaved)|free)\b)"
+TAG_IS_GONE = (r"(?![- ](?:(?:was\s+|is\s+|has\s+been\s+)?(?:\w+ly\s+)?"
+               r"(?:removed|cleaved|cut\s+off|deleted)|free)\b)")
 #: The rest of the clause makes the words a substrate's: "with GST fusion
 #: c-Jun as substrate", "acid-treated protein substrate".
 _NOT_A_SUBSTRATE = r"(?![^,;]*\bsubstrate)"
@@ -98,6 +110,18 @@ ASSAY_LABELS = frozenset({
     "an assay with a surfactant or ionic liquid added", "a solvent-isotope assay (in D2O)",
     "the enzyme with another protein present", "the enzyme inside permeabilised cells"})
 
+#: Labels a preference puts after a plain row, for which the row may still be
+#: the enzyme itself, so a row of one is carried with its note when it is all
+#: there is (ADR 0184). Trypsin is secreted sulfated; "cleaved" is the active
+#: form of a zymogen; a refolded enzyme has the native sequence; the enzyme of
+#: a treated animal or plant is that organism's own; "nucleotide binding domain
+#: 1" can be one site of the whole protein.
+MAY_BE_THE_ENZYME = frozenset({
+    SULFATED_FORM, "a modification state of the enzyme", "a refolded preparation",
+    "the enzyme of animals treated in vivo",
+    "the enzyme of an organism under an experimental treatment",
+    "a named domain of the enzyme", "a named subtype of the enzyme"})
+
 _CONSTRUCTS = (
     (re.compile(r"\bchimer(?:a|ic)\w*|\bdomain[- ]swap\w*|\b\w+dom-\w+", re.IGNORECASE),
      "a chimeric construct"),
@@ -113,7 +137,13 @@ _CONSTRUCTS = (
     (re.compile(r"(?:^|(?<=[,;]\s))nucleotide[- ]binding\s+(?:domain|fold)s?\s+\d(?:\s+and\s+\d)?(?=\s*(?:[,;]|$))",
                 re.IGNORECASE),
      "a named domain of the enzyme"),
-    (re.compile(r"\b[NC]-terminal\b[^,;]{0,30}\b(?:addition|extension|deletion|truncation)\b|\btruncat\w+|\bdeletion\s+(?:mutant|construct|variant)\b", re.IGNORECASE),
+    # "wild-type lacking C-terminal 40 amino acids" (EC 7.1.2.1, ref 688065)
+    # and "catalytically active 51 kDa C fragment of hexokinase" (EC 2.7.1.1,
+    # ref 640236) are truncations too, and were read as the whole enzyme.
+    (re.compile(r"\b[NC]-terminal\b[^,;]{0,30}\b(?:addition|extension|deletion|truncation)\b|\btruncat\w+|\bdeletion\s+(?:mutant|construct|variant)\b"
+                r"|\black(?:s|ing)\b[^,;]{0,40}\b(?:residues|amino\s+acids|terminus|the\s+[NC][- ]terminal)\b"
+                r"|\b\d+(?:\.\d+)?\s*kDa\s+(?:[NC]\s+|[NC][- ](?:terminal\s+)?)?fragment\b"
+                r"|\b[NC][- ]terminal\s+fragment\b|\bproteolytic\s+fragment\b", re.IGNORECASE),
      "a truncated or extended construct"),
     # "recombinant wild-type enzyme in fusion with Aga2" (glucose oxidase,
     # ref 743744): yeast surface display, the enzyme tethered to a protein.
@@ -130,8 +160,12 @@ _CONSTRUCTS = (
     # paper's "wild-type, pH 7.4, 25°C"): an interspecies heterodimer, carried
     # as T. brucei TIM in the review of the second round (2026-11-12). A
     # complex with a ligand or a regulatory protein is not one.
+    # A complex with the enzyme's OWN other subunit is the holoenzyme, so a
+    # subunit must be named as another protein's (review of ADR 0184).
     (re.compile(r"\bin\s+complex\s+with\s+(?:an?\s+|the\s+)?(?:intact\s+|wild[- ]type\s+"
-                r"|mutant\s+\S+\s+(?:of\s+)?)?(?:monomer|subunit|protomer)s?\b"
+                r"|mutant\s+\S+\s+(?:of\s+)?)?monomers?\b"
+                r"|\bin\s+complex\s+with\s+(?:an?\s+|the\s+)?(?:intact\s+|wild[- ]type\s+"
+                r"|mutant\s+\S+\s+(?:of\s+)?)?(?:subunit|protomer)s?\s+(?:of|from)\s+[A-Z][a-z]+\s+[a-z]+\b"
                 r"|\bin\s+complex\s+with\s+(?:an?\s+|the\s+)?(?:mutant\s+\S+\s+)?of\s+"
                 r"[A-Z][a-z]+\s+[a-z]+\b|\bhybrid\s+(?:enzyme|dimer|tetramer|protein)\b"
                 r"|\b(?:interspecies|hybrid)\s+heterodimer\b", re.IGNORECASE),
@@ -143,7 +177,15 @@ _CONSTRUCTS = (
                 # "S-nitrosoglutathione treated enzyme" (EC 1.11 series).
                 r"|(?<!non-)(?<!non )(?<!not )\b" + _CONTROL + r"[A-Za-z][\w-]*[- ]treated\s+(?:enzyme|protein)\b"
                 + _NOT_A_SUBSTRATE +
-                r"|\bmodified\s+enzyme\b|\bpegylat\w+|\bglycated\b|\bacetylated\s+enzyme\b"
+                r"|\bmodified\s+enzyme\b|\bpegylat\w+|\bglycated\b"
+                # enzyme_preparation.classify already calls these modified;
+                # altered_enzyme did not, so the two readers disagreed. Its
+                # "attachment of polyethylene glycol side chains" is left to
+                # classify alone: the AChE row saying that attachment does not
+                # alter the Km value is the native enzyme's Km (ADR 0092).
+                r"|\b(?:acetylated|biotinylated|carbamylated|succinylated|nitrated|methylated"
+                r"|maleylated|citraconylated)\s+(?:wild[- ]type\s+|recombinant\s+)?(?:enzyme|protein)\b"
+                r"|\b[\w-]+[- ]label(?:l?ed)\s+(?:enzyme|protein)\b"
                 # "enzyme with O-carboxymethyl-poly-beta-cyclodextrin attached
                 # to surface" (bovine trypsin and BAEE, ref 668032, beside its
                 # "wild-type" row): a polymer conjugate.
@@ -202,9 +244,13 @@ _CONSTRUCTS = (
      "an assay with a compound added"),
     # "Co-ADH", "Cu-ADH" (yeast ADH, ref 655741): the zinc enzyme with its
     # metal replaced, counted among native rows (fifth round's review).
-    (re.compile(r"\b(?:Co|Cu|Cd|Ni|Hg)(?:\(II\)|2\+)?-(?:substituted\s+)?(?:ADH|[A-Z]{2,6}|enzyme)\b"
+    # Only a STATED substitution, or the ADH series the label was written
+    # for. A bare metal prefix is often the native cofactor: "Cu-NIR" and
+    # "Cu-SOD" are copper enzymes as found (review of ADR 0184).
+    (re.compile(r"\b(?:Co|Cu|Cd|Ni|Hg)(?:\(II\)|2\+)?-(?:substituted\s+)?ADH\b"
+                r"|\b(?:Co|Cu|Cd|Ni|Hg)(?:\(II\)|2\+)?-substituted\b"
                 r"|\b(?:metal|cobalt|copper|cadmium|nickel|apo)[- ]substituted\b"
-                r"|\b(?:cobalt|copper|cadmium|nickel)[- ](?:enzyme|reconstituted)\b", 0),
+                r"|\b(?:cobalt|copper|cadmium|nickel)[- ]reconstituted\b", 0),
      "a metal-substituted enzyme"),
     # "after treatment with NaCl for 3 months" (the same paper): the enzyme
     # of animals treated in vivo, not the native enzyme.
@@ -241,8 +287,18 @@ _CONSTRUCTS = (
     # typos are read, not trusted to miss (sixth round, NEW-08).
     # "N-terminal polyhistidine tag" (EC 1.13.12.22) and "C-term tagged
     # enzyme" (EC 1.1.1.200) are tags too, and were returned with no word of it.
+    # Any named tag, not only the common six: "GFP-tagged", "StrepII-tagged",
+    # "Myc-tagged", "epitope-tagged" were returned with no word of it, so
+    # whether a tagged row was refused depended on which tag it carried
+    # (the adversarial review of this ADR, 2026-12-26).
     (re.compile(r"\b(?:poly-?|hexa-?|deca-?|\d+x?-?)?(?:His|histidine|GST|MBP|FLAG|Strep|SUMO)"
                 r"\)?(?:x?\d+)?[- ]?(?:tag+(?:g*ed)?)\b" + TAG_IS_GONE +
+                r"|\b(?!un|non|not|no|double|single|dual|without)[A-Za-z][\w]{1,14}(?:-[A-Za-z]\w*)?"
+                r"[- ]tag+(?:g*ed)?\b" + TAG_IS_GONE +
+                r"|\b(?:affinity|epitope|peptide|protein)[- ]tag+(?:g*ed)?\b" + TAG_IS_GONE +
+                # "isoenzyme His-SULT2B1a" (human SULT2B1, ref 645739): the
+                # tag, then the gene's name in capitals.
+                r"|(?-i:\bHis\d{0,2}-[A-Z]{2,}\w*)" +
                 r"|\b[NC]-?term(?:inal(?:ly)?|inus)?\.?[- ]+(?:[\w()-]+[- ])?tag(?:s|g*ed)?\b" + TAG_IS_GONE +
                 # "Sf/YCF1-His vesicles" (EC 7.2.2.2): the gene's name, then the tag.
                 # Capitals only: "Arg8-His9" is a peptide.
@@ -282,9 +338,19 @@ _CONSTRUCTS = (
                 r"|\bin\s+(?:an?\s+)?amphipols?\b|\bamphiphilic\s+system\b"
                 r"|\bin\s+[^,;]{0,60}\bdetergent\s+micelles\b", re.IGNORECASE),
      "an assay with a surfactant or ionic liquid added"),
-    (re.compile(r"\bsubtype\s+[A-Z0-9]{1,3}\b|\bclade\s+[A-Z]\b|\bdrug[- ]resistant\b"
-                r"|\bmultidrug[- ]resistant\b", re.IGNORECASE),
-     "a named subtype or variant of the enzyme"),
+    # "subtype B" of HIV-1 protease is a natural enzyme; the one from a
+    # "drug-resistant" isolate carries the mutations that made it so.
+    # It must qualify the ENZYME. "enzyme from a multidrug-resistant
+    # Staphylococcus aureus" is a strain's resistance, which usually lies in
+    # another gene (review of ADR 0184).
+    (re.compile(r"\b(?:multi)?drug[- ]resistant\s+(?:(?:clinical\s+|viral\s+)?"
+                r"(?:enzyme|protease|variant|mutant|isolate|strain\s+enzyme|form)\b"
+                r"|(?:HIV|HBV|HCV|influenza|M\.|Mycobacterium)\b)"
+                r"|\b(?:enzyme|protease|variant)\s+(?:of|from)\s+(?:a\s+)?(?:multi)?drug[- ]resistant\s+"
+                r"(?:variant|mutant|isolate)\b", re.IGNORECASE),
+     "a drug-resistant variant of the enzyme"),
+    (re.compile(r"\bsubtype\s+[A-Z0-9]{1,3}\b|\bclade\s+[A-Z]\b", re.IGNORECASE),
+     "a named subtype of the enzyme"),
 )
 
 
@@ -396,16 +462,70 @@ def named_variant_sentence(commentary: Optional[str]) -> Optional[str]:
                      "whether it is natural or engineered, and other forms can differ")
 
 
-def _first_construct(commentary: Optional[str], assay: bool) -> Optional[str]:
+def altered_enzyme(commentary: Optional[str], variants: bool = False) -> Optional[str]:
+    """Why a row measured something other than the enzyme as found ("a tagged
+    construct ('His-tagged')", "variant I22/S175"), or None: what the resolver
+    refuses to carry unless told `allow_altered` (ADR 0184). Narrower than
+    `altered_protein`, which also ranks `MAY_BE_THE_ENZYME`. With `variants`
+    (mutants asked for or allowed), a named variant is not a reason."""
+    return (_first_construct(commentary, assay=False, skip=MAY_BE_THE_ENZYME)
+            or (None if variants else named_variant(commentary)))
+
+
+#: "wild type enzyme and histidine-tagged enzyme" (Arabidopsis H+-ATPase, EC
+#: 7.1.2.1, ref 246931): one value given for both, so it is the plain enzyme's
+#: too. "wild-type and mutant His-tagged enzyme" is not this: both are tagged.
+#: Labels for which an absent or removed partner means the plain enzyme.
+_DETACHABLE = ("a tagged construct", "a fusion construct", "an enzyme bound to a carrier",
+               "an immobilised enzyme")
+#: "with GST-tagged c-Jun as substrate", "in the presence of His-tagged cyclin
+#: A": the tag is on something else. One real row says only "His-tagged
+#: substrate" (EC 2.4.1.68, ref 441442).
+_OF_ANOTHER_PROTEIN = re.compile(r"\bsubstrates?\b|\bcosubstrates?\b|\bacceptors?\b|\bdonors?\b",
+                                 re.IGNORECASE)
+_PARTNER_FIRST = re.compile(r"\b(?:in\s+the\s+presence\s+of|presence\s+of|with|using|plus|and)\s+$",
+                            re.IGNORECASE)
+#: What follows the label when the tagged or truncated thing is a partner
+#: protein rather than the enzyme: a protein's name, capitalised or one of
+#: these nouns. "with a His-tag at the C-terminus" is the enzyme's own.
+_ANOTHER_PROTEINS_NAME = re.compile(
+    r"^[- ]?(?:[A-Z][\w-]*|(?:co)?substrates?|peptides?|cyclins?|ubiquitins?|partners?"
+    r"|antibod(?:y|ies)|inhibitors?|activators?|acceptors?|donors?)\b")
+#: The partner named as no longer attached, after the label: "GST fusion
+#: protein cleaved with thrombin".
+_GONE_AFTER = re.compile(r"^[- ,]?\s*(?:\w+\s+){0,2}?(?:was\s+|is\s+|has\s+been\s+)?"
+                         r"(?:\w+ly\s+)?(?:removed|cleaved|cut\s+off|deleted)\b", re.IGNORECASE)
+
+
+def _clause_around(text: str, start: int, end: int) -> str:
+    left = max(text.rfind(",", 0, start), text.rfind(";", 0, start)) + 1
+    right = min((i for i in (text.find(",", end), text.find(";", end)) if i != -1), default=len(text))
+    return text[left:right]
+
+
+_AND_THE_PLAIN_ENZYME = re.compile(
+    r"\b(?:(?:wild[- ]?type|native|free|untagged)\s+(?:enzyme|protein|form)|untagged|tag-free)\s+and\s+"
+    r"(?:(?:the|a|an|recombinant|[NC]-terminal(?:ly)?)\s+)*$", re.IGNORECASE)
+
+
+def _first_construct(commentary: Optional[str], assay: bool,
+                     skip: frozenset = frozenset()) -> Optional[str]:
     text = commentary or ""
     for pattern, what in _CONSTRUCTS:
-        if (what in ASSAY_LABELS) != assay:
+        if (what in ASSAY_LABELS) != assay or what in skip:
             continue
         for m in pattern.finditer(text):
             before = text[max(0, m.start() - 40):m.start()]
-            if _NEGATED.search(before):
+            if _NEGATED.search(before) or _NOT_THIS.search(before) or _AND_THE_PLAIN_ENZYME.search(before):
                 continue
-            if what in ("a tagged construct", "a fusion construct") and _TAKEN_OFF.search(before):
+            if what in _DETACHABLE and (_TAKEN_OFF.search(before) or _ABSENT.search(before)):
+                continue
+            clause = _clause_around(text, m.start(), m.end())
+            after = clause[clause.find(m.group(0)) + len(m.group(0)):]
+            if what in _DETACHABLE and (_GONE_AFTER.search(after) or _TAG_REMOVED_LATER.search(text)):
+                continue
+            if not assay and (_OF_ANOTHER_PROTEIN.search(after)
+                              or (_PARTNER_FIRST.search(before) and _ANOTHER_PROTEINS_NAME.search(after))):
                 continue
             return f"{what} ({m.group(0).strip()!r})"
     return None
@@ -956,6 +1076,6 @@ def distinct_values(rows: Iterable[dict]) -> set:
 
 
 __all__ = [
-    "accessions", "condition_words", "altered_assay", "altered_protein", "construct_of", "construct_sentence", "half_saturation", "is_ion",
+    "accessions", "condition_words", "altered_assay", "altered_enzyme", "altered_protein", "construct_of", "construct_sentence", "half_saturation", "is_ion",
     "isoforms_of_accessions", "mutant_twins", "proteins_in_organism_of", "same_measurement",
 ]

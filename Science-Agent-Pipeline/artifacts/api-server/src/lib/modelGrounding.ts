@@ -184,7 +184,7 @@ function foldDifference(a: number, b: number): number | undefined {
  */
 async function groundOne(
   annotation: ModelAnnotation,
-  options: { allowCrossSpecies: boolean; allowVariants: boolean },
+  options: { allowCrossSpecies: boolean; allowVariants: boolean; allowAltered: boolean },
 ): Promise<GroundedParameter> {
   const base = {
     parameter: annotation.parameter,
@@ -256,6 +256,7 @@ async function groundOne(
       : {}),
     allowCrossSpecies: options.allowCrossSpecies,
     allowVariants: options.allowVariants,
+    allowAltered: options.allowAltered,
   });
 
   const value = result[annotation.quantity];
@@ -274,6 +275,24 @@ async function groundOne(
           `${organism} states another inhibition mode (${modes}). A KI belongs to the ` +
           "mechanism it was measured under, so none of these is this model's KI, and none " +
           "was used.",
+      };
+    }
+    // A value withheld under ADR 0184 is not a value no database holds. The
+    // rows are named, and this route's opt-in is `allowAltered` in the
+    // request body (the adversarial review of ADR 0184).
+    if (result.source === "altered_withheld") {
+      const rows = result.alteredValuesAvailable ?? [];
+      return {
+        ...base,
+        status: "not_found",
+        note:
+          `Every ${annotation.quantity.toUpperCase()} row left for ` +
+          `${annotation.enzymeName ?? annotation.ecNumber}` +
+          `${compound ? ` with ${isKi ? "inhibitor " : ""}${compound}` : ""} in ${organism} ` +
+          "measured an altered enzyme (tagged, truncated or the like) rather than the enzyme " +
+          `as found, so none was used${rows.length > 0 ? `: ${rows.slice(0, 6).join("; ")}` : ""}` +
+          `${rows.length > 6 ? `; and ${rows.length - 6} more` : ""}. ` +
+          'Send "allowAltered": true to use one, flagged as such.',
       };
     }
     return {
@@ -400,6 +419,7 @@ export async function groundAnnotatedModel(
   options: {
     allowCrossSpecies?: boolean;
     allowVariants?: boolean;
+    allowAltered?: boolean;
     format?: ModelFormat;
   } = {},
 ): Promise<ModelGroundingReport> {
@@ -417,6 +437,7 @@ export async function groundAnnotatedModel(
   const opts = {
     allowCrossSpecies: options.allowCrossSpecies === true,
     allowVariants: options.allowVariants === true,
+    allowAltered: options.allowAltered === true,
   };
   const entries = await Promise.all(
     annotations.map((annotation) => groundOne(annotation, opts)),

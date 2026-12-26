@@ -181,6 +181,12 @@ def build_parser(prog: str = "python -m caterva.compose") -> argparse.ArgumentPa
                              "one stating none, and a Ki only measured for another mode is refused. "
                              "The report flags a mismatch either way, and names the row the default "
                              "would carry when that row is another")
+    parser.add_argument("--allow-altered", action="store_true",
+                        help="carry a constant from a row that says it measured an altered enzyme "
+                             "(tagged, fused, truncated, chemically modified, a named variant) when "
+                             "no other row is left. By default such a constant is refused and the "
+                             "report lists the rows, each with its value and what it measured. A "
+                             "value carried this way is flagged as the altered enzyme's")
     parser.add_argument("--product",
                         help="the product, for constants measured on it: a reverse Km, a "
                              "product-inhibition Kp")
@@ -2978,6 +2984,7 @@ def _search_resolved(
             substrate=args.substrate, compounds=compounds_from(args),
             isoform=getattr(args, "isoform", None) or None,
             any_mode=bool(getattr(args, "any_mode", False)),
+            allow_altered=bool(getattr(args, "allow_altered", False)),
             resolve=resolve,
             mutation=getattr(args, "mutation", None) or None,
         )

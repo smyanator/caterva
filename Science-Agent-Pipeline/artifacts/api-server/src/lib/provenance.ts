@@ -585,6 +585,8 @@ export interface ParameterProvenance {
     | "cross_species_withheld"
     | "cross_species_too_distant"
     | "variant_withheld"
+    /** Every row left measured an altered enzyme (tagged, truncated, ...), ADR 0184. */
+    | "altered_withheld"
     /**
      * Every row BRENDA holds is outside the physically plausible range for
      * the constant (a kcat below one turnover a day, a Km below 1e-7 mM): a unit slip

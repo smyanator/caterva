@@ -122,6 +122,8 @@ def test_describe_is_silent_for_unstated_and_absent() -> None:
 
 
 def _ldh_ki(substrate: str):
+    """With `allow_altered`: what a tagged row says when it is carried. By
+    default it is refused (ADR 0184, `test_altered_withheld.py`)."""
     return resolve_kinetic_value(
         "1.1.1.27",
         "Homo sapiens",
@@ -135,6 +137,7 @@ def _ldh_ki(substrate: str):
         allow_cross_species=False,
         quantity="ki",
         lineage_provider=fixture_lineage_provider,
+        allow_altered=True,
     )
 
 

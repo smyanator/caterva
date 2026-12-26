@@ -630,6 +630,15 @@ function missingKeyDetails(
  * before an enzyme concentration is stated (XS5R2-05), so the two say the
  * same thing.
  */
+/** The rows a refusal names, joined, the first few of many. */
+function firstFewRows(rows: string[] | undefined, most = 6): string {
+  const all = rows ?? [];
+  const more = all.length - most;
+  return (
+    all.slice(0, most).join("; ") + (more > 0 ? `; and ${more} more` : "") || "unnamed"
+  );
+}
+
 function kcatWithheldReason(
   agentResult: Partial<ScienceAgentResult>,
   organism: string | undefined,
@@ -638,7 +647,16 @@ function kcatWithheldReason(
   if (agentResult.source === "cross_species_withheld") {
     const variantOnly = new Set(agentResult.crossSpeciesVariantOnly ?? []);
     const all = agentResult.crossSpeciesOrganismsAvailable ?? [];
-    const others = all.filter((o) => !variantOnly.has(o));
+    // Rows of an altered enzyme are withheld too (ADR 0184).
+    const altered = new Set(agentResult.crossSpeciesAlteredOnly ?? []);
+    const others = all.filter((o) => !variantOnly.has(o) && !altered.has(o));
+    if (others.length === 0 && altered.size > 0) {
+      return (
+        `BRENDA's only kcat rows for this enzyme outside ${organism ?? "the organism asked for"} ` +
+        `(${all.join(", ")}) measured an altered enzyme or a protein variant, so Vmax was not ` +
+        "bridged from them."
+      );
+    }
     if (others.length === 0 && all.length > 0 && variantOnly.size > 0) {
       const isozymeOnly = new Set(agentResult.crossSpeciesIsozymeOnly ?? []);
       if (all.every((o) => isozymeOnly.has(o))) {
@@ -677,6 +695,13 @@ function kcatWithheldReason(
       (variants.length > 0 ? ` (${variants.join(", ")})` : "") +
       " was measured on a sequence variant, not on the enzyme as found, " +
       "so Vmax was not bridged from it."
+    );
+  }
+  if (agentResult.source === "altered_withheld") {
+    return (
+      "Every kcat row left for this enzyme measured an altered enzyme, not the enzyme as found" +
+      ` (${firstFewRows(agentResult.alteredValuesAvailable)}), so Vmax was not bridged from one; ` +
+      "re-run with allowAltered to use one."
     );
   }
   if (agentResult.source === "implausible_withheld") {
@@ -728,6 +753,7 @@ function buildUnresolvedKineticProvenance(
     | "cross_species_withheld"
     | "cross_species_too_distant"
     | "variant_withheld"
+    | "altered_withheld"
     | "implausible_withheld"
     | "isoform_withheld"
     | "mode_withheld"
@@ -749,6 +775,9 @@ function buildUnresolvedKineticProvenance(
   /** Of `organismsAvailable`, those whose every row measured a protein
    *  variant, which allowCrossSpecies would still withhold (V7-04). */
   variantOnly?: string[],
+  /** Of `organismsAvailable`, those whose every usable row measured an
+   *  altered enzyme, which allowCrossSpecies alone would withhold (ADR 0184). */
+  alteredOnly?: string[],
 ): ParameterProvenance {
   const K = key.toUpperCase();
 
@@ -858,6 +887,18 @@ function buildUnresolvedKineticProvenance(
     };
   }
 
+  if (reason === "altered_withheld") {
+    return {
+      origin: "default",
+      unresolvedReason: "altered_withheld",
+      note:
+        `Every ${K} row left for this system measured an altered enzyme, not the enzyme as ` +
+        `found (${firstFewRows(organismsAvailable)}). An alteration can change the constant, so ` +
+        `none was used. Re-run with allowAltered to use one, understanding that the result ` +
+        `describes that altered enzyme, or supply ${key}= yourself.`,
+    };
+  }
+
   // Every row is a number no enzyme has (a kcat of 1e-06 1/s): reported
   // as the rows it is, never as "not found" and never as a measurement.
   if (reason === "implausible_withheld") {
@@ -881,8 +922,21 @@ function buildUnresolvedKineticProvenance(
     // rows all measured a variant is refused again after the opt-in (human
     // COX-2's kcat, Mus musculus N580A; fifth round's review, V7-04).
     const skip = new Set(variantOnly ?? []);
-    const usable = (organismsAvailable ?? []).filter((o) => !skip.has(o));
+    const altered = (alteredOnly ?? []).filter((o) => !skip.has(o));
+    const usable = (organismsAvailable ?? []).filter((o) => !skip.has(o) && !altered.includes(o));
     const variants = (organismsAvailable ?? []).filter((o) => skip.has(o));
+    if (usable.length === 0 && altered.length > 0) {
+      return {
+        origin: "default",
+        unresolvedReason: "cross_species_withheld",
+        note:
+          `No ${K} was measured in ${organismChosen ?? "the requested organism"}, and the rows ` +
+          `BRENDA has for other organisms (${altered.join(", ")}) measured an altered enzyme ` +
+          `(tagged, truncated or the like), so allowCrossSpecies alone would not fill it: re-run ` +
+          `with allowCrossSpecies and allowAltered to use one, or supply ${key}= yourself.` +
+          (variants.length > 0 ? ` Rows of a protein variant only, withheld: ${variants.join(", ")}.` : ""),
+      };
+    }
     if (usable.length === 0 && variants.length > 0) {
       return {
         origin: "default",
@@ -896,7 +950,8 @@ function buildUnresolvedKineticProvenance(
     const named =
       usable.length > 0
         ? usable.join(", ") +
-          (variants.length > 0 ? ` (rows of a protein variant only, withheld: ${variants.join(", ")})` : "")
+          (variants.length > 0 ? ` (rows of a protein variant only, withheld: ${variants.join(", ")})` : "") +
+          (altered.length > 0 ? ` (rows of an altered enzyme only, withheld: ${altered.join(", ")})` : "")
         : "another organism";
     return {
       origin: "default",
@@ -1142,6 +1197,7 @@ async function applyKineticResolution(
   domain: string,
   allowCrossSpecies: boolean,
   allowVariants: boolean,
+  allowAltered: boolean,
   physiologicalReference: ResolveQueryOptions["physiologicalReference"],
   parameters: Record<string, number | number[]>,
   parameterProvenance: Record<string, ParameterProvenance>,
@@ -1249,6 +1305,7 @@ async function applyKineticResolution(
       ...(inhibitionMode && working.substrate ? { modelSubstrate: working.substrate } : {}),
       quantity: key as "km" | "ki",
       allowVariants,
+      allowAltered,
       physiologicalReference,
       allowCrossSpecies,
     });
@@ -1300,6 +1357,12 @@ async function applyKineticResolution(
           "variant_withheld",
           agentResult.variantCandidatesAvailable,
         );
+      } else if (agentResult.source === "altered_withheld") {
+        provenanceUpdates[key] = buildUnresolvedKineticProvenance(
+          key,
+          "altered_withheld",
+          agentResult.alteredValuesAvailable,
+        );
       } else if (agentResult.source === "implausible_withheld") {
         provenanceUpdates[key] = buildUnresolvedKineticProvenance(
           key,
@@ -1323,6 +1386,7 @@ async function applyKineticResolution(
           organismChoice?.chosen,
           undefined,
           agentResult.crossSpeciesVariantOnly,
+          agentResult.crossSpeciesAlteredOnly,
         );
       } else if (agentResult.source === "cross_species_too_distant") {
         // The user DID opt in, and the check still refused. Reporting this
@@ -1578,6 +1642,7 @@ async function applyVmaxFromKcatResolution(
   parameterProvenance: Record<string, ParameterProvenance>,
   flags: string[],
   pairedKcat?: Partial<ScienceAgentResult>,
+  allowAltered = false,
 ): Promise<{
   parameters: Record<string, number | number[]>;
   parameterProvenance: Record<string, ParameterProvenance>;
@@ -1683,6 +1748,7 @@ async function applyVmaxFromKcatResolution(
     ...entities,
     quantity: "kcat",
     enzymeConc: enzymeConcOverride,
+    allowAltered,
   });
   // A name the kcat lookup chose is stated like the Km's (ADR 0182). When
   // the Km chose it first the substrate went out named, so nothing new is
@@ -3216,6 +3282,12 @@ export interface ResolveQueryOptions {
    */
   allowVariants?: boolean;
   /**
+   * Permit a value from a row that says it measured an altered enzyme
+   * (tagged, fused, truncated, chemically modified, a named variant), used
+   * only when no other row is left (ADR 0184). Off unless explicitly true.
+   */
+  allowAltered?: boolean;
+  /**
    * The pH and temperature the model is meant to represent, plus how far a
    * measurement may drift from them before it stops representing the
    * modelled system (ADR 0024, Decision 3).
@@ -3245,6 +3317,7 @@ export async function resolveQuery(
 ): Promise<ResolvedSimulation> {
   const allowCrossSpecies = options.allowCrossSpecies === true;
   const allowVariants = options.allowVariants === true;
+  const allowAltered = options.allowAltered === true;
   const physiologicalReference = options.physiologicalReference;
   const runId = randomUUID();
   const startTime = Date.now();
@@ -3389,6 +3462,7 @@ export async function resolveQuery(
         llmResult.domain,
         allowCrossSpecies,
         allowVariants,
+        allowAltered,
         physiologicalReference,
         parameters,
         parameterProvenance,
@@ -3412,6 +3486,7 @@ export async function resolveQuery(
         parameterProvenance,
         flags,
         bridgePairedKcat,
+        allowAltered,
       );
       parameters = vmaxResult.parameters;
       parameterProvenance = vmaxResult.parameterProvenance;
@@ -3760,6 +3835,7 @@ export async function resolveQuery(
       best.domain,
       allowCrossSpecies,
       allowVariants,
+      allowAltered,
       physiologicalReference,
       parameters,
       parameterProvenance,
@@ -3789,6 +3865,7 @@ export async function resolveQuery(
       parameterProvenance,
       flags,
       bridgePairedKcat,
+      allowAltered,
     );
     parameters = vmaxResult.parameters;
     parameterProvenance = vmaxResult.parameterProvenance;

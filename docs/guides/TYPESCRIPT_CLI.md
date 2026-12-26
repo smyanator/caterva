@@ -100,6 +100,13 @@ Add `--allow-cross-species` to accept a value measured in a different but
 sufficiently related organism when yours has none. Off by default, and
 candidates must still pass an NCBI Taxonomy relatedness check.
 
+Add `--allow-altered` to accept a value from a row that says it measured an
+altered enzyme (tagged, fused, truncated, chemically modified, a named
+variant) when no other row is left after the organism, isoform and
+inhibition-mode checks. Off by default: the refusal lists those rows and what
+each measured (ADR 0184). `resolve`, `simulate --resolve` and `report` take
+it.
+
 ## Run a simulation with everything sourced
 
 ```bash

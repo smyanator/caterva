@@ -606,11 +606,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         scored = getattr(resolved, "ensemble_candidates", []) or []
         if not scored:
-            message = (
-                f"Nothing resolved for {args.substrate} / {args.organism}. "
-                "There is no ensemble to draw -- a resolution failure to "
-                "report, not an empty band."
-            )
+            if getattr(resolved, "source", "") == "altered_withheld":
+                listed = "; ".join(getattr(resolved, "altered_values_available", []) or [])
+                message = (
+                    f"No ensemble for {args.substrate} / {args.organism}: every row left "
+                    f"was measured on an altered enzyme, so none was used ({listed}). "
+                    "The value exists; it was withheld (ADR 0184)."
+                )
+            else:
+                message = (
+                    f"Nothing resolved for {args.substrate} / {args.organism}. "
+                    "There is no ensemble to draw -- a resolution failure to "
+                    "report, not an empty band."
+                )
             print(json.dumps({"ok": False, "error": message}) if args.json else message)
             return 2
         result = sample_ensemble(

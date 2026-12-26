@@ -158,6 +158,12 @@ export const CustomModelBody = z
     start: optionalNumeric,
     end: optionalNumeric,
     points: integer.min(2).max(100_000).nullish(),
+    /**
+     * Use a constant whose only rows measured an altered enzyme -- tagged,
+     * fused, truncated, a named variant (ADR 0184). Without it such a
+     * constant is reported not_found, with the rows named.
+     */
+    allowAltered: z.boolean().optional(),
   })
   .refine((v) => Boolean(v.antimony) !== Boolean(v.sbml), {
     message: "supply exactly one of 'antimony' or 'sbml'",

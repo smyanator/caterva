@@ -101,11 +101,14 @@ def _args(**fields):
 def test_the_substrate_is_the_best_measured_with_the_cosubstrate_set_aside(recorded):
     choice = defaults.choose_substrate("2.7.1.1", "Homo sapiens")
     assert recorded == []
-    assert choice.chosen == "D-glucose" and choice.rows == {"km": 13, "kcat": 13}
+    # 12 and 10, not 13 and 13: rows of an altered enzyme are not counted
+    # since ADR 0184, because the search refuses them.
+    assert choice.chosen == "D-glucose" and choice.rows == {"km": 12, "kcat": 10}
     assert "the cosubstrate ATP set aside" in choice.why
     # Counted as the search counts: 12 of the 25 Km rows and 48 of the 61
     # kcat rows measured a mutant or an isozyme, which it withholds.
     assert "not counted, because the search cannot use them: 60 rows of a variant" in choice.why
+    assert "4 rows of an altered enzyme (tagged, fused or truncated), which --allow-altered takes" in choice.why
     # 2-deoxy-D-glucose is a synthetic analogue of D-glucose: since the sixth
     # round (NEW-12) it ranks after the natural sugars, its kcat row or not.
     assert [o.name for o in choice.alternatives][:2] == ["D-mannose", "D-fructose"]
@@ -114,7 +117,7 @@ def test_the_substrate_is_the_best_measured_with_the_cosubstrate_set_aside(recor
 
 def test_a_model_without_a_kcat_ranks_by_km_alone(recorded):
     choice = defaults.choose_substrate("2.7.1.1", "Homo sapiens", needs_kcat=False)
-    assert choice.chosen == "D-glucose" and choice.rows == {"km": 13}
+    assert choice.chosen == "D-glucose" and choice.rows == {"km": 12}
     assert choice.alternatives[0].name == "D-mannose"
 
 
@@ -127,9 +130,15 @@ def test_the_inhibitor_puts_a_product_of_the_reaction_last(recorded, monkeypatch
     # Since the fourth round every Substrates/Products cell is read (the
     # span-wrapped ones were missed): 1,5-anhydro-D-glucitol 6-phosphate is
     # also a product of the enzyme's, and ranks last with D-glucose 6-phosphate.
-    assert choice.chosen == "D-glucose 1,6-diphosphate" and choice.rows == {"ki": 2}
-    assert {o.name for o in choice.alternatives[-2:]} == {
-        "D-glucose 6-phosphate", "1,5-Anhydro-D-glucitol 6-phosphate"}
+    # 1, not 2: the other Ki row is one value for three forms of HK I, among
+    # them a truncate and the 50 kDa C-terminal half (ADR 0184).
+    assert choice.chosen == "D-glucose 1,6-diphosphate" and choice.rows == {"ki": 1}
+    # The two products are last of those with a usable row; plain "phosphate",
+    # whose one Ki row measured hexokinase III's carboxyl-domain, now has none
+    # at all (ADR 0184) and sorts behind them.
+    names = [o.name for o in choice.alternatives]
+    assert names[-3:] == ["D-glucose 6-phosphate", "1,5-Anhydro-D-glucitol 6-phosphate", "phosphate"]
+    assert choice.alternatives[-1].rows == {"ki": 0}
 
 
 def test_no_organism_prefers_human_when_it_covers_every_constant(recorded):
@@ -145,7 +154,7 @@ def test_the_command_line_prints_the_contract_shape_and_exits_3_on_nothing(recor
     assert set(printed) == {"choice", "note"}
     assert set(printed["choice"]) == {"role", "chosen", "why", "alternatives", "considered", "rows",
                                       "instead"}
-    assert printed["choice"]["rows"] == {"km": 13, "kcat": 13} and printed["choice"]["instead"] is None
+    assert printed["choice"]["rows"] == {"km": 12, "kcat": 10} and printed["choice"]["instead"] is None
     assert printed["choice"]["chosen"] == "D-glucose"
     assert printed["note"].startswith("No substrate was named, so Caterva used D-glucose:")
     assert defaults.main(["--ec", "2.7.1.1", "--organism", "zebrafish", "--json"]) == 3
@@ -448,7 +457,7 @@ def test_the_studio_result_carries_each_choice_in_order(tmp_path):
     # A synthetic analogue (2-deoxy-D-glucose) ranks after the natural
     # sugars since the sixth round (NEW-12).
     assert choice["alternatives"][0] == {"name": "D-mannose", "rows": {"km": 4, "kcat": 0}}
-    assert choice["rows"] == {"km": 13, "kcat": 13} and choice["instead"] is None
+    assert choice["rows"] == {"km": 12, "kcat": 10} and choice["instead"] is None
     assert search["substrate"] == "D-glucose" and search["measured"] == 2
     assert any(n.startswith("No substrate was named, so Caterva used D-glucose:")
                for n in outcome.result["notes"])
@@ -1053,5 +1062,8 @@ def test_a_compound_whose_every_km_row_is_altered_ranks_after_one_with_the_enzym
     _given(monkeypatch, {"km": altered + native, "kcat": []})
     choice = defaults.choose_substrate("3.4.15.1", "Homo sapiens", needs_kcat=False)
     assert choice.chosen == "Y-substrate"
-    assert "Z-substrate has more rows, but each measured a construct" in choice.why
+    # Since ADR 0184 such a row is not counted at all (the search refuses it),
+    # so the reason says the rows exist and why none is used.
+    assert "Z-substrate has 4 rows, but each measured an altered enzyme" in choice.why
+    assert "--allow-altered" in choice.why
     assert choice.alternatives[0].name == "Z-substrate"

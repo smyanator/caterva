@@ -135,6 +135,11 @@ def build_parser(prog: str = "caterva rates") -> argparse.ArgumentParser:
     lit.add_argument("--inhibitor", metavar="NAME",
                      help="the inhibitor's name, to look up its Ki for the mechanism the data "
                           "support (BRENDA files a Ki under the inhibitor)")
+    lit.add_argument("--allow-altered", action="store_true",
+                     help="compare with a row measured on an altered enzyme (tagged, fused, "
+                          "truncated, chemically modified or immobilised) when BRENDA has no "
+                          "other for this organism; without it the comparison is declined and "
+                          "the reason names each value (ADR 0184)")
     lit.add_argument("--isoform", metavar="NAME",
                      help="the isoform measured, e.g. LDH-A, so a row measured on another "
                           "isoform is not compared as though it were this one")
@@ -198,7 +203,7 @@ def main(argv: Optional[Sequence[str]] = None, prog: str = "caterva rates",
             level=args.level, significance=args.significance,
             linearizations=args.show_linearizations,
             literature=LiteratureQuery(args.ec, args.organism, args.substrate, args.inhibitor,
-                                       args.isoform) if args.ec else None,
+                                       args.isoform, args.allow_altered) if args.ec else None,
             resolver=resolver)
     except (NoUncertainty, Refused, FitRefused) as exc:
         print(f"{prog}: {exc}", file=sys.stderr)

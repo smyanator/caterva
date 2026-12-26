@@ -181,6 +181,12 @@ def _refused_reason(result: Any) -> str:
                 "are not borrowed across species")
     if source == "variant_withheld":
         return "BRENDA holds it only for protein variants (mutants), which are not the enzyme"
+    if source == "altered_withheld":
+        found = getattr(result, "altered_values_available", None) or []
+        return ("BRENDA holds it only for an altered enzyme"
+                + (f" ({'; '.join(found[:6])}" + (f"; and {len(found) - 6} more" if len(found) > 6 else "") + ")"
+                   if found else "") + ", which is not the enzyme as found; pass "
+                "--allow-altered to compare with one")
     if source == "implausible_withheld":
         found = getattr(result, "implausible_values", None) or []
         return ("every row BRENDA holds for it is outside the physically plausible range"
@@ -201,6 +207,7 @@ def compare(
     isoform: Optional[str],
     group: Optional[str] = None,
     resolver: Optional[Resolver] = None,
+    allow_altered: bool = False,
     conditional: Optional[str] = None,
     determined: bool = True,
 ) -> Comparison:
@@ -228,7 +235,8 @@ def compare(
         out.declined = True
         return out
     resolve = resolver or default_resolver()
-    kwargs: Dict[str, Any] = {"quantity": "ki" if is_ki else "km", "isoform": isoform or None}
+    kwargs: Dict[str, Any] = {"quantity": "ki" if is_ki else "km", "isoform": isoform or None,
+                              "allow_altered": bool(allow_altered)}
     if is_ki:
         kwargs.update(inhibition_mode=law.mode, model_substrate=substrate)
     result = resolve(ec, organism, compound, **kwargs)

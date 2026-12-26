@@ -95,8 +95,11 @@ def synthetic_inhibition(tmp_path, name, *, km_uM=30.0, ki_nM=590.0, kip_nM=2000
     return path
 
 
+# --allow-altered: both quinoline Ki rows measured a "recombinant His-tagged
+# enzyme", and since ADR 0184 such a row is compared only when asked for. The
+# refusal it gives without the flag is its own test, below.
 LDH = ["--ec", "1.1.1.27", "--organism", "human", "--substrate", "pyruvate",
-       "--inhibitor", QUINOLINE]
+       "--inhibitor", QUINOLINE, "--allow-altered"]
 
 
 # ---------------------------------------------------------------------------
@@ -337,10 +340,11 @@ def test_the_resolver_is_asked_as_compose_asks_it(tmp_path):
     code, _, err = run([str(path), "--isoform", "LDH-A"] + LDH, resolver=recording)
     assert code == 0, err
     assert calls == [
-        ("1.1.1.27", "Homo sapiens", "pyruvate", {"quantity": "km", "isoform": "LDH-A"}),
+        ("1.1.1.27", "Homo sapiens", "pyruvate",
+         {"quantity": "km", "isoform": "LDH-A", "allow_altered": True}),
         ("1.1.1.27", "Homo sapiens", QUINOLINE,
          {"quantity": "ki", "isoform": "LDH-A", "inhibition_mode": "competitive",
-          "model_substrate": "pyruvate"}),
+          "model_substrate": "pyruvate", "allow_altered": True}),
     ]
 
 
@@ -473,3 +477,21 @@ def test_a_name_that_is_several_enzymes_is_refused_naming_them(tmp_path):
     assert "## Verdict" in out  # the fit is still reported
     assert "EC 1.1.1.27 L-lactate dehydrogenase" in out and "EC 1.1.1.28 D-lactate dehydrogenase" in out
     assert "re-run with --ec 1.1.1.27" in err
+
+
+def test_without_the_flag_a_ki_of_a_tagged_enzyme_only_is_declined_and_named(tmp_path):
+    """ADR 0184: both quinoline Ki rows measured a His-tagged enzyme, so the
+    comparison is declined by default and the reason lists what was withheld
+    and how to ask for it."""
+    path = synthetic_inhibition(tmp_path, "competitive", km_uM=CITED_KM * 1000,
+                                ki_nM=CITED_KI_COMPETITIVE * 1e6)
+    plain = [a for a in LDH if a != "--allow-altered"]
+    code, out, err = run([str(path), "--json"] + plain, resolver=offline_resolver)
+    assert code == 0, err
+    km, ki = json.loads(out)["literature"]
+    assert km["cited"] == CITED_KM, "the Km row is the plain enzyme's and is still compared"
+    assert ki["cited"] is None and ki["found"] is False
+    assert ki["resolver_source"] == "altered_withheld"
+    assert "only for an altered enzyme" in ki["refused"]
+    assert "0.00059 mM: a tagged construct ('His-tagged')" in ki["refused"]
+    assert "--allow-altered" in ki["refused"]

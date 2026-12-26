@@ -74,6 +74,12 @@ export interface ResolverQuery {
    * reject candidates that are not plausibly comparable.
    */
   allowCrossSpecies?: boolean;
+  /**
+   * Opt in to a value from a row that says it measured an altered enzyme
+   * (tagged, fused, truncated, chemically modified, a named variant), used
+   * only when no other row is left (ADR 0184). Defaults to false.
+   */
+  allowAltered?: boolean;
   /** The isoform asked for ("LDH-A"): rows measuring it are used, and a
    * constant only measured on other isoforms is refused. */
   isoform?: string;
@@ -682,6 +688,14 @@ export interface UnresolvedKinetic {
   crossSpeciesIsozymeOnly?: string[];
   /** For variant_withheld: every withheld row names an isozyme (XS5R2-03). */
   variantIsozymesOnly?: boolean;
+  /** The rows withheld for measuring an altered enzyme, each with its value,
+   * what it measured and its reference. Empty unless `source` is
+   * "altered_withheld" (ADR 0184). Optional: an older runner sends none. */
+  alteredValuesAvailable?: string[];
+  /** Those of `crossSpeciesOrganismsAvailable` whose every usable row
+   * measured an altered enzyme, which --allow-cross-species alone would
+   * still withhold (ADR 0184). */
+  crossSpeciesAlteredOnly?: string[];
   /** For a compound with no row in the organism searched: what that
    * organism's rows are for, counted, in `caterva compose`'s words, so the
    * CLI, the API and compose offer the same alternatives (fifth round's
@@ -779,6 +793,15 @@ export function withheldSentence(
   return withheld === null ? said : `${withheld} ${said}`;
 }
 
+/**
+ * The rows a refusal names, joined, the first few of many: "0.0331 mM: a
+ * tagged construct ('His-tagged') (BRENDA ref 123)".
+ */
+function firstFew(rows: string[], most = 6): string {
+  const more = rows.length - most;
+  return rows.slice(0, most).join('; ') + (more > 0 ? `; and ${more} more` : '');
+}
+
 function withheldByPolicy(result: UnresolvedKinetic, advice: ModeAdvice): string | null {
   const list = (xs: string[], fallback: string) => (xs.length ? xs.join(', ') : fallback);
   switch (result.source) {
@@ -818,6 +841,10 @@ function withheldByPolicy(result: UnresolvedKinetic, advice: ModeAdvice): string
       }
       return `BRENDA's rows for this ${result.quantity} were all measured on protein variants ` +
         `(${list(result.variantCandidatesAvailable, 'unnamed')}), which describe the variant, not the enzyme.`;
+    case 'altered_withheld':
+      return `Every row left for this ${result.quantity} measured an altered enzyme, not the enzyme as found ` +
+        `(${firstFew(result.alteredValuesAvailable ?? []) || 'unnamed'}). An alteration can change the ` +
+        `constant, so none was used. Pass --allow-altered to use one, flagged as such.`;
     case 'implausible_withheld':
       return `Every ${result.quantity} row BRENDA holds for this system ` +
         `(${list(result.implausibleValues ?? [], 'unnamed')}) is outside the physically plausible ` +
@@ -831,7 +858,16 @@ function withheldByPolicy(result: UnresolvedKinetic, advice: ModeAdvice): string
       // Isozyme rows ("isoenzyme A") are wild-type proteins, not variants,
       // and are said as such (sixth round, XS5R2-03: Vibrio tyrosinaticus).
       const isozymeOnly = new Set(result.crossSpeciesIsozymeOnly ?? []);
-      const usable = result.crossSpeciesOrganismsAvailable.filter((o) => !variantOnly.has(o));
+      // Nor one whose rows all measured an altered enzyme (ADR 0184): those
+      // need --allow-altered as well.
+      const alteredOnly = result.crossSpeciesAlteredOnly ?? [];
+      const usable = result.crossSpeciesOrganismsAvailable.filter(
+        (o) => !variantOnly.has(o) && !alteredOnly.includes(o),
+      );
+      const alteredClause = alteredOnly.length
+        ? `; rows of an altered enzyme only (tagged, truncated or the like), taken only with ` +
+          `--allow-altered as well: ${alteredOnly.join(', ')}`
+        : '';
       const variants = result.crossSpeciesOrganismsAvailable.filter(
         (o) => variantOnly.has(o) && !isozymeOnly.has(o),
       );
@@ -839,6 +875,14 @@ function withheldByPolicy(result: UnresolvedKinetic, advice: ModeAdvice): string
       const isozymeClause = isozymes.length
         ? `; rows of a named isozyme only, taken only with --isoform naming it: ${isozymes.join(', ')}`
         : '';
+      if (usable.length === 0 && alteredOnly.length > 0) {
+        return `BRENDA has no row for this ${result.quantity} in the organism asked for, and the rows it ` +
+          `has for other organisms (${alteredOnly.join(', ')}) measured an altered enzyme (tagged, ` +
+          `truncated or the like), so --allow-cross-species alone would not fill it` +
+          (variants.length ? `; rows of a protein variant only, withheld: ${variants.join(', ')}` : '') +
+          isozymeClause +
+          `. Pass --allow-cross-species with --allow-altered to use one, flagged as such.`;
+      }
       if (usable.length === 0 && (variants.length > 0 || isozymes.length > 0)) {
         return `BRENDA has no row for this ${result.quantity} in the organism asked for, and its ` +
           `only rows elsewhere (${[...variants, ...isozymes].join(', ')}) ` +
@@ -850,7 +894,7 @@ function withheldByPolicy(result: UnresolvedKinetic, advice: ModeAdvice): string
       return `BRENDA holds this ${result.quantity} only for other organisms ` +
         `(${list(usable, 'unnamed')}` +
         (variants.length ? `; rows of a protein variant only, withheld: ${variants.join(', ')}` : '') +
-        isozymeClause +
+        isozymeClause + alteredClause +
         `). Pass --allow-cross-species to use one from a related organism, flagged as such.`;
     }
     default:
@@ -1318,6 +1362,7 @@ export async function resolveKinetic(
         quantity,
         enzymeConc: query.enzymeConc,
         allowCrossSpecies: query.allowCrossSpecies === true,
+        ...(query.allowAltered === true ? { allowAltered: true } : {}),
         ...(query.isoform ? { isoform: query.isoform } : {}),
         ...(query.inhibitionMode && quantity === 'ki'
           ? {
@@ -1374,6 +1419,8 @@ export async function resolveKinetic(
       crossSpeciesVariantOnly: names(parsed['crossSpeciesVariantOnly']),
       crossSpeciesIsozymeOnly: names(parsed['crossSpeciesIsozymeOnly']),
       ...(parsed['variantIsozymesOnly'] === true ? { variantIsozymesOnly: true } : {}),
+      alteredValuesAvailable: names(parsed['alteredValuesAvailable']),
+      crossSpeciesAlteredOnly: names(parsed['crossSpeciesAlteredOnly']),
       availableInTheOrganism:
         typeof parsed['availableInTheOrganism'] === 'string' && parsed['availableInTheOrganism'] !== ''
           ? (parsed['availableInTheOrganism'] as string)

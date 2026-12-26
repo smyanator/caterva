@@ -396,6 +396,8 @@ def select_for_model(search: Any, constants: Mapping[str, tuple], *,
         if outcome == "mode_withheld":
             reason += (f". Pass {ANY_MODE_FLAG} to use the resolver's pick whatever mode it "
                        f"states; the report still flags it")
+        elif outcome == "altered_withheld":
+            reason += ". Pass --allow-altered to use one; the report still says what it measured"
         elif outcome == "isoform_withheld" and isoform:
             reason += f" (--isoform {isoform})"
         out.withheld[identifier] = reason

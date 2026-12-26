@@ -39,6 +39,8 @@ export interface SimulationRequest {
    * Note the limit: a row whose commentary does not say either way is USABLE and uncertified. BRENDA does not require curators to write "wild-type", so an unlabelled mutant still passes regardless of this flag.
    */
   allowVariants?: boolean;
+  /** Permit a measured parameter from a row that says it measured an ALTERED enzyme -- tagged, fused, truncated, chimeric, chemically modified, or a named variant -- when no other row is left. Off by default (ADR 0184): the refusal lists those rows, their values and what each measured. The result then describes that altered enzyme, not the enzyme as found. A mutant needs allowVariants. */
+  allowAltered?: boolean;
   /**
    * The pH and temperature the model is meant to represent, plus how far a measurement may drift from them before it stops representing the modelled system. Used to grade the `conditionProximity` axis of a resolved parameter's reliability (ADR 0024 Decision 3, ADR 0027).
    * Optional, and never defaulted. "Physiological" has no organism-independent value: pH 7.4 and 37 C describe a mammal and misdescribe Thermus thermophilus, whose enzymes are measured near 70 C. Omit it and the axis reports `not_assessed` and says why, which is true; supplying a guess would report a confident `far` for a thermophile assay that was in fact ideal.

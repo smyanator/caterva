@@ -417,6 +417,12 @@ def test_evidence_against_the_mechanism_crosses_the_boundary(monkeypatch):
                "ecNumber": "1.1.1.27", "quantity": "ki", "substrate": QUINOLINE,
                "inhibitionMode": "competitive", "modelSubstrate": "pyruvate"}
     resolve = _ldh_page_resolver()
+    # Both rows are a His-tagged enzyme's: refused, and named, unless allowed.
+    refused = run_main(monkeypatch, resolve, payload)
+    assert refused["found"] is False and refused["source"] == "altered_withheld"
+    assert refused["alteredValuesAvailable"] == [
+        "0.00059 mM: a tagged construct ('His-tagged') (BRENDA ref 739793)"]
+    payload["allowAltered"] = True
     result = run_main(monkeypatch, resolve, payload)
     assert result["found"] is True and result["ki"] == 0.00059
     assert result["rowScope"]["inhibitionMode"] == "competitive"
@@ -467,7 +473,7 @@ def _hexokinase_page_resolver():
      ("competitive_inhibition", "competitive"), "glucose", (1.3, "640265")),
     (_ldh_page_resolver,
      {"enzymeName": "lactate dehydrogenase", "organism": "Homo sapiens", "ecNumber": "1.1.1.27",
-      "quantity": "ki", "substrate": QUINOLINE},
+      "quantity": "ki", "substrate": QUINOLINE, "allowAltered": True},
      ("noncompetitive_inhibition", "noncompetitive"), "pyruvate", (0.00059, "739793")),
 ])
 def test_with_no_mode_the_runner_returns_the_row_compose_any_mode_carries(
@@ -486,7 +492,8 @@ def test_with_no_mode_the_runner_returns_the_row_compose_any_mode_carries(
     resolve = make_resolver()
     motif_name, mode = motif
     answer = resolve(payload["ecNumber"], payload["organism"], payload["substrate"],
-                     quantity="ki", compare_mode=mode, model_substrate=model_substrate)
+                     quantity="ki", compare_mode=mode, model_substrate=model_substrate,
+                     allow_altered=payload.get("allowAltered", False))
     source, _ = to_parameter_source("reaction_Ki", answer)
     chosen = select_for_model(
         SimpleNamespace(resolutions={"reaction_Ki": SimpleNamespace(source=source)}),
@@ -764,6 +771,8 @@ def test_not_found_output_shape(monkeypatch):
         # isozymes, not variants (sixth round, XS5R2-03).
         "crossSpeciesIsozymeOnly": [],
         "variantIsozymesOnly": False,
+        "alteredValuesAvailable": [],
+        "crossSpeciesAlteredOnly": [],
         # Always present on the not-found branch, empty unless the miss was
         # a withheld variant (ADR 0029). Emitted unconditionally so a
         # consumer never distinguishes "absent" from "empty".
@@ -796,6 +805,8 @@ def test_not_found_output_shape(monkeypatch):
             "crossSpeciesOrganismsAvailable": [],
             "crossSpeciesVariantOnly": [], "crossSpeciesIsozymeOnly": [],
             "variantCandidatesAvailable": [], "variantIsozymesOnly": False,
+            "alteredValuesAvailable": [],
+            "crossSpeciesAlteredOnly": [],
             "implausibleValues": [], "isoformsAvailable": [],
         },
     }
@@ -846,6 +857,8 @@ def test_core_candidate_output_shape(monkeypatch):
         # isozymes, not variants (sixth round, XS5R2-03).
         "crossSpeciesIsozymeOnly": [],
         "variantIsozymesOnly": False,
+        "alteredValuesAvailable": [],
+        "crossSpeciesAlteredOnly": [],
         # Always present on the not-found branch, empty unless the miss was
         # a withheld variant (ADR 0029). Emitted unconditionally so a
         # consumer never distinguishes "absent" from "empty".
@@ -878,6 +891,8 @@ def test_core_candidate_output_shape(monkeypatch):
             "crossSpeciesOrganismsAvailable": [],
             "crossSpeciesVariantOnly": [], "crossSpeciesIsozymeOnly": [],
             "variantCandidatesAvailable": [], "variantIsozymesOnly": False,
+            "alteredValuesAvailable": [],
+            "crossSpeciesAlteredOnly": [],
             "implausibleValues": [], "isoformsAvailable": [],
         },
     }
@@ -1267,6 +1282,8 @@ def test_cross_species_withheld_output_shape(monkeypatch):
         # isozymes, not variants (sixth round, XS5R2-03).
         "crossSpeciesIsozymeOnly": [],
         "variantIsozymesOnly": False,
+        "alteredValuesAvailable": [],
+        "crossSpeciesAlteredOnly": [],
         # Always present on the not-found branch, empty unless the miss was
         # a withheld variant (ADR 0029). Emitted unconditionally so a
         # consumer never distinguishes "absent" from "empty".
@@ -1299,6 +1316,8 @@ def test_cross_species_withheld_output_shape(monkeypatch):
             "crossSpeciesOrganismsAvailable": ["Oryctolagus cuniculus", "Sus scrofa"],
             "crossSpeciesVariantOnly": [], "crossSpeciesIsozymeOnly": [],
             "variantCandidatesAvailable": [], "variantIsozymesOnly": False,
+            "alteredValuesAvailable": [],
+            "crossSpeciesAlteredOnly": [],
             "implausibleValues": [], "isoformsAvailable": [],
         },
     }

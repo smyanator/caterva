@@ -162,6 +162,10 @@ _MODE = re.compile(r"\b(non-?competitive|un-?competitive|mixed(?:-type)?|competi
 #: An option whose rows the search cannot use, in a note.
 USABLE_NONE = "no usable row"
 
+#: Why rows of a tagged, fused, truncated, modified or immobilised enzyme are
+#: not counted: the search refuses them (ADR 0184).
+_ALTERED_ASIDE = "an altered enzyme (tagged, fused or truncated), which --allow-altered takes"
+
 
 @dataclass(frozen=True)
 class Option:
@@ -1093,6 +1097,18 @@ def _usable(rows: Sequence[_Row], isoform: Optional[str] = None, mode: Optional[
                 matched = False if moded else matched
             out.set_aside["another inhibition mode"] += max(0, len(usable) - len(moded))
             usable = moded
+    # Rows the resolver now refuses (ADR 0184): a tagged, fused, truncated,
+    # chemically modified or immobilised enzyme. Counting them chose a
+    # substrate on rows the search then withheld, and said so in the reason
+    # ("2 Km, 1 kcat"). `variants=True`: a named variant is counted as a
+    # variant above, by `wild`, and must not be counted twice here.
+    from caterva.checkout import literature_module
+
+    altered_enzyme = literature_module("row_form").altered_enzyme
+    plain = [r for r in usable if not altered_enzyme(r.conditions, variants=True)]
+    out.set_aside[_ALTERED_ASIDE] += (
+        len(usable) - len(plain))
+    usable = plain
     out.rows = usable
     if isoform and usable:
         out.names_isoform = matched or any(_accession_says(r.uniprot, isoform) for r in usable)
@@ -1740,6 +1756,17 @@ def _choose_substrate(ec: str, organism: Optional[str], needs_kcat: bool,
     altered = [counts.name(k) for k in candidates if rows(k)["km"] and counts.own(k, "km") == 0
                and total(k) > total(best) and has_both(k) == has_both(best)
                and not is_cofactor(counts.name(k)) and not neighbours[k]]
+    # Rows of an altered enzyme are not counted at all since ADR 0184 (the
+    # search refuses them), so a compound whose every row is one has no
+    # usable row and would otherwise be passed over with no reason given.
+    withheld = [(counts.name(k), counts.set_aside(k, tables)[_ALTERED_ASIDE])
+                for k in candidates if k != best and total(k) == 0
+                and counts.set_aside(k, tables)[_ALTERED_ASIDE]
+                and sum(counts.raw(k, tables).values()) > total(best)]
+    if withheld:
+        how += ("; " + ", ".join(f"{n} has {_plural(c, 'row')}" for n, c in withheld[:3])
+                + ", but each measured an altered enzyme (tagged, fused, truncated or the like), "
+                  "which the search refuses unless --allow-altered asks for one")
     if altered and r["km"]:
         how += ("; " + ", ".join(altered[:3]) + (" has" if len(altered) == 1 else " have")
                 + " more rows, but each measured a construct or altered preparation, an apparent "

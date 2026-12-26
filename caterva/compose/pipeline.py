@@ -265,7 +265,8 @@ class ComposedModel:
             not_found=dict(not_found or {}),
         )
 
-    def parameter_requests(self, *, any_mode: bool = False) -> List[Any]:
+    def parameter_requests(self, *, any_mode: bool = False,
+                           allow_altered: bool = False) -> List[Any]:
         """`ParameterRequest`s for `caterva/agents`, or an empty list.
 
         Empty when no subject was named -- see the module docstring. An
@@ -292,6 +293,9 @@ class ComposedModel:
         and it also says what it would have returned for the mode, so the
         report can name the row the default carries (1.5 mM above, where
         the answer carries 1.3 mM).
+
+        `allow_altered` goes with every request: a constant whose only rows
+        measured an altered enzyme is then carried, flagged, not refused.
         """
         if self.subject is None:
             return []
@@ -364,6 +368,7 @@ class ComposedModel:
                 # only sent with a mode, ranked by or compared with.
                 model_substrate=(self.substrate if motif_mode(quantity) else None),
                 paired=paired(quantity),
+                allow_altered=allow_altered,
             )
             for quantity in wanted
         ]
@@ -549,6 +554,7 @@ def compose_and_parameterise(
     isoform: Optional[str] = None,
     any_mode: bool = False,
     mutation: Optional[str] = None,
+    allow_altered: bool = False,
 ) -> Tuple[ComposedModel, Any]:
     """Compose, then run the agent architecture over the result.
 
@@ -559,14 +565,16 @@ def compose_and_parameterise(
 
     `isoform` is the isoform the model is about and `any_mode` turns off
     ranking a Ki by the model's inhibition mode; both reach the resolver
-    with each request (`ComposedModel.parameter_requests`).
+    with each request (`ComposedModel.parameter_requests`), as does
+    `allow_altered`, which lets a row of an altered enzyme be carried when
+    no other row is left (ADR 0184).
     """
     model = compose(query, subject=subject, organism=organism, substrate=substrate, compounds=compounds)
     if isoform:
         model = replace(model, isoform=isoform)
     if mutation:
         model = replace(model, mutation=mutation)
-    requests = model.parameter_requests(any_mode=any_mode)
+    requests = model.parameter_requests(any_mode=any_mode, allow_altered=allow_altered)
     if not requests:
         return model, None
 

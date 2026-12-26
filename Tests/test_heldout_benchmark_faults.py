@@ -35,12 +35,12 @@ def heldout(ec: str) -> str:
     return gzip.decompress((PAGES / f"brenda_{ec}.html.gz").read_bytes()).decode("utf-8", "replace")
 
 
-def ask(html_or_ec: str, organism: str, compound: str, quantity: str):
+def ask(html_or_ec: str, organism: str, compound: str, quantity: str, **extra):
     html = html_or_ec if "<" in html_or_ec else heldout(html_or_ec)
     ec = "1.1.1.1" if "<" in html_or_ec else html_or_ec
     return resolve_kinetic_value(ec, organism, compound, html_provider=lambda _ec: html,
                                  uniprot_provider=lambda *_: None, taxon_id_provider=lambda *_: None,
-                                 search_literature=False, quantity=quantity)
+                                 search_literature=False, quantity=quantity, **extra)
 
 
 # -- Rows the parser lost or misread ------------------------------------------
@@ -198,7 +198,9 @@ def test_a_tagged_row_is_not_called_the_control_without_a_tag():
                                       table_label="KM Values" if q == "km" else "Turnover Numbers"):
             if "tag" not in (e.conditions or ""):
                 continue
-            r = ask("1.13.12.22", e.organism, e.substrate, q)
+            # Refused by default since ADR 0184; the wording is of a carried row.
+            assert ask("1.13.12.22", e.organism, e.substrate, q).source == "altered_withheld"
+            r = ask("1.13.12.22", e.organism, e.substrate, q, allow_altered=True)
             assert r.found and "control without it" not in (r.chosen_because or "")
             assert any("tagged construct" in n for n in r.row_notes)
 

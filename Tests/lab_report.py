@@ -282,6 +282,12 @@ def _provenance_lines() -> list[str]:
     return lines
 
 
+def _first_few(rows: Sequence[str], most: int = 6) -> str:
+    """The rows a refusal names, joined, the first few of many."""
+    more = f"; and {len(rows) - most} more" if len(rows) > most else ""
+    return "; ".join(rows[:most]) + more
+
+
 def build_report(
     *,
     title: str,
@@ -542,6 +548,13 @@ def build_report(
             "variant_withheld": (
                 "every value found was measured on a protein variant rather "
                 "than the enzyme as found"
+            ),
+            "altered_withheld": (
+                "every value left was measured on an altered enzyme (tagged, "
+                "truncated or the like) rather than the enzyme as found, so "
+                "none was used: " + _first_few(
+                    list(getattr(result, "altered_values_available", []) or []))
+                + " (pass --allow-altered, or allowAltered in the parameter, to use one)"
             ),
             "implausible_withheld": (
                 "every value found is outside the physically plausible range "

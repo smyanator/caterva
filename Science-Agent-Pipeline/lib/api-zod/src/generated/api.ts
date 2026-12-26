@@ -204,6 +204,7 @@ export const ListSimulationJobsResponse = zod.array(
  */
 export const runSimulationBodyAllowCrossSpeciesDefault = false;
 export const runSimulationBodyAllowVariantsDefault = false;
+export const runSimulationBodyAllowAlteredDefault = false;
 
 export const RunSimulationBody = zod.object({
   query: zod
@@ -222,6 +223,12 @@ export const RunSimulationBody = zod.object({
     .default(runSimulationBodyAllowVariantsDefault)
     .describe(
       'Permit a measured parameter from a protein VARIANT -- a point mutant, or a named isozyme -- rather than the enzyme as found. Off by default (ADR 0029).\nBRENDA\'s commentary says things like \"Y124C mutant\" and \"isozyme H4\" in the same string that carries pH and temperature. Rows that say so are removed before selection, because selection takes the minimum and active-site substitutions are chosen precisely BECAUSE they change the kinetics -- in the acetylcholinesterase turnover table the lowest mutant kcat sits twelve times below the lowest wild-type one.\nEnabling this permits a value measured on a different protein. The result describes that variant, not the enzyme you named.\nNote the limit: a row whose commentary does not say either way is USABLE and uncertified. BRENDA does not require curators to write \"wild-type\", so an unlabelled mutant still passes regardless of this flag.\n',
+    ),
+  allowAltered: zod
+    .boolean()
+    .default(runSimulationBodyAllowAlteredDefault)
+    .describe(
+      "Permit a measured parameter from a row that says it measured an ALTERED enzyme -- tagged, fused, truncated, chimeric, chemically modified, or a named variant -- when no other row is left. Off by default (ADR 0184): the refusal lists those rows, their values and what each measured. The result then describes that altered enzyme, not the enzyme as found. A mutant needs allowVariants.\n",
     ),
   physiologicalReference: zod
     .object({

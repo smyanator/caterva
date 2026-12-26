@@ -90,6 +90,17 @@ const NEEDS_MORE_THAN_A_CLEAN_CHECKOUT: Record<string, string> = {
   ensemble:
     'samples the published values for the enzyme, which means a BRENDA ' +
     'lookup over the network.',
+  catalog:
+    'reads BRENDA\'s own page for the EC number to list the organisms, ' +
+    'substrates and inhibitors it files, so it needs BRENDA reachable at ' +
+    'that instant. It was in the offline set until 2026-12-26, where it ' +
+    'passed only because BRENDA answered: the page is 3.5 MB and the ' +
+    'client gives up after 15 s, so a slow day makes it exit 1 ' +
+    '("Could not read BRENDA\'s page ... The read operation timed out"). ' +
+    'catalogCommand.test.ts covers the command itself (listed in help, ' +
+    'and what it says when the EC number is missing or malformed) without ' +
+    'the network; what is not asserted offline anywhere is the exit code ' +
+    'of a successful listing.',
 };
 
 let examples: string[];

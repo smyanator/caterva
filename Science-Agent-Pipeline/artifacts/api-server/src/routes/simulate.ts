@@ -266,7 +266,7 @@ router.post(
         return;
       }
 
-      const { antimony, sbml, start, end, points } = parse.data;
+      const { antimony, sbml, start, end, points, allowAltered } = parse.data;
 
       // The job's `query` is a label for a request that has no query. It is
       // what Recent Runs and the job record display, so it says what the
@@ -283,6 +283,7 @@ router.post(
         start,
         end,
         points,
+        allowAltered,
       }).catch((err) => {
         logger.error(
           { err, jobId: job.jobId },
@@ -653,15 +654,17 @@ router.post(
       // way: the permissive reading of a missing flag is how an opt-in
       // quietly stops being one.
       const allowVariants = parse.data.allowVariants === true;
+      const allowAltered = parse.data.allowAltered === true;
       const physiologicalReference = parse.data.physiologicalReference;
       const normalizedQuery = normalizeQuery(
         query,
         allowCrossSpecies,
         allowVariants,
         physiologicalReference,
+        allowAltered,
       );
       logger.info(
-        { query, normalizedQuery, allowCrossSpecies, allowVariants },
+        { query, normalizedQuery, allowCrossSpecies, allowVariants, allowAltered },
         "Enqueuing simulation job",
       );
 
@@ -699,6 +702,7 @@ router.post(
         allowCrossSpecies,
         allowVariants,
         physiologicalReference,
+        allowAltered,
       ).catch((err) => {
         logger.error(
           { err, jobId: job.jobId },
@@ -748,6 +752,7 @@ export function normalizeQuery(
   allowCrossSpecies = false,
   allowVariants = false,
   physiologicalReference?: RunSimulationRequest["physiologicalReference"],
+  allowAltered = false,
 ): string {
   const base = query.trim().toLowerCase().replace(/\s+/g, " ");
   const withSpecies = allowCrossSpecies
@@ -764,9 +769,11 @@ export function normalizeQuery(
   //
   // Appended only when on, so entries written before this still hit for the
   // default path rather than being silently invalidated.
-  const withVariants = allowVariants
-    ? `${withSpecies} [allow-variants]`
-    : withSpecies;
+  // `allowAltered` (ADR 0184) for the same reason, the same way.
+  const withVariants =
+    withSpecies +
+    (allowVariants ? " [allow-variants]" : "") +
+    (allowAltered ? " [allow-altered]" : "");
 
   // The reference is part of the key for the same reason allowCrossSpecies
   // is, and the argument is ADR 0016's: two callers who state different
@@ -1476,6 +1483,7 @@ async function runCustomModelPipeline(
     start?: number | null | undefined;
     end?: number | null | undefined;
     points?: number | null | undefined;
+    allowAltered?: boolean | undefined;
   },
 ): Promise<void> {
   const abort = new AbortController();
@@ -1503,7 +1511,10 @@ async function runCustomModelPipeline(
       // modelGrounding pulls in queryResolver and the resolution graph;
       // load it only when a custom model actually needs grounding.
       const { groundAnnotatedModel } = await import("../lib/modelGrounding");
-      grounding = await groundAnnotatedModel(declared, { format });
+      grounding = await groundAnnotatedModel(declared, {
+        format,
+        allowAltered: model.allowAltered === true,
+      });
 
       if (grounding.problems.length > 0) {
         queue.setJobError(jobId, {
@@ -1666,6 +1677,7 @@ async function runPipeline(
   allowCrossSpecies = false,
   allowVariants = false,
   physiologicalReference?: RunSimulationRequest["physiologicalReference"],
+  allowAltered = false,
 ): Promise<void> {
   const abort = new AbortController();
   queue.registerAbortController(jobId, abort);
@@ -1680,6 +1692,7 @@ async function runPipeline(
     const resolved = await resolveQuery(query, {
       allowCrossSpecies,
       allowVariants,
+      allowAltered,
       physiologicalReference,
     });
 

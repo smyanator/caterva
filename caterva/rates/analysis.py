@@ -299,7 +299,7 @@ def _compare_groups(analysis: Analysis, names: List[str]) -> Optional[group_test
 
 def compare_literature(analysis: Analysis, *, ec: str, organism: Optional[str],
                        substrate: Optional[str], inhibitor: Optional[str], isoform: Optional[str],
-                       resolver=None) -> None:
+                       resolver=None, allow_altered: bool = False) -> None:
     """Fill `analysis.literature`: the reported law's Km under `substrate`,
     and each reported inhibition law's constant under `inhibitor`."""
     data = analysis.data
@@ -323,7 +323,7 @@ def compare_literature(analysis: Analysis, *, ec: str, organism: Optional[str],
                     constant="Km", law=first.law, interval=km, column=data.units[SUBSTRATE],
                     ec=ec, organism=organism, compound=substrate, substrate=substrate,
                     isoform=isoform, group=result.group, resolver=resolver,
-                    determined=_determined(first, "Km")))
+                    allow_altered=allow_altered, determined=_determined(first, "Km")))
         if inhibitor and data.has_inhibitor:
             for law_result in reported:
                 law = law_result.law
@@ -338,7 +338,8 @@ def compare_literature(analysis: Analysis, *, ec: str, organism: Optional[str],
                     constant=label, law=law, interval=law_result.interval(label),
                     column=data.units[INHIBITOR], ec=ec, organism=organism, compound=inhibitor,
                     substrate=substrate, isoform=isoform, group=result.group, resolver=resolver,
-                    conditional=conditional, determined=_determined(law_result, label))
+                    allow_altered=allow_altered, conditional=conditional,
+                    determined=_determined(law_result, label))
                 _relate(found, result)
                 analysis.literature.append(found)
 

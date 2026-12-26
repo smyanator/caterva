@@ -375,6 +375,18 @@ def bridge_vmax(kcat_result, enzyme_conc: float, km: float | None):
     from caterva.core.validation import vmax_from_kcat
 
     if not getattr(kcat_result, "found", False) or kcat_result.value is None:
+        # A kcat withheld under ADR 0184 is not a kcat that does not exist:
+        # the rows are named, and the opt-in makes the bridge possible
+        # (the adversarial review of ADR 0184).
+        if getattr(kcat_result, "source", "") == "altered_withheld":
+            from lab_report import _first_few
+
+            listed = _first_few(list(getattr(kcat_result, "altered_values_available", []) or []))
+            return None, (
+                "vmax could not be derived: every kcat row left was measured on an "
+                f"altered enzyme, so none was used: {listed}. Pass --allow-altered "
+                "(allowAltered in the parameter) to use one and derive Vmax from it."
+            )
         return None, (
             "vmax could not be derived: an enzyme concentration was given, "
             "but no kcat was found to combine it with. Vmax = kcat x [E]0 "
@@ -592,6 +604,7 @@ def run_payload(payload: dict) -> dict:
                 **lookups,
                 quantity=str(entry.get("quantity", "km")),
                 allow_cross_species=bool(entry.get("allowCrossSpecies", False)),
+                allow_altered=entry.get("allowAltered") is True,
             )
         except Exception as exc:  # noqa: BLE001 - reported, never a traceback
             return _failure(f"Could not resolve {name!r}: {exc}")
@@ -631,6 +644,7 @@ def run_payload(payload: dict) -> dict:
                         "allowCrossSpecies", False
                     )
                 ),
+                allow_altered=(payload.get("parameters") or [{}])[0].get("allowAltered") is True,
             )
         except Exception as exc:  # noqa: BLE001 - reported, never a traceback
             return _failure(f"Could not resolve kcat: {exc}")

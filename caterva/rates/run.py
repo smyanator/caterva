@@ -39,6 +39,9 @@ class LiteratureQuery:
     substrate: Optional[str] = None
     inhibitor: Optional[str] = None
     isoform: Optional[str] = None
+    #: Compare with a row of an altered enzyme when BRENDA has no other
+    #: (ADR 0184). False declines the comparison and says what was withheld.
+    allow_altered: bool = False
 
 
 @dataclass
@@ -112,7 +115,8 @@ def execute(data: Dataset, *, sigma_from: Optional[str] = None, error_model: Opt
         try:
             compare_literature(analysis, ec=subject.ec, organism=organism,
                                substrate=literature.substrate, inhibitor=literature.inhibitor,
-                               isoform=literature.isoform, resolver=resolver)
+                               isoform=literature.isoform, resolver=resolver,
+                               allow_altered=literature.allow_altered)
         except LiteratureUnavailable as exc:
             analysis.literature = []
             analysis.literature_refused = str(exc)

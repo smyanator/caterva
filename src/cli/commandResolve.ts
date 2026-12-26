@@ -59,6 +59,8 @@ export interface ResolveOptions {
   enzymeConc?: number;
   /** --allow-cross-species. Off unless the flag is present (ADR 0024). */
   allowCrossSpecies?: boolean;
+  /** --allow-altered. Off unless the flag is present (ADR 0184). */
+  allowAltered?: boolean;
   /** --isoform LDH-A: use rows that measured this isoform. */
   isoform?: string;
   /** --mode competitive: take a Ki row that states this mechanism, by the
@@ -110,6 +112,7 @@ export async function commandResolve(options: ResolveOptions): Promise<number> {
       quantity,
       enzymeConc: options.enzymeConc,
       allowCrossSpecies: options.allowCrossSpecies === true,
+      ...(options.allowAltered === true ? { allowAltered: true } : {}),
       ...(options.isoform ? { isoform: options.isoform } : {}),
       ...(options.inhibitionMode ? { inhibitionMode: options.inhibitionMode } : {}),
       ...(options.modelSubstrate ? { modelSubstrate: options.modelSubstrate } : {}),

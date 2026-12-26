@@ -299,3 +299,22 @@ describe("resolver source tokens", () => {
     expect(describeSource("some_new_token")).toBe("some new token");
   });
 });
+
+describe("the altered-enzyme refusal (ADR 0184)", () => {
+  it("names the Compose screen's checkbox, not the flag", () => {
+    expect(
+      plain("No Ki was carried. Pass --allow-altered to use one; the report still says what it measured"),
+    ).toBe(
+      "No Ki was carried. Tick Allow altered enzymes to use one; the report still says what it measured",
+    );
+    expect(plain("Pass --allow-cross-species with --allow-altered to use one")).toBe(
+      "Tick Allow altered enzymes, and ask for another organism to use one",
+    );
+  });
+
+  it("says what the new source token means", () => {
+    expect(describeSource("altered_withheld")).toBe(
+      "found, but every row left measured an altered enzyme (tagged, truncated or the like), which you did not allow",
+    );
+  });
+});

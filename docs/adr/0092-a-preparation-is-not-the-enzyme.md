@@ -1,6 +1,6 @@
 # ADR 0092: A preparation of the enzyme is not the enzyme
 
-**Status:** Accepted, implemented. The exclusion question is now CLOSED — see below.
+**Status:** Accepted, implemented. The exclusion question was closed below as "do not exclude"; [ADR 0184](0184-a-value-of-an-altered-enzyme-only-is-refused.md) (2026-12-26) supersedes that part, and such a value is now refused unless asked for.
 
 **Date:** 2026-08-15
 

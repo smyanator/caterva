@@ -306,10 +306,25 @@ export const TEST_SUITES: TestSuite[] = [
         // caterva/tests with pytest-xdist (-n 8): 7939 tests, 7938 passed,
         // 1 skipped (Sparkle not unpacked; npx was on PATH, so the codegen
         // selftest ran), 0 failed, 1357 s.
-        passed: 7938,
+        //
+        // Measured 2026-12-26 (ADR 0184, refusing a value measured only on an
+        // altered enzyme) on claude/intelligent-ramanujan-pz2xyi,
+        // caterva/tests with pytest-xdist (-n 3): 7942 tests. In TWO parts,
+        // because this machine's checkout is owned by root and the suite has
+        // tests that need each:
+        //   * as root: 7940 passed, 1 skipped (Sparkle not unpacked), 1
+        //     failed -- test_studio_workspace's "a data folder that cannot be
+        //     written is refused with the reason", which cannot fail for
+        //     root, since chmod does not stop root writing.
+        //   * that file as an unprivileged user: 27 of 27 passed, the
+        //     failing test among them.
+        // The whole suite as that user instead fails 7 guard tests that write
+        // a probe file into the root-owned checkout, so neither user alone
+        // runs all 7942. The pass count below is the two parts together.
+        passed: 7941,
         skipped: 1,
         failed: 0,
-        collected: 7939,
+        collected: 7942,
       },
     ],
   },
@@ -319,7 +334,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "111 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "112 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -464,10 +479,15 @@ export const TEST_SUITES: TestSuite[] = [
         // Measured 2026-12-26 (ADR 0183, the held-out benchmark's faults) on
         // the same branch, Tests/ with pytest-xdist (-n 4): 2115 tests, 2115
         // passed, 0 skipped, 0 failed, 109 s, in one run.
-        passed: 2115,
+        //
+        // Measured 2026-12-26 (ADR 0184, refusing a value measured only on an
+        // altered enzyme) on claude/intelligent-ramanujan-pz2xyi, Tests/ with
+        // pytest-xdist (-n 4): 2157 tests, 2157 passed, 0 skipped, 0 failed,
+        // 369 s, in one run. The 42 more are that change's own tests.
+        passed: 2157,
         skipped: 0,
         failed: 0,
-        collected: 2115,
+        collected: 2157,
       },
     ],
   },
@@ -477,7 +497,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "91 test files -- query resolution, parameter provenance, " +
+          "92 test files -- query resolution, parameter provenance, " +
           "literature verification, model grounding for caller-supplied " +
           "models, gap classification, front-door coverage, rate limiting, " +
           "SSE job routes, parameterize bridge, route-level front-door " +
@@ -583,7 +603,13 @@ export const TEST_SUITES: TestSuite[] = [
         //
         // Measured 2026-12-26 on claude/intelligent-ramanujan-pz2xyi, the
         // same form: 91 files, 961 tests, 961 passed, 138 s, in one run.
-        passed: 961,
+        //
+        // Measured 2026-12-26 again on that branch, after ADR 0184: 92 files,
+        // 972 tests, 972 passed, 0 skipped, 0 failed, in one run, with
+        // .venv/bin first on PATH. Without it, python.test.ts's two
+        // interpreter-selection tests fail for want of a python3.1x that has
+        // the requirements, and they say so rather than skipping.
+        passed: 972,
         skipped: 0,
         failed: 0,
       },
@@ -631,7 +657,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "83 test files -- the `scientific` CLI end to end and its " +
+          "84 test files -- the `scientific` CLI end to end and its " +
           "refusals, the literature resolver, the Python engine bridge, " +
           "inhibition models, exports, request validation, result storage " +
           "and reproducibility checks",
@@ -671,7 +697,19 @@ export const TEST_SUITES: TestSuite[] = [
         //
         // Measured 2026-12-26 on claude/intelligent-ramanujan-pz2xyi, with
         // .venv/bin first on PATH: jest, 83 suites, 1041 tests, 1041 passed.
-        passed: 1041,
+        //
+        // Measured 2026-12-26 again on that branch, after ADR 0184: jest, 84
+        // suites, 1049 tests, 1049 passed, 0 skipped, 0 failed.
+        //
+        // An earlier run that day reported 1048 passed / 1 failed:
+        // documentedExamplesRun ran `scientific catalog 1.1.1.27` among the
+        // examples it calls offline, and that command reads BRENDA's own
+        // 3.5 MB page, which BRENDA served too slowly for the client's 15 s
+        // limit that day ("The read operation timed out"; HTTP 503 and
+        // "Connection reset by peer" earlier in the same session). The
+        // example is now listed as needing the network, with that reason and
+        // what is covered offline instead -- not silenced.
+        passed: 1049,
         skipped: 0,
         failed: 0,
       },

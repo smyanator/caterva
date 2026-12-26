@@ -335,6 +335,7 @@ def constant_row(name: str, quantity: str, raw: Optional[Mapping[str, Any]],
         "isoforms_available": list(raw.get("isoforms_available") or []),
         "modes_available": list(raw.get("modes_available") or []),
         "variants_available": list(raw.get("variant_candidates_available") or []),
+        "altered_available": list(raw.get("altered_values_available") or []),
         "raw": dict(raw),
     }
 

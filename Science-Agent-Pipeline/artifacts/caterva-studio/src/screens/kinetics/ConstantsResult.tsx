@@ -135,11 +135,12 @@ function Constant({ row, request }: { row: ConstantRow; request: Record<string, 
           ]}
         />
       ) : null}
-      {row.isoforms_available.length || row.modes_available.length || row.variants_available.length ? (
+      {row.isoforms_available.length || row.modes_available.length || row.variants_available.length || row.altered_available?.length ? (
         <p className="k-invariants muted">
           {row.isoforms_available.length ? `Isoforms with rows: ${row.isoforms_available.join(", ")}. ` : ""}
           {row.modes_available.length ? `Inhibition modes stated: ${row.modes_available.join(", ")}. ` : ""}
-          {row.variants_available.length ? `Variants: ${row.variants_available.join(", ")}.` : ""}
+          {row.variants_available.length ? `Variants: ${row.variants_available.join(", ")}. ` : ""}
+          {row.altered_available?.length ? `Withheld, measured on an altered enzyme: ${row.altered_available.join("; ")}.` : ""}
         </p>
       ) : null}
     </Section>
