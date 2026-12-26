@@ -82,10 +82,24 @@ _IMMOBILISED_RE = re.compile(
 
 #: Affinity tags and fusion constructs. The tag is a peptide the native
 #: protein does not have.
+#:
+#: THE FORMS THE HELD-OUT BENCHMARK FOUND UNREAD (ADR 0183): a curator need
+#: not write the peptide's name beside the word. "C-term tagged enzyme" and
+#: "N-term tagged enzyme" (2-dehydropantoate 2-reductase, ref 696497) say
+#: only which end carries it; "recombinant enzyme with N-terminal
+#: polyhistidine tag" (ref 729205) spells out what "His-tag" abbreviates;
+#: and "GST fusion UMP-CMP kinase" (ref 645162) names the partner before the
+#: word "fusion" rather than after it. Each classified as `unstated`, so a
+#: tagged construct's constant was served with no sentence anywhere saying
+#: so. `(?<!un)` keeps "untagged" -- an explicit NATIVE marker below -- out.
 _TAGGED_RE = re.compile(
     r"\bhis[- ]?tag(?:ged)?\b|\b(?:6x|hexa)[- ]?his\b|\bgst[- ]?(?:tag|fusion)"
     r"|\bmbp[- ]?fusion\b|\bstrep[- ]?tag\b|\bflag[- ]?tag\b"
-    r"|\bfusion\s+protein\b",
+    r"|\bfusion\s+protein\b"
+    r"|\b(?:poly)?histidine[- ]?tag(?:ged)?\b|\bpoly[- ]?his[- ]?tag(?:ged)?\b"
+    r"|\b(?:n|c)-?term(?:inal|inus|inally)?\s+(?:\w+[- ]?)?(?<!un)tag(?:ged)?\b"
+    r"|(?<!un)\btag(?:ged)?\s+at\s+(?:the\s+)?(?:n|c)-?term\w*"
+    r"|\b(?:sumo|trx|thioredoxin|nusa|cbd)[- ]?fusion\b",
     re.IGNORECASE,
 )
 

@@ -131,6 +131,9 @@ EMITTED_AS: dict[str, str | None] = {
     # ADR 0182. Every row's value when each is outside the plausible range
     # (source "implausible_withheld"), and why the row carried was carried.
     "implausible_values": "implausibleValues",
+    # ADR 0183. The computed ("predicted") rows a not_found found and did
+    # not return, so the refusal can say the gap is the method.
+    "predicted_values": "predictedValues",
     "chosen_because": "chosenBecause",
     "wide_spread": "wideSpread",
     # Carried inside chosen_because's sentence ("1 physically implausible
