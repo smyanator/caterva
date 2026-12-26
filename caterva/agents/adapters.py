@@ -115,6 +115,10 @@ _WITHHELD_LISTS = {
     "implausible_withheld": ("implausible_values", "the values", "; "),
     "altered_withheld": ("altered_values_available", "the rows", "; "),
     "mutant_not_found": ("variant_candidates_available", "the mutant", ", "),
+    # A not_found that found rows and dropped every one as a computation
+    # names them; a not_found that found nothing leaves the list empty and
+    # nothing is appended (ADR 0183).
+    "not_found": ("predicted_values", "the predicted rows", "; "),
 }
 
 FOUND_SOURCES = frozenset({"brenda_exact", "brenda_cross_species"})
@@ -232,10 +236,6 @@ def to_parameter_source(
         available = list(getattr(result, "cross_species_organisms_available", []) or [])
         if available:
             reason += f" -- available in: {', '.join(sorted(available))}"
-        computed = list(getattr(result, "computed_values", []) or [])
-        if computed:
-            reason += (" -- the rows BRENDA has for this organism were predicted or modelled, not "
-                       f"measured, so none is used: {'; '.join(computed)}")
         field_name, what, sep = _WITHHELD_LISTS.get(source, (None, None, None))
         withheld = list(getattr(result, field_name, []) or []) if field_name else []
         if source == "variant_withheld" and getattr(result, "variant_isozymes_only", False) is True:
@@ -249,6 +249,13 @@ def to_parameter_source(
         if source == "altered_withheld" and len(withheld) > ROWS_LISTED:
             # Each names a value, what it measured and a reference: long.
             withheld = [*withheld[:ROWS_LISTED], f"and {len(withheld) - ROWS_LISTED} more"]
+        if source == "not_found" and withheld:
+            # Rows were found; every one states a COMPUTED value. "Nothing
+            # found" would report that as an unmeasured enzyme, which is a
+            # different fact (EC 7.2.2.13's kcat, ADR 0183).
+            reason = ("every row BRENDA holds for this constant states a predicted (computed) "
+                      "value rather than a measurement, so none is used -- the gap is the "
+                      "literature's method, not the search")
         if withheld:
             reason += f" -- {what}: {sep.join(withheld)}"
         unnamed = getattr(result, "isoform_unnamed_withheld", 0) or 0

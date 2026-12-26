@@ -147,12 +147,17 @@ _CONSTRUCTS = (
      "a truncated or extended construct"),
     # "recombinant wild-type enzyme in fusion with Aga2" (glucose oxidase,
     # ref 743744): yeast surface display, the enzyme tethered to a protein.
-    # "GST fusion UMP-CMP kinase" (human CMPK1, EC 2.7.4.14): the partner
-    # first and the enzyme after, chosen as the native row over a His-tagged one.
+    # "recombinant wild-type enzyme in fusion with Aga2" (glucose oxidase,
+    # ref 743744): yeast surface display, the enzyme tethered to a protein.
+    # "GST fusion UMP-CMP kinase" (human CMPK1/UMP-CMP kinase, EC 2.7.4.14,
+    # ref 645162): the partner named BEFORE the word, with the enzyme's own
+    # name after it, so none of the other forms reached it and four of the
+    # first held-out benchmark's eleven tagged answers carried no note at all
+    # (ADR 0183). It is chosen as the native row over a His-tagged one.
     (re.compile(r"\bfusion\s+(?:protein|enzyme|construct)\b|\bfused\s+(?:to|with)\b"
-                r"|\b(?:GST|MBP|SUMO|GFP|thioredoxin|Trx|NusA|glutathione\s+S-transferase"
-                r"|maltose[- ]binding\s+protein)[- ](?:fusion|fused)\b" + _NOT_A_SUBSTRATE +
-                
+                r"|\b(?:GST|MBP|His\d*|FLAG|Strep|SUMO|GFP|CBD|thioredoxin|Trx|NusA"
+                r"|glutathione\s+S-transferase"
+                r"|maltose[- ]binding\s+protein)[- ]?(?:fusion|fused)\b" + _NOT_A_SUBSTRATE +
                 r"|\bin\s+fusion\s+with\b|\bfusion\s+with\b|\bsurface[- ]displayed\b", re.IGNORECASE),
      "a fusion construct"),
     # "in complex with monomer from Trypanosoma cruzi, pH 7.4, 25°C"
@@ -302,7 +307,10 @@ _CONSTRUCTS = (
                 r"|\b[NC]-?term(?:inal(?:ly)?|inus)?\.?[- ]+(?:[\w()-]+[- ])?tag(?:s|g*ed)?\b" + TAG_IS_GONE +
                 # "Sf/YCF1-His vesicles" (EC 7.2.2.2): the gene's name, then the tag.
                 # Capitals only: "Arg8-His9" is a peptide.
-                r"|(?<!substrate )(?<!peptide )(?-i:\b[A-Z]{2,5}\d{1,3}-His\d{0,2}\b)(?!-)",
+                r"|(?<!substrate )(?<!peptide )(?-i:\b[A-Z]{2,5}\d{1,3}-His\d{0,2}\b)(?!-)"
+                # "tagged at the N-terminus": the end named after the word
+                # (ADR 0183, the first held-out benchmark's unread forms).
+                r"|(?<!un)\btag+(?:g*ed)?\s+at\s+(?:the\s+)?[NC]-?term\w*" + TAG_IS_GONE,
                 re.IGNORECASE),
      "a tagged construct"),
     # "recombinant refolded His-taggged wild-type enzyme" (CES1, ref 752090):

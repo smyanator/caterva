@@ -321,6 +321,11 @@ export const TEST_SUITES: TestSuite[] = [
         // The whole suite as that user instead fails 7 guard tests that write
         // a probe file into the root-owned checkout, so neither user alone
         // runs all 7942. The pass count below is the two parts together.
+        //
+        // Measured again 2026-12-26 after merging main into that branch,
+        // same form (-n 3, junit report): 7942 tests, 1 skipped, the same
+        // one root-only failure, and that file 27 of 27 as the unprivileged
+        // user. The merge changed no engine count.
         passed: 7941,
         skipped: 1,
         failed: 0,
@@ -334,7 +339,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "112 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "113 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -476,6 +481,39 @@ export const TEST_SUITES: TestSuite[] = [
         // passed (100 of 100 with test_page_is_parsed_once.py, 15 s). The
         // whole suite was not run again after that change.
         //
+        // Measured 2026-12-26 (ADR 0183, the held-out benchmark's five
+        // resolver faults), Tests/ in four parallel pytest processes, read
+        // out of their junit-xml reports: 2033 tests, 2032 passed, 1
+        // failed, 0 skipped, 706 s wall. Slow because PubChem was refusing
+        // this machine's requests again (503), so every uncached lookup
+        // ran through its retries.
+        //
+        // The failure is
+        //
+        //     test_clone_instructions_agree.py::
+        //       test_the_url_disagreement_with_origin_is_recorded_somewhere
+        //
+        // which compares the documented clone URL with `git remote get-url
+        // origin`. The run was made in a copy of the repository under
+        // another account, so the two differ; the test fails the same way
+        // on the tree before this change (bb8893d), and reads no file the
+        // change touches. The figure below is the one where origin is the
+        // documented repository, 2033 -- the same choice the api-server
+        // entry makes for python.test.ts, stated so that a reader can
+        // disagree with it. It was not observed here: what was observed is
+        // 2032 passed and that one failure.
+        //
+        // The delta from 2001 is the 31 tests of test_heldout_followup.py
+        // and one more in test_literature_quality.py (the carbonic
+        // anhydrase test became two: a slow kcat passed over, a kcat above
+        // the range set aside).
+        //
+        // Measured again 2026-12-26 after merging main (which holds the
+        // 2009 above) into the ADR 0183 branch, same form, four parallel
+        // pytest processes, junit reports: 2041 tests, 2041 passed, 0
+        // failed, 0 skipped, 1780 s wall. 2041 is main's 2009 plus the 32
+        // above. The clone-URL failure is gone because main now documents
+        // the repository this checkout was cloned from.
         // Measured 2026-12-26 (ADR 0183, the held-out benchmark's faults) on
         // the same branch, Tests/ with pytest-xdist (-n 4): 2115 tests, 2115
         // passed, 0 skipped, 0 failed, 109 s, in one run.
@@ -484,10 +522,17 @@ export const TEST_SUITES: TestSuite[] = [
         // altered enzyme) on claude/intelligent-ramanujan-pz2xyi, Tests/ with
         // pytest-xdist (-n 4): 2157 tests, 2157 passed, 0 skipped, 0 failed,
         // 369 s, in one run. The 42 more are that change's own tests.
-        passed: 2157,
+        //
+        // Measured 2026-12-26 again, on the same branch after merging main
+        // (which had landed the other branch's ADR 0183), Tests/ with
+        // pytest-xdist (-n 4): 2188 tests, 2188 passed, 0 skipped, 0 failed,
+        // 195 s, in one run. The 31 more are the merged branch's
+        // test_heldout_followup.py and test_literature_quality.py tests,
+        // less the two this branch retired with its own ADR 0185.
+        passed: 2188,
         skipped: 0,
         failed: 0,
-        collected: 2157,
+        collected: 2188,
       },
     ],
   },
@@ -497,7 +542,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "92 test files -- query resolution, parameter provenance, " +
+          "93 test files -- query resolution, parameter provenance, " +
           "literature verification, model grounding for caller-supplied " +
           "models, gap classification, front-door coverage, rate limiting, " +
           "SSE job routes, parameterize bridge, route-level front-door " +
@@ -601,6 +646,15 @@ export const TEST_SUITES: TestSuite[] = [
         // in frontDoorRouteCoverage), and both files passed run on their
         // own (11 of 11).
         //
+        // Measured 2026-12-26 (ADR 0183), vitest run alone with the
+        // project venv on PATH, junit report: 91 files, 963 tests, 962
+        // passed, 1 failed, 200 s. The new file is
+        // aPredictionIsNotAMeasurement.test.ts (4 tests). The failure was
+        // python.test.ts "accepts a bare `python3` when no version-specific
+        // name is on PATH", and it was the run's own doing: VIRTUAL_ENV was
+        // exported as well, which that case does not expect. The file
+        // passed 7 of 7 run again with only PATH set. So 963 is 962
+        // observed in one run plus that case observed in another.
         // Measured 2026-12-26 on claude/intelligent-ramanujan-pz2xyi, the
         // same form: 91 files, 961 tests, 961 passed, 138 s, in one run.
         //
@@ -609,7 +663,12 @@ export const TEST_SUITES: TestSuite[] = [
         // .venv/bin first on PATH. Without it, python.test.ts's two
         // interpreter-selection tests fail for want of a python3.1x that has
         // the requirements, and they say so rather than skipping.
-        passed: 972,
+        //
+        // Measured 2026-12-26 again on that branch, after merging main: 93
+        // files, 976 tests, 976 passed, 0 skipped, 0 failed, 257 s, in one
+        // run, .venv/bin first on PATH. The new file is the merged branch's
+        // aPredictionIsNotAMeasurement.test.ts.
+        passed: 976,
         skipped: 0,
         failed: 0,
       },
@@ -701,6 +760,12 @@ export const TEST_SUITES: TestSuite[] = [
         // Measured 2026-12-26 again on that branch, after ADR 0184: jest, 84
         // suites, 1049 tests, 1049 passed, 0 skipped, 0 failed.
         //
+        // Measured 2026-12-26 again on that branch, after merging main:
+        // jest, 84 suites, 1050 tests, 1050 passed, 0 skipped, 0 failed,
+        // 391 s, with .venv/bin first on PATH. The one more is the test
+        // this merge added to sixthRoundSurfaces.test.ts for a refusal that
+        // names both another organism and the rows that were predicted.
+        //
         // An earlier run that day reported 1048 passed / 1 failed:
         // documentedExamplesRun ran `scientific catalog 1.1.1.27` among the
         // examples it calls offline, and that command reads BRENDA's own
@@ -709,7 +774,7 @@ export const TEST_SUITES: TestSuite[] = [
         // "Connection reset by peer" earlier in the same session). The
         // example is now listed as needing the network, with that reason and
         // what is covered offline instead -- not silenced.
-        passed: 1049,
+        passed: 1050,
         skipped: 0,
         failed: 0,
       },

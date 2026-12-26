@@ -22,7 +22,7 @@ from brenda_client import KM_TABLE_LABEL, _organism_of_row, organism_matches, pa
 from compound_names import same_compound
 from effector import extract_effectors
 from enzyme_preparation import classify as preparation
-from fallback_logic import KCAT_WITHHOLD_BELOW_PER_S, resolve_kinetic_value
+from fallback_logic import resolve_kinetic_value
 from protein_variant import classify
 from test_literature_quality import page, row
 
@@ -209,7 +209,10 @@ def test_a_tagged_row_is_not_called_the_control_without_a_tag():
 
 def test_a_mutation_of_the_substrate_is_not_the_enzymes():
     text = "value above, substrate tRNA3Cys isoacceptor 3, containing a G57A mutation"
-    assert classify(text).kind == "mutant"
+    # The clause says whose mutation it is ("substrate ..."), so it is read as
+    # the substrate's whatever compound was asked for: the merge with ADR
+    # 0183's branch made that reading the one the code follows.
+    assert classify(text).status == "unstated"
     assert classify(text, "tRNA3CysG57A").status == "unstated"
     # The enzyme's own mutation still counts, whatever the compound is.
     assert classify("mutant enzyme G57A", "tRNA3CysG57A").kind == "mutant"
@@ -241,7 +244,9 @@ def test_the_d_form_of_a_nucleotide_is_not_the_deoxynucleotide():
     for n in ("CMP", "ATP", "GDP"):
         assert not same_compound(f"D-{n}", f"d{n}") and not substrate_matches(f"d{n}", f"D-{n}")
         assert same_compound(f"D-{n}", n)
-    assert same_compound("D-dCMP", "dCMP") and not same_compound("L-CMP", "CMP")
+    # "D-dCMP" keeps its descriptor: the deoxy namesake is the molecule it is
+    # being told apart from (test_heldout_followup.py's TestDCmpIsNotDcmp).
+    assert not same_compound("D-dCMP", "dCMP") and not same_compound("L-CMP", "CMP")
     assert same_compound("dCMP", "2'-deoxycytidylate")
     r = ask("2.7.4.14", "Homo sapiens", "D-CMP", "km")
     chosen = {e.substrate for e in parse_brenda_km_html(heldout("2.7.4.14"), "2.7.4.14", [], "Homo sapiens",
@@ -260,27 +265,31 @@ def test_the_d_form_of_a_nucleotide_is_not_the_deoxynucleotide():
 def test_a_slow_turnover_that_is_all_there_is_is_carried_and_said(ec, organism, compound, value):
     r = ask(ec, organism, compound, "kcat")
     assert r.found and r.value == value
-    assert any("very slow" in n and "unit slip" in n for n in r.row_notes)
+    assert any("unusually slow turnover" in n and "unit slip" in n for n in r.row_notes)
 
 
-def test_a_slow_row_beside_an_ordinary_one_is_still_set_aside():
+def test_a_slow_row_beside_an_ordinary_one_is_still_passed_over():
     html = page({"Turnover Numbers": [row(0.0005, "X", ref="700001"), row(12, "X", ref="700002")]})
     r = ask(html, "Homo sapiens", "X", "kcat")
-    assert r.value == 12 and r.set_aside[0]["value"] == 0.0005
+    assert r.value == 12
+    assert any("turning over below 0.001 1/s" in line and "0.0005 1/s" in line
+               for line in r.search_log)
 
 
-def test_a_slow_row_is_not_refused_for_a_slower_one():
-    r = ask("3.1.26.5", "Bacillus subtilis", "human pre-tRNATyr", "kcat")  # 1.1e-05 and 5.6e-05, ref 655044
-    assert r.found and r.value == 5.6e-05 and r.set_aside[0]["value"] == 1.1e-05
-
-
-def test_less_than_one_turnover_a_day_is_still_refused():
-    assert 1e-5 < KCAT_WITHHOLD_BELOW_PER_S < 2e-5
-    html = page({"Turnover Numbers": [row(0.00001, "X", ref="700001")]})
-    assert ask(html, "Homo sapiens", "X", "kcat").source == "implausible_withheld"
+def test_slow_rows_with_nothing_faster_are_carried_not_refused():
+    """Bacillus RNase P on a human pre-tRNA: 1.1e-05 and 5.6e-05 1/s, both
+    ref 655044, and both below the warning bound. Neither is refused."""
+    r = ask("3.1.26.5", "Bacillus subtilis", "human pre-tRNATyr", "kcat")
+    assert r.found and r.value in (1.1e-05, 5.6e-05)
+    assert any("unusually slow turnover" in n and "unit slip" in n for n in r.row_notes)
 
 
 # -- Rows that were computed ----------------------------------------------------
+#
+# The field is `predicted_values` since this branch was merged with the one
+# whose ADR 0183 named it that; `Tests/test_heldout_followup.py` holds that
+# branch's tests for the same rows, and these keep the two surfaces this
+# branch added: the adapter's sentence and the cross-species path.
 
 def test_a_refusal_says_when_every_row_was_computed():
     from caterva.agents.adapters import to_parameter_source
@@ -288,20 +297,21 @@ def test_a_refusal_says_when_every_row_was_computed():
     html = page({"Turnover Numbers": [row(2, "X", commentary="predicted, 5.6 mM external K+", ref="700001")]})
     r = ask(html, "Homo sapiens", "X", "kcat")
     assert not r.found and r.source == "not_found"
-    assert r.computed_values == ["2 1/s (BRENDA ref 700001)"]
-    assert any("predicted or modelled, not measured" in line for line in r.search_log)
-    assert "predicted or modelled" in to_parameter_source("reaction_kcat", r)[1]
+    assert r.predicted_values == ['2 1/s (BRENDA ref 700001, "predicted")']
+    assert any("states a predicted (computed) value" in line for line in r.search_log)
+    assert "predicted (computed)" in to_parameter_source("reaction_kcat", r)[1]
 
 
 def test_a_refusal_naming_other_organisms_still_says_the_rows_were_computed():
     html = page({"Turnover Numbers": [row(2, "X", commentary="predicted", ref="700001"),
                                       row(3, "X", organism="Mus musculus", ref="700002")]})
     r = ask(html, "Homo sapiens", "X", "kcat")
-    assert r.source == "cross_species_withheld" and r.computed_values == ["2 1/s (BRENDA ref 700001)"]
+    assert r.source == "cross_species_withheld"
+    assert r.predicted_values == ['2 1/s (BRENDA ref 700001, "predicted")']
 
 
 def test_a_computed_row_beside_a_measured_one_is_not_mentioned():
     html = page({"Turnover Numbers": [row(2, "X", commentary="predicted", ref="700001"),
                                       row(3, "X", ref="700002")]})
     r = ask(html, "Homo sapiens", "X", "kcat")
-    assert r.value == 3 and r.computed_values == []
+    assert r.value == 3 and r.predicted_values == []

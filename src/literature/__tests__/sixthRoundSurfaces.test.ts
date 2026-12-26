@@ -61,29 +61,40 @@ describe('mapFoundResult: the isozyme notice is read through', () => {
 });
 
 /**
- * Rabbit H+/K+-ATPase's only kcat row for K+ is "predicted" (BRENDA EC
- * 7.2.2.13). "Not found" alone sends the reader to a page that has a row.
+ * ADR 0183. The rabbit Na+/K+-ATPase's only kcat rows for K+ are "predicted,
+ * in the presence of ... external K+" (BRENDA ref 675720). They are not
+ * returned as measurements, and a refusal that found them is not one that
+ * found nothing.
  */
-describe('withheldSentence: rows that were predicted, not measured', () => {
+describe('withheldSentence: a not_found that found only predicted rows says so', () => {
   const base = {
     found: false as const, quantity: 'kcat' as const, logs: [], candidates: [],
     isoformsAvailable: [], variantCandidatesAvailable: [], crossSpeciesOrganismsAvailable: [],
     modesAvailable: [],
   };
 
-  it('says so when nothing else was found', () => {
-    const s = withheldSentence({ ...base, source: 'not_found', computedValues: ['2 1/s (BRENDA ref 700001)'] });
-    expect(s).toContain('2 1/s (BRENDA ref 700001)');
-    expect(s).toContain('predicted or modelled, not measured');
+  it('names the predicted rows', () => {
+    const s = withheldSentence({
+      ...base, source: 'not_found',
+      predictedValues: ['2 1/s (BRENDA ref 675720, "predicted")', '3 1/s (BRENDA ref 675720, "predicted")'],
+    });
+    expect(s).toContain('predicted (computed) value');
+    expect(s).toContain('675720');
+  });
+
+  it('says nothing was withheld when no predicted row was found', () => {
+    expect(withheldSentence({ ...base, source: 'not_found', predictedValues: [] })).toBeNull();
     expect(withheldSentence({ ...base, source: 'not_found' })).toBeNull();
   });
 
   it('says so after the reason another organism is withheld', () => {
+    // A cross-species refusal that also found predicted rows names both
+    // (ADR 0183; kept through ADR 0184's merge).
     const s = withheldSentence({
       ...base, source: 'cross_species_withheld', crossSpeciesOrganismsAvailable: ['Mus musculus'],
-      computedValues: ['2 1/s (BRENDA ref 700001)'],
+      predictedValues: ['2 1/s (BRENDA ref 675720, "predicted")'],
     });
     expect(s).toContain('only for other organisms (Mus musculus)');
-    expect(s).toContain('predicted or modelled, not measured');
+    expect(s).toContain('predicted (computed) value');
   });
 });

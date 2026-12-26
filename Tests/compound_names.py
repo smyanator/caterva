@@ -261,7 +261,7 @@ def _base(name: str) -> str:
 def _folded(name: str) -> str:
     text = _base(name)
     plain = re.sub(r"\s+", "", text).casefold()
-    if plain in SYNONYMS or plain.replace("-", "") in _ALIAS_KEYS:
+    if plain in SYNONYMS or _squash_hyphens(plain) in _ALIAS_KEYS:
         return plain
     text = _free_amino_acid(_peptide(text))
     key = re.sub(r"\s+", "", text).casefold()
@@ -421,8 +421,29 @@ _NATURAL_FORMS = (
     ("phenylalanine", "L-phenylalanine"),
 )
 
+#: A stereo descriptor written as a bare letter before the name: the "D-" of
+#: D-CMP, the "L-" of L-alanine, the "DL-" of a racemate.
+#:
+#: ITS HYPHEN IS THE ONLY THING THAT DISTINGUISHES THE NAME FROM ANOTHER
+#: MOLECULE (ADR 0183). Hyphens are folded away here because BRENDA writes
+#: "D-fructose 1,6-bisphosphate" and "D-fructose-1,6-bisphosphate" for one
+#: compound -- but folding this one makes "D-CMP", the D-stereoisomer of
+#: cytidine 5'-monophosphate, the same key as "dCMP", 2'-deoxycytidine
+#: 5'-monophosphate, which is a different molecule with a different Km. The
+#: held-out benchmark asked UMP-CMP kinase (EC 2.7.4.14) for D-CMP and was
+#: answered with a dCMP row. The descriptor's hyphen is kept, as an
+#: underscore so the rest of the key is unaffected.
+_STEREO_LETTER = re.compile(r"(?<![a-z0-9])(dl|d|l)-(?=[a-z0-9])")
+
+
+def _squash_hyphens(key: str) -> str:
+    """`key` with its hyphens folded away, except the one after a bare
+    stereo letter, which marks a molecule apart from its deoxy namesake."""
+    return _STEREO_LETTER.sub(r"\1_", key).replace("-", "")
+
+
 def _alias_key(name: str) -> str:
-    return re.sub(r"\s+", "", _base(name)).casefold().replace("-", "")
+    return _squash_hyphens(re.sub(r"\s+", "", _base(name)).casefold())
 
 
 _ALIAS_KEYS = {_alias_key(a): b for a, b in ALIASES}
@@ -433,9 +454,13 @@ for _filed, _is in _NATURAL_FORMS:
 del _filed, _is, _target
 
 
-#: "D-CMP", "D-ATP", "D-dCMP": the D- of the sugar, which every natural
-#: nucleotide has, written out by a paper comparing it with the L- form.
-_D_NUCLEOTIDE = re.compile(r"^D-(?=d{0,2}[ACGTUIX][MDT]P$)")
+#: "D-CMP", "D-ATP": the D- of the sugar, which every natural nucleotide
+#: has, written out by a paper comparing it with the L- form. The ribo name
+#: only: "D-dCMP" keeps its descriptor, because the deoxy namesake is what
+#: the descriptor is there to distinguish it from, and equating the two
+#: would answer one spelling with the other's row (ADR 0183's rule that a
+#: stereo descriptor is part of the name; ADR 0184's merge of the branches).
+_D_NUCLEOTIDE = re.compile(r"^D-(?=[ACGTUIX][MDT]P$)")
 
 
 def identity_key(name: str) -> str:
@@ -449,7 +474,7 @@ def identity_key(name: str) -> str:
         name = alias
     folded = _folded(name)
     folded = SYNONYMS.get(folded, folded)
-    return folded.replace("-", "")
+    return _squash_hyphens(folded)
 
 
 def same_compound(a: str, b: str) -> bool:

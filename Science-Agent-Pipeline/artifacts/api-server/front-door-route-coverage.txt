@@ -13,7 +13,7 @@ WRONG-MODEL  repressilator oscillations                       -> compose
 REFUSED      cell cycle oscillator dynamics                   -> UNRECOGNIZED_QUERY
 STRUCTURE    three step phosphorylation cascade               -> compose
 REFUSED      glycolysis in yeast                              -> UNRECOGNIZED_QUERY
-REFUSED      a MAP kinase cascade with negative feedback      -> PIPELINE_ERROR
+REFUSED      a MAP kinase cascade with negative feedback      -> MISSING_REQUIRED_INPUT
 REFUSED      reversible binding of a ligand to a receptor     -> MISSING_REQUIRED_INPUT
 REFUSED      substrate inhibition at high substrate concent   -> MISSING_REQUIRED_INPUT
 REFUSED      two enzymes competing for the same substrate     -> MISSING_REQUIRED_INPUT

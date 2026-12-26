@@ -162,10 +162,13 @@ export interface ScienceAgentResult {
    * a misfiled row is far likelier than a measurement, so none is used.
    * Populated only when `source === "implausible_withheld"`. */
   implausibleValues?: string[];
-  /** Every row's value, "2 1/s (BRENDA ref 757201)", when the rows BRENDA has
-   * for the organism and compound asked for were all predicted or modelled,
-   * not measured. None is used. Empty when a measured row exists. */
-  computedValues?: string[];
+  /** Rows that matched the enzyme, organism and compound and state a
+   * COMPUTED value, `2 1/s (BRENDA ref 675720, "predicted")`, when those
+   * were the only rows that matched. A prediction is not returned as a
+   * measurement, and a refusal that found only predictions is not an
+   * enzyme nobody measured (ADR 0183). Populated only when
+   * `source === "not_found"`. */
+  predictedValues?: string[];
   /** The isoforms BRENDA's rows measured, when the one asked for is not
    * among them. Populated only when `source === "isoform_withheld"`. */
   isoformsAvailable?: string[];

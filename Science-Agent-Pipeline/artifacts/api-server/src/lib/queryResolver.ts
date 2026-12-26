@@ -778,8 +778,28 @@ function buildUnresolvedKineticProvenance(
   /** Of `organismsAvailable`, those whose every usable row measured an
    *  altered enzyme, which allowCrossSpecies alone would withhold (ADR 0184). */
   alteredOnly?: string[],
+  /** Rows that matched and state a computed ("predicted") value, when
+   *  those were all that matched (ADR 0183). */
+  predictedValues?: string[],
 ): ParameterProvenance {
   const K = key.toUpperCase();
+
+  // Rows were found, and every one states a COMPUTED value. "Could not
+  // resolve a real value" would report that as an enzyme nobody measured,
+  // which is a different fact: BRENDA's only kcat rows for the rabbit
+  // Na+/K+-ATPase and K+ are "predicted, in the presence of ... external
+  // K+" (ref 675720), and the answer was a bare not_found (ADR 0183).
+  if (reason === "not_found" && predictedValues && predictedValues.length > 0) {
+    return {
+      origin: "default",
+      unresolvedReason: "not_found",
+      note:
+        `Every ${K} row BRENDA holds for this enzyme, organism and compound ` +
+        `states a predicted (computed) value, not a measurement ` +
+        `(${predictedValues.join("; ")}). Caterva does not report a ` +
+        `prediction as a measured constant; using default ${K}.`,
+    };
+  }
 
   // The opt-in was given and the relatedness check still refused
   // (ADR 0024, Jeske's third recommendation). This message must not read
@@ -1429,22 +1449,10 @@ async function applyKineticResolution(
           lookedUp ? { name: lookedUp, named: Boolean(named) && named === lookedUp } : undefined,
           undefined,
           agentResult.availableInTheOrganism ?? undefined,
+          undefined,  // variantOnly
+          undefined,  // alteredOnly
+          agentResult.predictedValues,
         );
-      }
-      const computed = agentResult.computedValues ?? [];
-      if (computed.length > 0) {
-        // The page has rows, all predicted: "nothing found" alone would send
-        // the reader to a page that seems to contradict it.
-        const existing = provenanceUpdates[key];
-        provenanceUpdates[key] = {
-          ...existing,
-          unresolvedReason: existing?.unresolvedReason ?? "not_found",
-          note: [
-            existing?.note,
-            `BRENDA's rows for it (${computed.join("; ")}) were predicted or modelled, ` +
-              `not measured, so none was used.`,
-          ].filter(Boolean).join(" "),
-        };
       }
       // THE OFFER GOES IN THE PROVENANCE NOTE, NOT IN A FLAG.
       //
