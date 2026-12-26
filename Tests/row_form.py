@@ -605,13 +605,12 @@ def paper_isoforms(ec: Optional[str], html: str) -> dict:
     adversarial round's review, 2026-11-12). {} where the page or caterva's
     isoform reader cannot be read."""
     try:
-        from bs4 import BeautifulSoup
         from caterva.bind.core import read_isoform
-        from brenda_client import _find_table_container
+        from brenda_client import _find_table_container, page_soup
     except ImportError:
         return {}
     try:
-        soup = BeautifulSoup(html, "lxml")
+        soup = page_soup(html)
     except Exception:
         return {}
     found: dict = {}
