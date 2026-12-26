@@ -1,0 +1,150 @@
+id	organism_match	compound_match	row_status	note
+Lda753f6a509f479a	yes	same	usable	
+L6901e27fd199e358	yes	same	usable	
+L6d72bdcc7fc86bf1	yes	same	usable	
+L5beb872a6136674a	yes	same	variant	
+L0740271823547c18	yes	same	variant	
+L72401b129ba8e2a4	no	different	usable	specific 16S micro-hairpin substrate vs generic RNA
+Lc624c9a4d8afeb0b	yes	same	variant	
+Lb064f2888aa5dbf6	yes	same	variant	
+L048e541164606e9e	yes	same	usable	
+L03ec1f64b3a3d3c9	yes	same	usable	salts are ordinary assay buffer components
+L9b3934d8588d6362	yes	same	variant	His-tagged but also point mutant
+L7e49079b2cb822bd	yes	same	usable	
+L62b7fbb657fa4ba3	yes	same	usable	storage history noted; assay conditions ordinary
+L59f721684aa509b6	yes	same	usable	
+L685702481c97ea00	yes	same	usable	value 703 mM O2 implausible, likely unit error
+L686167b3f6bb6771	yes	different	usable	methyl-substituted 2-oxo derivative
+L0040095e1c4c0264	yes	same	usable	
+Ldc89b2b7368d5619	yes	same	usable	
+La458355f1c3151c3	yes	same	usable	
+L9f75211fc0110a92	no	same	usable	tissue/membrane source only
+Ldba5ec939afb85c9	yes	same	usable	
+L168401934f425ca0	yes	same	usable	tissue/membrane source only
+Lb793da0ac0a01a86	yes	same	usable	
+Lcafcbbea95253799	yes	same	usable	value from kinetic model fit
+L294928aaf6e0fd60	no	same	variant	truncated form of isoform SULT2B1b
+L7c453b9d826a2e62	yes	same	usable	
+L6a1638d3a1ba19e4	yes	same	variant	
+L0e8a3c0580f8990a	yes	same	variant	
+Ld0134530d01f7399	yes	same	variant	
+L7f3c4407240b2691	yes	same	variant	
+L270dc51f6df3da62	yes	same	usable	
+L87f137ea47e20cb7	yes	same	usable	Zn2+-containing wild type; exchange assay
+L5fa7f4c7418e6c49	yes	same	usable	
+L309f9a4bf24eed24	yes	same	usable	
+L251a94f4c6677421	no	different	usable	6-deoxy-L-galactose is L-fucose
+Lcf3517de35b09fa1	yes	same	usable	
+L79f56e91c4d137d3	yes	same	variant	
+L6191c4e8fc5e3378	yes	same	tagged	
+Lc6a8546148198d61	yes	same	variant	
+L351b12a20acad2c7	yes	same	usable	
+Le6cffcad192021e4	yes	same	usable	
+Lfe6e6d8f52d29548	yes	same	usable	
+L549bdf8ff8583476	yes	same	usable	
+L9681bd98752b683a	no	same	variant	
+L38cde90f145c8ff6	no	same	usable	
+L11f3a62946df6039	yes	same	usable	
+L09362e697f66fdc7	yes	same	variant	
+L7aa6d959f9a2b832	no	different	usable	azido-deoxy analogue of CMP
+Lf5f505c30c863e81	yes	same	tagged	
+L8457bd902e9e6a61	yes	same	variant	
+Lf7de9260a725628f	yes	same	usable	
+L2a06d205de2f4320	yes	same	usable	
+Ld51c964e6ab86f38	yes	same	variant	
+L5333e666d95b7cbf	no	same	usable	
+L2be52e48e2518075	yes	same	usable	
+L3942ee6bc921aa63	yes	same	usable	
+L4544362b248380bd	yes	same	variant	
+L5a8da37dd5c0b4e9	yes	same	usable	
+L63965faa0604d61e	yes	same	variant	
+L204e15c322bc4f66	yes	same	usable	
+L02e516da57569001	yes	same	usable	
+Lc642741fe0bf7ba7	no	same	usable	
+L35b7dda20deeb772	yes	same	variant	
+Lc3d9ec93bb3db7b4	no	same	variant	truncated protein
+Lba304f0eba3ac330	yes	same	usable	
+Lc380ca78e32216cc	no	same	usable	
+Lfbe20c9de13f5b9b	yes	same	usable	
+L6257c0aa1aa4a949	no	same	usable	
+Lf639113d929201a5	yes	same	usable	
+L7bd0f37969098d57	yes	same	variant	
+Lf8c955834f103381	no	same	variant	A. ficuum sometimes treated as A. niger synonym; names differ
+Le27d048bccdabba2	yes	same	usable	
+L887f61cfb640bfcc	yes	same	isozyme	
+Ld1338a9ca64d7d52	yes	same	tagged	
+Lc35ba6146d459e3b	yes	same	variant	
+L864bd2be14a71e19	yes	same	isozyme	liver isoform
+Lc752a45159e5f77a	yes	same	usable	
+L26db9d61153e5350	yes	same	usable	
+L9915ebd9024ec91e	yes	same	variant	
+L190321281aed9724	yes	same	isozyme	complex with gamma subunit specified
+L003af58d219bd48f	yes	same	usable	
+L942f059eb0520f2a	yes	same	isozyme	
+L0f85262e9012717b	yes	same	usable	
+Laa3f592910edc657	no	same	usable	
+L646a6f12314bbacc	yes	same	usable	
+L152548fe625e2dd8	yes	same	variant	
+L0313d5a68ad5252e	yes	different	usable	hydroxylated derivative of triptonide
+Lea0f7a163b8827a7	yes	same	usable	
+Lf50fe4849c322561	yes	different	tagged	dCMP is deoxy; D-CMP is ribo CMP
+Lb97c06d81ca0fcf5	no	same	variant	
+L36868f9159e171b6	yes	same	unsure	commentary just says aminopterin; meaning unclear
+Lc8bc40d4b5952c5b	yes	same	usable	
+L96f728a45e1555ce	no	same	usable	
+L0ec17ab6986cac5e	yes	same	variant	
+L9f20fc43b4af4e78	yes	same	isozyme	
+L6fd482dc7abc60f6	no	same	variant	
+Ldece2bc97b2f578f	yes	same	usable	
+L6588da0ec933fb1a	no	same	usable	
+Ldb5a7f41040cdb3a	yes	same	variant	
+L9d0d46e85f129f50	yes	same	usable	
+Lfc97770412af02b5	yes	same	usable	
+L765a52f328ff0245	no	same	usable	
+Lefe77de2e1839708	yes	same	usable	
+L436e28f7b02ea0c8	yes	same	usable	
+Lafaf6abb8e4d2d61	yes	same	variant	
+L0c95ca23ca8a80f8	yes	same	altered	wild type but with partner protein Loquacious-PB present
+L5315a4282d1805a4	yes	same	usable	
+Ld4f0edbda3f3959b	yes	same	usable	non-phosphorylated is the unmodified recombinant enzyme
+Lf76f3ada17090175	yes	same	usable	
+Le9ee85759980de3f	yes	same	usable	half-maximal inhibition of pump current, IC50-like
+L802211c9f5696a5d	no	same	usable	
+L4810e26c3f1aa8a7	yes	same	variant	
+L6df333969feba014	yes	same	isozyme	type I deiodinase
+Lb2b74f3103cc273c	yes	same	variant	
+Lce9b6f42d70aac11	yes	same	isozyme	nuclear vs mitochondrial RNase P form
+L1fe581bdd0f0b3a8	no	same	usable	
+L96b04a042d9a1971	yes	same	usable	
+L4433ef01d3b81ede	yes	same	usable	
+La70b147aa0f1fa49	yes	different	usable	8-oxo derivative of GTP
+L962f37fab50dec14	yes	same	usable	
+L6206a8f5f8c2768a	no	same	variant	
+L84601775fdbfecad	no	same	usable	alkylacetylglycerol is the acceptor cosubstrate
+L7489cbcbad852db9	yes	same	usable	
+Lfe05d01a7cdc4f87	yes	same	variant	
+Ld9ea6ae4eb691b3f	yes	same	variant	
+L45cc88aa19e37c1b	yes	same	variant	
+Lf3465fe50115fcd6	yes	same	usable	
+Lf7877f16d7b40df9	yes	same	usable	
+L9d66d13f570faa80	no	same	usable	
+Laf9b252c974cad58	yes	same	usable	commentary gives older strain name for same organism
+Lf37fbffc255f1198	no	same	usable	
+L7d708fc7ac9b6770	yes	same	usable	
+L47fe3617c4928fd6	yes	same	variant	
+L576fb2eab46ed6a4	yes	same	usable	DTT is the thiol cosubstrate
+Lfce1730f50c0d3e0	no	different	variant	
+Laff1aee36755866e	yes	different	usable	8-oxo derivative of dGMP
+L06f764577fe93779	yes	same	variant	mutant, also imidazole present
+L63968ede03726523	no	different	usable	diglutamate form of methotrexate
+L1f6f46c761177d17	yes	same	usable	tissue source after exercise; native enzyme
+L39d1b96f83a584a6	yes	same	usable	
+Ld78772b7bded7e9b	yes	same	variant	
+Lf30ea833816ac152	yes	same	usable	
+L256b32207794b352	yes	same	usable	
+Lc105896b4f44a673	yes	same	usable	
+Lc7efe7fc1d1238a8	yes	same	usable	
+Lfe034420b87f1c11	yes	same	variant	
+L2134110dfabd0b9f	yes	same	usable	
+Lc8fd20473bb4290e	yes	same	variant	
+L2b751e536657b41d	yes	same	usable	

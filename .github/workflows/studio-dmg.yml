@@ -34,6 +34,15 @@
 #   image    hdiutil create (up to three attempts) + verify; then the DMG is mounted read-only and
 #            the copy INSIDE it is smoke-tested again, because that copy is
 #            what a person drags to Applications
+#   notary   ONLY when the Apple secrets are set (see below); otherwise one
+#            log line says it was skipped and nothing above changes.
+#            scripts/notarize_dmg.sh signs the app inside out with the
+#            Developer ID (hardened runtime, secure timestamp), has Apple
+#            notarise it (xcrun notarytool), staples it, REMAKES the update
+#            archive and the DMG from that stapled app, then signs, notarises
+#            and staples the DMG; codesign --verify, stapler validate and
+#            spctl --assess must all pass, and the smoke steps below then run
+#            on the signed copies
 #
 # WHEN IT FAILS
 # Every step has an id, and the last step (it runs only on failure) prints
@@ -48,10 +57,21 @@
 #
 # WHAT IT DOES NOT DO
 # Sign the update archive: that needs the update key, which only release.yml's
-# update-feed job reads (this workflow has no secrets and also runs by hand).
-# Sign with a Developer ID or notarise: the repository holds no Apple
-# Developer ID. The DMG's README (macos/dmg/README.txt) and the app's
+# update-feed job reads (this workflow never sees it and also runs by hand).
+# Sign with a Developer ID or notarise BY DEFAULT: the repository holds no
+# Apple Developer ID, so the Apple secrets are unset and every build so far is
+# ad-hoc signed. The DMG's README (macos/dmg/README.txt) and the app's
 # first-run sheet say how to open an unsigned app and claim nothing more.
+#
+# THE OPTIONAL APPLE SECRETS (docs/INSTALL_MACOS.md, the maintainer section)
+#   APPLE_DEVELOPER_ID_CERT_P12_BASE64, APPLE_DEVELOPER_ID_CERT_PASSWORD,
+#   APPLE_TEAM_ID, and either APPLE_ID + APPLE_APP_SPECIFIC_PASSWORD or
+#   APPLE_API_KEY_P8_BASE64 + APPLE_API_KEY_ID + APPLE_API_ISSUER_ID.
+# None set: skipped. All set: signed and notarised. Some set: the job fails
+# and names the missing ones. They are given to two steps only (the one that
+# decides and the one that signs), never to the job. release.yml passes them
+# by name; a run by hand reads them from the repository. The signed path has
+# not been run yet: no Developer ID exists to run it with.
 # The wheel built here carries the page and is used only inside the app;
 # the wheel on the release page is release.yml's, built without the page.
 #
@@ -68,6 +88,24 @@ on:
         description: "The git ref to build (release.yml passes the tag)"
         required: true
         type: string
+    # All optional: with none of them the build is ad-hoc signed, as before.
+    secrets:
+      APPLE_DEVELOPER_ID_CERT_P12_BASE64:
+        required: false
+      APPLE_DEVELOPER_ID_CERT_PASSWORD:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+      APPLE_ID:
+        required: false
+      APPLE_APP_SPECIFIC_PASSWORD:
+        required: false
+      APPLE_API_KEY_P8_BASE64:
+        required: false
+      APPLE_API_KEY_ID:
+        required: false
+      APPLE_API_ISSUER_ID:
+        required: false
 
 permissions:
   contents: read
@@ -168,6 +206,45 @@ jobs:
           python scripts/build_studio_app.py --frozen dist/frozen/caterva --out dist/studio \
             --build-number "$(git rev-list --count HEAD)" --dmg --zip
 
+      # Prints one line either way: ON, or SKIPPED (no Apple secrets, the
+      # build stays ad-hoc signed). Fails when only some secrets are set.
+      - name: Decide whether to sign with a Developer ID and notarise
+        id: signing
+        shell: bash
+        env:
+          APPLE_DEVELOPER_ID_CERT_P12_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERT_P12_BASE64 }}
+          APPLE_DEVELOPER_ID_CERT_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERT_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          report="$(bash scripts/notarize_dmg.sh --check-config)" || { printf '%s\n' "$report"; exit 1; }
+          printf '%s\n' "$report"
+          printf '%s\n' "$report" | tail -n 1 >> "$GITHUB_OUTPUT"
+
+      # Replaces dist/studio's app, update archive and DMG with signed,
+      # notarised and stapled ones. The steps after it test those.
+      - name: Developer ID sign, notarise and staple; remake the archive and the DMG
+        id: notarize
+        if: steps.signing.outputs.enabled == 'true'
+        shell: bash
+        env:
+          APPLE_DEVELOPER_ID_CERT_P12_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERT_P12_BASE64 }}
+          APPLE_DEVELOPER_ID_CERT_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERT_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          bash scripts/notarize_dmg.sh dist/studio
+
       - name: The frozen server inside the app passes its self-test
         id: app_self_test
         shell: bash
@@ -180,6 +257,8 @@ jobs:
       - name: The copy inside the DMG starts, serves the page and stops
         id: dmg_copy
         shell: bash
+        env:
+          NOTARISED: ${{ steps.signing.outputs.enabled }}
         run: |
           set -euo pipefail
           mnt="$RUNNER_TEMP/caterva-dmg"
@@ -193,6 +272,13 @@ jobs:
           "$mnt/Caterva.app/Contents/MacOS/Caterva" --version
           "$mnt/Caterva.app/Contents/MacOS/Caterva" --updater-selftest
           "$mnt/Caterva.app/Contents/MacOS/Caterva" --smoke --require-page
+          if [ "$NOTARISED" = "true" ]; then
+            # Only a notarised build: Gatekeeper's own verdict on the image
+            # and on the copy inside it.
+            xcrun stapler validate dist/studio/Caterva-*-macos-arm64.dmg
+            xcrun stapler validate "$mnt/Caterva.app"
+            spctl --assess --type execute --verbose=4 "$mnt/Caterva.app"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
@@ -218,6 +304,8 @@ jobs:
             "install the wheel and the freezer=${{ steps.install_wheel.outcome }}" \
             "freeze the folder, check it, run the studio self-test=${{ steps.freeze.outcome }}" \
             "build Caterva.app, the update archive and the DMG (Sparkle, swiftc, codesign, smoke, ditto, hdiutil)=${{ steps.app.outcome }}" \
+            "decide whether to sign with a Developer ID (scripts/notarize_dmg.sh --check-config)=${{ steps.signing.outcome }}" \
+            "Developer ID signing, notarisation and stapling (scripts/notarize_dmg.sh)=${{ steps.notarize.outcome }}" \
             "the frozen server inside the app passes its self-test=${{ steps.app_self_test.outcome }}" \
             "the copy inside the DMG starts, serves the page and stops=${{ steps.dmg_copy.outcome }}"; do
             if [ "${pair##*=}" = "failure" ]; then failed="${pair%=*}"; break; fi

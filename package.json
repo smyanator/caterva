@@ -38,7 +38,7 @@
     "enzyme-kinetics",
     "michaelis-menten"
   ],
-  "author": "Caterva Team",
+  "author": "Smyan Reddy",
   "license": "Apache-2.0",
   "devDependencies": {
     "@types/express": "^4.17.25",

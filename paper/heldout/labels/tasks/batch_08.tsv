@@ -1,0 +1,2 @@
+id	ec	enzyme_name	quantity	query_organism	query_compound	row_organism	row_compound	row_value	row_commentary
+L2f1cfb904827902b	2.3.1.274	phosphate acyltransferase	kcat	Bacillus subtilis	palmitoyl-[acyl-carrier protein]	Bacillus subtilis	palmitoyl-[acyl-carrier protein]	0.0142 1/s	pH 7.5, 37°C, mutant R73A

@@ -93,7 +93,7 @@ def test_a_repository_slug_is_not_read_as_a_missing_file() -> None:
     """
     text = (
         "This said `Terrium-sim/main.git` while README said "
-        "`Terrium-sim/terrium.git`, and origin says `math12345678/caterva.git`."
+        "`Terrium-sim/terrium.git`, and origin says `smyanator/caterva.git`."
     )
     here, remote = classify(text)
     assert here == set(), f"a clone URL is being treated as a repo path: {here}"
@@ -108,7 +108,7 @@ def test_a_real_missing_path_still_fails_alongside_them() -> None:
     were implemented as "give up on this document" rather than "classify
     this token", this is where that would show.
     """
-    text = "clone `math12345678/caterva.git`, then read `Tests/test_nope.py`"
+    text = "clone `smyanator/caterva.git`, then read `Tests/test_nope.py`"
     assert unresolved("x.md", text, set()) == ["Tests/test_nope.py"]
 
 

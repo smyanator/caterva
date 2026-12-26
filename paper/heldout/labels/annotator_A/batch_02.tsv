@@ -1,0 +1,150 @@
+id	organism_match	compound_match	row_status	note
+Ldd615729e1641662	yes	same	usable	
+L78030f7779313aad	no	different	tagged	His6-tagged wild-type
+Le00aaa396f7b3ef0	no	different	usable	specific 16S micro-hairpin RNA, not generic RNA
+L6d9307f97570cf66	no	same	usable	
+L95e6ac26ba43ae59	yes	same	variant	
+Lece793c5edf8dd06	yes	same	usable	coupled assay mixture described, ordinary conditions
+L1ec7c37cda4e22d7	yes	same	usable	
+L637f251b3b5b88cb	no	different	usable	5,10-dideaza analogue
+Lede3a830819756fd	yes	same	variant	
+L17b75d1b21cf8bde	yes	same	usable	
+L8adab9f1e067d919	yes	same	usable	
+L727cfaa01622c27f	no	different	usable	specific 16S micro-hairpin RNA, not generic RNA
+Lb84608053c46aea6	yes	same	usable	
+Lcdbd6705c9d2fea6	yes	same	usable	
+L5f4a0af0235115d7	yes	same	usable	
+L1ae3cfb6b5305d46	yes	same	variant	
+Lb657c52237bf6924	no	same	usable	
+Ld870101a38f308f5	yes	same	usable	
+La4908f4bb416de59	yes	same	usable	
+L5baa4b10d41277ba	no	same	usable	
+L699cd1914b384979	yes	same	usable	
+L77e2ef376b4859e6	yes	same	variant	
+Lb8ceca9d11300f8b	yes	same	usable	commentary gives old strain name only
+Ldf94426179275d2b	yes	same	variant	
+Lb16550179e725955	yes	same	variant	
+L75c40bde4ffc269c	no	same	usable	
+L00b94d298f63df5c	no	same	usable	
+L2adb4957340a431d	yes	same	variant	
+L687dbce69590fc6c	yes	same	variant	
+L3359d2c6a646e330	no	same	usable	
+L94d1bd1e1343182a	no	same	variant	
+L3b4da824675942e1	yes	same	variant	
+L087be3a061d0302a	yes	same	usable	Mg2+ is the normal cofactor
+L173defac83e94b7a	yes	same	usable	
+L2db1d59efd22631e	no	same	usable	
+L399f9604e332f865	no	same	usable	
+Lc0f6e5b92f92b4f0	yes	same	usable	
+L81f0756bfc1c0ebf	yes	same	usable	
+Ld93aad24a54b8f94	yes	same	usable	
+L279977b2583d82b6	yes	same	usable	
+Lad7c9dfa8aa83494	no	same	usable	
+Lc8b225f8c301bedf	yes	same	usable	
+La1ce4bec5da92964	no	same	usable	alkylacetylglycerol is the cosubstrate here
+Lf9db421a4a394fbb	no	different	usable	8-oxo-dGMP vs dGMP; Mg2+ is normal cofactor
+L30bc50e3a4b9c98e	yes	same	usable	
+L7fb3bf0b6df7e2fc	yes	same	usable	
+L8fe567edf1899d4d	yes	same	usable	
+L5234c75d8f1cdb33	no	same	usable	
+Lbc9c1572e21e1716	no	same	usable	
+L4aa1f6beeaf14fb3	yes	same	usable	
+Lba6edea3baac231c	yes	same	usable	
+L50330b0ff6c94557	yes	same	variant	
+L7a77d2c4041b847f	yes	same	usable	
+L2e14b503dd888818	yes	same	usable	
+L1cfc3141c216743a	yes	same	variant	
+Le00628ad04ca9953	yes	same	usable	commentary gives old strain name only
+Lfb3aa04106631c15	yes	same	variant	
+L63cd5dcdead92c37	yes	same	usable	
+L37e7b840a0d5d3b3	yes	same	usable	
+Ld38cb4af8c36e988	yes	same	usable	
+L67411aa4079d2eeb	yes	same	variant	
+L6482bc693c98c765	no	same	usable	
+L7c72f8352ef532e0	yes	same	usable	
+L7f084a7a55de3d9c	yes	same	isozyme	SULT1A2 named
+L01b01c973b2d5867	yes	same	tagged	wild-type with N-terminal His tag
+L7eb10a5d7e620c93	yes	same	variant	
+L925d0a8a58ea1786	yes	same	variant	
+Ld464d852b9a3d988	yes	same	usable	
+Lc84f269a66fcd2b9	no	same	usable	
+L8e4b0ec57b5cbab5	yes	same	usable	
+Leeae8c8e6753e7b3	yes	same	variant	
+L85851d4f536de862	yes	same	usable	
+L1185d54f23bde4bf	yes	same	usable	
+L6f692930e141c335	yes	same	usable	
+L88d6a8c1cef6dd69	yes	same	usable	
+Le401e53cbe327a23	yes	same	usable	
+L2c9c4b33b76cd0f2	yes	same	variant	
+L0d88adbc1aacfb02	no	same	usable	
+L9d09dd88c825cdbc	yes	same	usable	
+L975117a5aac4f8b4	yes	same	variant	
+L2545b83ea477cb30	yes	same	usable	
+L1acd209d2565e054	yes	same	usable	control without spiramycin
+L3df8db6e322a7e7e	yes	same	usable	
+Lbcbbd05ab8405292	yes	same	variant	
+La9c4331e5f837316	yes	same	variant	
+L64b331dc69a7f35d	yes	same	usable	
+L36a060c41191db04	yes	same	unsure	value stated as predicted, not measured
+L32fd1740bb394989	no	same	usable	
+Lb2056a1497830bb5	yes	same	usable	
+L0f88d3c038669a1f	yes	same	usable	
+L945b1ee62c822e96	yes	same	altered	enzyme from acid-rain-stressed plants; non-standard source treatment
+Lbe5d7d950a86c6d3	yes	same	usable	
+L24b49e4473a76a79	no	same	usable	
+L0e36deee9207fc27	yes	same	variant	
+Lf1041fec9c4ee2c0	yes	same	variant	
+L10cf79d98cc93928	yes	same	variant	
+L2e4e67b98656aa62	yes	same	usable	developmental stage only
+La3b36c112294e1e2	yes	same	variant	
+L57c3c860db4fe44e	no	same	usable	
+L54999eefedc71a92	yes	same	usable	
+Lba81ae7ed758df65	yes	same	usable	
+L5d53dc8513b5761c	yes	same	usable	
+L92819fa64f85745a	yes	same	variant	
+Lda0419e792acd516	yes	same	usable	
+Lebb5132ebb299f5b	yes	same	altered	wild-type Dicer-2 with partner protein Loquacious-PB present; arguably isozyme
+L64242b19e3c88e5b	yes	same	usable	
+L3e48b330c4b304f0	no	same	usable	
+L5427c59d70070258	no	same	usable	
+L68daa4c1494b6164	yes	same	variant	
+L0cb41f04e1e177e3	yes	same	usable	
+Leff59c946acee436	yes	same	isozyme	BNST4 isoform named
+L722220dcfb419b87	yes	same	usable	
+L47d69800dbb2dada	yes	same	usable	
+L5d72ed70e33296f6	yes	same	usable	
+L461dc1e2463b3cab	yes	same	usable	
+L3c07ac35e1657cb6	yes	same	usable	
+L6aef03d2ed6123fa	no	same	usable	different Agaricus species
+L12194fecc08a2e54	no	same	usable	
+Lfdff9474437073ab	yes	same	variant	
+Le8106ede360b4766	yes	same	usable	
+L5740bb8c93b0f95e	no	same	usable	
+Lab0cc0456ee3fd8d	yes	same	variant	
+L512cc27b1af448d0	no	same	usable	
+L27757dd5385ffa11	yes	same	isozyme	"L1210 isoform" stated; L1210 is a cell line
+Lab14deb407947858	yes	same	variant	
+L802fae1ddd7d656c	yes	same	variant	
+L9dd6922277954bd5	yes	same	usable	
+Lfabd5a56f617f1dd	no	same	usable	
+L4d7c4d0bf78b5430	yes	same	usable	
+L8ecfc299ea7ca835	yes	same	usable	subspecies of query species
+Lc680ca7ed75f5668	no	same	variant	
+L38e30eee7186bb6f	yes	same	usable	
+L31b754fa2e0baaed	no	same	isozyme	
+L7a057f43454d4b0b	no	same	usable	
+L6f6e22e451eaf6c5	yes	same	variant	
+L097f8d9e7ca4f40e	yes	same	usable	Km refers to open-chain form of substrate
+Lb1d11ffdbb1fd9b4	no	different	usable	3-amino-3-deoxy derivative
+L9a3a4cf4c1e9fb8f	yes	same	variant	tagged mutant
+L57ba85e8d0d386ae	yes	different	usable	palmitoyl phosphate, not phosphate
+L85dd654c770bcc1e	yes	same	isozyme	gamma subunit form specified
+L071c1c4cd2e8f6f7	yes	same	variant	
+Lf26c3c4633d1eeef	yes	same	usable	DTT is the thiol cosubstrate
+L5e10320463c00317	yes	same	usable	
+L6f25296a1221ca78	yes	same	tagged	His-tagged wild-type; ATP-PPi exchange assay
+L3466d990e5287b67	yes	same	variant	
+La26298fd1223247b	no	same	usable	
+L7f0f097396fdc58a	yes	same	variant	
+Lff6d17c197defcd0	yes	same	usable	commentary gives old strain name only
+L892c9d1ecad2a03b	yes	same	usable	

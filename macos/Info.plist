@@ -55,7 +55,7 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://github.com/math12345678/caterva/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/smyanator/caterva/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>PKIjU44x9hJWWjzfxITm6z4SQj2uNanoI6T55aVjOTc=</string>
 	<key>SUScheduledCheckInterval</key>

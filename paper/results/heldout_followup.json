@@ -1,0 +1,7965 @@
+{
+ "post_hoc": true,
+ "seed": 20261224,
+ "draws": 10000,
+ "enzymes": 39,
+ "page_order": {
+  "queries_with_several_rows": 112,
+  "first_row_has_the_lowest_value": 112
+ },
+ "annotators": {
+  "A": {
+   "answerable": {
+    "policies": {
+     "B1": {
+      "queries": 382,
+      "refused": 0,
+      "answered": {
+       "k": 382,
+       "n": 382,
+       "percent": 100.0,
+       "wilson_95": [
+        99.0044,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 174,
+       "n": 382,
+       "percent": 45.5497,
+       "wilson_95": [
+        40.6246,
+        50.5634
+       ],
+       "cluster_bootstrap_95": [
+        38.0577,
+        52.9943
+       ],
+       "enzymes_with_one": 35
+      },
+      "error_without_tagged": {
+       "k": 168,
+       "n": 382,
+       "percent": 43.9791,
+       "wilson_95": [
+        39.0859,
+        48.9921
+       ],
+       "cluster_bootstrap_95": [
+        36.4999,
+        51.5875
+       ],
+       "enzymes_with_one": 35
+      },
+      "error_with_isozyme": {
+       "k": 182,
+       "n": 382,
+       "percent": 47.644,
+       "wilson_95": [
+        42.6839,
+        52.651
+       ],
+       "cluster_bootstrap_95": [
+        40.1041,
+        55.1247
+       ],
+       "enzymes_with_one": 35
+      },
+      "error_with_unsure": {
+       "k": 176,
+       "n": 382,
+       "percent": 46.0733,
+       "wilson_95": [
+        41.1386,
+        51.0861
+       ],
+       "cluster_bootstrap_95": [
+        38.6839,
+        53.3499
+       ],
+       "enzymes_with_one": 35
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 184,
+       "n": 382,
+       "percent": 48.1675,
+       "wilson_95": [
+        43.2001,
+        53.1715
+       ],
+       "cluster_bootstrap_95": [
+        40.5685,
+        55.5874
+       ],
+       "enzymes_with_one": 35
+      },
+      "coverage": {
+       "k": 198,
+       "n": 354,
+       "percent": 55.9322,
+       "wilson_95": [
+        50.7242,
+        61.0128
+       ],
+       "cluster_bootstrap_95": [
+        48.0872,
+        63.7363
+       ],
+       "enzymes_with_one": 38
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 206,
+       "n": 364,
+       "percent": 56.5934,
+       "wilson_95": [
+        51.4591,
+        61.59
+       ],
+       "cluster_bootstrap_95": [
+        49.0251,
+        64.1162
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 43,
+       "tagged": 11,
+       "altered": 2,
+       "isozyme": 12,
+       "unsure": 1,
+       "wrong_organism": 126,
+       "wrong_compound": 40
+      }
+     },
+     "B2": {
+      "queries": 382,
+      "refused": 0,
+      "answered": {
+       "k": 382,
+       "n": 382,
+       "percent": 100.0,
+       "wilson_95": [
+        99.0044,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 43,
+       "n": 382,
+       "percent": 11.2565,
+       "wilson_95": [
+        8.4651,
+        14.8194
+       ],
+       "cluster_bootstrap_95": [
+        6.8883,
+        16.3048
+       ],
+       "enzymes_with_one": 18
+      },
+      "error_without_tagged": {
+       "k": 36,
+       "n": 382,
+       "percent": 9.4241,
+       "wilson_95": [
+        6.885,
+        12.7711
+       ],
+       "cluster_bootstrap_95": [
+        5.5703,
+        14.1593
+       ],
+       "enzymes_with_one": 17
+      },
+      "error_with_isozyme": {
+       "k": 54,
+       "n": 382,
+       "percent": 14.1361,
+       "wilson_95": [
+        10.9986,
+        17.9878
+       ],
+       "cluster_bootstrap_95": [
+        9.62,
+        19.3384
+       ],
+       "enzymes_with_one": 22
+      },
+      "error_with_unsure": {
+       "k": 46,
+       "n": 382,
+       "percent": 12.0419,
+       "wilson_95": [
+        9.1505,
+        15.6891
+       ],
+       "cluster_bootstrap_95": [
+        7.7114,
+        16.9355
+       ],
+       "enzymes_with_one": 20
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 57,
+       "n": 382,
+       "percent": 14.9215,
+       "wilson_95": [
+        11.6984,
+        18.843
+       ],
+       "cluster_bootstrap_95": [
+        10.315,
+        20.1657
+       ],
+       "enzymes_with_one": 22
+      },
+      "coverage": {
+       "k": 325,
+       "n": 354,
+       "percent": 91.8079,
+       "wilson_95": [
+        88.4824,
+        94.2358
+       ],
+       "cluster_bootstrap_95": [
+        87.0661,
+        95.6899
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 336,
+       "n": 364,
+       "percent": 92.3077,
+       "wilson_95": [
+        89.1071,
+        94.6246
+       ],
+       "cluster_bootstrap_95": [
+        87.6505,
+        96.0674
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 33,
+       "tagged": 7,
+       "altered": 3,
+       "isozyme": 11,
+       "unsure": 2,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B3": {
+      "queries": 382,
+      "refused": 6,
+      "answered": {
+       "k": 376,
+       "n": 382,
+       "percent": 98.4293,
+       "wilson_95": [
+        96.6161,
+        99.2782
+       ],
+       "cluster_bootstrap_95": [
+        96.2406,
+        100.0
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 16,
+       "n": 376,
+       "percent": 4.2553,
+       "wilson_95": [
+        2.636,
+        6.7999
+       ],
+       "cluster_bootstrap_95": [
+        1.9499,
+        6.941
+       ],
+       "enzymes_with_one": 10
+      },
+      "error_without_tagged": {
+       "k": 5,
+       "n": 376,
+       "percent": 1.3298,
+       "wilson_95": [
+        0.5693,
+        3.0747
+       ],
+       "cluster_bootstrap_95": [
+        0.2762,
+        2.6042
+       ],
+       "enzymes_with_one": 5
+      },
+      "error_with_isozyme": {
+       "k": 27,
+       "n": 376,
+       "percent": 7.1809,
+       "wilson_95": [
+        4.9817,
+        10.2461
+       ],
+       "cluster_bootstrap_95": [
+        4.3242,
+        10.2873
+       ],
+       "enzymes_with_one": 16
+      },
+      "error_with_unsure": {
+       "k": 19,
+       "n": 376,
+       "percent": 5.0532,
+       "wilson_95": [
+        3.2586,
+        7.7569
+       ],
+       "cluster_bootstrap_95": [
+        2.7248,
+        7.6316
+       ],
+       "enzymes_with_one": 13
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 30,
+       "n": 376,
+       "percent": 7.9787,
+       "wilson_95": [
+        5.6458,
+        11.1616
+       ],
+       "cluster_bootstrap_95": [
+        4.878,
+        11.2948
+       ],
+       "enzymes_with_one": 17
+      },
+      "coverage": {
+       "k": 346,
+       "n": 354,
+       "percent": 97.7401,
+       "wilson_95": [
+        95.6047,
+        98.8505
+       ],
+       "cluster_bootstrap_95": [
+        95.7627,
+        99.3789
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals": 2,
+      "coverage_isozyme_usable": {
+       "k": 357,
+       "n": 364,
+       "percent": 98.0769,
+       "wilson_95": [
+        96.0843,
+        99.0654
+       ],
+       "cluster_bootstrap_95": [
+        96.2058,
+        99.4819
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 2,
+      "classes": {
+       "variant": 2,
+       "tagged": 11,
+       "altered": 3,
+       "isozyme": 11,
+       "unsure": 2,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B5": {
+      "queries": 382,
+      "refused": 18,
+      "answered": {
+       "k": 364,
+       "n": 382,
+       "percent": 95.288,
+       "wilson_95": [
+        92.6752,
+        96.9989
+       ],
+       "cluster_bootstrap_95": [
+        92.1051,
+        97.9899
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 4,
+       "n": 364,
+       "percent": 1.0989,
+       "wilson_95": [
+        0.4281,
+        2.791
+       ],
+       "cluster_bootstrap_95": [
+        0.2604,
+        2.2535
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_without_tagged": {
+       "k": 4,
+       "n": 364,
+       "percent": 1.0989,
+       "wilson_95": [
+        0.4281,
+        2.791
+       ],
+       "cluster_bootstrap_95": [
+        0.2604,
+        2.2535
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_with_isozyme": {
+       "k": 15,
+       "n": 364,
+       "percent": 4.1209,
+       "wilson_95": [
+        2.513,
+        6.6871
+       ],
+       "cluster_bootstrap_95": [
+        1.8868,
+        6.6474
+       ],
+       "enzymes_with_one": 10
+      },
+      "error_with_unsure": {
+       "k": 7,
+       "n": 364,
+       "percent": 1.9231,
+       "wilson_95": [
+        0.9346,
+        3.9157
+       ],
+       "cluster_bootstrap_95": [
+        0.7958,
+        3.2747
+       ],
+       "enzymes_with_one": 7
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 18,
+       "n": 364,
+       "percent": 4.9451,
+       "wilson_95": [
+        3.1506,
+        7.6806
+       ],
+       "cluster_bootstrap_95": [
+        2.3528,
+        7.9235
+       ],
+       "enzymes_with_one": 11
+      },
+      "coverage": {
+       "k": 346,
+       "n": 354,
+       "percent": 97.7401,
+       "wilson_95": [
+        95.6047,
+        98.8505
+       ],
+       "cluster_bootstrap_95": [
+        95.7791,
+        99.3884
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals": 3,
+      "coverage_isozyme_usable": {
+       "k": 357,
+       "n": 364,
+       "percent": 98.0769,
+       "wilson_95": [
+        96.0843,
+        99.0654
+       ],
+       "cluster_bootstrap_95": [
+        96.1877,
+        99.4872
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 3,
+      "classes": {
+       "variant": 1,
+       "tagged": 0,
+       "altered": 3,
+       "isozyme": 11,
+       "unsure": 2,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "C": {
+      "queries": 382,
+      "refused": 14,
+      "answered": {
+       "k": 368,
+       "n": 382,
+       "percent": 96.3351,
+       "wilson_95": [
+        93.943,
+        97.8045
+       ],
+       "cluster_bootstrap_95": [
+        93.75,
+        98.5185
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 17,
+       "n": 368,
+       "percent": 4.6196,
+       "wilson_95": [
+        2.904,
+        7.2728
+       ],
+       "cluster_bootstrap_95": [
+        1.8665,
+        7.9156
+       ],
+       "enzymes_with_one": 9
+      },
+      "error_without_tagged": {
+       "k": 7,
+       "n": 368,
+       "percent": 1.9022,
+       "wilson_95": [
+        0.9244,
+        3.8737
+       ],
+       "cluster_bootstrap_95": [
+        0.4773,
+        4.1299
+       ],
+       "enzymes_with_one": 5
+      },
+      "error_with_isozyme": {
+       "k": 20,
+       "n": 368,
+       "percent": 5.4348,
+       "wilson_95": [
+        3.5454,
+        8.245
+       ],
+       "cluster_bootstrap_95": [
+        2.6595,
+        8.6727
+       ],
+       "enzymes_with_one": 12
+      },
+      "error_with_unsure": {
+       "k": 21,
+       "n": 368,
+       "percent": 5.7065,
+       "wilson_95": [
+        3.7624,
+        8.5658
+       ],
+       "cluster_bootstrap_95": [
+        2.985,
+        8.8889
+       ],
+       "enzymes_with_one": 13
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 24,
+       "n": 368,
+       "percent": 6.5217,
+       "wilson_95": [
+        4.4214,
+        9.5204
+       ],
+       "cluster_bootstrap_95": [
+        3.8043,
+        9.5931
+       ],
+       "enzymes_with_one": 16
+      },
+      "coverage": {
+       "k": 344,
+       "n": 354,
+       "percent": 97.1751,
+       "wilson_95": [
+        94.8789,
+        98.4585
+       ],
+       "cluster_bootstrap_95": [
+        94.8087,
+        98.8981
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals": 2,
+      "coverage_isozyme_usable": {
+       "k": 347,
+       "n": 364,
+       "percent": 95.3297,
+       "wilson_95": [
+        92.6486,
+        97.0639
+       ],
+       "cluster_bootstrap_95": [
+        92.2597,
+        97.7778
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 9,
+      "classes": {
+       "variant": 2,
+       "tagged": 11,
+       "altered": 4,
+       "isozyme": 3,
+       "unsure": 2,
+       "wrong_organism": 0,
+       "wrong_compound": 1
+      }
+     }
+    },
+    "paired": {
+     "C minus B2": {
+      "both_answered": 368,
+      "both_in_error": 16,
+      "only_C_in_error": 1,
+      "only_B2_in_error": 23,
+      "neither": 328,
+      "error_difference": {
+       "queries": 368,
+       "points": -5.9783,
+       "cluster_bootstrap_95": [
+        -9.7345,
+        -2.9482
+       ],
+       "bca_95": [
+        -10.3343,
+        -3.2258
+       ],
+       "leave_one_enzyme_out_range": [
+        -6.2323,
+        -5.0139
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "error_with_isozyme_difference": {
+       "queries": 368,
+       "points": -6.25,
+       "cluster_bootstrap_95": [
+        -9.9715,
+        -3.2
+       ],
+       "bca_95": [
+        -10.5111,
+        -3.4655
+       ],
+       "leave_one_enzyme_out_range": [
+        -6.5156,
+        -5.2925
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 13
+      },
+      "coverage_difference": {
+       "queries": 354,
+       "points": 5.3672,
+       "cluster_bootstrap_95": [
+        2.1471,
+        9.2437
+       ],
+       "bca_95": [
+        2.5281,
+        9.8877
+       ],
+       "leave_one_enzyme_out_range": [
+        4.3478,
+        5.7637
+       ],
+       "enzymes_where_first_is_higher": 11,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": null
+     },
+     "C minus B3": {
+      "both_answered": 367,
+      "both_in_error": 14,
+      "only_C_in_error": 3,
+      "only_B3_in_error": 2,
+      "neither": 348,
+      "error_difference": {
+       "queries": 367,
+       "points": 0.2725,
+       "cluster_bootstrap_95": [
+        -0.5682,
+        1.2659
+       ],
+       "bca_95": [
+        -0.5556,
+        1.3193
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.5682
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "error_with_isozyme_difference": {
+       "queries": 367,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        -1.087,
+        1.1111
+       ],
+       "bca_95": [
+        -1.087,
+        1.1142
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.2841,
+        0.2841
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 2
+      },
+      "coverage_difference": {
+       "queries": 354,
+       "points": -0.565,
+       "cluster_bootstrap_95": [
+        -1.9718,
+        0.8287
+       ],
+       "bca_95": [
+        -2.0306,
+        0.7816
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.8824,
+        -0.2882
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 4
+      },
+      "discordant": {
+       "only_C": [
+        "2.7.4.14:km:a3",
+        "3.1.26.3:km:a3",
+        "3.1.26.3:kcat:a1"
+       ],
+       "only_B3": [
+        "3.1.26.3:kcat:a5",
+        "3.1.26.5:km:a3"
+       ]
+      }
+     },
+     "C minus B5": {
+      "both_answered": 355,
+      "both_in_error": 3,
+      "only_C_in_error": 3,
+      "only_B5_in_error": 1,
+      "neither": 348,
+      "error_difference": {
+       "queries": 355,
+       "points": 0.5634,
+       "cluster_bootstrap_95": [
+        -0.5731,
+        2.0896
+       ],
+       "bca_95": [
+        -0.3145,
+        2.6503
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.8824
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "error_with_isozyme_difference": {
+       "queries": 355,
+       "points": 0.2817,
+       "cluster_bootstrap_95": [
+        -1.0812,
+        1.9284
+       ],
+       "bca_95": [
+        -0.8621,
+        2.3017
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.2882,
+        0.5882
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 2
+      },
+      "coverage_difference": {
+       "queries": 354,
+       "points": -0.565,
+       "cluster_bootstrap_95": [
+        -2.3952,
+        1.1331
+       ],
+       "bca_95": [
+        -2.6164,
+        0.9345
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.8824,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 3,
+       "enzymes_where_first_is_lower": 4
+      },
+      "discordant": {
+       "only_C": [
+        "2.7.4.14:km:a3",
+        "3.1.26.3:km:a3",
+        "3.1.26.3:kcat:a1"
+       ],
+       "only_B5": [
+        "3.1.26.5:km:a3"
+       ]
+      }
+     },
+     "B3 minus B2": {
+      "both_answered": 376,
+      "both_in_error": 16,
+      "only_B3_in_error": 0,
+      "only_B2_in_error": 23,
+      "neither": 337,
+      "error_difference": {
+       "queries": 376,
+       "points": -6.117,
+       "cluster_bootstrap_95": [
+        -9.8901,
+        -3.0151
+       ],
+       "bca_95": [
+        -10.5003,
+        -3.3333
+       ],
+       "leave_one_enzyme_out_range": [
+        -6.3712,
+        -5.1771
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "error_with_isozyme_difference": {
+       "queries": 376,
+       "points": -6.117,
+       "cluster_bootstrap_95": [
+        -9.8901,
+        -3.0151
+       ],
+       "bca_95": [
+        -10.5003,
+        -3.3333
+       ],
+       "leave_one_enzyme_out_range": [
+        -6.3712,
+        -5.1771
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "coverage_difference": {
+       "queries": 354,
+       "points": 5.9322,
+       "cluster_bootstrap_95": [
+        2.4997,
+        9.9698
+       ],
+       "bca_95": [
+        2.8571,
+        10.6226
+       ],
+       "leave_one_enzyme_out_range": [
+        4.9275,
+        6.3768
+       ],
+       "enzymes_where_first_is_higher": 11,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": null
+     }
+    }
+   },
+   "several_rows": {
+    "policies": {
+     "B1": {
+      "queries": 112,
+      "refused": 0,
+      "answered": {
+       "k": 112,
+       "n": 112,
+       "percent": 100.0,
+       "wilson_95": [
+        96.6839,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 73,
+       "n": 112,
+       "percent": 65.1786,
+       "wilson_95": [
+        55.9852,
+        73.3653
+       ],
+       "cluster_bootstrap_95": [
+        55.0,
+        74.7664
+       ],
+       "enzymes_with_one": 27
+      },
+      "error_without_tagged": {
+       "k": 67,
+       "n": 112,
+       "percent": 59.8214,
+       "wilson_95": [
+        50.5621,
+        68.4294
+       ],
+       "cluster_bootstrap_95": [
+        48.6486,
+        70.5042
+       ],
+       "enzymes_with_one": 27
+      },
+      "error_with_isozyme": {
+       "k": 80,
+       "n": 112,
+       "percent": 71.4286,
+       "wilson_95": [
+        62.4608,
+        78.9752
+       ],
+       "cluster_bootstrap_95": [
+        61.0517,
+        80.8
+       ],
+       "enzymes_with_one": 27
+      },
+      "error_with_unsure": {
+       "k": 74,
+       "n": 112,
+       "percent": 66.0714,
+       "wilson_95": [
+        56.9001,
+        74.1769
+       ],
+       "cluster_bootstrap_95": [
+        55.9633,
+        75.4237
+       ],
+       "enzymes_with_one": 27
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 81,
+       "n": 112,
+       "percent": 72.3214,
+       "wilson_95": [
+        63.4002,
+        79.7622
+       ],
+       "cluster_bootstrap_95": [
+        61.7391,
+        81.5789
+       ],
+       "enzymes_with_one": 27
+      },
+      "coverage": {
+       "k": 31,
+       "n": 94,
+       "percent": 32.9787,
+       "wilson_95": [
+        24.3075,
+        42.9865
+       ],
+       "cluster_bootstrap_95": [
+        21.9048,
+        45.7143
+       ],
+       "enzymes_with_one": 21
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 38,
+       "n": 101,
+       "percent": 37.6238,
+       "wilson_95": [
+        28.7931,
+        47.3614
+       ],
+       "cluster_bootstrap_95": [
+        26.9231,
+        49.4118
+       ],
+       "enzymes_with_one": 25
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 28,
+       "tagged": 8,
+       "altered": 2,
+       "isozyme": 10,
+       "unsure": 1,
+       "wrong_organism": 38,
+       "wrong_compound": 17
+      }
+     },
+     "B2": {
+      "queries": 112,
+      "refused": 0,
+      "answered": {
+       "k": 112,
+       "n": 112,
+       "percent": 100.0,
+       "wilson_95": [
+        96.6839,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 38,
+       "n": 112,
+       "percent": 33.9286,
+       "wilson_95": [
+        25.8231,
+        43.0999
+       ],
+       "cluster_bootstrap_95": [
+        21.6488,
+        46.5122
+       ],
+       "enzymes_with_one": 16
+      },
+      "error_without_tagged": {
+       "k": 31,
+       "n": 112,
+       "percent": 27.6786,
+       "wilson_95": [
+        20.2378,
+        36.5998
+       ],
+       "cluster_bootstrap_95": [
+        16.5138,
+        39.806
+       ],
+       "enzymes_with_one": 15
+      },
+      "error_with_isozyme": {
+       "k": 46,
+       "n": 112,
+       "percent": 41.0714,
+       "wilson_95": [
+        32.4038,
+        50.3312
+       ],
+       "cluster_bootstrap_95": [
+        28.4314,
+        54.1286
+       ],
+       "enzymes_with_one": 19
+      },
+      "error_with_unsure": {
+       "k": 39,
+       "n": 112,
+       "percent": 34.8214,
+       "wilson_95": [
+        26.6347,
+        44.0148
+       ],
+       "cluster_bootstrap_95": [
+        22.9358,
+        47.0002
+       ],
+       "enzymes_with_one": 17
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 47,
+       "n": 112,
+       "percent": 41.9643,
+       "wilson_95": [
+        33.24,
+        51.2215
+       ],
+       "cluster_bootstrap_95": [
+        29.5238,
+        54.6314
+       ],
+       "enzymes_with_one": 19
+      },
+      "coverage": {
+       "k": 65,
+       "n": 94,
+       "percent": 69.1489,
+       "wilson_95": [
+        59.2143,
+        77.5799
+       ],
+       "cluster_bootstrap_95": [
+        54.5455,
+        82.6087
+       ],
+       "enzymes_with_one": 29
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 73,
+       "n": 101,
+       "percent": 72.2772,
+       "wilson_95": [
+        62.8538,
+        80.0682
+       ],
+       "cluster_bootstrap_95": [
+        58.4267,
+        85.047
+       ],
+       "enzymes_with_one": 31
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 28,
+       "tagged": 7,
+       "altered": 3,
+       "isozyme": 8,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B3": {
+      "queries": 112,
+      "refused": 0,
+      "answered": {
+       "k": 112,
+       "n": 112,
+       "percent": 100.0,
+       "wilson_95": [
+        96.6839,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 15,
+       "n": 112,
+       "percent": 13.3929,
+       "wilson_95": [
+        8.2871,
+        20.9265
+       ],
+       "cluster_bootstrap_95": [
+        6.25,
+        20.8702
+       ],
+       "enzymes_with_one": 9
+      },
+      "error_without_tagged": {
+       "k": 4,
+       "n": 112,
+       "percent": 3.5714,
+       "wilson_95": [
+        1.3975,
+        8.8247
+       ],
+       "cluster_bootstrap_95": [
+        0.8264,
+        7.2165
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_with_isozyme": {
+       "k": 23,
+       "n": 112,
+       "percent": 20.5357,
+       "wilson_95": [
+        14.0919,
+        28.9337
+       ],
+       "cluster_bootstrap_95": [
+        12.1739,
+        28.972
+       ],
+       "enzymes_with_one": 14
+      },
+      "error_with_unsure": {
+       "k": 16,
+       "n": 112,
+       "percent": 14.2857,
+       "wilson_95": [
+        8.9887,
+        21.9514
+       ],
+       "cluster_bootstrap_95": [
+        7.2165,
+        21.5517
+       ],
+       "enzymes_with_one": 10
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 24,
+       "n": 112,
+       "percent": 21.4286,
+       "wilson_95": [
+        14.8441,
+        29.908
+       ],
+       "cluster_bootstrap_95": [
+        12.9303,
+        29.7521
+       ],
+       "enzymes_with_one": 14
+      },
+      "coverage": {
+       "k": 88,
+       "n": 94,
+       "percent": 93.617,
+       "wilson_95": [
+        86.767,
+        97.042
+       ],
+       "cluster_bootstrap_95": [
+        87.8042,
+        98.1481
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 96,
+       "n": 101,
+       "percent": 95.0495,
+       "wilson_95": [
+        88.9306,
+        97.8671
+       ],
+       "cluster_bootstrap_95": [
+        89.7727,
+        99.0385
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 1,
+       "tagged": 11,
+       "altered": 3,
+       "isozyme": 8,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B5": {
+      "queries": 112,
+      "refused": 10,
+      "answered": {
+       "k": 102,
+       "n": 112,
+       "percent": 91.0714,
+       "wilson_95": [
+        84.341,
+        95.0778
+       ],
+       "cluster_bootstrap_95": [
+        83.7602,
+        97.8723
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 4,
+       "n": 102,
+       "percent": 3.9216,
+       "wilson_95": [
+        1.5354,
+        9.6525
+       ],
+       "cluster_bootstrap_95": [
+        0.9174,
+        7.7673
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_without_tagged": {
+       "k": 4,
+       "n": 102,
+       "percent": 3.9216,
+       "wilson_95": [
+        1.5354,
+        9.6525
+       ],
+       "cluster_bootstrap_95": [
+        0.9174,
+        7.7673
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_with_isozyme": {
+       "k": 12,
+       "n": 102,
+       "percent": 11.7647,
+       "wilson_95": [
+        6.8594,
+        19.4454
+       ],
+       "cluster_bootstrap_95": [
+        5.2083,
+        19.4175
+       ],
+       "enzymes_with_one": 9
+      },
+      "error_with_unsure": {
+       "k": 5,
+       "n": 102,
+       "percent": 4.902,
+       "wilson_95": [
+        2.1118,
+        10.9658
+       ],
+       "cluster_bootstrap_95": [
+        1.1494,
+        8.8496
+       ],
+       "enzymes_with_one": 5
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 13,
+       "n": 102,
+       "percent": 12.7451,
+       "wilson_95": [
+        7.6018,
+        20.5927
+       ],
+       "cluster_bootstrap_95": [
+        5.7143,
+        20.5882
+       ],
+       "enzymes_with_one": 9
+      },
+      "coverage": {
+       "k": 89,
+       "n": 94,
+       "percent": 94.6809,
+       "wilson_95": [
+        88.1464,
+        97.7068
+       ],
+       "cluster_bootstrap_95": [
+        90.2439,
+        98.7346
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 97,
+       "n": 101,
+       "percent": 96.0396,
+       "wilson_95": [
+        90.2561,
+        98.4493
+       ],
+       "cluster_bootstrap_95": [
+        92.1569,
+        99.0654
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 1,
+       "tagged": 0,
+       "altered": 3,
+       "isozyme": 8,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "C": {
+      "queries": 112,
+      "refused": 7,
+      "answered": {
+       "k": 105,
+       "n": 112,
+       "percent": 93.75,
+       "wilson_95": [
+        87.6586,
+        96.9398
+       ],
+       "cluster_bootstrap_95": [
+        87.3684,
+        98.913
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 16,
+       "n": 105,
+       "percent": 15.2381,
+       "wilson_95": [
+        9.6027,
+        23.3273
+       ],
+       "cluster_bootstrap_95": [
+        6.1856,
+        25.0
+       ],
+       "enzymes_with_one": 8
+      },
+      "error_without_tagged": {
+       "k": 6,
+       "n": 105,
+       "percent": 5.7143,
+       "wilson_95": [
+        2.645,
+        11.9097
+       ],
+       "cluster_bootstrap_95": [
+        0.9524,
+        12.7451
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_with_isozyme": {
+       "k": 17,
+       "n": 105,
+       "percent": 16.1905,
+       "wilson_95": [
+        10.3613,
+        24.4062
+       ],
+       "cluster_bootstrap_95": [
+        7.2716,
+        25.8065
+       ],
+       "enzymes_with_one": 9
+      },
+      "error_with_unsure": {
+       "k": 18,
+       "n": 105,
+       "percent": 17.1429,
+       "wilson_95": [
+        11.1278,
+        25.4773
+       ],
+       "cluster_bootstrap_95": [
+        8.3333,
+        26.4151
+       ],
+       "enzymes_with_one": 10
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 19,
+       "n": 105,
+       "percent": 18.0952,
+       "wilson_95": [
+        11.9017,
+        26.5409
+       ],
+       "cluster_bootstrap_95": [
+        9.4737,
+        27.2
+       ],
+       "enzymes_with_one": 11
+      },
+      "coverage": {
+       "k": 86,
+       "n": 94,
+       "percent": 91.4894,
+       "wilson_95": [
+        84.0964,
+        95.6245
+       ],
+       "cluster_bootstrap_95": [
+        83.8095,
+        97.561
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 87,
+       "n": 101,
+       "percent": 86.1386,
+       "wilson_95": [
+        78.0689,
+        91.56
+       ],
+       "cluster_bootstrap_95": [
+        76.2497,
+        94.4957
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals_isozyme_usable": 6,
+      "classes": {
+       "variant": 1,
+       "tagged": 11,
+       "altered": 4,
+       "isozyme": 1,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 1
+      }
+     }
+    },
+    "paired": {
+     "C minus B2": {
+      "both_answered": 105,
+      "both_in_error": 15,
+      "only_C_in_error": 1,
+      "only_B2_in_error": 23,
+      "neither": 66,
+      "error_difference": {
+       "queries": 105,
+       "points": -20.9524,
+       "cluster_bootstrap_95": [
+        -33.34,
+        -10.6195
+       ],
+       "bca_95": [
+        -34.6535,
+        -11.3208
+       ],
+       "leave_one_enzyme_out_range": [
+        -22.2222,
+        -17.8218
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "error_with_isozyme_difference": {
+       "queries": 105,
+       "points": -21.9048,
+       "cluster_bootstrap_95": [
+        -34.2599,
+        -11.5695
+       ],
+       "bca_95": [
+        -35.2278,
+        -12.2137
+       ],
+       "leave_one_enzyme_out_range": [
+        -23.2323,
+        -18.8119
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 13
+      },
+      "coverage_difference": {
+       "queries": 94,
+       "points": 22.3404,
+       "cluster_bootstrap_95": [
+        11.2496,
+        35.1064
+       ],
+       "bca_95": [
+        12.2449,
+        36.3636
+       ],
+       "leave_one_enzyme_out_range": [
+        18.8889,
+        23.8636
+       ],
+       "enzymes_where_first_is_higher": 12,
+       "enzymes_where_first_is_lower": 0
+      },
+      "discordant": null
+     },
+     "C minus B3": {
+      "both_answered": 105,
+      "both_in_error": 13,
+      "only_C_in_error": 3,
+      "only_B3_in_error": 2,
+      "neither": 87,
+      "error_difference": {
+       "queries": 105,
+       "points": 0.9524,
+       "cluster_bootstrap_95": [
+        -2.2222,
+        4.1667
+       ],
+       "bca_95": [
+        -2.0619,
+        4.386
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        1.9417
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "error_with_isozyme_difference": {
+       "queries": 105,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        -3.9604,
+        3.7598
+       ],
+       "bca_95": [
+        -3.9604,
+        3.7736
+       ],
+       "leave_one_enzyme_out_range": [
+        -1.0101,
+        1.0
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 2
+      },
+      "coverage_difference": {
+       "queries": 94,
+       "points": -2.1277,
+       "cluster_bootstrap_95": [
+        -6.3065,
+        2.0833
+       ],
+       "bca_95": [
+        -6.6038,
+        1.3514
+       ],
+       "leave_one_enzyme_out_range": [
+        -3.2609,
+        -1.0989
+       ],
+       "enzymes_where_first_is_higher": 1,
+       "enzymes_where_first_is_lower": 3
+      },
+      "discordant": {
+       "only_C": [
+        "2.7.4.14:km:a3",
+        "3.1.26.3:km:a3",
+        "3.1.26.3:kcat:a1"
+       ],
+       "only_B3": [
+        "3.1.26.3:kcat:a5",
+        "3.1.26.5:km:a3"
+       ]
+      }
+     },
+     "C minus B5": {
+      "both_answered": 95,
+      "both_in_error": 3,
+      "only_C_in_error": 3,
+      "only_B5_in_error": 1,
+      "neither": 88,
+      "error_difference": {
+       "queries": 95,
+       "points": 2.1053,
+       "cluster_bootstrap_95": [
+        -2.3256,
+        7.6923
+       ],
+       "bca_95": [
+        -1.25,
+        9.5238
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        3.2258
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "error_with_isozyme_difference": {
+       "queries": 95,
+       "points": 1.0526,
+       "cluster_bootstrap_95": [
+        -4.1237,
+        6.9307
+       ],
+       "bca_95": [
+        -3.3596,
+        8.3333
+       ],
+       "leave_one_enzyme_out_range": [
+        -1.0989,
+        2.2222
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 2
+      },
+      "coverage_difference": {
+       "queries": 94,
+       "points": -3.1915,
+       "cluster_bootstrap_95": [
+        -8.8889,
+        1.9802
+       ],
+       "bca_95": [
+        -10.5263,
+        1.0753
+       ],
+       "leave_one_enzyme_out_range": [
+        -4.3478,
+        -1.1111
+       ],
+       "enzymes_where_first_is_higher": 1,
+       "enzymes_where_first_is_lower": 3
+      },
+      "discordant": {
+       "only_C": [
+        "2.7.4.14:km:a3",
+        "3.1.26.3:km:a3",
+        "3.1.26.3:kcat:a1"
+       ],
+       "only_B5": [
+        "3.1.26.5:km:a3"
+       ]
+      }
+     },
+     "B3 minus B2": {
+      "both_answered": 112,
+      "both_in_error": 15,
+      "only_B3_in_error": 0,
+      "only_B2_in_error": 23,
+      "neither": 74,
+      "error_difference": {
+       "queries": 112,
+       "points": -20.5357,
+       "cluster_bootstrap_95": [
+        -32.0,
+        -10.6383
+       ],
+       "bca_95": [
+        -33.3333,
+        -11.5044
+       ],
+       "leave_one_enzyme_out_range": [
+        -21.6981,
+        -17.5926
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "error_with_isozyme_difference": {
+       "queries": 112,
+       "points": -20.5357,
+       "cluster_bootstrap_95": [
+        -32.0,
+        -10.6383
+       ],
+       "bca_95": [
+        -33.3333,
+        -11.5044
+       ],
+       "leave_one_enzyme_out_range": [
+        -21.6981,
+        -17.5926
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "coverage_difference": {
+       "queries": 94,
+       "points": 24.4681,
+       "cluster_bootstrap_95": [
+        12.8205,
+        37.3629
+       ],
+       "bca_95": [
+        13.7257,
+        38.75
+       ],
+       "leave_one_enzyme_out_range": [
+        21.1111,
+        26.1364
+       ],
+       "enzymes_where_first_is_higher": 12,
+       "enzymes_where_first_is_lower": 0
+      },
+      "discordant": null
+     }
+    }
+   },
+   "single_row": {
+    "policies": {
+     "B1": {
+      "queries": 270,
+      "refused": 0,
+      "answered": {
+       "k": 270,
+       "n": 270,
+       "percent": 100.0,
+       "wilson_95": [
+        98.5972,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 101,
+       "n": 270,
+       "percent": 37.4074,
+       "wilson_95": [
+        31.8502,
+        43.3179
+       ],
+       "cluster_bootstrap_95": [
+        29.2096,
+        46.0526
+       ],
+       "enzymes_with_one": 30
+      },
+      "error_without_tagged": {
+       "k": 101,
+       "n": 270,
+       "percent": 37.4074,
+       "wilson_95": [
+        31.8502,
+        43.3179
+       ],
+       "cluster_bootstrap_95": [
+        29.2096,
+        46.0526
+       ],
+       "enzymes_with_one": 30
+      },
+      "error_with_isozyme": {
+       "k": 102,
+       "n": 270,
+       "percent": 37.7778,
+       "wilson_95": [
+        32.2043,
+        43.6941
+       ],
+       "cluster_bootstrap_95": [
+        29.6747,
+        46.4
+       ],
+       "enzymes_with_one": 30
+      },
+      "error_with_unsure": {
+       "k": 102,
+       "n": 270,
+       "percent": 37.7778,
+       "wilson_95": [
+        32.2043,
+        43.6941
+       ],
+       "cluster_bootstrap_95": [
+        29.6296,
+        46.3415
+       ],
+       "enzymes_with_one": 30
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 103,
+       "n": 270,
+       "percent": 38.1481,
+       "wilson_95": [
+        32.5588,
+        44.07
+       ],
+       "cluster_bootstrap_95": [
+        30.0366,
+        46.748
+       ],
+       "enzymes_with_one": 30
+      },
+      "coverage": {
+       "k": 167,
+       "n": 260,
+       "percent": 64.2308,
+       "wilson_95": [
+        58.2362,
+        69.8109
+       ],
+       "cluster_bootstrap_95": [
+        55.5102,
+        72.4697
+       ],
+       "enzymes_with_one": 35
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 168,
+       "n": 263,
+       "percent": 63.8783,
+       "wilson_95": [
+        57.9116,
+        69.4454
+       ],
+       "cluster_bootstrap_95": [
+        55.2995,
+        72.0153
+       ],
+       "enzymes_with_one": 35
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 15,
+       "tagged": 3,
+       "altered": 0,
+       "isozyme": 2,
+       "unsure": 0,
+       "wrong_organism": 88,
+       "wrong_compound": 23
+      }
+     },
+     "B2": {
+      "queries": 270,
+      "refused": 0,
+      "answered": {
+       "k": 270,
+       "n": 270,
+       "percent": 100.0,
+       "wilson_95": [
+        98.5972,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 5,
+       "n": 270,
+       "percent": 1.8519,
+       "wilson_95": [
+        0.7935,
+        4.261
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        4.706
+       ],
+       "enzymes_with_one": 3
+      },
+      "error_without_tagged": {
+       "k": 5,
+       "n": 270,
+       "percent": 1.8519,
+       "wilson_95": [
+        0.7935,
+        4.261
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        4.706
+       ],
+       "enzymes_with_one": 3
+      },
+      "error_with_isozyme": {
+       "k": 8,
+       "n": 270,
+       "percent": 2.963,
+       "wilson_95": [
+        1.5089,
+        5.7367
+       ],
+       "cluster_bootstrap_95": [
+        0.692,
+        6.1475
+       ],
+       "enzymes_with_one": 5
+      },
+      "error_with_unsure": {
+       "k": 7,
+       "n": 270,
+       "percent": 2.5926,
+       "wilson_95": [
+        1.2614,
+        5.2538
+       ],
+       "cluster_bootstrap_95": [
+        0.4404,
+        5.4747
+       ],
+       "enzymes_with_one": 5
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 10,
+       "n": 270,
+       "percent": 3.7037,
+       "wilson_95": [
+        2.024,
+        6.6823
+       ],
+       "cluster_bootstrap_95": [
+        1.2146,
+        6.8549
+       ],
+       "enzymes_with_one": 7
+      },
+      "coverage": {
+       "k": 260,
+       "n": 260,
+       "percent": 100.0,
+       "wilson_95": [
+        98.544,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 263,
+       "n": 263,
+       "percent": 100.0,
+       "wilson_95": [
+        98.5604,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 5,
+       "tagged": 0,
+       "altered": 0,
+       "isozyme": 3,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B3": {
+      "queries": 270,
+      "refused": 6,
+      "answered": {
+       "k": 264,
+       "n": 270,
+       "percent": 97.7778,
+       "wilson_95": [
+        95.2374,
+        98.9776
+       ],
+       "cluster_bootstrap_95": [
+        94.6055,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 1,
+       "n": 264,
+       "percent": 0.3788,
+       "wilson_95": [
+        0.0669,
+        2.114
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.3159
+       ],
+       "enzymes_with_one": 1
+      },
+      "error_without_tagged": {
+       "k": 1,
+       "n": 264,
+       "percent": 0.3788,
+       "wilson_95": [
+        0.0669,
+        2.114
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.3159
+       ],
+       "enzymes_with_one": 1
+      },
+      "error_with_isozyme": {
+       "k": 4,
+       "n": 264,
+       "percent": 1.5152,
+       "wilson_95": [
+        0.5907,
+        3.8303
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        3.4965
+       ],
+       "enzymes_with_one": 3
+      },
+      "error_with_unsure": {
+       "k": 3,
+       "n": 264,
+       "percent": 1.1364,
+       "wilson_95": [
+        0.3872,
+        3.2872
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        2.4649
+       ],
+       "enzymes_with_one": 3
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 6,
+       "n": 264,
+       "percent": 2.2727,
+       "wilson_95": [
+        1.0457,
+        4.8688
+       ],
+       "cluster_bootstrap_95": [
+        0.4566,
+        4.3478
+       ],
+       "enzymes_with_one": 5
+      },
+      "coverage": {
+       "k": 258,
+       "n": 260,
+       "percent": 99.2308,
+       "wilson_95": [
+        97.2392,
+        99.7888
+       ],
+       "cluster_bootstrap_95": [
+        97.4684,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals": 2,
+      "coverage_isozyme_usable": {
+       "k": 261,
+       "n": 263,
+       "percent": 99.2395,
+       "wilson_95": [
+        97.2702,
+        99.7912
+       ],
+       "cluster_bootstrap_95": [
+        97.5,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals_isozyme_usable": 2,
+      "classes": {
+       "variant": 1,
+       "tagged": 0,
+       "altered": 0,
+       "isozyme": 3,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B5": {
+      "queries": 270,
+      "refused": 8,
+      "answered": {
+       "k": 262,
+       "n": 270,
+       "percent": 97.037,
+       "wilson_95": [
+        94.2633,
+        98.4911
+       ],
+       "cluster_bootstrap_95": [
+        93.7008,
+        99.3198
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 0,
+       "n": 262,
+       "percent": 0.0,
+       "wilson_95": [
+        0.0,
+        1.445
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "enzymes_with_one": 0
+      },
+      "error_without_tagged": {
+       "k": 0,
+       "n": 262,
+       "percent": 0.0,
+       "wilson_95": [
+        0.0,
+        1.445
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "enzymes_with_one": 0
+      },
+      "error_with_isozyme": {
+       "k": 3,
+       "n": 262,
+       "percent": 1.145,
+       "wilson_95": [
+        0.3902,
+        3.3118
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        3.0075
+       ],
+       "enzymes_with_one": 2
+      },
+      "error_with_unsure": {
+       "k": 2,
+       "n": 262,
+       "percent": 0.7634,
+       "wilson_95": [
+        0.2096,
+        2.7401
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.8657
+       ],
+       "enzymes_with_one": 2
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 5,
+       "n": 262,
+       "percent": 1.9084,
+       "wilson_95": [
+        0.8178,
+        4.3888
+       ],
+       "cluster_bootstrap_95": [
+        0.3773,
+        3.8835
+       ],
+       "enzymes_with_one": 4
+      },
+      "coverage": {
+       "k": 257,
+       "n": 260,
+       "percent": 98.8462,
+       "wilson_95": [
+        96.6631,
+        99.6068
+       ],
+       "cluster_bootstrap_95": [
+        96.8627,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals": 3,
+      "coverage_isozyme_usable": {
+       "k": 260,
+       "n": 263,
+       "percent": 98.8593,
+       "wilson_95": [
+        96.7006,
+        99.6113
+       ],
+       "cluster_bootstrap_95": [
+        96.8872,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals_isozyme_usable": 3,
+      "classes": {
+       "variant": 0,
+       "tagged": 0,
+       "altered": 0,
+       "isozyme": 3,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "C": {
+      "queries": 270,
+      "refused": 7,
+      "answered": {
+       "k": 263,
+       "n": 270,
+       "percent": 97.4074,
+       "wilson_95": [
+        94.7462,
+        98.7386
+       ],
+       "cluster_bootstrap_95": [
+        94.403,
+        99.3691
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 1,
+       "n": 263,
+       "percent": 0.3802,
+       "wilson_95": [
+        0.0672,
+        2.122
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.3216
+       ],
+       "enzymes_with_one": 1
+      },
+      "error_without_tagged": {
+       "k": 1,
+       "n": 263,
+       "percent": 0.3802,
+       "wilson_95": [
+        0.0672,
+        2.122
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.3216
+       ],
+       "enzymes_with_one": 1
+      },
+      "error_with_isozyme": {
+       "k": 3,
+       "n": 263,
+       "percent": 1.1407,
+       "wilson_95": [
+        0.3887,
+        3.2994
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        2.5272
+       ],
+       "enzymes_with_one": 3
+      },
+      "error_with_unsure": {
+       "k": 3,
+       "n": 263,
+       "percent": 1.1407,
+       "wilson_95": [
+        0.3887,
+        3.2994
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        2.4735
+       ],
+       "enzymes_with_one": 3
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 5,
+       "n": 263,
+       "percent": 1.9011,
+       "wilson_95": [
+        0.8147,
+        4.3724
+       ],
+       "cluster_bootstrap_95": [
+        0.431,
+        3.4783
+       ],
+       "enzymes_with_one": 5
+      },
+      "coverage": {
+       "k": 258,
+       "n": 260,
+       "percent": 99.2308,
+       "wilson_95": [
+        97.2392,
+        99.7888
+       ],
+       "cluster_bootstrap_95": [
+        97.9839,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals": 2,
+      "coverage_isozyme_usable": {
+       "k": 260,
+       "n": 263,
+       "percent": 98.8593,
+       "wilson_95": [
+        96.7006,
+        99.6113
+       ],
+       "cluster_bootstrap_95": [
+        97.4249,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals_isozyme_usable": 3,
+      "classes": {
+       "variant": 1,
+       "tagged": 0,
+       "altered": 0,
+       "isozyme": 2,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     }
+    },
+    "paired": {
+     "C minus B2": {
+      "both_answered": 263,
+      "both_in_error": 1,
+      "only_C_in_error": 0,
+      "only_B2_in_error": 0,
+      "neither": 262,
+      "error_difference": {
+       "queries": 263,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "error_with_isozyme_difference": {
+       "queries": 263,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "coverage_difference": {
+       "queries": 260,
+       "points": -0.7692,
+       "cluster_bootstrap_95": [
+        -2.0161,
+        0.0
+       ],
+       "bca_95": [
+        -2.6237,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.8065,
+        -0.3906
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 2
+      },
+      "discordant": null
+     },
+     "C minus B3": {
+      "both_answered": 262,
+      "both_in_error": 1,
+      "only_C_in_error": 0,
+      "only_B3_in_error": 0,
+      "neither": 261,
+      "error_difference": {
+       "queries": 262,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "error_with_isozyme_difference": {
+       "queries": 262,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "coverage_difference": {
+       "queries": 260,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        -1.1539,
+        1.1153
+       ],
+       "bca_95": [
+        -1.1561,
+        1.1152
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.3953,
+        0.3906
+       ],
+       "enzymes_where_first_is_higher": 1,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": {
+       "only_C": [],
+       "only_B3": []
+      }
+     },
+     "C minus B5": {
+      "both_answered": 260,
+      "both_in_error": 0,
+      "only_C_in_error": 0,
+      "only_B5_in_error": 0,
+      "neither": 260,
+      "error_difference": {
+       "queries": 260,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "error_with_isozyme_difference": {
+       "queries": 260,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "coverage_difference": {
+       "queries": 260,
+       "points": 0.3846,
+       "cluster_bootstrap_95": [
+        -0.8475,
+        1.7622
+       ],
+       "bca_95": [
+        -0.7843,
+        1.9305
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.7812
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": {
+       "only_C": [],
+       "only_B5": []
+      }
+     },
+     "B3 minus B2": {
+      "both_answered": 264,
+      "both_in_error": 1,
+      "only_B3_in_error": 0,
+      "only_B2_in_error": 0,
+      "neither": 263,
+      "error_difference": {
+       "queries": 264,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "error_with_isozyme_difference": {
+       "queries": 264,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "coverage_difference": {
+       "queries": 260,
+       "points": -0.7692,
+       "cluster_bootstrap_95": [
+        -2.5316,
+        0.0
+       ],
+       "bca_95": [
+        -4.0213,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.8065,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": null
+     }
+    }
+   },
+   "fate_of_B2_answers": {
+    "B3": {
+     "error -> error": 16,
+     "error -> refused": 4,
+     "error -> usable": 23,
+     "isozyme -> isozyme": 11,
+     "unsure -> unsure": 3,
+     "usable -> refused": 2,
+     "usable -> usable": 323
+    },
+    "C": {
+     "error -> error": 16,
+     "error -> refused": 4,
+     "error -> usable": 23,
+     "isozyme -> isozyme": 3,
+     "isozyme -> refused": 7,
+     "isozyme -> usable": 1,
+     "unsure -> refused": 1,
+     "unsure -> unsure": 2,
+     "usable -> error": 1,
+     "usable -> refused": 2,
+     "usable -> unsure": 2,
+     "usable -> usable": 320
+    }
+   },
+   "fate_of_B2_answers_single_row": {
+    "B3": {
+     "error -> error": 1,
+     "error -> refused": 4,
+     "isozyme -> isozyme": 3,
+     "unsure -> unsure": 2,
+     "usable -> refused": 2,
+     "usable -> usable": 258
+    },
+    "C": {
+     "error -> error": 1,
+     "error -> refused": 4,
+     "isozyme -> isozyme": 2,
+     "isozyme -> refused": 1,
+     "unsure -> unsure": 2,
+     "usable -> refused": 2,
+     "usable -> usable": 258
+    }
+   },
+   "errors_with_a_usable_row_on_the_page": {
+    "B2": {
+     "with": [
+      "1.2.1.103:km:a2",
+      "1.2.1.103:kcat:a3",
+      "3.5.4.2:kcat:a3",
+      "2.3.1.274:km:a4",
+      "2.3.1.274:km:a5",
+      "2.3.1.274:kcat:a3",
+      "2.3.1.274:kcat:a4",
+      "2.7.1.130:km:a2",
+      "2.7.1.130:kcat:a1",
+      "2.7.1.130:kcat:a2",
+      "3.5.4.38:km:a1",
+      "3.5.4.38:km:a2",
+      "3.5.4.38:kcat:a1",
+      "1.1.3.17:km:a3",
+      "1.1.3.17:kcat:a4",
+      "2.7.4.14:kcat:a3",
+      "1.3.1.3:km:a4",
+      "3.1.26.3:km:a3",
+      "3.1.26.3:km:a4",
+      "3.1.26.3:kcat:a1",
+      "3.1.26.3:kcat:a5",
+      "6.1.1.16:kcat:a1",
+      "7.1.2.1:km:a3",
+      "7.1.2.1:km:a4",
+      "7.1.2.1:ki:a2",
+      "3.1.26.5:km:a3",
+      "3.2.1.54:kcat:a3",
+      "3.2.1.54:kcat:a4"
+     ],
+     "without": [
+      "1.1.1.200:kcat:a1",
+      "1.1.1.200:kcat:a2",
+      "1.3.1.124:km:a3",
+      "1.1.1.286:km:a3",
+      "1.1.1.286:kcat:a3",
+      "1.14.12.18:km:a1",
+      "1.14.12.18:km:a4",
+      "1.14.12.18:kcat:a3",
+      "1.13.12.22:km:a1",
+      "1.13.12.22:kcat:a2",
+      "2.7.4.14:kcat:a2",
+      "2.7.4.14:ki:a1",
+      "2.7.4.14:ki:a4",
+      "3.1.26.3:km:a5",
+      "6.1.1.16:kcat:a4"
+     ]
+    },
+    "B3": {
+     "with": [
+      "3.5.4.38:km:a1",
+      "3.1.26.3:km:a4",
+      "3.1.26.3:kcat:a5",
+      "7.1.2.1:km:a4",
+      "3.1.26.5:km:a3"
+     ],
+     "without": [
+      "1.1.1.200:kcat:a1",
+      "1.1.1.200:kcat:a2",
+      "1.3.1.124:km:a3",
+      "1.1.1.286:km:a3",
+      "1.1.1.286:kcat:a3",
+      "1.13.12.22:km:a1",
+      "1.13.12.22:kcat:a2",
+      "2.7.4.14:kcat:a2",
+      "2.7.4.14:ki:a1",
+      "2.7.4.14:ki:a4",
+      "6.1.1.16:kcat:a4"
+     ]
+    },
+    "B5": {
+     "with": [
+      "3.5.4.38:km:a1",
+      "3.1.26.3:km:a4",
+      "7.1.2.1:km:a4",
+      "3.1.26.5:km:a3"
+     ],
+     "without": []
+    },
+    "C": {
+     "with": [
+      "3.5.4.38:km:a1",
+      "2.7.4.14:km:a3",
+      "3.1.26.3:km:a3",
+      "3.1.26.3:km:a4",
+      "3.1.26.3:kcat:a1",
+      "7.1.2.1:km:a4"
+     ],
+     "without": [
+      "1.1.1.200:kcat:a1",
+      "1.1.1.200:kcat:a2",
+      "1.3.1.124:km:a3",
+      "1.1.1.286:km:a3",
+      "1.1.1.286:kcat:a3",
+      "1.13.12.22:km:a1",
+      "1.13.12.22:kcat:a2",
+      "2.7.4.14:kcat:a2",
+      "2.7.4.14:ki:a1",
+      "2.7.4.14:ki:a4",
+      "6.1.1.16:kcat:a4"
+     ]
+    }
+   },
+   "errors_by_quantity": {
+    "km": {
+     "B1": [
+      104,
+      185
+     ],
+     "B2": [
+      19,
+      185
+     ],
+     "B3": [
+      7,
+      181
+     ],
+     "B5": [
+      4,
+      177
+     ],
+     "C": [
+      8,
+      180
+     ]
+    },
+    "kcat": {
+     "B1": [
+      59,
+      127
+     ],
+     "B2": [
+      21,
+      127
+     ],
+     "B3": [
+      7,
+      125
+     ],
+     "B5": [
+      0,
+      119
+     ],
+     "C": [
+      7,
+      119
+     ]
+    },
+    "ki": {
+     "B1": [
+      11,
+      70
+     ],
+     "B2": [
+      3,
+      70
+     ],
+     "B3": [
+      2,
+      70
+     ],
+     "B5": [
+      0,
+      68
+     ],
+     "C": [
+      2,
+      69
+     ]
+    }
+   },
+   "refusals": {
+    "B3": [
+     {
+      "query": "1.14.12.18:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:km:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "3.1.26.3:km:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:km:a5",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:kcat:a2",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     }
+    ],
+    "B5": [
+     {
+      "query": "1.1.1.200:kcat:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.1.1.200:kcat:a2",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.3.1.124:km:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.1.1.286:km:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.1.1.286:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:km:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.13.12.22:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.13.12.22:kcat:a2",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "2.7.4.14:kcat:a2",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "2.7.4.14:ki:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "2.7.4.14:ki:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "3.1.26.3:km:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:km:a5",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:kcat:a2",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:kcat:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "7.1.2.1:km:a1",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     }
+    ],
+    "C": [
+     {
+      "query": "6.3.2.17:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "6.3.2.17:kcat:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "6.3.2.17:ki:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "1.14.12.18:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "1.14.12.18:km:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "1.14.12.18:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "1.3.1.3:kcat:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "2.7.1.82:kcat:a2",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "implausible_withheld"
+     },
+     {
+      "query": "3.1.26.3:km:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "3.1.26.3:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "implausible_withheld"
+     },
+     {
+      "query": "6.1.1.16:kcat:a2",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "7.2.2.13:kcat:a2",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "not_found"
+     },
+     {
+      "query": "2.8.2.15:km:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "3.2.1.54:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     }
+    ]
+   },
+   "per_enzyme": {
+    "1.1.1.122": {
+     "name": "D-threo-aldose 1-dehydrogenase",
+     "queries": 5,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.1.200": {
+     "name": "aldose-6-phosphate reductase (NADPH)",
+     "queries": 12,
+     "B2_errors": 2,
+     "B3_errors": 2,
+     "C_errors": 2,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.1.286": {
+     "name": "isocitrate--homoisocitrate dehydrogenase",
+     "queries": 14,
+     "B2_errors": 2,
+     "B3_errors": 2,
+     "C_errors": 2,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.1.45": {
+     "name": "L-gulonate 3-dehydrogenase",
+     "queries": 7,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.3.17": {
+     "name": "choline oxidase",
+     "queries": 15,
+     "B2_errors": 2,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.99.29": {
+     "name": "pyranose dehydrogenase (acceptor)",
+     "queries": 10,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.13.12.22": {
+     "name": "deoxynogalonate monooxygenase",
+     "queries": 6,
+     "B2_errors": 2,
+     "B3_errors": 2,
+     "C_errors": 2,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.14.12.18": {
+     "name": "biphenyl 2,3-dioxygenase",
+     "queries": 10,
+     "B2_errors": 3,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 3,
+     "C_refused": 3
+    },
+    "1.2.1.103": {
+     "name": "[amino-group carrier protein]-6-phospho-L-2-aminoadipate reductase",
+     "queries": 6,
+     "B2_errors": 2,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.21.99.4": {
+     "name": "thyroxine 5'-deiodinase",
+     "queries": 5,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.3.1.124": {
+     "name": "2,4-dienoyl-CoA reductase [(3E)-enoyl-CoA-producing]",
+     "queries": 6,
+     "B2_errors": 1,
+     "B3_errors": 1,
+     "C_errors": 1,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.3.1.3": {
+     "name": "Delta(4)-3-oxosteroid 5beta-reductase",
+     "queries": 13,
+     "B2_errors": 1,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    },
+    "2.1.1.35": {
+     "name": "tRNA (uracil(54)-C(5))-methyltransferase",
+     "queries": 13,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.3.1.274": {
+     "name": "phosphate acyltransferase",
+     "queries": 9,
+     "B2_errors": 4,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.3.1.35": {
+     "name": "glutamate N-acetyltransferase",
+     "queries": 7,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.1.130": {
+     "name": "tetraacyldisaccharide 4'-kinase",
+     "queries": 4,
+     "B2_errors": 3,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.1.165": {
+     "name": "glycerate 2-kinase",
+     "queries": 12,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.1.82": {
+     "name": "ethanolamine kinase",
+     "queries": 7,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    },
+    "2.7.4.14": {
+     "name": "UMP/CMP kinase",
+     "queries": 15,
+     "B2_errors": 4,
+     "B3_errors": 3,
+     "C_errors": 4,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.7.5": {
+     "name": "sulfate adenylyltransferase (ADP)",
+     "queries": 9,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.8.2": {
+     "name": "diacylglycerol cholinephosphotransferase",
+     "queries": 5,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.8.2.15": {
+     "name": "steroid sulfotransferase",
+     "queries": 12,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    },
+    "3.1.26.3": {
+     "name": "ribonuclease III",
+     "queries": 10,
+     "B2_errors": 5,
+     "B3_errors": 2,
+     "C_errors": 3,
+     "B3_refused": 1,
+     "C_refused": 2
+    },
+    "3.1.26.5": {
+     "name": "ribonuclease P",
+     "queries": 15,
+     "B2_errors": 1,
+     "B3_errors": 1,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.1.3.26": {
+     "name": "4-phytase",
+     "queries": 15,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.2.1.131": {
+     "name": "xylan alpha-1,2-glucuronosidase",
+     "queries": 10,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.2.1.54": {
+     "name": "cyclomaltodextrinase",
+     "queries": 10,
+     "B2_errors": 2,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    },
+    "3.4.24.25": {
+     "name": "vibriolysin",
+     "queries": 10,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.5.1.3": {
+     "name": "omega-amidase",
+     "queries": 10,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.5.4.2": {
+     "name": "adenine deaminase",
+     "queries": 13,
+     "B2_errors": 1,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.5.4.38": {
+     "name": "single-stranded DNA cytosine deaminase",
+     "queries": 4,
+     "B2_errors": 3,
+     "B3_errors": 1,
+     "C_errors": 1,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.6.1.12": {
+     "name": "dCTP diphosphatase",
+     "queries": 14,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.6.1.55": {
+     "name": "8-oxo-dGTP diphosphatase",
+     "queries": 12,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "6.1.1.16": {
+     "name": "cysteine--tRNA ligase",
+     "queries": 10,
+     "B2_errors": 2,
+     "B3_errors": 1,
+     "C_errors": 1,
+     "B3_refused": 2,
+     "C_refused": 1
+    },
+    "6.2.1.15": {
+     "name": "arachidonate--CoA ligase",
+     "queries": 5,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "6.3.1.21": {
+     "name": "phosphoribosylglycinamide formyltransferase 2",
+     "queries": 6,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "6.3.2.17": {
+     "name": "tetrahydrofolate synthase",
+     "queries": 15,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 3
+    },
+    "7.1.2.1": {
+     "name": "P-type H(+)-exporting transporter",
+     "queries": 9,
+     "B2_errors": 3,
+     "B3_errors": 1,
+     "C_errors": 1,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "7.2.2.13": {
+     "name": "Na(+)/K(+)-exchanging ATPase",
+     "queries": 12,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    }
+   },
+   "enzymes_without_error": {
+    "under_B2_B3_and_C": 21,
+    "and_without_refusal": 17
+   },
+   "errors_in_the_4_enzymes_with_most": {
+    "B2": 16,
+    "B3": 9,
+    "C": 11
+   },
+   "ablation_median_row_without_commentary": {
+    "k": 43,
+    "n": 382,
+    "percent": 11.2565,
+    "wilson_95": [
+     8.4651,
+     14.8194
+    ],
+    "cluster_bootstrap_95": [
+     6.5491,
+     16.8117
+    ],
+    "enzymes_with_one": 17
+   },
+   "C_minus_that_median_row": {
+    "queries": 368,
+    "points": -5.7065,
+    "cluster_bootstrap_95": [
+     -9.6317,
+     -2.5937
+    ],
+    "bca_95": [
+     -10.5419,
+     -2.9642
+    ],
+    "leave_one_enzyme_out_range": [
+     -5.949,
+     -4.6703
+    ],
+    "enzymes_where_first_is_higher": 0,
+    "enzymes_where_first_is_lower": 12
+   },
+   "C_tagged_answers": {
+    "all": 11,
+    "without_a_note": 8,
+    "their_commentary": {
+     "1.1.1.200:kcat:a1": "C-term tagged enzyme",
+     "1.1.1.200:kcat:a2": "C-term tagged enzyme",
+     "1.13.12.22:km:a1": "pH 7.0, 22°C, wild-type enzyme, recombinant enzyme with N-terminal polyhistidine tag",
+     "1.13.12.22:kcat:a2": "pH 7.0, 22°C, wild-type enzyme, recombinant enzyme with N-terminal polyhistidine tag",
+     "2.7.4.14:km:a3": "pH 7.4, 37°C, GST fusion UMP-CMP kinase",
+     "2.7.4.14:kcat:a2": "pH 7.4, 37°C, GST fusion UMP-CMP kinase",
+     "2.7.4.14:ki:a1": "pH 7.4, 37°C, GST fusion UMP/CMP kinase",
+     "2.7.4.14:ki:a4": "pH 7.4, 37°C, GST fusion UMP/CMP kinase"
+    }
+   },
+   "remaining_errors_of_B3": {
+    "1.1.1.200:kcat:a1": "C-term tagged enzyme",
+    "1.1.1.200:kcat:a2": "C-term tagged enzyme",
+    "1.3.1.124:km:a3": "recombinant His-tagged truncated wild-type enzyme, pH 6.0, 22°C",
+    "1.1.1.286:km:a3": "pH 8.0, 60°C, recombinant His6-tagged wild-type enzyme",
+    "1.1.1.286:kcat:a3": "pH 8.0, 60°C, recombinant His6-tagged wild-type enzyme",
+    "3.5.4.38:km:a1": "APOBEC3A loop 1 lengthening, pH 7.5, 37°C",
+    "1.13.12.22:km:a1": "pH 7.0, 22°C, wild-type enzyme, recombinant enzyme with N-terminal polyhistidine tag",
+    "1.13.12.22:kcat:a2": "pH 7.0, 22°C, wild-type enzyme, recombinant enzyme with N-terminal polyhistidine tag",
+    "2.7.4.14:kcat:a2": "pH 7.4, 37°C, GST fusion UMP-CMP kinase",
+    "2.7.4.14:ki:a1": "pH 7.4, 37°C, GST fusion UMP/CMP kinase",
+    "2.7.4.14:ki:a4": "pH 7.4, 37°C, GST fusion UMP/CMP kinase",
+    "3.1.26.3:km:a4": "wild-type Dicer-2 in presence of Loquacious-PB at equimolar level, pH 7.4, 25°C",
+    "3.1.26.3:kcat:a5": "recombinant His-tagged enzyme, pH 8.0, 35°C",
+    "6.1.1.16:kcat:a4": "recombinant His-tagged wild-type full-length enzyme, amino acid activation step",
+    "7.1.2.1:km:a4": "enzyme purified from plants exposed to simulated acid rain, pH not specified in the publication, temperature not specified in the publication",
+    "3.1.26.5:km:a3": "presence of theophylline, pH 7.6, 37°C"
+   },
+   "remaining_errors_of_B5": {
+    "3.5.4.38:km:a1": "APOBEC3A loop 1 lengthening, pH 7.5, 37°C",
+    "3.1.26.3:km:a4": "wild-type Dicer-2 in presence of Loquacious-PB at equimolar level, pH 7.4, 25°C",
+    "7.1.2.1:km:a4": "enzyme purified from plants exposed to simulated acid rain, pH not specified in the publication, temperature not specified in the publication",
+    "3.1.26.5:km:a3": "presence of theophylline, pH 7.6, 37°C"
+   },
+   "what_the_labels_rest_on": {
+    "rows_labelled_variant": 280,
+    "of_them_matching_B3_words": 273,
+    "of_them_containing_mutant": 273,
+    "C_answers_labelled_usable": 344,
+    "of_them_empty_commentary": 89,
+    "of_them_saying_wild_type_or_native": 43,
+    "of_them_several_uniprot_accessions_for_that_EC_and_organism": 27
+   },
+   "fold_between_B2_error_and_usable_row_of_B3": {
+    "pairs": 23,
+    "up_to_2_fold": 12,
+    "above_2_up_to_10": 1,
+    "above_10_up_to_300": 6,
+    "above_300_fold": 4,
+    "median": 2.0,
+    "max": 11142.86,
+    "each": {
+     "1.2.1.103:km:a2": 1.26,
+     "1.2.1.103:kcat:a3": 1.75,
+     "3.5.4.2:kcat:a3": 10.05,
+     "2.3.1.274:km:a4": 1.3,
+     "2.3.1.274:km:a5": 2.0,
+     "2.3.1.274:kcat:a3": 1.27,
+     "2.3.1.274:kcat:a4": 10.3,
+     "2.7.1.130:km:a2": 1.09,
+     "2.7.1.130:kcat:a1": 11142.86,
+     "2.7.1.130:kcat:a2": 4705.88,
+     "3.5.4.38:km:a2": 18.0,
+     "3.5.4.38:kcat:a1": 1.52,
+     "1.1.3.17:km:a3": 100.0,
+     "1.1.3.17:kcat:a4": 112.0,
+     "2.7.4.14:kcat:a3": 6842.11,
+     "1.3.1.3:km:a4": 1.24,
+     "3.1.26.3:km:a3": 1.61,
+     "3.1.26.3:kcat:a1": 16.29,
+     "6.1.1.16:kcat:a1": 1200.0,
+     "7.1.2.1:km:a3": 1.28,
+     "7.1.2.1:ki:a2": 2.7,
+     "3.2.1.54:kcat:a3": 1.33,
+     "3.2.1.54:kcat:a4": 1.46
+    }
+   },
+   "fold_between_B2_error_and_usable_row_of_C": {
+    "pairs": 23,
+    "up_to_2_fold": 12,
+    "above_2_up_to_10": 2,
+    "above_10_up_to_300": 3,
+    "above_300_fold": 6,
+    "median": 2.0,
+    "max": 11142.86,
+    "each": {
+     "1.2.1.103:km:a2": 1.41,
+     "1.2.1.103:kcat:a3": 1.75,
+     "3.5.4.2:kcat:a3": 10.05,
+     "2.3.1.274:km:a4": 1.3,
+     "2.3.1.274:km:a5": 2.0,
+     "2.3.1.274:kcat:a3": 1.27,
+     "2.3.1.274:kcat:a4": 10.3,
+     "2.7.1.130:km:a2": 1.09,
+     "2.7.1.130:kcat:a1": 11142.86,
+     "2.7.1.130:kcat:a2": 4705.88,
+     "3.5.4.38:km:a2": 18.0,
+     "3.5.4.38:kcat:a1": 1.52,
+     "1.1.3.17:km:a3": 333.33,
+     "1.1.3.17:kcat:a4": 745.0,
+     "2.7.4.14:kcat:a3": 6842.11,
+     "1.3.1.3:km:a4": 1.24,
+     "3.1.26.3:kcat:a5": 2.03,
+     "6.1.1.16:kcat:a1": 4800.0,
+     "7.1.2.1:km:a3": 1.28,
+     "7.1.2.1:ki:a2": 2.7,
+     "3.1.26.5:km:a3": 1.27,
+     "3.2.1.54:kcat:a3": 1.33,
+     "3.2.1.54:kcat:a4": 1.55
+    }
+   },
+   "spread_among_usable_rows_of_one_query": {
+    "queries_with_two_or_more": 66,
+    "median_fold": 2.9464,
+    "above_10_fold": 20,
+    "above_100_fold": 7
+   },
+   "kcat_rows_below_the_floor_not_marked_mutant": {
+    "rows": 10,
+    "ec_numbers": [
+     "2.7.1.82",
+     "3.1.26.3",
+     "3.1.26.5",
+     "3.6.1.12"
+    ],
+    "each": [
+     [
+      "3.6.1.12:kcat:r11",
+      "0.000864",
+      "Homo sapiens",
+      "5-iodo-dCTP",
+      "in 50 mM Tris, pH 8.0, 100 mM KCl, 5 mM MgCl2, 100 mg/ml bovine serum albumin, 1 mM dithiothreitol, at 37°C"
+     ],
+     [
+      "2.7.1.82:kcat:r0",
+      "0.00016",
+      "Homo sapiens",
+      "ethanolamine",
+      ""
+     ],
+     [
+      "3.1.26.3:kcat:r1",
+      "0.0005",
+      "Drosophila melanogaster",
+      "515 bp dsRNA",
+      "wild-type Dicer-2, pH 7.4, 25°C"
+     ],
+     [
+      "3.1.26.3:kcat:r2",
+      "0.0005",
+      "Drosophila melanogaster",
+      "515 bp dsRNA",
+      "wild-type Dicer-2 in presence of Loquacious-PB at equimolar level, pH 7.4, 25°C"
+     ],
+     [
+      "3.1.26.3:kcat:r3",
+      "0.0005",
+      "Drosophila melanogaster",
+      "515 bp dsRNA",
+      "wild-type Dicer-2 in presence of protein R2D2 at equimolar level, pH 7.4, 25°C"
+     ],
+     [
+      "3.1.26.5:kcat:r10",
+      "1.1e-05",
+      "Bacillus subtilis",
+      "human pre-tRNATyr",
+      "pH 8.0, 37°C, 20 mM Mg2+"
+     ],
+     [
+      "3.1.26.5:kcat:r11",
+      "2e-05",
+      "Escherichia coli",
+      "human pre-tRNATyr",
+      "pH 8.0, 37°C, 20 mM Mg2+"
+     ],
+     [
+      "3.1.26.5:kcat:r12",
+      "4e-05",
+      "Escherichia coli",
+      "human pre-tRNATyr",
+      "pH 8.0, 37°C, 40 mM Mg2+"
+     ],
+     [
+      "3.1.26.5:kcat:r13",
+      "5.6e-05",
+      "Bacillus subtilis",
+      "human pre-tRNATyr",
+      "pH 8.0, 37°C, 40 mM Mg2+"
+     ],
+     [
+      "3.1.26.5:kcat:r38",
+      "0.0005",
+      "Spinacia oleracea",
+      "tRNAPhe (G+1) precursor",
+      "37°C, substrate substituted with phosphothionate from GMPaS"
+     ]
+    ]
+   },
+   "supplement": {
+    "queries": 23,
+    "B3_rows_without_a_label": [],
+    "error": {
+     "B1": {
+      "k": 17,
+      "n": 23,
+      "percent": 73.913,
+      "wilson_95": [
+       53.53,
+       87.4514
+      ],
+      "cluster_bootstrap_95": [
+       57.6923,
+       88.8889
+      ],
+      "enzymes_with_one": 11
+     },
+     "B2": {
+      "k": 3,
+      "n": 23,
+      "percent": 13.0435,
+      "wilson_95": [
+       4.5377,
+       32.1275
+      ],
+      "cluster_bootstrap_95": [
+       0.0,
+       26.087
+      ],
+      "enzymes_with_one": 3
+     },
+     "B3": {
+      "k": 2,
+      "n": 23,
+      "percent": 8.6957,
+      "wilson_95": [
+       2.418,
+       26.796
+      ],
+      "cluster_bootstrap_95": [
+       0.0,
+       20.0
+      ],
+      "enzymes_with_one": 2
+     },
+     "C": {
+      "k": 2,
+      "n": 22,
+      "percent": 9.0909,
+      "wilson_95": [
+       2.5295,
+       27.8149
+      ],
+      "cluster_bootstrap_95": [
+       0.0,
+       22.7273
+      ],
+      "enzymes_with_one": 2
+     }
+    },
+    "C minus B2": {
+     "queries": 22,
+     "points": -4.5455,
+     "cluster_bootstrap_95": [
+      -19.0476,
+      11.1111
+     ],
+     "bca_95": [
+      -18.75,
+      11.1111
+     ],
+     "leave_one_enzyme_out_range": [
+      -10.0,
+      0.0
+     ],
+     "enzymes_where_first_is_higher": 1,
+     "enzymes_where_first_is_lower": 2
+    },
+    "C minus B3": {
+     "queries": 22,
+     "points": 0.0,
+     "cluster_bootstrap_95": [
+      -11.7647,
+      13.3409
+     ],
+     "bca_95": [
+      -12.0,
+      13.3333
+     ],
+     "leave_one_enzyme_out_range": [
+      -5.0,
+      5.2632
+     ],
+     "enzymes_where_first_is_higher": 1,
+     "enzymes_where_first_is_lower": 1
+    }
+   },
+   "page_rule_queries": {
+    "queries": 386,
+    "shared_with_main": 363,
+    "error": {
+     "B1": {
+      "k": 183,
+      "n": 386,
+      "percent": 47.4093,
+      "wilson_95": [
+       42.4781,
+       52.3916
+      ],
+      "cluster_bootstrap_95": [
+       40.0,
+       54.8389
+      ],
+      "enzymes_with_one": 36
+     },
+     "B2": {
+      "k": 46,
+      "n": 386,
+      "percent": 11.9171,
+      "wilson_95": [
+       9.0544,
+       15.5303
+      ],
+      "cluster_bootstrap_95": [
+       7.3418,
+       17.1058
+      ],
+      "enzymes_with_one": 18
+     },
+     "B3": {
+      "k": 18,
+      "n": 381,
+      "percent": 4.7244,
+      "wilson_95": [
+       3.009,
+       7.3437
+      ],
+      "cluster_bootstrap_95": [
+       2.4213,
+       7.337
+      ],
+      "enzymes_with_one": 12
+     },
+     "C": {
+      "k": 19,
+      "n": 371,
+      "percent": 5.1213,
+      "wilson_95": [
+       3.3028,
+       7.8596
+      ],
+      "cluster_bootstrap_95": [
+       2.3622,
+       8.4548
+      ],
+      "enzymes_with_one": 11
+     }
+    },
+    "C minus B2": {
+     "queries": 371,
+     "points": -6.1995,
+     "cluster_bootstrap_95": [
+      -10.1695,
+      -2.8571
+     ],
+     "bca_95": [
+      -10.7508,
+      -3.2074
+     ],
+     "leave_one_enzyme_out_range": [
+      -6.5753,
+      -5.2486
+     ],
+     "enzymes_where_first_is_higher": 1,
+     "enzymes_where_first_is_lower": 12
+    },
+    "C minus B3": {
+     "queries": 371,
+     "points": 0.2695,
+     "cluster_bootstrap_95": [
+      -0.8357,
+      1.5038
+     ],
+     "bca_95": [
+      -0.8287,
+      1.5208
+     ],
+     "leave_one_enzyme_out_range": [
+      0.0,
+      0.5618
+     ],
+     "enzymes_where_first_is_higher": 3,
+     "enzymes_where_first_is_lower": 2
+    }
+   }
+  },
+  "B": {
+   "answerable": {
+    "policies": {
+     "B1": {
+      "queries": 382,
+      "refused": 0,
+      "answered": {
+       "k": 382,
+       "n": 382,
+       "percent": 100.0,
+       "wilson_95": [
+        99.0044,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 174,
+       "n": 382,
+       "percent": 45.5497,
+       "wilson_95": [
+        40.6246,
+        50.5634
+       ],
+       "cluster_bootstrap_95": [
+        38.0577,
+        52.9943
+       ],
+       "enzymes_with_one": 35
+      },
+      "error_without_tagged": {
+       "k": 168,
+       "n": 382,
+       "percent": 43.9791,
+       "wilson_95": [
+        39.0859,
+        48.9921
+       ],
+       "cluster_bootstrap_95": [
+        36.4999,
+        51.5875
+       ],
+       "enzymes_with_one": 35
+      },
+      "error_with_isozyme": {
+       "k": 182,
+       "n": 382,
+       "percent": 47.644,
+       "wilson_95": [
+        42.6839,
+        52.651
+       ],
+       "cluster_bootstrap_95": [
+        40.1041,
+        55.1247
+       ],
+       "enzymes_with_one": 35
+      },
+      "error_with_unsure": {
+       "k": 176,
+       "n": 382,
+       "percent": 46.0733,
+       "wilson_95": [
+        41.1386,
+        51.0861
+       ],
+       "cluster_bootstrap_95": [
+        38.6839,
+        53.3499
+       ],
+       "enzymes_with_one": 35
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 184,
+       "n": 382,
+       "percent": 48.1675,
+       "wilson_95": [
+        43.2001,
+        53.1715
+       ],
+       "cluster_bootstrap_95": [
+        40.5685,
+        55.5874
+       ],
+       "enzymes_with_one": 35
+      },
+      "coverage": {
+       "k": 198,
+       "n": 353,
+       "percent": 56.0907,
+       "wilson_95": [
+        50.8755,
+        61.1746
+       ],
+       "cluster_bootstrap_95": [
+        48.2654,
+        63.9241
+       ],
+       "enzymes_with_one": 38
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 206,
+       "n": 364,
+       "percent": 56.5934,
+       "wilson_95": [
+        51.4591,
+        61.59
+       ],
+       "cluster_bootstrap_95": [
+        49.0251,
+        64.1162
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 43,
+       "tagged": 11,
+       "altered": 2,
+       "isozyme": 12,
+       "unsure": 1,
+       "wrong_organism": 126,
+       "wrong_compound": 40
+      }
+     },
+     "B2": {
+      "queries": 382,
+      "refused": 0,
+      "answered": {
+       "k": 382,
+       "n": 382,
+       "percent": 100.0,
+       "wilson_95": [
+        99.0044,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 43,
+       "n": 382,
+       "percent": 11.2565,
+       "wilson_95": [
+        8.4651,
+        14.8194
+       ],
+       "cluster_bootstrap_95": [
+        6.8883,
+        16.3048
+       ],
+       "enzymes_with_one": 18
+      },
+      "error_without_tagged": {
+       "k": 36,
+       "n": 382,
+       "percent": 9.4241,
+       "wilson_95": [
+        6.885,
+        12.7711
+       ],
+       "cluster_bootstrap_95": [
+        5.5703,
+        14.1593
+       ],
+       "enzymes_with_one": 17
+      },
+      "error_with_isozyme": {
+       "k": 54,
+       "n": 382,
+       "percent": 14.1361,
+       "wilson_95": [
+        10.9986,
+        17.9878
+       ],
+       "cluster_bootstrap_95": [
+        9.62,
+        19.3384
+       ],
+       "enzymes_with_one": 22
+      },
+      "error_with_unsure": {
+       "k": 46,
+       "n": 382,
+       "percent": 12.0419,
+       "wilson_95": [
+        9.1505,
+        15.6891
+       ],
+       "cluster_bootstrap_95": [
+        7.7114,
+        16.9355
+       ],
+       "enzymes_with_one": 20
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 57,
+       "n": 382,
+       "percent": 14.9215,
+       "wilson_95": [
+        11.6984,
+        18.843
+       ],
+       "cluster_bootstrap_95": [
+        10.315,
+        20.1657
+       ],
+       "enzymes_with_one": 22
+      },
+      "coverage": {
+       "k": 325,
+       "n": 353,
+       "percent": 92.068,
+       "wilson_95": [
+        88.7749,
+        94.4553
+       ],
+       "cluster_bootstrap_95": [
+        87.5669,
+        95.7746
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 336,
+       "n": 364,
+       "percent": 92.3077,
+       "wilson_95": [
+        89.1071,
+        94.6246
+       ],
+       "cluster_bootstrap_95": [
+        87.6505,
+        96.0674
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 33,
+       "tagged": 7,
+       "altered": 3,
+       "isozyme": 11,
+       "unsure": 2,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B3": {
+      "queries": 382,
+      "refused": 6,
+      "answered": {
+       "k": 376,
+       "n": 382,
+       "percent": 98.4293,
+       "wilson_95": [
+        96.6161,
+        99.2782
+       ],
+       "cluster_bootstrap_95": [
+        96.2406,
+        100.0
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 16,
+       "n": 376,
+       "percent": 4.2553,
+       "wilson_95": [
+        2.636,
+        6.7999
+       ],
+       "cluster_bootstrap_95": [
+        1.9499,
+        6.941
+       ],
+       "enzymes_with_one": 10
+      },
+      "error_without_tagged": {
+       "k": 5,
+       "n": 376,
+       "percent": 1.3298,
+       "wilson_95": [
+        0.5693,
+        3.0747
+       ],
+       "cluster_bootstrap_95": [
+        0.2762,
+        2.6042
+       ],
+       "enzymes_with_one": 5
+      },
+      "error_with_isozyme": {
+       "k": 27,
+       "n": 376,
+       "percent": 7.1809,
+       "wilson_95": [
+        4.9817,
+        10.2461
+       ],
+       "cluster_bootstrap_95": [
+        4.3242,
+        10.2873
+       ],
+       "enzymes_with_one": 16
+      },
+      "error_with_unsure": {
+       "k": 19,
+       "n": 376,
+       "percent": 5.0532,
+       "wilson_95": [
+        3.2586,
+        7.7569
+       ],
+       "cluster_bootstrap_95": [
+        2.7248,
+        7.6316
+       ],
+       "enzymes_with_one": 13
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 30,
+       "n": 376,
+       "percent": 7.9787,
+       "wilson_95": [
+        5.6458,
+        11.1616
+       ],
+       "cluster_bootstrap_95": [
+        4.878,
+        11.2948
+       ],
+       "enzymes_with_one": 17
+      },
+      "coverage": {
+       "k": 346,
+       "n": 353,
+       "percent": 98.017,
+       "wilson_95": [
+        95.964,
+        99.0362
+       ],
+       "cluster_bootstrap_95": [
+        96.3173,
+        99.4236
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals": 2,
+      "coverage_isozyme_usable": {
+       "k": 357,
+       "n": 364,
+       "percent": 98.0769,
+       "wilson_95": [
+        96.0843,
+        99.0654
+       ],
+       "cluster_bootstrap_95": [
+        96.2058,
+        99.4819
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 2,
+      "classes": {
+       "variant": 2,
+       "tagged": 11,
+       "altered": 3,
+       "isozyme": 11,
+       "unsure": 2,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B5": {
+      "queries": 382,
+      "refused": 18,
+      "answered": {
+       "k": 364,
+       "n": 382,
+       "percent": 95.288,
+       "wilson_95": [
+        92.6752,
+        96.9989
+       ],
+       "cluster_bootstrap_95": [
+        92.1051,
+        97.9899
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 4,
+       "n": 364,
+       "percent": 1.0989,
+       "wilson_95": [
+        0.4281,
+        2.791
+       ],
+       "cluster_bootstrap_95": [
+        0.2604,
+        2.2535
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_without_tagged": {
+       "k": 4,
+       "n": 364,
+       "percent": 1.0989,
+       "wilson_95": [
+        0.4281,
+        2.791
+       ],
+       "cluster_bootstrap_95": [
+        0.2604,
+        2.2535
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_with_isozyme": {
+       "k": 15,
+       "n": 364,
+       "percent": 4.1209,
+       "wilson_95": [
+        2.513,
+        6.6871
+       ],
+       "cluster_bootstrap_95": [
+        1.8868,
+        6.6474
+       ],
+       "enzymes_with_one": 10
+      },
+      "error_with_unsure": {
+       "k": 7,
+       "n": 364,
+       "percent": 1.9231,
+       "wilson_95": [
+        0.9346,
+        3.9157
+       ],
+       "cluster_bootstrap_95": [
+        0.7958,
+        3.2747
+       ],
+       "enzymes_with_one": 7
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 18,
+       "n": 364,
+       "percent": 4.9451,
+       "wilson_95": [
+        3.1506,
+        7.6806
+       ],
+       "cluster_bootstrap_95": [
+        2.3528,
+        7.9235
+       ],
+       "enzymes_with_one": 11
+      },
+      "coverage": {
+       "k": 346,
+       "n": 353,
+       "percent": 98.017,
+       "wilson_95": [
+        95.964,
+        99.0362
+       ],
+       "cluster_bootstrap_95": [
+        96.0525,
+        99.4652
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals": 3,
+      "coverage_isozyme_usable": {
+       "k": 357,
+       "n": 364,
+       "percent": 98.0769,
+       "wilson_95": [
+        96.0843,
+        99.0654
+       ],
+       "cluster_bootstrap_95": [
+        96.1877,
+        99.4872
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 3,
+      "classes": {
+       "variant": 1,
+       "tagged": 0,
+       "altered": 3,
+       "isozyme": 11,
+       "unsure": 2,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "C": {
+      "queries": 382,
+      "refused": 14,
+      "answered": {
+       "k": 368,
+       "n": 382,
+       "percent": 96.3351,
+       "wilson_95": [
+        93.943,
+        97.8045
+       ],
+       "cluster_bootstrap_95": [
+        93.75,
+        98.5185
+       ],
+       "enzymes_with_one": 39
+      },
+      "error": {
+       "k": 17,
+       "n": 368,
+       "percent": 4.6196,
+       "wilson_95": [
+        2.904,
+        7.2728
+       ],
+       "cluster_bootstrap_95": [
+        1.8665,
+        7.9156
+       ],
+       "enzymes_with_one": 9
+      },
+      "error_without_tagged": {
+       "k": 7,
+       "n": 368,
+       "percent": 1.9022,
+       "wilson_95": [
+        0.9244,
+        3.8737
+       ],
+       "cluster_bootstrap_95": [
+        0.4773,
+        4.1299
+       ],
+       "enzymes_with_one": 5
+      },
+      "error_with_isozyme": {
+       "k": 20,
+       "n": 368,
+       "percent": 5.4348,
+       "wilson_95": [
+        3.5454,
+        8.245
+       ],
+       "cluster_bootstrap_95": [
+        2.6595,
+        8.6727
+       ],
+       "enzymes_with_one": 12
+      },
+      "error_with_unsure": {
+       "k": 21,
+       "n": 368,
+       "percent": 5.7065,
+       "wilson_95": [
+        3.7624,
+        8.5658
+       ],
+       "cluster_bootstrap_95": [
+        2.985,
+        8.8889
+       ],
+       "enzymes_with_one": 13
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 24,
+       "n": 368,
+       "percent": 6.5217,
+       "wilson_95": [
+        4.4214,
+        9.5204
+       ],
+       "cluster_bootstrap_95": [
+        3.8043,
+        9.5931
+       ],
+       "enzymes_with_one": 16
+      },
+      "coverage": {
+       "k": 344,
+       "n": 353,
+       "percent": 97.4504,
+       "wilson_95": [
+        95.2263,
+        98.653
+       ],
+       "cluster_bootstrap_95": [
+        95.5836,
+        98.9071
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals": 2,
+      "coverage_isozyme_usable": {
+       "k": 347,
+       "n": 364,
+       "percent": 95.3297,
+       "wilson_95": [
+        92.6486,
+        97.0639
+       ],
+       "cluster_bootstrap_95": [
+        92.2597,
+        97.7778
+       ],
+       "enzymes_with_one": 39
+      },
+      "false_refusals_isozyme_usable": 9,
+      "classes": {
+       "variant": 2,
+       "tagged": 11,
+       "altered": 4,
+       "isozyme": 3,
+       "unsure": 2,
+       "wrong_organism": 0,
+       "wrong_compound": 1
+      }
+     }
+    },
+    "paired": {
+     "C minus B2": {
+      "both_answered": 368,
+      "both_in_error": 16,
+      "only_C_in_error": 1,
+      "only_B2_in_error": 23,
+      "neither": 328,
+      "error_difference": {
+       "queries": 368,
+       "points": -5.9783,
+       "cluster_bootstrap_95": [
+        -9.7345,
+        -2.9482
+       ],
+       "bca_95": [
+        -10.3343,
+        -3.2258
+       ],
+       "leave_one_enzyme_out_range": [
+        -6.2323,
+        -5.0139
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "error_with_isozyme_difference": {
+       "queries": 368,
+       "points": -6.25,
+       "cluster_bootstrap_95": [
+        -9.9715,
+        -3.2
+       ],
+       "bca_95": [
+        -10.5111,
+        -3.4655
+       ],
+       "leave_one_enzyme_out_range": [
+        -6.5156,
+        -5.2925
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 13
+      },
+      "coverage_difference": {
+       "queries": 353,
+       "points": 5.3824,
+       "cluster_bootstrap_95": [
+        2.1505,
+        9.2814
+       ],
+       "bca_95": [
+        2.5281,
+        9.9123
+       ],
+       "leave_one_enzyme_out_range": [
+        4.3605,
+        5.7803
+       ],
+       "enzymes_where_first_is_higher": 11,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": null
+     },
+     "C minus B3": {
+      "both_answered": 367,
+      "both_in_error": 14,
+      "only_C_in_error": 3,
+      "only_B3_in_error": 2,
+      "neither": 348,
+      "error_difference": {
+       "queries": 367,
+       "points": 0.2725,
+       "cluster_bootstrap_95": [
+        -0.5682,
+        1.2659
+       ],
+       "bca_95": [
+        -0.5556,
+        1.3193
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.5682
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "error_with_isozyme_difference": {
+       "queries": 367,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        -1.087,
+        1.1111
+       ],
+       "bca_95": [
+        -1.087,
+        1.1142
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.2841,
+        0.2841
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 2
+      },
+      "coverage_difference": {
+       "queries": 353,
+       "points": -0.5666,
+       "cluster_bootstrap_95": [
+        -1.9775,
+        0.831
+       ],
+       "bca_95": [
+        -2.0408,
+        0.7814
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.885,
+        -0.289
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 4
+      },
+      "discordant": {
+       "only_C": [
+        "2.7.4.14:km:a3",
+        "3.1.26.3:km:a3",
+        "3.1.26.3:kcat:a1"
+       ],
+       "only_B3": [
+        "3.1.26.3:kcat:a5",
+        "3.1.26.5:km:a3"
+       ]
+      }
+     },
+     "C minus B5": {
+      "both_answered": 355,
+      "both_in_error": 3,
+      "only_C_in_error": 3,
+      "only_B5_in_error": 1,
+      "neither": 348,
+      "error_difference": {
+       "queries": 355,
+       "points": 0.5634,
+       "cluster_bootstrap_95": [
+        -0.5731,
+        2.0896
+       ],
+       "bca_95": [
+        -0.3145,
+        2.6503
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.8824
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "error_with_isozyme_difference": {
+       "queries": 355,
+       "points": 0.2817,
+       "cluster_bootstrap_95": [
+        -1.0812,
+        1.9284
+       ],
+       "bca_95": [
+        -0.8621,
+        2.3017
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.2882,
+        0.5882
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 2
+      },
+      "coverage_difference": {
+       "queries": 353,
+       "points": -0.5666,
+       "cluster_bootstrap_95": [
+        -2.4129,
+        1.1332
+       ],
+       "bca_95": [
+        -2.6393,
+        0.9346
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.885,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 3,
+       "enzymes_where_first_is_lower": 4
+      },
+      "discordant": {
+       "only_C": [
+        "2.7.4.14:km:a3",
+        "3.1.26.3:km:a3",
+        "3.1.26.3:kcat:a1"
+       ],
+       "only_B5": [
+        "3.1.26.5:km:a3"
+       ]
+      }
+     },
+     "B3 minus B2": {
+      "both_answered": 376,
+      "both_in_error": 16,
+      "only_B3_in_error": 0,
+      "only_B2_in_error": 23,
+      "neither": 337,
+      "error_difference": {
+       "queries": 376,
+       "points": -6.117,
+       "cluster_bootstrap_95": [
+        -9.8901,
+        -3.0151
+       ],
+       "bca_95": [
+        -10.5003,
+        -3.3333
+       ],
+       "leave_one_enzyme_out_range": [
+        -6.3712,
+        -5.1771
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "error_with_isozyme_difference": {
+       "queries": 376,
+       "points": -6.117,
+       "cluster_bootstrap_95": [
+        -9.8901,
+        -3.0151
+       ],
+       "bca_95": [
+        -10.5003,
+        -3.3333
+       ],
+       "leave_one_enzyme_out_range": [
+        -6.3712,
+        -5.1771
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "coverage_difference": {
+       "queries": 353,
+       "points": 5.949,
+       "cluster_bootstrap_95": [
+        2.4998,
+        10.0287
+       ],
+       "bca_95": [
+        2.8646,
+        10.6509
+       ],
+       "leave_one_enzyme_out_range": [
+        4.9419,
+        6.3953
+       ],
+       "enzymes_where_first_is_higher": 11,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": null
+     }
+    }
+   },
+   "several_rows": {
+    "policies": {
+     "B1": {
+      "queries": 112,
+      "refused": 0,
+      "answered": {
+       "k": 112,
+       "n": 112,
+       "percent": 100.0,
+       "wilson_95": [
+        96.6839,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 73,
+       "n": 112,
+       "percent": 65.1786,
+       "wilson_95": [
+        55.9852,
+        73.3653
+       ],
+       "cluster_bootstrap_95": [
+        55.0,
+        74.7664
+       ],
+       "enzymes_with_one": 27
+      },
+      "error_without_tagged": {
+       "k": 67,
+       "n": 112,
+       "percent": 59.8214,
+       "wilson_95": [
+        50.5621,
+        68.4294
+       ],
+       "cluster_bootstrap_95": [
+        48.6486,
+        70.5042
+       ],
+       "enzymes_with_one": 27
+      },
+      "error_with_isozyme": {
+       "k": 80,
+       "n": 112,
+       "percent": 71.4286,
+       "wilson_95": [
+        62.4608,
+        78.9752
+       ],
+       "cluster_bootstrap_95": [
+        61.0517,
+        80.8
+       ],
+       "enzymes_with_one": 27
+      },
+      "error_with_unsure": {
+       "k": 74,
+       "n": 112,
+       "percent": 66.0714,
+       "wilson_95": [
+        56.9001,
+        74.1769
+       ],
+       "cluster_bootstrap_95": [
+        55.9633,
+        75.4237
+       ],
+       "enzymes_with_one": 27
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 81,
+       "n": 112,
+       "percent": 72.3214,
+       "wilson_95": [
+        63.4002,
+        79.7622
+       ],
+       "cluster_bootstrap_95": [
+        61.7391,
+        81.5789
+       ],
+       "enzymes_with_one": 27
+      },
+      "coverage": {
+       "k": 31,
+       "n": 93,
+       "percent": 33.3333,
+       "wilson_95": [
+        24.5824,
+        43.4065
+       ],
+       "cluster_bootstrap_95": [
+        22.2222,
+        45.9184
+       ],
+       "enzymes_with_one": 21
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 38,
+       "n": 101,
+       "percent": 37.6238,
+       "wilson_95": [
+        28.7931,
+        47.3614
+       ],
+       "cluster_bootstrap_95": [
+        26.9231,
+        49.4118
+       ],
+       "enzymes_with_one": 25
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 28,
+       "tagged": 8,
+       "altered": 2,
+       "isozyme": 10,
+       "unsure": 1,
+       "wrong_organism": 38,
+       "wrong_compound": 17
+      }
+     },
+     "B2": {
+      "queries": 112,
+      "refused": 0,
+      "answered": {
+       "k": 112,
+       "n": 112,
+       "percent": 100.0,
+       "wilson_95": [
+        96.6839,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 38,
+       "n": 112,
+       "percent": 33.9286,
+       "wilson_95": [
+        25.8231,
+        43.0999
+       ],
+       "cluster_bootstrap_95": [
+        21.6488,
+        46.5122
+       ],
+       "enzymes_with_one": 16
+      },
+      "error_without_tagged": {
+       "k": 31,
+       "n": 112,
+       "percent": 27.6786,
+       "wilson_95": [
+        20.2378,
+        36.5998
+       ],
+       "cluster_bootstrap_95": [
+        16.5138,
+        39.806
+       ],
+       "enzymes_with_one": 15
+      },
+      "error_with_isozyme": {
+       "k": 46,
+       "n": 112,
+       "percent": 41.0714,
+       "wilson_95": [
+        32.4038,
+        50.3312
+       ],
+       "cluster_bootstrap_95": [
+        28.4314,
+        54.1286
+       ],
+       "enzymes_with_one": 19
+      },
+      "error_with_unsure": {
+       "k": 39,
+       "n": 112,
+       "percent": 34.8214,
+       "wilson_95": [
+        26.6347,
+        44.0148
+       ],
+       "cluster_bootstrap_95": [
+        22.9358,
+        47.0002
+       ],
+       "enzymes_with_one": 17
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 47,
+       "n": 112,
+       "percent": 41.9643,
+       "wilson_95": [
+        33.24,
+        51.2215
+       ],
+       "cluster_bootstrap_95": [
+        29.5238,
+        54.6314
+       ],
+       "enzymes_with_one": 19
+      },
+      "coverage": {
+       "k": 65,
+       "n": 93,
+       "percent": 69.8925,
+       "wilson_95": [
+        59.9331,
+        78.2737
+       ],
+       "cluster_bootstrap_95": [
+        55.5556,
+        82.9793
+       ],
+       "enzymes_with_one": 29
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 73,
+       "n": 101,
+       "percent": 72.2772,
+       "wilson_95": [
+        62.8538,
+        80.0682
+       ],
+       "cluster_bootstrap_95": [
+        58.4267,
+        85.047
+       ],
+       "enzymes_with_one": 31
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 28,
+       "tagged": 7,
+       "altered": 3,
+       "isozyme": 8,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B3": {
+      "queries": 112,
+      "refused": 0,
+      "answered": {
+       "k": 112,
+       "n": 112,
+       "percent": 100.0,
+       "wilson_95": [
+        96.6839,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 15,
+       "n": 112,
+       "percent": 13.3929,
+       "wilson_95": [
+        8.2871,
+        20.9265
+       ],
+       "cluster_bootstrap_95": [
+        6.25,
+        20.8702
+       ],
+       "enzymes_with_one": 9
+      },
+      "error_without_tagged": {
+       "k": 4,
+       "n": 112,
+       "percent": 3.5714,
+       "wilson_95": [
+        1.3975,
+        8.8247
+       ],
+       "cluster_bootstrap_95": [
+        0.8264,
+        7.2165
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_with_isozyme": {
+       "k": 23,
+       "n": 112,
+       "percent": 20.5357,
+       "wilson_95": [
+        14.0919,
+        28.9337
+       ],
+       "cluster_bootstrap_95": [
+        12.1739,
+        28.972
+       ],
+       "enzymes_with_one": 14
+      },
+      "error_with_unsure": {
+       "k": 16,
+       "n": 112,
+       "percent": 14.2857,
+       "wilson_95": [
+        8.9887,
+        21.9514
+       ],
+       "cluster_bootstrap_95": [
+        7.2165,
+        21.5517
+       ],
+       "enzymes_with_one": 10
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 24,
+       "n": 112,
+       "percent": 21.4286,
+       "wilson_95": [
+        14.8441,
+        29.908
+       ],
+       "cluster_bootstrap_95": [
+        12.9303,
+        29.7521
+       ],
+       "enzymes_with_one": 14
+      },
+      "coverage": {
+       "k": 88,
+       "n": 93,
+       "percent": 94.6237,
+       "wilson_95": [
+        88.0252,
+        97.6819
+       ],
+       "cluster_bootstrap_95": [
+        90.0878,
+        98.7342
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 96,
+       "n": 101,
+       "percent": 95.0495,
+       "wilson_95": [
+        88.9306,
+        97.8671
+       ],
+       "cluster_bootstrap_95": [
+        89.7727,
+        99.0385
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 1,
+       "tagged": 11,
+       "altered": 3,
+       "isozyme": 8,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B5": {
+      "queries": 112,
+      "refused": 10,
+      "answered": {
+       "k": 102,
+       "n": 112,
+       "percent": 91.0714,
+       "wilson_95": [
+        84.341,
+        95.0778
+       ],
+       "cluster_bootstrap_95": [
+        83.7602,
+        97.8723
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 4,
+       "n": 102,
+       "percent": 3.9216,
+       "wilson_95": [
+        1.5354,
+        9.6525
+       ],
+       "cluster_bootstrap_95": [
+        0.9174,
+        7.7673
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_without_tagged": {
+       "k": 4,
+       "n": 102,
+       "percent": 3.9216,
+       "wilson_95": [
+        1.5354,
+        9.6525
+       ],
+       "cluster_bootstrap_95": [
+        0.9174,
+        7.7673
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_with_isozyme": {
+       "k": 12,
+       "n": 102,
+       "percent": 11.7647,
+       "wilson_95": [
+        6.8594,
+        19.4454
+       ],
+       "cluster_bootstrap_95": [
+        5.2083,
+        19.4175
+       ],
+       "enzymes_with_one": 9
+      },
+      "error_with_unsure": {
+       "k": 5,
+       "n": 102,
+       "percent": 4.902,
+       "wilson_95": [
+        2.1118,
+        10.9658
+       ],
+       "cluster_bootstrap_95": [
+        1.1494,
+        8.8496
+       ],
+       "enzymes_with_one": 5
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 13,
+       "n": 102,
+       "percent": 12.7451,
+       "wilson_95": [
+        7.6018,
+        20.5927
+       ],
+       "cluster_bootstrap_95": [
+        5.7143,
+        20.5882
+       ],
+       "enzymes_with_one": 9
+      },
+      "coverage": {
+       "k": 89,
+       "n": 93,
+       "percent": 95.6989,
+       "wilson_95": [
+        89.4574,
+        98.3149
+       ],
+       "cluster_bootstrap_95": [
+        91.4634,
+        98.9691
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 97,
+       "n": 101,
+       "percent": 96.0396,
+       "wilson_95": [
+        90.2561,
+        98.4493
+       ],
+       "cluster_bootstrap_95": [
+        92.1569,
+        99.0654
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 1,
+       "tagged": 0,
+       "altered": 3,
+       "isozyme": 8,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "C": {
+      "queries": 112,
+      "refused": 7,
+      "answered": {
+       "k": 105,
+       "n": 112,
+       "percent": 93.75,
+       "wilson_95": [
+        87.6586,
+        96.9398
+       ],
+       "cluster_bootstrap_95": [
+        87.3684,
+        98.913
+       ],
+       "enzymes_with_one": 34
+      },
+      "error": {
+       "k": 16,
+       "n": 105,
+       "percent": 15.2381,
+       "wilson_95": [
+        9.6027,
+        23.3273
+       ],
+       "cluster_bootstrap_95": [
+        6.1856,
+        25.0
+       ],
+       "enzymes_with_one": 8
+      },
+      "error_without_tagged": {
+       "k": 6,
+       "n": 105,
+       "percent": 5.7143,
+       "wilson_95": [
+        2.645,
+        11.9097
+       ],
+       "cluster_bootstrap_95": [
+        0.9524,
+        12.7451
+       ],
+       "enzymes_with_one": 4
+      },
+      "error_with_isozyme": {
+       "k": 17,
+       "n": 105,
+       "percent": 16.1905,
+       "wilson_95": [
+        10.3613,
+        24.4062
+       ],
+       "cluster_bootstrap_95": [
+        7.2716,
+        25.8065
+       ],
+       "enzymes_with_one": 9
+      },
+      "error_with_unsure": {
+       "k": 18,
+       "n": 105,
+       "percent": 17.1429,
+       "wilson_95": [
+        11.1278,
+        25.4773
+       ],
+       "cluster_bootstrap_95": [
+        8.3333,
+        26.4151
+       ],
+       "enzymes_with_one": 10
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 19,
+       "n": 105,
+       "percent": 18.0952,
+       "wilson_95": [
+        11.9017,
+        26.5409
+       ],
+       "cluster_bootstrap_95": [
+        9.4737,
+        27.2
+       ],
+       "enzymes_with_one": 11
+      },
+      "coverage": {
+       "k": 86,
+       "n": 93,
+       "percent": 92.4731,
+       "wilson_95": [
+        85.2703,
+        96.3063
+       ],
+       "cluster_bootstrap_95": [
+        86.5169,
+        97.5911
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 87,
+       "n": 101,
+       "percent": 86.1386,
+       "wilson_95": [
+        78.0689,
+        91.56
+       ],
+       "cluster_bootstrap_95": [
+        76.2497,
+        94.4957
+       ],
+       "enzymes_with_one": 34
+      },
+      "false_refusals_isozyme_usable": 6,
+      "classes": {
+       "variant": 1,
+       "tagged": 11,
+       "altered": 4,
+       "isozyme": 1,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 1
+      }
+     }
+    },
+    "paired": {
+     "C minus B2": {
+      "both_answered": 105,
+      "both_in_error": 15,
+      "only_C_in_error": 1,
+      "only_B2_in_error": 23,
+      "neither": 66,
+      "error_difference": {
+       "queries": 105,
+       "points": -20.9524,
+       "cluster_bootstrap_95": [
+        -33.34,
+        -10.6195
+       ],
+       "bca_95": [
+        -34.6535,
+        -11.3208
+       ],
+       "leave_one_enzyme_out_range": [
+        -22.2222,
+        -17.8218
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "error_with_isozyme_difference": {
+       "queries": 105,
+       "points": -21.9048,
+       "cluster_bootstrap_95": [
+        -34.2599,
+        -11.5695
+       ],
+       "bca_95": [
+        -35.2278,
+        -12.2137
+       ],
+       "leave_one_enzyme_out_range": [
+        -23.2323,
+        -18.8119
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 13
+      },
+      "coverage_difference": {
+       "queries": 93,
+       "points": 22.5806,
+       "cluster_bootstrap_95": [
+        11.3402,
+        35.4839
+       ],
+       "bca_95": [
+        12.381,
+        36.7632
+       ],
+       "leave_one_enzyme_out_range": [
+        19.1011,
+        24.1379
+       ],
+       "enzymes_where_first_is_higher": 12,
+       "enzymes_where_first_is_lower": 0
+      },
+      "discordant": null
+     },
+     "C minus B3": {
+      "both_answered": 105,
+      "both_in_error": 13,
+      "only_C_in_error": 3,
+      "only_B3_in_error": 2,
+      "neither": 87,
+      "error_difference": {
+       "queries": 105,
+       "points": 0.9524,
+       "cluster_bootstrap_95": [
+        -2.2222,
+        4.1667
+       ],
+       "bca_95": [
+        -2.0619,
+        4.386
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        1.9417
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "error_with_isozyme_difference": {
+       "queries": 105,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        -3.9604,
+        3.7598
+       ],
+       "bca_95": [
+        -3.9604,
+        3.7736
+       ],
+       "leave_one_enzyme_out_range": [
+        -1.0101,
+        1.0
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 2
+      },
+      "coverage_difference": {
+       "queries": 93,
+       "points": -2.1505,
+       "cluster_bootstrap_95": [
+        -6.4516,
+        2.0833
+       ],
+       "bca_95": [
+        -6.7961,
+        1.3442
+       ],
+       "leave_one_enzyme_out_range": [
+        -3.2967,
+        -1.1111
+       ],
+       "enzymes_where_first_is_higher": 1,
+       "enzymes_where_first_is_lower": 3
+      },
+      "discordant": {
+       "only_C": [
+        "2.7.4.14:km:a3",
+        "3.1.26.3:km:a3",
+        "3.1.26.3:kcat:a1"
+       ],
+       "only_B3": [
+        "3.1.26.3:kcat:a5",
+        "3.1.26.5:km:a3"
+       ]
+      }
+     },
+     "C minus B5": {
+      "both_answered": 95,
+      "both_in_error": 3,
+      "only_C_in_error": 3,
+      "only_B5_in_error": 1,
+      "neither": 88,
+      "error_difference": {
+       "queries": 95,
+       "points": 2.1053,
+       "cluster_bootstrap_95": [
+        -2.3256,
+        7.6923
+       ],
+       "bca_95": [
+        -1.25,
+        9.5238
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        3.2258
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "error_with_isozyme_difference": {
+       "queries": 95,
+       "points": 1.0526,
+       "cluster_bootstrap_95": [
+        -4.1237,
+        6.9307
+       ],
+       "bca_95": [
+        -3.3596,
+        8.3333
+       ],
+       "leave_one_enzyme_out_range": [
+        -1.0989,
+        2.2222
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 2
+      },
+      "coverage_difference": {
+       "queries": 93,
+       "points": -3.2258,
+       "cluster_bootstrap_95": [
+        -9.1745,
+        1.9802
+       ],
+       "bca_95": [
+        -10.9756,
+        1.0753
+       ],
+       "leave_one_enzyme_out_range": [
+        -4.3956,
+        -1.1111
+       ],
+       "enzymes_where_first_is_higher": 1,
+       "enzymes_where_first_is_lower": 3
+      },
+      "discordant": {
+       "only_C": [
+        "2.7.4.14:km:a3",
+        "3.1.26.3:km:a3",
+        "3.1.26.3:kcat:a1"
+       ],
+       "only_B5": [
+        "3.1.26.5:km:a3"
+       ]
+      }
+     },
+     "B3 minus B2": {
+      "both_answered": 112,
+      "both_in_error": 15,
+      "only_B3_in_error": 0,
+      "only_B2_in_error": 23,
+      "neither": 74,
+      "error_difference": {
+       "queries": 112,
+       "points": -20.5357,
+       "cluster_bootstrap_95": [
+        -32.0,
+        -10.6383
+       ],
+       "bca_95": [
+        -33.3333,
+        -11.5044
+       ],
+       "leave_one_enzyme_out_range": [
+        -21.6981,
+        -17.5926
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "error_with_isozyme_difference": {
+       "queries": 112,
+       "points": -20.5357,
+       "cluster_bootstrap_95": [
+        -32.0,
+        -10.6383
+       ],
+       "bca_95": [
+        -33.3333,
+        -11.5044
+       ],
+       "leave_one_enzyme_out_range": [
+        -21.6981,
+        -17.5926
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 12
+      },
+      "coverage_difference": {
+       "queries": 93,
+       "points": 24.7312,
+       "cluster_bootstrap_95": [
+        12.9017,
+        37.9753
+       ],
+       "bca_95": [
+        13.8098,
+        39.2857
+       ],
+       "leave_one_enzyme_out_range": [
+        21.3483,
+        26.4368
+       ],
+       "enzymes_where_first_is_higher": 12,
+       "enzymes_where_first_is_lower": 0
+      },
+      "discordant": null
+     }
+    }
+   },
+   "single_row": {
+    "policies": {
+     "B1": {
+      "queries": 270,
+      "refused": 0,
+      "answered": {
+       "k": 270,
+       "n": 270,
+       "percent": 100.0,
+       "wilson_95": [
+        98.5972,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 101,
+       "n": 270,
+       "percent": 37.4074,
+       "wilson_95": [
+        31.8502,
+        43.3179
+       ],
+       "cluster_bootstrap_95": [
+        29.2096,
+        46.0526
+       ],
+       "enzymes_with_one": 30
+      },
+      "error_without_tagged": {
+       "k": 101,
+       "n": 270,
+       "percent": 37.4074,
+       "wilson_95": [
+        31.8502,
+        43.3179
+       ],
+       "cluster_bootstrap_95": [
+        29.2096,
+        46.0526
+       ],
+       "enzymes_with_one": 30
+      },
+      "error_with_isozyme": {
+       "k": 102,
+       "n": 270,
+       "percent": 37.7778,
+       "wilson_95": [
+        32.2043,
+        43.6941
+       ],
+       "cluster_bootstrap_95": [
+        29.6747,
+        46.4
+       ],
+       "enzymes_with_one": 30
+      },
+      "error_with_unsure": {
+       "k": 102,
+       "n": 270,
+       "percent": 37.7778,
+       "wilson_95": [
+        32.2043,
+        43.6941
+       ],
+       "cluster_bootstrap_95": [
+        29.6296,
+        46.3415
+       ],
+       "enzymes_with_one": 30
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 103,
+       "n": 270,
+       "percent": 38.1481,
+       "wilson_95": [
+        32.5588,
+        44.07
+       ],
+       "cluster_bootstrap_95": [
+        30.0366,
+        46.748
+       ],
+       "enzymes_with_one": 30
+      },
+      "coverage": {
+       "k": 167,
+       "n": 260,
+       "percent": 64.2308,
+       "wilson_95": [
+        58.2362,
+        69.8109
+       ],
+       "cluster_bootstrap_95": [
+        55.5102,
+        72.4697
+       ],
+       "enzymes_with_one": 35
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 168,
+       "n": 263,
+       "percent": 63.8783,
+       "wilson_95": [
+        57.9116,
+        69.4454
+       ],
+       "cluster_bootstrap_95": [
+        55.2995,
+        72.0153
+       ],
+       "enzymes_with_one": 35
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 15,
+       "tagged": 3,
+       "altered": 0,
+       "isozyme": 2,
+       "unsure": 0,
+       "wrong_organism": 88,
+       "wrong_compound": 23
+      }
+     },
+     "B2": {
+      "queries": 270,
+      "refused": 0,
+      "answered": {
+       "k": 270,
+       "n": 270,
+       "percent": 100.0,
+       "wilson_95": [
+        98.5972,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 5,
+       "n": 270,
+       "percent": 1.8519,
+       "wilson_95": [
+        0.7935,
+        4.261
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        4.706
+       ],
+       "enzymes_with_one": 3
+      },
+      "error_without_tagged": {
+       "k": 5,
+       "n": 270,
+       "percent": 1.8519,
+       "wilson_95": [
+        0.7935,
+        4.261
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        4.706
+       ],
+       "enzymes_with_one": 3
+      },
+      "error_with_isozyme": {
+       "k": 8,
+       "n": 270,
+       "percent": 2.963,
+       "wilson_95": [
+        1.5089,
+        5.7367
+       ],
+       "cluster_bootstrap_95": [
+        0.692,
+        6.1475
+       ],
+       "enzymes_with_one": 5
+      },
+      "error_with_unsure": {
+       "k": 7,
+       "n": 270,
+       "percent": 2.5926,
+       "wilson_95": [
+        1.2614,
+        5.2538
+       ],
+       "cluster_bootstrap_95": [
+        0.4404,
+        5.4747
+       ],
+       "enzymes_with_one": 5
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 10,
+       "n": 270,
+       "percent": 3.7037,
+       "wilson_95": [
+        2.024,
+        6.6823
+       ],
+       "cluster_bootstrap_95": [
+        1.2146,
+        6.8549
+       ],
+       "enzymes_with_one": 7
+      },
+      "coverage": {
+       "k": 260,
+       "n": 260,
+       "percent": 100.0,
+       "wilson_95": [
+        98.544,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals": 0,
+      "coverage_isozyme_usable": {
+       "k": 263,
+       "n": 263,
+       "percent": 100.0,
+       "wilson_95": [
+        98.5604,
+        100.0
+       ],
+       "cluster_bootstrap_95": [
+        100.0,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals_isozyme_usable": 0,
+      "classes": {
+       "variant": 5,
+       "tagged": 0,
+       "altered": 0,
+       "isozyme": 3,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B3": {
+      "queries": 270,
+      "refused": 6,
+      "answered": {
+       "k": 264,
+       "n": 270,
+       "percent": 97.7778,
+       "wilson_95": [
+        95.2374,
+        98.9776
+       ],
+       "cluster_bootstrap_95": [
+        94.6055,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 1,
+       "n": 264,
+       "percent": 0.3788,
+       "wilson_95": [
+        0.0669,
+        2.114
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.3159
+       ],
+       "enzymes_with_one": 1
+      },
+      "error_without_tagged": {
+       "k": 1,
+       "n": 264,
+       "percent": 0.3788,
+       "wilson_95": [
+        0.0669,
+        2.114
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.3159
+       ],
+       "enzymes_with_one": 1
+      },
+      "error_with_isozyme": {
+       "k": 4,
+       "n": 264,
+       "percent": 1.5152,
+       "wilson_95": [
+        0.5907,
+        3.8303
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        3.4965
+       ],
+       "enzymes_with_one": 3
+      },
+      "error_with_unsure": {
+       "k": 3,
+       "n": 264,
+       "percent": 1.1364,
+       "wilson_95": [
+        0.3872,
+        3.2872
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        2.4649
+       ],
+       "enzymes_with_one": 3
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 6,
+       "n": 264,
+       "percent": 2.2727,
+       "wilson_95": [
+        1.0457,
+        4.8688
+       ],
+       "cluster_bootstrap_95": [
+        0.4566,
+        4.3478
+       ],
+       "enzymes_with_one": 5
+      },
+      "coverage": {
+       "k": 258,
+       "n": 260,
+       "percent": 99.2308,
+       "wilson_95": [
+        97.2392,
+        99.7888
+       ],
+       "cluster_bootstrap_95": [
+        97.4684,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals": 2,
+      "coverage_isozyme_usable": {
+       "k": 261,
+       "n": 263,
+       "percent": 99.2395,
+       "wilson_95": [
+        97.2702,
+        99.7912
+       ],
+       "cluster_bootstrap_95": [
+        97.5,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals_isozyme_usable": 2,
+      "classes": {
+       "variant": 1,
+       "tagged": 0,
+       "altered": 0,
+       "isozyme": 3,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "B5": {
+      "queries": 270,
+      "refused": 8,
+      "answered": {
+       "k": 262,
+       "n": 270,
+       "percent": 97.037,
+       "wilson_95": [
+        94.2633,
+        98.4911
+       ],
+       "cluster_bootstrap_95": [
+        93.7008,
+        99.3198
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 0,
+       "n": 262,
+       "percent": 0.0,
+       "wilson_95": [
+        0.0,
+        1.445
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "enzymes_with_one": 0
+      },
+      "error_without_tagged": {
+       "k": 0,
+       "n": 262,
+       "percent": 0.0,
+       "wilson_95": [
+        0.0,
+        1.445
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "enzymes_with_one": 0
+      },
+      "error_with_isozyme": {
+       "k": 3,
+       "n": 262,
+       "percent": 1.145,
+       "wilson_95": [
+        0.3902,
+        3.3118
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        3.0075
+       ],
+       "enzymes_with_one": 2
+      },
+      "error_with_unsure": {
+       "k": 2,
+       "n": 262,
+       "percent": 0.7634,
+       "wilson_95": [
+        0.2096,
+        2.7401
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.8657
+       ],
+       "enzymes_with_one": 2
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 5,
+       "n": 262,
+       "percent": 1.9084,
+       "wilson_95": [
+        0.8178,
+        4.3888
+       ],
+       "cluster_bootstrap_95": [
+        0.3773,
+        3.8835
+       ],
+       "enzymes_with_one": 4
+      },
+      "coverage": {
+       "k": 257,
+       "n": 260,
+       "percent": 98.8462,
+       "wilson_95": [
+        96.6631,
+        99.6068
+       ],
+       "cluster_bootstrap_95": [
+        96.8627,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals": 3,
+      "coverage_isozyme_usable": {
+       "k": 260,
+       "n": 263,
+       "percent": 98.8593,
+       "wilson_95": [
+        96.7006,
+        99.6113
+       ],
+       "cluster_bootstrap_95": [
+        96.8872,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals_isozyme_usable": 3,
+      "classes": {
+       "variant": 0,
+       "tagged": 0,
+       "altered": 0,
+       "isozyme": 3,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     },
+     "C": {
+      "queries": 270,
+      "refused": 7,
+      "answered": {
+       "k": 263,
+       "n": 270,
+       "percent": 97.4074,
+       "wilson_95": [
+        94.7462,
+        98.7386
+       ],
+       "cluster_bootstrap_95": [
+        94.403,
+        99.3691
+       ],
+       "enzymes_with_one": 36
+      },
+      "error": {
+       "k": 1,
+       "n": 263,
+       "percent": 0.3802,
+       "wilson_95": [
+        0.0672,
+        2.122
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.3216
+       ],
+       "enzymes_with_one": 1
+      },
+      "error_without_tagged": {
+       "k": 1,
+       "n": 263,
+       "percent": 0.3802,
+       "wilson_95": [
+        0.0672,
+        2.122
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        1.3216
+       ],
+       "enzymes_with_one": 1
+      },
+      "error_with_isozyme": {
+       "k": 3,
+       "n": 263,
+       "percent": 1.1407,
+       "wilson_95": [
+        0.3887,
+        3.2994
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        2.5272
+       ],
+       "enzymes_with_one": 3
+      },
+      "error_with_unsure": {
+       "k": 3,
+       "n": 263,
+       "percent": 1.1407,
+       "wilson_95": [
+        0.3887,
+        3.2994
+       ],
+       "cluster_bootstrap_95": [
+        0.0,
+        2.4735
+       ],
+       "enzymes_with_one": 3
+      },
+      "protocol_formula_any_non_usable": {
+       "k": 5,
+       "n": 263,
+       "percent": 1.9011,
+       "wilson_95": [
+        0.8147,
+        4.3724
+       ],
+       "cluster_bootstrap_95": [
+        0.431,
+        3.4783
+       ],
+       "enzymes_with_one": 5
+      },
+      "coverage": {
+       "k": 258,
+       "n": 260,
+       "percent": 99.2308,
+       "wilson_95": [
+        97.2392,
+        99.7888
+       ],
+       "cluster_bootstrap_95": [
+        97.9839,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals": 2,
+      "coverage_isozyme_usable": {
+       "k": 260,
+       "n": 263,
+       "percent": 98.8593,
+       "wilson_95": [
+        96.7006,
+        99.6113
+       ],
+       "cluster_bootstrap_95": [
+        97.4249,
+        100.0
+       ],
+       "enzymes_with_one": 36
+      },
+      "false_refusals_isozyme_usable": 3,
+      "classes": {
+       "variant": 1,
+       "tagged": 0,
+       "altered": 0,
+       "isozyme": 2,
+       "unsure": 1,
+       "wrong_organism": 0,
+       "wrong_compound": 0
+      }
+     }
+    },
+    "paired": {
+     "C minus B2": {
+      "both_answered": 263,
+      "both_in_error": 1,
+      "only_C_in_error": 0,
+      "only_B2_in_error": 0,
+      "neither": 262,
+      "error_difference": {
+       "queries": 263,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "error_with_isozyme_difference": {
+       "queries": 263,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "coverage_difference": {
+       "queries": 260,
+       "points": -0.7692,
+       "cluster_bootstrap_95": [
+        -2.0161,
+        0.0
+       ],
+       "bca_95": [
+        -2.6237,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.8065,
+        -0.3906
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 2
+      },
+      "discordant": null
+     },
+     "C minus B3": {
+      "both_answered": 262,
+      "both_in_error": 1,
+      "only_C_in_error": 0,
+      "only_B3_in_error": 0,
+      "neither": 261,
+      "error_difference": {
+       "queries": 262,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "error_with_isozyme_difference": {
+       "queries": 262,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "coverage_difference": {
+       "queries": 260,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        -1.1539,
+        1.1153
+       ],
+       "bca_95": [
+        -1.1561,
+        1.1152
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.3953,
+        0.3906
+       ],
+       "enzymes_where_first_is_higher": 1,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": {
+       "only_C": [],
+       "only_B3": []
+      }
+     },
+     "C minus B5": {
+      "both_answered": 260,
+      "both_in_error": 0,
+      "only_C_in_error": 0,
+      "only_B5_in_error": 0,
+      "neither": 260,
+      "error_difference": {
+       "queries": 260,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "error_with_isozyme_difference": {
+       "queries": 260,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "coverage_difference": {
+       "queries": 260,
+       "points": 0.3846,
+       "cluster_bootstrap_95": [
+        -0.8475,
+        1.7622
+       ],
+       "bca_95": [
+        -0.7843,
+        1.9305
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.7812
+       ],
+       "enzymes_where_first_is_higher": 2,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": {
+       "only_C": [],
+       "only_B5": []
+      }
+     },
+     "B3 minus B2": {
+      "both_answered": 264,
+      "both_in_error": 1,
+      "only_B3_in_error": 0,
+      "only_B2_in_error": 0,
+      "neither": 263,
+      "error_difference": {
+       "queries": 264,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "error_with_isozyme_difference": {
+       "queries": 264,
+       "points": 0.0,
+       "cluster_bootstrap_95": [
+        0.0,
+        0.0
+       ],
+       "bca_95": [
+        0.0,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        0.0,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 0
+      },
+      "coverage_difference": {
+       "queries": 260,
+       "points": -0.7692,
+       "cluster_bootstrap_95": [
+        -2.5316,
+        0.0
+       ],
+       "bca_95": [
+        -4.0213,
+        0.0
+       ],
+       "leave_one_enzyme_out_range": [
+        -0.8065,
+        0.0
+       ],
+       "enzymes_where_first_is_higher": 0,
+       "enzymes_where_first_is_lower": 1
+      },
+      "discordant": null
+     }
+    }
+   },
+   "fate_of_B2_answers": {
+    "B3": {
+     "error -> error": 16,
+     "error -> refused": 4,
+     "error -> usable": 23,
+     "isozyme -> isozyme": 11,
+     "unsure -> unsure": 3,
+     "usable -> refused": 2,
+     "usable -> usable": 323
+    },
+    "C": {
+     "error -> error": 16,
+     "error -> refused": 4,
+     "error -> usable": 23,
+     "isozyme -> isozyme": 3,
+     "isozyme -> refused": 7,
+     "isozyme -> usable": 1,
+     "unsure -> refused": 1,
+     "unsure -> unsure": 2,
+     "usable -> error": 1,
+     "usable -> refused": 2,
+     "usable -> unsure": 2,
+     "usable -> usable": 320
+    }
+   },
+   "fate_of_B2_answers_single_row": {
+    "B3": {
+     "error -> error": 1,
+     "error -> refused": 4,
+     "isozyme -> isozyme": 3,
+     "unsure -> unsure": 2,
+     "usable -> refused": 2,
+     "usable -> usable": 258
+    },
+    "C": {
+     "error -> error": 1,
+     "error -> refused": 4,
+     "isozyme -> isozyme": 2,
+     "isozyme -> refused": 1,
+     "unsure -> unsure": 2,
+     "usable -> refused": 2,
+     "usable -> usable": 258
+    }
+   },
+   "errors_with_a_usable_row_on_the_page": {
+    "B2": {
+     "with": [
+      "1.2.1.103:km:a2",
+      "1.2.1.103:kcat:a3",
+      "3.5.4.2:kcat:a3",
+      "2.3.1.274:km:a4",
+      "2.3.1.274:km:a5",
+      "2.3.1.274:kcat:a3",
+      "2.3.1.274:kcat:a4",
+      "2.7.1.130:km:a2",
+      "2.7.1.130:kcat:a1",
+      "2.7.1.130:kcat:a2",
+      "3.5.4.38:km:a1",
+      "3.5.4.38:km:a2",
+      "3.5.4.38:kcat:a1",
+      "1.1.3.17:km:a3",
+      "1.1.3.17:kcat:a4",
+      "2.7.4.14:kcat:a3",
+      "1.3.1.3:km:a4",
+      "3.1.26.3:km:a3",
+      "3.1.26.3:kcat:a1",
+      "3.1.26.3:kcat:a5",
+      "6.1.1.16:kcat:a1",
+      "7.1.2.1:km:a3",
+      "7.1.2.1:km:a4",
+      "7.1.2.1:ki:a2",
+      "3.1.26.5:km:a3",
+      "3.2.1.54:kcat:a3",
+      "3.2.1.54:kcat:a4"
+     ],
+     "without": [
+      "1.1.1.200:kcat:a1",
+      "1.1.1.200:kcat:a2",
+      "1.3.1.124:km:a3",
+      "1.1.1.286:km:a3",
+      "1.1.1.286:kcat:a3",
+      "1.14.12.18:km:a1",
+      "1.14.12.18:km:a4",
+      "1.14.12.18:kcat:a3",
+      "1.13.12.22:km:a1",
+      "1.13.12.22:kcat:a2",
+      "2.7.4.14:kcat:a2",
+      "2.7.4.14:ki:a1",
+      "2.7.4.14:ki:a4",
+      "3.1.26.3:km:a4",
+      "3.1.26.3:km:a5",
+      "6.1.1.16:kcat:a4"
+     ]
+    },
+    "B3": {
+     "with": [
+      "3.5.4.38:km:a1",
+      "3.1.26.3:kcat:a5",
+      "7.1.2.1:km:a4",
+      "3.1.26.5:km:a3"
+     ],
+     "without": [
+      "1.1.1.200:kcat:a1",
+      "1.1.1.200:kcat:a2",
+      "1.3.1.124:km:a3",
+      "1.1.1.286:km:a3",
+      "1.1.1.286:kcat:a3",
+      "1.13.12.22:km:a1",
+      "1.13.12.22:kcat:a2",
+      "2.7.4.14:kcat:a2",
+      "2.7.4.14:ki:a1",
+      "2.7.4.14:ki:a4",
+      "3.1.26.3:km:a4",
+      "6.1.1.16:kcat:a4"
+     ]
+    },
+    "B5": {
+     "with": [
+      "3.5.4.38:km:a1",
+      "7.1.2.1:km:a4",
+      "3.1.26.5:km:a3"
+     ],
+     "without": [
+      "3.1.26.3:km:a4"
+     ]
+    },
+    "C": {
+     "with": [
+      "3.5.4.38:km:a1",
+      "2.7.4.14:km:a3",
+      "3.1.26.3:km:a3",
+      "3.1.26.3:kcat:a1",
+      "7.1.2.1:km:a4"
+     ],
+     "without": [
+      "1.1.1.200:kcat:a1",
+      "1.1.1.200:kcat:a2",
+      "1.3.1.124:km:a3",
+      "1.1.1.286:km:a3",
+      "1.1.1.286:kcat:a3",
+      "1.13.12.22:km:a1",
+      "1.13.12.22:kcat:a2",
+      "2.7.4.14:kcat:a2",
+      "2.7.4.14:ki:a1",
+      "2.7.4.14:ki:a4",
+      "3.1.26.3:km:a4",
+      "6.1.1.16:kcat:a4"
+     ]
+    }
+   },
+   "errors_by_quantity": {
+    "km": {
+     "B1": [
+      104,
+      185
+     ],
+     "B2": [
+      19,
+      185
+     ],
+     "B3": [
+      7,
+      181
+     ],
+     "B5": [
+      4,
+      177
+     ],
+     "C": [
+      8,
+      180
+     ]
+    },
+    "kcat": {
+     "B1": [
+      59,
+      127
+     ],
+     "B2": [
+      21,
+      127
+     ],
+     "B3": [
+      7,
+      125
+     ],
+     "B5": [
+      0,
+      119
+     ],
+     "C": [
+      7,
+      119
+     ]
+    },
+    "ki": {
+     "B1": [
+      11,
+      70
+     ],
+     "B2": [
+      3,
+      70
+     ],
+     "B3": [
+      2,
+      70
+     ],
+     "B5": [
+      0,
+      68
+     ],
+     "C": [
+      2,
+      69
+     ]
+    }
+   },
+   "refusals": {
+    "B3": [
+     {
+      "query": "1.14.12.18:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:km:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "3.1.26.3:km:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:km:a5",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:kcat:a2",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     }
+    ],
+    "B5": [
+     {
+      "query": "1.1.1.200:kcat:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.1.1.200:kcat:a2",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.3.1.124:km:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.1.1.286:km:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.1.1.286:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:km:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.14.12.18:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.13.12.22:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "1.13.12.22:kcat:a2",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "2.7.4.14:kcat:a2",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "2.7.4.14:ki:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "2.7.4.14:ki:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "3.1.26.3:km:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:km:a5",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:kcat:a2",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     },
+     {
+      "query": "6.1.1.16:kcat:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "keyword"
+     },
+     {
+      "query": "7.1.2.1:km:a1",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "keyword"
+     }
+    ],
+    "C": [
+     {
+      "query": "6.3.2.17:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "6.3.2.17:kcat:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "6.3.2.17:ki:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "1.14.12.18:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "1.14.12.18:km:a4",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "1.14.12.18:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "1.3.1.3:kcat:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "2.7.1.82:kcat:a2",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "implausible_withheld"
+     },
+     {
+      "query": "3.1.26.3:km:a5",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "3.1.26.3:kcat:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "implausible_withheld"
+     },
+     {
+      "query": "6.1.1.16:kcat:a2",
+      "usable_row": true,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "7.2.2.13:kcat:a2",
+      "usable_row": false,
+      "usable_or_isozyme_row": false,
+      "source": "not_found"
+     },
+     {
+      "query": "2.8.2.15:km:a3",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     },
+     {
+      "query": "3.2.1.54:km:a1",
+      "usable_row": false,
+      "usable_or_isozyme_row": true,
+      "source": "variant_withheld"
+     }
+    ]
+   },
+   "per_enzyme": {
+    "1.1.1.122": {
+     "name": "D-threo-aldose 1-dehydrogenase",
+     "queries": 5,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.1.200": {
+     "name": "aldose-6-phosphate reductase (NADPH)",
+     "queries": 12,
+     "B2_errors": 2,
+     "B3_errors": 2,
+     "C_errors": 2,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.1.286": {
+     "name": "isocitrate--homoisocitrate dehydrogenase",
+     "queries": 14,
+     "B2_errors": 2,
+     "B3_errors": 2,
+     "C_errors": 2,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.1.45": {
+     "name": "L-gulonate 3-dehydrogenase",
+     "queries": 7,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.3.17": {
+     "name": "choline oxidase",
+     "queries": 15,
+     "B2_errors": 2,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.1.99.29": {
+     "name": "pyranose dehydrogenase (acceptor)",
+     "queries": 10,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.13.12.22": {
+     "name": "deoxynogalonate monooxygenase",
+     "queries": 6,
+     "B2_errors": 2,
+     "B3_errors": 2,
+     "C_errors": 2,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.14.12.18": {
+     "name": "biphenyl 2,3-dioxygenase",
+     "queries": 10,
+     "B2_errors": 3,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 3,
+     "C_refused": 3
+    },
+    "1.2.1.103": {
+     "name": "[amino-group carrier protein]-6-phospho-L-2-aminoadipate reductase",
+     "queries": 6,
+     "B2_errors": 2,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.21.99.4": {
+     "name": "thyroxine 5'-deiodinase",
+     "queries": 5,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.3.1.124": {
+     "name": "2,4-dienoyl-CoA reductase [(3E)-enoyl-CoA-producing]",
+     "queries": 6,
+     "B2_errors": 1,
+     "B3_errors": 1,
+     "C_errors": 1,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "1.3.1.3": {
+     "name": "Delta(4)-3-oxosteroid 5beta-reductase",
+     "queries": 13,
+     "B2_errors": 1,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    },
+    "2.1.1.35": {
+     "name": "tRNA (uracil(54)-C(5))-methyltransferase",
+     "queries": 13,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.3.1.274": {
+     "name": "phosphate acyltransferase",
+     "queries": 9,
+     "B2_errors": 4,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.3.1.35": {
+     "name": "glutamate N-acetyltransferase",
+     "queries": 7,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.1.130": {
+     "name": "tetraacyldisaccharide 4'-kinase",
+     "queries": 4,
+     "B2_errors": 3,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.1.165": {
+     "name": "glycerate 2-kinase",
+     "queries": 12,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.1.82": {
+     "name": "ethanolamine kinase",
+     "queries": 7,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    },
+    "2.7.4.14": {
+     "name": "UMP/CMP kinase",
+     "queries": 15,
+     "B2_errors": 4,
+     "B3_errors": 3,
+     "C_errors": 4,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.7.5": {
+     "name": "sulfate adenylyltransferase (ADP)",
+     "queries": 9,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.7.8.2": {
+     "name": "diacylglycerol cholinephosphotransferase",
+     "queries": 5,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "2.8.2.15": {
+     "name": "steroid sulfotransferase",
+     "queries": 12,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    },
+    "3.1.26.3": {
+     "name": "ribonuclease III",
+     "queries": 10,
+     "B2_errors": 5,
+     "B3_errors": 2,
+     "C_errors": 3,
+     "B3_refused": 1,
+     "C_refused": 2
+    },
+    "3.1.26.5": {
+     "name": "ribonuclease P",
+     "queries": 15,
+     "B2_errors": 1,
+     "B3_errors": 1,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.1.3.26": {
+     "name": "4-phytase",
+     "queries": 15,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.2.1.131": {
+     "name": "xylan alpha-1,2-glucuronosidase",
+     "queries": 10,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.2.1.54": {
+     "name": "cyclomaltodextrinase",
+     "queries": 10,
+     "B2_errors": 2,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    },
+    "3.4.24.25": {
+     "name": "vibriolysin",
+     "queries": 10,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.5.1.3": {
+     "name": "omega-amidase",
+     "queries": 10,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.5.4.2": {
+     "name": "adenine deaminase",
+     "queries": 13,
+     "B2_errors": 1,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.5.4.38": {
+     "name": "single-stranded DNA cytosine deaminase",
+     "queries": 4,
+     "B2_errors": 3,
+     "B3_errors": 1,
+     "C_errors": 1,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.6.1.12": {
+     "name": "dCTP diphosphatase",
+     "queries": 14,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "3.6.1.55": {
+     "name": "8-oxo-dGTP diphosphatase",
+     "queries": 12,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "6.1.1.16": {
+     "name": "cysteine--tRNA ligase",
+     "queries": 10,
+     "B2_errors": 2,
+     "B3_errors": 1,
+     "C_errors": 1,
+     "B3_refused": 2,
+     "C_refused": 1
+    },
+    "6.2.1.15": {
+     "name": "arachidonate--CoA ligase",
+     "queries": 5,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "6.3.1.21": {
+     "name": "phosphoribosylglycinamide formyltransferase 2",
+     "queries": 6,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "6.3.2.17": {
+     "name": "tetrahydrofolate synthase",
+     "queries": 15,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 3
+    },
+    "7.1.2.1": {
+     "name": "P-type H(+)-exporting transporter",
+     "queries": 9,
+     "B2_errors": 3,
+     "B3_errors": 1,
+     "C_errors": 1,
+     "B3_refused": 0,
+     "C_refused": 0
+    },
+    "7.2.2.13": {
+     "name": "Na(+)/K(+)-exchanging ATPase",
+     "queries": 12,
+     "B2_errors": 0,
+     "B3_errors": 0,
+     "C_errors": 0,
+     "B3_refused": 0,
+     "C_refused": 1
+    }
+   },
+   "enzymes_without_error": {
+    "under_B2_B3_and_C": 21,
+    "and_without_refusal": 17
+   },
+   "errors_in_the_4_enzymes_with_most": {
+    "B2": 16,
+    "B3": 9,
+    "C": 11
+   },
+   "ablation_median_row_without_commentary": {
+    "k": 43,
+    "n": 382,
+    "percent": 11.2565,
+    "wilson_95": [
+     8.4651,
+     14.8194
+    ],
+    "cluster_bootstrap_95": [
+     6.5491,
+     16.8117
+    ],
+    "enzymes_with_one": 17
+   },
+   "C_minus_that_median_row": {
+    "queries": 368,
+    "points": -5.7065,
+    "cluster_bootstrap_95": [
+     -9.6317,
+     -2.5937
+    ],
+    "bca_95": [
+     -10.5419,
+     -2.9642
+    ],
+    "leave_one_enzyme_out_range": [
+     -5.949,
+     -4.6703
+    ],
+    "enzymes_where_first_is_higher": 0,
+    "enzymes_where_first_is_lower": 12
+   },
+   "C_tagged_answers": {
+    "all": 11,
+    "without_a_note": 8,
+    "their_commentary": {
+     "1.1.1.200:kcat:a1": "C-term tagged enzyme",
+     "1.1.1.200:kcat:a2": "C-term tagged enzyme",
+     "1.13.12.22:km:a1": "pH 7.0, 22°C, wild-type enzyme, recombinant enzyme with N-terminal polyhistidine tag",
+     "1.13.12.22:kcat:a2": "pH 7.0, 22°C, wild-type enzyme, recombinant enzyme with N-terminal polyhistidine tag",
+     "2.7.4.14:km:a3": "pH 7.4, 37°C, GST fusion UMP-CMP kinase",
+     "2.7.4.14:kcat:a2": "pH 7.4, 37°C, GST fusion UMP-CMP kinase",
+     "2.7.4.14:ki:a1": "pH 7.4, 37°C, GST fusion UMP/CMP kinase",
+     "2.7.4.14:ki:a4": "pH 7.4, 37°C, GST fusion UMP/CMP kinase"
+    }
+   },
+   "remaining_errors_of_B3": {
+    "1.1.1.200:kcat:a1": "C-term tagged enzyme",
+    "1.1.1.200:kcat:a2": "C-term tagged enzyme",
+    "1.3.1.124:km:a3": "recombinant His-tagged truncated wild-type enzyme, pH 6.0, 22°C",
+    "1.1.1.286:km:a3": "pH 8.0, 60°C, recombinant His6-tagged wild-type enzyme",
+    "1.1.1.286:kcat:a3": "pH 8.0, 60°C, recombinant His6-tagged wild-type enzyme",
+    "3.5.4.38:km:a1": "APOBEC3A loop 1 lengthening, pH 7.5, 37°C",
+    "1.13.12.22:km:a1": "pH 7.0, 22°C, wild-type enzyme, recombinant enzyme with N-terminal polyhistidine tag",
+    "1.13.12.22:kcat:a2": "pH 7.0, 22°C, wild-type enzyme, recombinant enzyme with N-terminal polyhistidine tag",
+    "2.7.4.14:kcat:a2": "pH 7.4, 37°C, GST fusion UMP-CMP kinase",
+    "2.7.4.14:ki:a1": "pH 7.4, 37°C, GST fusion UMP/CMP kinase",
+    "2.7.4.14:ki:a4": "pH 7.4, 37°C, GST fusion UMP/CMP kinase",
+    "3.1.26.3:km:a4": "wild-type Dicer-2 in presence of Loquacious-PB at equimolar level, pH 7.4, 25°C",
+    "3.1.26.3:kcat:a5": "recombinant His-tagged enzyme, pH 8.0, 35°C",
+    "6.1.1.16:kcat:a4": "recombinant His-tagged wild-type full-length enzyme, amino acid activation step",
+    "7.1.2.1:km:a4": "enzyme purified from plants exposed to simulated acid rain, pH not specified in the publication, temperature not specified in the publication",
+    "3.1.26.5:km:a3": "presence of theophylline, pH 7.6, 37°C"
+   },
+   "remaining_errors_of_B5": {
+    "3.5.4.38:km:a1": "APOBEC3A loop 1 lengthening, pH 7.5, 37°C",
+    "3.1.26.3:km:a4": "wild-type Dicer-2 in presence of Loquacious-PB at equimolar level, pH 7.4, 25°C",
+    "7.1.2.1:km:a4": "enzyme purified from plants exposed to simulated acid rain, pH not specified in the publication, temperature not specified in the publication",
+    "3.1.26.5:km:a3": "presence of theophylline, pH 7.6, 37°C"
+   },
+   "what_the_labels_rest_on": {
+    "rows_labelled_variant": 280,
+    "of_them_matching_B3_words": 273,
+    "of_them_containing_mutant": 273,
+    "C_answers_labelled_usable": 344,
+    "of_them_empty_commentary": 89,
+    "of_them_saying_wild_type_or_native": 43,
+    "of_them_several_uniprot_accessions_for_that_EC_and_organism": 27
+   },
+   "fold_between_B2_error_and_usable_row_of_B3": {
+    "pairs": 23,
+    "up_to_2_fold": 12,
+    "above_2_up_to_10": 1,
+    "above_10_up_to_300": 6,
+    "above_300_fold": 4,
+    "median": 2.0,
+    "max": 11142.86,
+    "each": {
+     "1.2.1.103:km:a2": 1.26,
+     "1.2.1.103:kcat:a3": 1.75,
+     "3.5.4.2:kcat:a3": 10.05,
+     "2.3.1.274:km:a4": 1.3,
+     "2.3.1.274:km:a5": 2.0,
+     "2.3.1.274:kcat:a3": 1.27,
+     "2.3.1.274:kcat:a4": 10.3,
+     "2.7.1.130:km:a2": 1.09,
+     "2.7.1.130:kcat:a1": 11142.86,
+     "2.7.1.130:kcat:a2": 4705.88,
+     "3.5.4.38:km:a2": 18.0,
+     "3.5.4.38:kcat:a1": 1.52,
+     "1.1.3.17:km:a3": 100.0,
+     "1.1.3.17:kcat:a4": 112.0,
+     "2.7.4.14:kcat:a3": 6842.11,
+     "1.3.1.3:km:a4": 1.24,
+     "3.1.26.3:km:a3": 1.61,
+     "3.1.26.3:kcat:a1": 16.29,
+     "6.1.1.16:kcat:a1": 1200.0,
+     "7.1.2.1:km:a3": 1.28,
+     "7.1.2.1:ki:a2": 2.7,
+     "3.2.1.54:kcat:a3": 1.33,
+     "3.2.1.54:kcat:a4": 1.46
+    }
+   },
+   "fold_between_B2_error_and_usable_row_of_C": {
+    "pairs": 23,
+    "up_to_2_fold": 12,
+    "above_2_up_to_10": 2,
+    "above_10_up_to_300": 3,
+    "above_300_fold": 6,
+    "median": 2.0,
+    "max": 11142.86,
+    "each": {
+     "1.2.1.103:km:a2": 1.41,
+     "1.2.1.103:kcat:a3": 1.75,
+     "3.5.4.2:kcat:a3": 10.05,
+     "2.3.1.274:km:a4": 1.3,
+     "2.3.1.274:km:a5": 2.0,
+     "2.3.1.274:kcat:a3": 1.27,
+     "2.3.1.274:kcat:a4": 10.3,
+     "2.7.1.130:km:a2": 1.09,
+     "2.7.1.130:kcat:a1": 11142.86,
+     "2.7.1.130:kcat:a2": 4705.88,
+     "3.5.4.38:km:a2": 18.0,
+     "3.5.4.38:kcat:a1": 1.52,
+     "1.1.3.17:km:a3": 333.33,
+     "1.1.3.17:kcat:a4": 745.0,
+     "2.7.4.14:kcat:a3": 6842.11,
+     "1.3.1.3:km:a4": 1.24,
+     "3.1.26.3:kcat:a5": 2.03,
+     "6.1.1.16:kcat:a1": 4800.0,
+     "7.1.2.1:km:a3": 1.28,
+     "7.1.2.1:ki:a2": 2.7,
+     "3.1.26.5:km:a3": 1.27,
+     "3.2.1.54:kcat:a3": 1.33,
+     "3.2.1.54:kcat:a4": 1.55
+    }
+   },
+   "spread_among_usable_rows_of_one_query": {
+    "queries_with_two_or_more": 66,
+    "median_fold": 2.8214,
+    "above_10_fold": 19,
+    "above_100_fold": 7
+   },
+   "kcat_rows_below_the_floor_not_marked_mutant": {
+    "rows": 10,
+    "ec_numbers": [
+     "2.7.1.82",
+     "3.1.26.3",
+     "3.1.26.5",
+     "3.6.1.12"
+    ],
+    "each": [
+     [
+      "3.6.1.12:kcat:r11",
+      "0.000864",
+      "Homo sapiens",
+      "5-iodo-dCTP",
+      "in 50 mM Tris, pH 8.0, 100 mM KCl, 5 mM MgCl2, 100 mg/ml bovine serum albumin, 1 mM dithiothreitol, at 37°C"
+     ],
+     [
+      "2.7.1.82:kcat:r0",
+      "0.00016",
+      "Homo sapiens",
+      "ethanolamine",
+      ""
+     ],
+     [
+      "3.1.26.3:kcat:r1",
+      "0.0005",
+      "Drosophila melanogaster",
+      "515 bp dsRNA",
+      "wild-type Dicer-2, pH 7.4, 25°C"
+     ],
+     [
+      "3.1.26.3:kcat:r2",
+      "0.0005",
+      "Drosophila melanogaster",
+      "515 bp dsRNA",
+      "wild-type Dicer-2 in presence of Loquacious-PB at equimolar level, pH 7.4, 25°C"
+     ],
+     [
+      "3.1.26.3:kcat:r3",
+      "0.0005",
+      "Drosophila melanogaster",
+      "515 bp dsRNA",
+      "wild-type Dicer-2 in presence of protein R2D2 at equimolar level, pH 7.4, 25°C"
+     ],
+     [
+      "3.1.26.5:kcat:r10",
+      "1.1e-05",
+      "Bacillus subtilis",
+      "human pre-tRNATyr",
+      "pH 8.0, 37°C, 20 mM Mg2+"
+     ],
+     [
+      "3.1.26.5:kcat:r11",
+      "2e-05",
+      "Escherichia coli",
+      "human pre-tRNATyr",
+      "pH 8.0, 37°C, 20 mM Mg2+"
+     ],
+     [
+      "3.1.26.5:kcat:r12",
+      "4e-05",
+      "Escherichia coli",
+      "human pre-tRNATyr",
+      "pH 8.0, 37°C, 40 mM Mg2+"
+     ],
+     [
+      "3.1.26.5:kcat:r13",
+      "5.6e-05",
+      "Bacillus subtilis",
+      "human pre-tRNATyr",
+      "pH 8.0, 37°C, 40 mM Mg2+"
+     ],
+     [
+      "3.1.26.5:kcat:r38",
+      "0.0005",
+      "Spinacia oleracea",
+      "tRNAPhe (G+1) precursor",
+      "37°C, substrate substituted with phosphothionate from GMPaS"
+     ]
+    ]
+   },
+   "supplement": {
+    "queries": 23,
+    "B3_rows_without_a_label": [],
+    "error": {
+     "B1": {
+      "k": 16,
+      "n": 23,
+      "percent": 69.5652,
+      "wilson_95": [
+       49.1342,
+       84.396
+      ],
+      "cluster_bootstrap_95": [
+       53.8462,
+       84.6154
+      ],
+      "enzymes_with_one": 11
+     },
+     "B2": {
+      "k": 2,
+      "n": 23,
+      "percent": 8.6957,
+      "wilson_95": [
+       2.418,
+       26.796
+      ],
+      "cluster_bootstrap_95": [
+       0.0,
+       20.0
+      ],
+      "enzymes_with_one": 2
+     },
+     "B3": {
+      "k": 1,
+      "n": 23,
+      "percent": 4.3478,
+      "wilson_95": [
+       0.7717,
+       20.9912
+      ],
+      "cluster_bootstrap_95": [
+       0.0,
+       13.1579
+      ],
+      "enzymes_with_one": 1
+     },
+     "C": {
+      "k": 0,
+      "n": 22,
+      "percent": 0.0,
+      "wilson_95": [
+       0.0,
+       14.8655
+      ],
+      "cluster_bootstrap_95": [
+       0.0,
+       0.0
+      ],
+      "enzymes_with_one": 0
+     }
+    },
+    "C minus B2": {
+     "queries": 22,
+     "points": -9.0909,
+     "cluster_bootstrap_95": [
+      -20.0,
+      0.0
+     ],
+     "bca_95": [
+      -24.0,
+      0.0
+     ],
+     "leave_one_enzyme_out_range": [
+      -10.5263,
+      -5.0
+     ],
+     "enzymes_where_first_is_higher": 0,
+     "enzymes_where_first_is_lower": 2
+    },
+    "C minus B3": {
+     "queries": 22,
+     "points": -4.5455,
+     "cluster_bootstrap_95": [
+      -13.3333,
+      0.0
+     ],
+     "bca_95": [
+      -18.1818,
+      0.0
+     ],
+     "leave_one_enzyme_out_range": [
+      -5.2632,
+      0.0
+     ],
+     "enzymes_where_first_is_higher": 0,
+     "enzymes_where_first_is_lower": 1
+    }
+   },
+   "page_rule_queries": {
+    "queries": 386,
+    "shared_with_main": 363,
+    "error": {
+     "B1": {
+      "k": 182,
+      "n": 386,
+      "percent": 47.1503,
+      "wilson_95": [
+       42.223,
+       52.1337
+      ],
+      "cluster_bootstrap_95": [
+       39.8584,
+       54.4338
+      ],
+      "enzymes_with_one": 36
+     },
+     "B2": {
+      "k": 45,
+      "n": 386,
+      "percent": 11.658,
+      "wilson_95": [
+       8.8279,
+       15.2438
+      ],
+      "cluster_bootstrap_95": [
+       7.1795,
+       16.7582
+      ],
+      "enzymes_with_one": 18
+     },
+     "B3": {
+      "k": 17,
+      "n": 381,
+      "percent": 4.4619,
+      "wilson_95": [
+       2.8042,
+       7.0288
+      ],
+      "cluster_bootstrap_95": [
+       2.1858,
+       7.0652
+      ],
+      "enzymes_with_one": 11
+     },
+     "C": {
+      "k": 17,
+      "n": 371,
+      "percent": 4.5822,
+      "wilson_95": [
+       2.8803,
+       7.215
+      ],
+      "cluster_bootstrap_95": [
+       1.8617,
+       7.8535
+      ],
+      "enzymes_with_one": 9
+     }
+    },
+    "C minus B2": {
+     "queries": 371,
+     "points": -6.469,
+     "cluster_bootstrap_95": [
+      -10.3751,
+      -3.2544
+     ],
+     "bca_95": [
+      -10.978,
+      -3.519
+     ],
+     "leave_one_enzyme_out_range": [
+      -6.7416,
+      -5.5249
+     ],
+     "enzymes_where_first_is_higher": 0,
+     "enzymes_where_first_is_lower": 12
+    },
+    "C minus B3": {
+     "queries": 371,
+     "points": 0.0,
+     "cluster_bootstrap_95": [
+      -1.0499,
+      1.0899
+     ],
+     "bca_95": [
+      -1.0471,
+      1.0989
+     ],
+     "leave_one_enzyme_out_range": [
+      -0.2809,
+      0.2809
+     ],
+     "enzymes_where_first_is_higher": 2,
+     "enzymes_where_first_is_lower": 2
+    }
+   }
+  }
+ },
+ "C_reason_given": {
+  "answers": 368,
+  "only_row_remaining": 299,
+  "median_of_odd_number": 15,
+  "lower_of_two_middle": 45,
+  "nearest_pH_7.4_of_two_middle": 9,
+  "native_source_over_recombinant": 3,
+  "control_over_treated_arm": 6,
+  "wide_spread_flagged_over_100_fold": 3,
+  "pH_choices": {
+   "1.2.1.103:km:a2": "pH 7.5 against pH 9.5, 0.0098 mM; carried 0.011",
+   "1.2.1.103:kcat:a3": "pH 7.5 against pH 9.5, 0.96 1/s; carried 0.011",
+   "3.5.1.3:kcat:a1": "pH 7.2 against pH 8.5, 2.8 1/s; carried 2.0",
+   "3.5.1.3:kcat:a2": "pH 7.2 against pH 8.5, 8.8 1/s; carried 4.1",
+   "1.13.12.22:km:a2": "pH 6.3 against pH 9.8, 0.1 mM; carried 0.22",
+   "1.13.12.22:km:a3": "pH 6.3 against pH 9.8, 0.41 mM; carried 0.43",
+   "1.13.12.22:kcat:a1": "pH 6.3 against pH 9.8, 1 1/s; carried 0.17",
+   "1.13.12.22:kcat:a3": "pH 6.3 against pH 9.8, 1.83 1/s; carried 0.05",
+   "1.1.1.122:km:a5": "pH 8.6 against pH 10.4, 0.01 mM; carried 0.04"
+  },
+  "pH_choice_fold_between_the_two_rows": {
+   "1.2.1.103:km:a2": 1.1,
+   "1.2.1.103:kcat:a3": 87.3,
+   "3.5.1.3:kcat:a1": 1.4,
+   "3.5.1.3:kcat:a2": 2.1,
+   "1.13.12.22:km:a2": 2.2,
+   "1.13.12.22:km:a3": 1.0,
+   "1.13.12.22:kcat:a1": 5.9,
+   "1.13.12.22:kcat:a3": 36.6,
+   "1.1.1.122:km:a5": 4.0
+  },
+  "answered_from_a_row_without_compound_name": [
+   "1.1.3.17:kcat:a3"
+  ]
+ },
+ "checks_against_other_result_files_passed": 92
+}

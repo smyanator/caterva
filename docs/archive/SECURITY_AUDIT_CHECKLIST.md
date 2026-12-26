@@ -549,7 +549,7 @@ Annually:
 **Bug Bounty Program:** [URL or email]  
 **Privacy Officer:** [Name] ([email])  
 
-For security vulnerabilities, please report privately through https://github.com/math12345678/caterva/security/advisories/new (not public issues).
+For security vulnerabilities, please report privately through https://github.com/smyanator/caterva/security/advisories/new (not public issues).
 
 ---
 

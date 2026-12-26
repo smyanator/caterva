@@ -1,0 +1,150 @@
+id	organism_match	compound_match	row_status	note
+Lebf6a343723feb18	no	same	usable	
+La56a288503d92f7b	no	same	usable	
+Lc8935680cb7c6d42	yes	same	usable	Mn2+ as divalent cofactor; wild-type stated
+La9777b5d04ac7adc	yes	same	usable	
+L823e8ebffe90216e	yes	different	usable	diketo derivative of gulonate
+L4427eb334183e561	no	same	usable	
+L7efef0c066bc5dad	no	different	usable	
+L63d4208f4768528c	yes	same	variant	
+Ld64df16c479d9322	no	same	usable	
+Lfffa83e62ca1fe45	no	same	usable	
+Lf7741c93ddfcaee2	no	same	variant	
+L7050e399cec554bf	yes	same	usable	comment concerns substrate ring/open-chain equilibrium only
+Ld15b1044b5bbe627	yes	same	isozyme	liver isoform
+L85b724ed20b5fce0	no	same	tagged	
+L0dc66cbc7cb15aa5	yes	same	variant	
+Lb81937201852c78b	yes	same	usable	
+Ldb00e05e99ca9229	yes	same	variant	
+L2609604cd6e0d6fb	yes	same	usable	pre-storage condition noted; assay itself ordinary
+L49d94fccf7f0b8d6	yes	same	usable	
+L766d792d69d556c7	no	same	usable	membrane vesicles are the native preparation
+La06a5b560354abd1	yes	same	variant	
+L8d6ebdf862a78333	yes	same	usable	
+Lee34fbf469e4ce9b	yes	same	altered	partner protein R2D2 present; also names Dicer-2
+Ld357e0a2c7c74123	yes	same	variant	
+Lfaaeaddee34f16a1	yes	same	variant	
+L4c877d73edfbf410	yes	same	usable	
+L372b308123c90b87	yes	same	usable	Mg2+ is the ordinary cofactor
+Le2f168249be1a753	yes	same	usable	
+Lbde075588ecb7192	yes	same	usable	
+Lb5583cbffa8e6104	yes	same	variant	
+L58e316a09f0fa260	yes	same	usable	
+La0f619533837c5ba	yes	same	variant	
+L37f18076c401a9b5	yes	same	usable	
+L0f8507796dd4704e	yes	same	usable	
+L1b5ddf769d1eab99	no	same	variant	tagged and point mutant
+L5f832974cd66f322	no	same	usable	
+L47ed970acfd43ec4	yes	same	usable	
+Ld40303fb6e5a2d09	yes	same	isozyme	type I-like deiodinase activity, liver microsomes
+L568be4287d70a4f7	yes	same	usable	
+Le877979638f4cd20	yes	same	variant	
+L7917cfc8d32cdf0e	yes	same	usable	
+Lf49c2114b21a44cc	yes	same	usable	
+L3ef07f8a3c63c0ff	yes	same	variant	
+L82cf6558372e636d	no	different	tagged	isocitrate vs homoisocitrate
+L7af6505c8575dd28	yes	same	usable	hyphenation difference only
+L48485e8211b52260	yes	same	variant	
+L79b20c7961eda86f	yes	same	usable	
+L4622d79a5aac5f00	no	same	usable	
+Ld4c95cd9c279be0e	yes	same	tagged	GST fusion tag
+Lee2ebcec6f79a67b	yes	same	usable	
+L8c20e14bb639c6a2	yes	same	tagged	
+Lb7ae51424799bb0a	no	same	isozyme	type I deiodinase
+L3c03084ecdd2aa89	no	same	usable	
+Lb12d08d54bf8148b	yes	same	usable	
+La16de70a78242e23	yes	same	isozyme	type I-like activity, kidney microsomes
+L49b726ecf8aec37d	yes	same	usable	
+Lad37940c6847aac9	yes	same	usable	Mn2+ replaces Mg2+ as cofactor; borderline altered
+Lf48861d17a285eae	yes	same	usable	value is a range over buffers
+Le80542895b85d395	yes	same	usable	
+L132631286d2067c4	yes	same	usable	
+Ld708b25edf64c013	yes	same	usable	
+La739e22d7797b690	no	different	variant	
+L9edd6defaf132c53	yes	same	usable	
+Lce54937fde9f3538	yes	same	usable	
+L0678b5dba783948b	yes	same	usable	
+Lb65e858c97a34701	yes	same	usable	
+L57d095b873d1c72a	yes	same	usable	
+Lf34ddfd9d40c8173	yes	same	variant	
+Lbdf605ced9d54098	yes	same	variant	
+L451830be18c64ea4	yes	same	variant	
+Le7d20b1c74de7d20	yes	same	usable	isoacceptor refers to the tRNA substrate, not enzyme
+Lb24e20dac9694d8f	yes	same	usable	
+Lab935bc3f433b87b	yes	same	variant	
+Lf47ce5c8d87086bb	no	same	usable	
+L96e45b1613ba1072	yes	same	usable	
+L5132c8a42fc058c8	yes	same	usable	
+Lec984f2ad02459fa	no	same	usable	
+L27421d241c6240e9	yes	same	usable	
+Lf3a1993a5f6051e9	yes	same	variant	
+L079580e7c54c7b3d	yes	same	usable	
+Le6e1777e110670b1	no	same	usable	
+L4f83dd89bbc9540b	yes	same	variant	
+L471176c7557e442d	no	different	usable	generic RNA vs a specific hairpin substrate
+L2f93cf4e16e3ef80	yes	same	variant	
+Lf507abf0e808c87d	yes	same	usable	
+Laf7e2f63c81e4cb4	yes	same	variant	
+L78ffea490a8144c5	yes	same	usable	
+Lc5a8be8e5b994a5a	no	same	tagged	
+L5f58279dcfb09e46	yes	same	usable	muscle membranes after exercise; physiological state, borderline
+La13c20623b3714db	yes	same	usable	
+L451a52b9bf1731a4	no	different	usable	
+Lc1d607728f4920d1	yes	same	usable	
+L4e187b5b5b1ff422	yes	same	usable	
+Lc3f96142f680a8a4	no	same	usable	
+Le22d367ef56fc864	yes	same	variant	
+L9958889afdf7fe4e	no	same	usable	same genus, different species
+L0f0e047cb45b32b3	yes	same	variant	
+Lac74ce3b92dc4e22	no	different	usable	ethynyl derivative of estradiol
+Ldcb8e7d6573a590e	no	same	tagged	
+Ldd57d2878d6e21bd	yes	same	usable	
+Lca4d99754156fd1e	no	same	usable	
+L264f694655dcdac6	no	different	tagged	arabinosyl analogue of CMP; GST fusion
+L8a9e17837d51ef48	yes	same	variant	
+Le32f67586e4ac288	yes	same	variant	
+Lf29b5b1699f73bcd	yes	same	usable	
+L0a8acd431fe3b299	yes	same	usable	
+Lae3ba4e9f44c50c6	yes	same	variant	
+L557d91ff004723f8	yes	same	usable	
+L47875b803a945520	no	same	usable	
+Lcf814d57043c9d4d	yes	same	usable	
+Lfecff17870c299f1	no	different	usable	
+L87dd4a00349bf8d8	yes	same	usable	
+L55fadd7fee08f9e2	yes	same	usable	non-phosphorylated recombinant form; taken as unmodified enzyme
+Lc0d0700a66a25652	no	same	usable	
+Lc4a1d7569bf0bd7c	yes	same	usable	
+L79ff12aa68cc20cf	yes	same	variant	
+L0d971a7bdc84395e	yes	same	variant	
+L41142f2e1fca6a43	yes	same	usable	
+Lfbea5b92cd91fe2c	yes	same	usable	
+Lba7a4ee50f96c422	yes	same	tagged	
+L7f9df6af03da46f9	yes	same	usable	
+L64216d68a9040b77	yes	same	usable	
+L8dc9707de120ba00	yes	same	variant	loop 1 lengthening is an insertion; names APOBEC3A
+L6d266e6f8a72122c	yes	same	usable	
+Lfcceef3a348e7755	yes	same	usable	
+Lc48b7e0875d6b12d	yes	same	variant	
+L5adf78d95f2c9112	yes	same	variant	dsRBD deletion
+L6580f053a7777262	yes	same	variant	
+Lb67e16f0b9bf5532	yes	same	usable	
+Lda65a824c0d5b0eb	no	different	variant	
+Lcd710f01f5fd56b3	no	same	usable	A. ficuum is not A. fumigatus
+L2fc830d41d82c03b	yes	same	variant	
+L6ca9f0dd31aee22c	no	same	isozyme	type I deiodinase
+L65f333267085ca1e	no	same	usable	Cys taken as L-Cys
+L0d59c9d6bfe13748	no	same	usable	
+Lb3ba5a8d16c8b0c4	yes	same	usable	
+L8026a31af2a46d2b	yes	same	usable	
+L788dca4b166acb11	yes	same	variant	
+L2d8c2748d5298211	yes	same	variant	
+L11e2a60783108be8	yes	same	variant	
+Lf54f6b49e81e407b	yes	same	usable	muscle membranes after exercise; physiological state, borderline
+Lfbcc7ee345439b4d	yes	same	usable	
+L7fb43f6ea73b4e45	yes	same	isozyme	Dicer-2 is a named paralog; wild-type, could be usable
+L6d3fff8a2247ad15	yes	same	usable	
+L1ba061e5eb18aa19	yes	same	usable	
+Lfa3c892910c98094	yes	same	usable	Mn2+ as divalent cofactor; wild-type stated
+Lfc797ba6f69d4be9	no	same	usable	
+Lef10a4de47413ed3	yes	same	usable	
+L9d4ce47e849c21ae	no	unsure	usable	row specifies human pre-tRNATyr; query source unspecified

@@ -209,7 +209,8 @@ a green PR.
 **Files:** `src/integration/scientificPipeline.ts` (~line 1102),
 `src/cli/commandSweep.ts`, `src/integration/__tests__/declaredUnitsReachTheEngine.test.ts`
 
-Run the example printed in `README.md` and in `sweep`'s own `help`:
+Run the example printed in `docs/guides/TYPESCRIPT_CLI.md` (in `README.md`
+until 2026-12-24, hence this task's title) and in `sweep`'s own `help`:
 
 ```bash
 npx ts-node src/cli/scientificCLI.ts sweep mm \
@@ -305,7 +306,7 @@ own header names the `simulate` dispatcher. `sweep` reaches the pipeline by
 another route and kept the original bug. A correct fix and a correct test,
 both scoped to one of the two commands that needed them.
 
-**Definition of done.** The README example consumes substrate. A declared unit
+**Definition of done.** The documented example consumes substrate. A declared unit
 is never replaced by a table lookup on any path. The "ASSUMED" warning fires
 only when the unit really was omitted. A test drives `sweep`, not just
 `simulate`, and you have watched it go red by restoring the table.

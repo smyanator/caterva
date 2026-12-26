@@ -133,7 +133,7 @@ literature-scraping layer, or the landing page -- please report it
 privately rather than opening a public GitHub issue.
 
 **Report it privately on GitHub** at
-<https://github.com/math12345678/caterva/security/advisories/new> (the
+<https://github.com/smyanator/caterva/security/advisories/new> (the
 "Report a vulnerability" button on the Security tab), **or email
 admin.terrium@gmail.com**. Please do not open a public issue. Include:
 

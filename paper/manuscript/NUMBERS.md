@@ -1,0 +1,182 @@
+# Source of the numbers in main.tex
+
+Written by `paper/manuscript/make_numbers.py`; do not edit by hand. Paths are relative to the repository root.
+`annotators/A` is label run A (provisional, not adjudicated). Percentages are rounded to one decimal.
+
+**Every cluster-bootstrap, BCa and leave-one-enzyme-out figure comes from `paper/results/heldout_followup.json`** (`paper/heldout/followup_analyses.py`, 10,000 draws). `heldout_summary.json` has intervals for the same quantities from another set of draws, which differ by a few tenths of a point; the manuscript does not quote them.
+
+## Checked by the script
+
+Each value was read from the file and found in main.tex.
+
+| Where | Number | File | Key |
+|---|---|---|---|
+| Table 3, textbf{Attribution error}, of answers | 174/382; 43/382; 16/376; 4/364; 17/368 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error (* = B1, B2, B3, B5, C) |
+| Table 3, percent | 45.5; 11.3; 4.3; 1.1; 4.6 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error/percent (* = B1, B2, B3, B5, C) |
+| Table 3, Wilson 95% | 40.6 to 50.6; 8.5 to 14.8; 2.6 to 6.8; 0.4 to 2.8; 2.9 to 7.3 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error/wilson_95 (* = B1, B2, B3, B5, C) |
+| Table 3, cluster 95% | 38.1 to 53.0; 6.9 to 16.3; 1.9 to 6.9; 0.3 to 2.3; 1.9 to 7.9 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error/cluster_bootstrap_95 (* = B1, B2, B3, B5, C) |
+| Table 3, Enzymes with an error, of 39 | 35; 18; 10; 4; 9 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error/enzymes_with_one (* = B1, B2, B3, B5, C) |
+| Table 3, Coverage, of queries with a usable row | 198/354; 325/354; 346/354; 346/354; 344/354 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/coverage (* = B1, B2, B3, B5, C) |
+| Table 3, percent | 55.9; 91.8; 97.7; 97.7; 97.2 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/coverage/percent (* = B1, B2, B3, B5, C) |
+| Table 3, cluster 95% | 48.1 to 63.7; 87.1 to 95.7; 95.8 to 99.4; 95.8 to 99.4; 94.8 to 98.9 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/coverage/cluster_bootstrap_95 (* = B1, B2, B3, B5, C) |
+| Table 3, Refused, of 382 | 0; 0; 6; 18; 14 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/refused (* = B1, B2, B3, B5, C) |
+| Table 3, False refusals | 0; 0; 2; 3; 2 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/false_refusals (* = B1, B2, B3, B5, C) |
+| Table 3; Figure 3, Wrong organism | 126; 0; 0; 0; 0 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/classes/wrong_organism (* = B1, B2, B3, B5, C) |
+| Table 3; Figure 3, Wrong compound | 40; 0; 0; 0; 1 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/classes/wrong_compound (* = B1, B2, B3, B5, C) |
+| Table 3; Figure 3, Protein variant, not merely tagged | 43; 33; 2; 1; 2 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/classes/variant (* = B1, B2, B3, B5, C) |
+| Table 3; Figure 3, Tagged or fused protein | 11; 7; 11; 0; 11 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/classes/tagged (* = B1, B2, B3, B5, C) |
+| Table 3; Figure 3, Altered preparation or assay | 2; 3; 3; 3; 4 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/classes/altered (* = B1, B2, B3, B5, C) |
+| Table 3; Figure 3, Isozyme-specific (not an error) | 12; 11; 11; 11; 3 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/classes/isozyme (* = B1, B2, B3, B5, C) |
+| Table S2, Tagged rows not errors | 168/382; 36/382; 5/376; 4/364; 7/368 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error_without_tagged (* = B1, B2, B3, B5, C) |
+| Table S2, percent | 44.0; 9.4; 1.3; 1.1; 1.9 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error_without_tagged/percent (* = B1, B2, B3, B5, C) |
+| Table S2, cluster 95% | 36.5 to 51.6; 5.6 to 14.2; 0.3 to 2.6; 0.3 to 2.3; 0.5 to 4.1 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error_without_tagged/cluster_bootstrap_95 (* = B1, B2, B3, B5, C) |
+| Table S2, Isozyme-specific rows errors | 182/382; 54/382; 27/376; 15/364; 20/368 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error_with_isozyme (* = B1, B2, B3, B5, C) |
+| Table S2, percent | 47.6; 14.1; 7.2; 4.1; 5.4 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error_with_isozyme/percent (* = B1, B2, B3, B5, C) |
+| Table S2, cluster 95% | 40.1 to 55.1; 9.6 to 19.3; 4.3 to 10.3; 1.9 to 6.6; 2.7 to 8.7 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error_with_isozyme/cluster_bootstrap_95 (* = B1, B2, B3, B5, C) |
+| Table S2, Unsure labels errors | 176/382; 46/382; 19/376; 7/364; 21/368 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error_with_unsure (* = B1, B2, B3, B5, C) |
+| Table S2, percent | 46.1; 12.0; 5.1; 1.9; 5.7 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error_with_unsure/percent (* = B1, B2, B3, B5, C) |
+| Table S2, cluster 95% | 38.7 to 53.3; 7.7 to 16.9; 2.7 to 7.6; 0.8 to 3.3; 3.0 to 8.9 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/error_with_unsure/cluster_bootstrap_95 (* = B1, B2, B3, B5, C) |
+| Table S2, Any label but usable an error | 184/382; 57/382; 30/376; 18/364; 24/368 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/protocol_formula_any_non_usable (* = B1, B2, B3, B5, C) |
+| Table S2, percent | 48.2; 14.9; 8.0; 4.9; 6.5 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/protocol_formula_any_non_usable/percent (* = B1, B2, B3, B5, C) |
+| Table S2, cluster 95% | 40.6 to 55.6; 10.3 to 20.2; 4.9 to 11.3; 2.4 to 7.9; 3.8 to 9.6 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/protocol_formula_any_non_usable/cluster_bootstrap_95 (* = B1, B2, B3, B5, C) |
+| Table S2, Coverage, isozyme rows usable | 206/364; 336/364; 357/364; 357/364; 347/364 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/coverage_isozyme_usable (* = B1, B2, B3, B5, C) |
+| Table S2, percent | 56.6; 92.3; 98.1; 98.1; 95.3 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/coverage_isozyme_usable/percent (* = B1, B2, B3, B5, C) |
+| Table S2, cluster 95% | 49.0 to 64.1; 87.7 to 96.1; 96.2 to 99.5; 96.2 to 99.5; 92.3 to 97.8 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/coverage_isozyme_usable/cluster_bootstrap_95 (* = B1, B2, B3, B5, C) |
+| Table S2, False refusals, isozyme rows usable | 0; 0; 2; 3; 9 | `paper/results/heldout_followup.json` | annotators/A/answerable/policies/*/false_refusals_isozyme_usable (* = B1, B2, B3, B5, C) |
+| Table S2, several rows, Attribution error | 73/112; 38/112; 15/112; 4/102; 16/105 | `paper/results/heldout_followup.json` | annotators/A/several_rows/policies/*/error (* = B1, B2, B3, B5, C) |
+| Table S2, several rows, percent | 65.2; 33.9; 13.4; 3.9; 15.2 | `paper/results/heldout_followup.json` | annotators/A/several_rows/policies/*/error/percent (* = B1, B2, B3, B5, C) |
+| Table S2, several rows, cluster 95% | 55.0 to 74.8; 21.6 to 46.5; 6.2 to 20.9; 0.9 to 7.8; 6.2 to 25.0 | `paper/results/heldout_followup.json` | annotators/A/several_rows/policies/*/error/cluster_bootstrap_95 (* = B1, B2, B3, B5, C) |
+| Table S2, several rows, Coverage | 31/94; 65/94; 88/94; 89/94; 86/94 | `paper/results/heldout_followup.json` | annotators/A/several_rows/policies/*/coverage (* = B1, B2, B3, B5, C) |
+| Table S2, several rows, percent | 33.0; 69.1; 93.6; 94.7; 91.5 | `paper/results/heldout_followup.json` | annotators/A/several_rows/policies/*/coverage/percent (* = B1, B2, B3, B5, C) |
+| Table S2, several rows, cluster 95% | 21.9 to 45.7; 54.5 to 82.6; 87.8 to 98.1; 90.2 to 98.7; 83.8 to 97.6 | `paper/results/heldout_followup.json` | annotators/A/several_rows/policies/*/coverage/cluster_bootstrap_95 (* = B1, B2, B3, B5, C) |
+| Table 4, Answered by both | 376; 368; 367 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/*/both_answered (* = B3 minus B2, C minus B2, C minus B3) |
+| Table 4, Both in error | 16; 16; 14 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/*/both_in_error (* = B3 minus B2, C minus B2, C minus B3) |
+| Table 4, Neither in error | 337; 328; 348 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/*/neither (* = B3 minus B2, C minus B2, C minus B3) |
+| Table 4, textbf{Difference in error}, points | -6.1; -6.0; 0.3 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/*/error_difference/points (* = B3 minus B2, C minus B2, C minus B3) |
+| Table 4, cluster bootstrap 95% | -9.9 to -3.0; -9.7 to -2.9; -0.6 to 1.3 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/*/error_difference/cluster_bootstrap_95 (* = B3 minus B2, C minus B2, C minus B3) |
+| Table 4, BCa cluster bootstrap 95% | -10.5 to -3.3; -10.3 to -3.2; -0.6 to 1.3 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/*/error_difference/bca_95 (* = B3 minus B2, C minus B2, C minus B3) |
+| Table 4, range, leaving out one enzyme | -6.4 to -5.2; -6.2 to -5.0; 0.0 to 0.6 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/*/error_difference/leave_one_enzyme_out_range (* = B3 minus B2, C minus B2, C minus B3) |
+| Table 4, Difference in coverage, points | 5.9; 5.4; -0.6 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/*/coverage_difference/points (* = B3 minus B2, C minus B2, C minus B3) |
+| Table 4, cluster bootstrap 95% | 2.5 to 10.0; 2.1 to 9.2; -2.0 to 0.8 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/*/coverage_difference/cluster_bootstrap_95 (* = B3 minus B2, C minus B2, C minus B3) |
+| Table 4, B3 minus B2, only B3 in error | 0 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/B3 minus B2/only_B3_in_error |
+| Table 4, B3 minus B2, only B2 in error | 23 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/B3 minus B2/only_B2_in_error |
+| Table 4, C minus B2, only C in error | 1 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B2/only_C_in_error |
+| Table 4, C minus B2, only B2 in error | 23 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B2/only_B2_in_error |
+| Table 4, C minus B3, only C in error | 3 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/only_C_in_error |
+| Table 4, C minus B3, only B3 in error | 2 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/only_B3_in_error |
+| Abstract | 367 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/both_answered |
+| Abstract | 0.3 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/error_difference/points |
+| Conclusion | 0.3 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/error_difference/points |
+| 5.2, several rows | 1.0 | `paper/results/heldout_followup.json` | annotators/A/several_rows/paired/C minus B3/error_difference/points |
+| 5.2, several rows | $-2.2$ to 4.2 | `paper/results/heldout_followup.json` | annotators/A/several_rows/paired/C minus B3/error_difference/cluster_bootstrap_95 |
+| 5.4, isozyme as error, C minus B3 | 0.0 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/error_with_isozyme_difference/points |
+| 5.2, median ablation | 43 errors in 382 | `paper/results/heldout_followup.json` | annotators/A/ablation_median_row_without_commentary |
+| Table S3, B3, Usable row | 325: 323; 0; 2; 0; 0 | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers/B3/usable -> * |
+| Table S3, B3, Attribution error | 43: 23; 16; 4; 0; 0 | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers/B3/error -> * |
+| Table S3, B3, Isozyme-specific row | 11: 0; 0; 0; 11; 0 | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers/B3/isozyme -> * |
+| Table S3, B3, Unsure label | 3: 0; 0; 0; 0; 3 | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers/B3/unsure -> * |
+| 5.2, single-row queries, B3 | 4 of B2's 5 errors refused, 2 usable rows refused | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers_single_row/B3 |
+| Table S3, C, Usable row | 325: 320; 1; 2; 0; 2 | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers/C/usable -> * |
+| Table S3, C, Attribution error | 43: 23; 16; 4; 0; 0 | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers/C/error -> * |
+| Table S3, C, Isozyme-specific row | 11: 1; 0; 7; 3; 0 | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers/C/isozyme -> * |
+| Table S3, C, Unsure label | 3: 0; 0; 1; 0; 2 | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers/C/unsure -> * |
+| 5.2, single-row queries, C | 4 of B2's 5 errors refused, 2 usable rows refused | `paper/results/heldout_followup.json` | annotators/A/fate_of_B2_answers_single_row/C |
+| 5.3, errors with a usable row on the page, C | 6 | `paper/results/heldout_followup.json` | annotators/A/errors_with_a_usable_row_on_the_page/C/with |
+| 5.3, errors without one, C | 11 | `paper/results/heldout_followup.json` | annotators/A/errors_with_a_usable_row_on_the_page/C/without |
+| 5.3, the same split for B3 | 11 and 5 | `paper/results/heldout_followup.json` | annotators/A/errors_with_a_usable_row_on_the_page/B3 |
+| 5.3, tagged answers of C | 11 | `paper/results/heldout_followup.json` | annotators/A/C_tagged_answers/all |
+| 5.3, without a note | 8 | `paper/results/heldout_followup.json` | annotators/A/C_tagged_answers/without_a_note |
+| 5.4, causes of the 14 refusals | 6; 4; 2; 1; 1 | `paper/results/heldout_followup.json`, `heldout_rows.csv` | annotators/A/refusals/C (query and source), read with the rows of each query |
+| 5.4, rows below the kcat bound | 10 | `paper/results/heldout_followup.json` | annotators/A/kcat_rows_below_the_floor_not_marked_mutant/rows |
+| 5.4, their EC numbers | 4 | `paper/results/heldout_followup.json` | annotators/A/kcat_rows_below_the_floor_not_marked_mutant/ec_numbers |
+| 5.5, fold, pairs | 23 | `paper/results/heldout_followup.json` | annotators/A/fold_between_B2_error_and_usable_row_of_C/pairs |
+| 5.5, fold, up to 2 | 12 | `paper/results/heldout_followup.json` | annotators/A/fold_between_B2_error_and_usable_row_of_C/up_to_2_fold |
+| 5.5, fold, above 300 | 6 | `paper/results/heldout_followup.json` | annotators/A/fold_between_B2_error_and_usable_row_of_C/above_300_fold |
+| 5.5, spread, queries | 66 | `paper/results/heldout_followup.json` | annotators/A/spread_among_usable_rows_of_one_query/queries_with_two_or_more |
+| 5.5, spread, median | 2.9 | `paper/results/heldout_followup.json` | annotators/A/spread_among_usable_rows_of_one_query/median_fold |
+| 5.5, spread, above 100 | 7 | `paper/results/heldout_followup.json` | annotators/A/spread_among_usable_rows_of_one_query/above_100_fold |
+| 4, rows labelled variant | 280 | `paper/results/heldout_followup.json` | annotators/A/what_the_labels_rest_on/rows_labelled_variant |
+| 4, matching B3's words | 273 | `paper/results/heldout_followup.json` | annotators/A/what_the_labels_rest_on/of_them_matching_B3_words |
+| 4, usable, no commentary | 89 | `paper/results/heldout_followup.json` | annotators/A/what_the_labels_rest_on/of_them_empty_commentary |
+| 4, usable, wild or native | 43 | `paper/results/heldout_followup.json` | annotators/A/what_the_labels_rest_on/of_them_saying_wild_type_or_native |
+| 7, several accessions | 27 | `paper/results/heldout_followup.json` | annotators/A/what_the_labels_rest_on/of_them_several_uniprot_accessions_for_that_EC_and_organism |
+| 5.5, page rule, B2 | 46 of 386 | `paper/results/heldout_followup.json` | annotators/A/page_rule_queries/error/B2 |
+| 5.5, page rule, B2, percent and interval | 11.9\%, 7.3 to 17.1 | `paper/results/heldout_followup.json` | annotators/A/page_rule_queries/error/B2 |
+| 5.5, page rule, B3 | 18 of 381 | `paper/results/heldout_followup.json` | annotators/A/page_rule_queries/error/B3 |
+| 5.5, page rule, B3, percent and interval | 4.7\%, 2.4 to 7.3 | `paper/results/heldout_followup.json` | annotators/A/page_rule_queries/error/B3 |
+| 5.5, page rule, C | 19 of 371 | `paper/results/heldout_followup.json` | annotators/A/page_rule_queries/error/C |
+| 5.5, page rule, C, percent and interval | 5.1\%, 2.4 to 8.5 | `paper/results/heldout_followup.json` | annotators/A/page_rule_queries/error/C |
+| 5.5, page rule, C minus B3 | 0.3 | `paper/results/heldout_followup.json` | annotators/A/page_rule_queries/C minus B3/points |
+| 5.5, the 23 queries alone, run A, B2; B3; C | 3; 2; 2 | `paper/results/heldout_followup.json` | annotators/A/supplement/error |
+| 5.5, the 23 queries alone, run B, B2; B3; C | 2; 1; 0 | `paper/results/heldout_followup.json` | annotators/B/supplement/error |
+| 5.1, run B gives the same error counts | checked for B1, B2, B3, B5, C | `paper/results/heldout_followup.json` | annotators/B/answerable/policies/*/error |
+| S2, by quantity, Km, B2 | 19/185 | `paper/results/heldout_followup.json` | annotators/A/errors_by_quantity/km/B2 |
+| S2, by quantity, Km, B3 | 7/181 | `paper/results/heldout_followup.json` | annotators/A/errors_by_quantity/km/B3 |
+| S2, by quantity, Km, C | 8/180 | `paper/results/heldout_followup.json` | annotators/A/errors_by_quantity/km/C |
+| S2, by quantity, kcat, B2 | 21/127 | `paper/results/heldout_followup.json` | annotators/A/errors_by_quantity/kcat/B2 |
+| S2, by quantity, kcat, B3 | 7/125 | `paper/results/heldout_followup.json` | annotators/A/errors_by_quantity/kcat/B3 |
+| S2, by quantity, kcat, C | 7/119 | `paper/results/heldout_followup.json` | annotators/A/errors_by_quantity/kcat/C |
+| S2, by quantity, Ki, B2 | 3/70 | `paper/results/heldout_followup.json` | annotators/A/errors_by_quantity/ki/B2 |
+| S2, by quantity, Ki, B3 | 2/70 | `paper/results/heldout_followup.json` | annotators/A/errors_by_quantity/ki/B3 |
+| S2, by quantity, Ki, C | 2/69 | `paper/results/heldout_followup.json` | annotators/A/errors_by_quantity/ki/C |
+| S2, four enzymes with most errors, C | 11 | `paper/results/heldout_followup.json` | annotators/A/errors_in_the_4_enzymes_with_most/C |
+| Figure S1, enzymes not shown | 17 | `paper/results/heldout_followup.json` | annotators/A/enzymes_without_error/and_without_refusal |
+| 4, ascending order on the page | 112 | `paper/results/heldout_followup.json` | page_order/first_row_has_the_lowest_value |
+| S1, reason given | 368 | `paper/results/heldout_followup.json` | C_reason_given/answers |
+| S1, reason given | 299 | `paper/results/heldout_followup.json` | C_reason_given/only_row_remaining |
+| S1, reason given | 45 | `paper/results/heldout_followup.json` | C_reason_given/lower_of_two_middle |
+| S1, reason given | 15 | `paper/results/heldout_followup.json` | C_reason_given/median_of_odd_number |
+| S1, reason given | 9 | `paper/results/heldout_followup.json` | C_reason_given/nearest_pH_7.4_of_two_middle |
+| S1, reason given | 6 | `paper/results/heldout_followup.json` | C_reason_given/control_over_treated_arm |
+| S1, reason given | 3 | `paper/results/heldout_followup.json` | C_reason_given/native_source_over_recombinant |
+| 4, resamples | 10\,000 | `paper/results/heldout_followup.json` | draws |
+| 4, queries in all | 473 | `paper/results/heldout_summary.json` | input_checks/queries |
+| 4, labelling tasks | 1044 | `paper/results/heldout_summary.json` | input_checks/tasks_in_index |
+| 5.5, unanswerable, B2 | 0/91 | `paper/results/heldout_summary.json` | unanswerable/by_policy/B2/returned_a_value |
+| 5.5, repeatability | 1041 of 1044 | `paper/results/heldout_summary.json` | agreement/A vs B/all_three_fields_equal |
+| S2, tool labels, B1 | 171/382 | `paper/results/heldout_summary.json` | results/tool/answerable queries/B1/of_answered/protocol_error |
+| S2, tool labels, B2 | 40/382 | `paper/results/heldout_summary.json` | results/tool/answerable queries/B2/of_answered/protocol_error |
+| S2, tool labels, C | 9/368 | `paper/results/heldout_summary.json` | results/tool/answerable queries/C/of_answered/protocol_error |
+| 5.5; Table S4, row 3 | 3363 | `paper/results/heldout_page_enumeration.json` | counts/page_rows_with_value |
+| 5.5; Table S4, row 3 | 172 | `paper/results/heldout_page_enumeration.json` | counts/not_yielded_with_value |
+| 5.5; Table S4, row 3 | 25 | `paper/results/heldout_page_enumeration.json` | counts/rows_with_organism_or_compound_misread |
+| 5.5; Table S4, row 3 | 386 | `paper/results/heldout_page_enumeration.json` | counts/page_rule_answerable |
+| 5.5; Table S4, row 3 | 23 | `paper/results/heldout_page_enumeration.json` | counts/page_rule_answerable_never_asked |
+| 5.5; Table S4, row 3 | 19 | `paper/results/heldout_page_enumeration.json` | counts/asked_answerable_not_page_rule |
+| 5.5; Table S4, row 3 | 91 | `paper/results/heldout_page_enumeration.json` | counts/asked_unanswerable |
+| Table S4, row 5 | 291 | `paper/results/heldout_run_meta.json` | network/not_sent_host_refuses_this_address |
+| Table S4, row 5 | 45 | `paper/results/heldout_run_meta.json` | queries_with_a_failed_request_by_host/pubchem.ncbi.nlm.nih.gov |
+| S3, development set, B | 24 of 413 | `paper/results/devset_summary.json` | overall/b2/of_answered/primary_error |
+| S3, development set, C | 1 of 392 | `paper/results/devset_summary.json` | overall/c/of_answered/primary_error |
+| S3, refusals | 21 | `paper/results/devset_summary.json` | overall/c/refused |
+| S3, false refusals | 8 | `paper/results/devset_summary.json` | overall/c/with_usable_row/refused_lost_coverage |
+| Table 2, cross_species_withheld | 91 | `paper/results/heldout_queries.csv` | lines with policy C, status refused, by c_source |
+| Table 2, variant_withheld | 11 | `paper/results/heldout_queries.csv` | lines with policy C, status refused, by c_source |
+| Table 2, implausible_withheld | 2 | `paper/results/heldout_queries.csv` | lines with policy C, status refused, by c_source |
+| Table 2, not_found | 1 | `paper/results/heldout_queries.csv` | lines with policy C, status refused, by c_source |
+
+## Read by eye
+
+| Where | Number | File | Where in the file |
+|---|---|---|---|
+| Table 1 | 0.00035; 0.47; 3.9; 3.9; 18 rows; reference 737675 | `paper/results/heldout_rows.csv` | rows of 2.7.1.130, kcat, Aquifex aeolicus, ATP; answers in heldout_queries.csv and heldout_keyword_baselines.json |
+| 4, B4 returned the same row as B3 | - | `paper/results/heldout_keyword_baselines.json` | B4 and B3 blocks |
+| 4, population; ranked | 8472; 7453 | `paper/heldout/PROTOCOL.md; paper/heldout/ranking.tsv` | Population; lines under the header |
+| 4, eligibility and limits | 10; 40; 200; 5 | `paper/heldout/PROTOCOL.md` | Sampling rule; Queries |
+| 4, enzymes | 39 | `paper/heldout/fetch_log.tsv` | lines with eligible = yes |
+| 4, protocol commit to first page | 13 s | `git log of 9123eea; paper/heldout/fetch_log.tsv` | 2026-12-24T19:26:44Z; 19:26:57Z |
+| 4, code commit to results commit | more than 29 h | `git log of d324f2e and 3d131bd` | 2026-12-24T21:28:59Z; 2026-12-26T03:00:20Z |
+| 4, earlier run | one row identifier | `paper/heldout/AUDIT.md` | check 4 |
+| 4, single-row queries | 270 | `paper/results/heldout_queries.csv` | 382 less the 112 with several rows |
+| 5.4, values | 0.00016; 0.0005; G57A | `paper/results/heldout_rows.csv` | rows of 2.7.1.82, 3.1.26.3 (kcat r1 to r3) and 6.1.1.16 (kcat) |
+| 5.5, pH pairs | 0.011 and 0.96; 0.05 and 1.83 | `paper/results/heldout_followup.json` | C_reason_given/pH_choices |
+| 6, aldose-6-phosphate reductase | 202-fold | `paper/results/heldout_queries.csv` | 1.1.1.200:kcat:a1, c_chosen_because (0.0011 and 0.222) |
+| 7, Km of ADP | 0.036; 0.26; 0.49 | `paper/results/heldout_rows.csv` | 6.3.1.21:km:r5 to r7 |
+| 7, answers arguably another quantity | 3 | `paper/results/heldout_summary.md` | 1.21.99.4:km:a2, 7.2.2.13:km:a1, 7.2.2.13:ki:a2 |
+| 2, Davidi et al. | r2 0.62; 3.5-fold | `paper/related_work_notes.md` | abstract, PMID 26951675 |
+| 3 and Table S1, bounds | kcat 1e-3 to 1e8 1/s; Km 1e-7 to 1e4 mM | `Tests/fallback_logic.py` | PLAUSIBLE_FOR_SELECTION |
+| S3, guard removal | 225; 211; 203; 7; 1; 14; 75 of 203 | `paper/results/ablation_summary.md` | Totals; By error class |
+| S3, development set | 12 pages; 5 enzymes; 413 queries | `paper/results/devset_summary.md` | page table; overall |
+| Table S4, row 1; row 2 | 82; 196 of 200 | `paper/heldout/DEVIATIONS.md` | entries 1 and 2 |
+| Table S4, row 5, answered | 44 of 45 | `paper/heldout/DEVIATIONS.md` | entry 5 |
+| Version | 0.7.1 | `CITATION.cff` | version |

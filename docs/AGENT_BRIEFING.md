@@ -39,7 +39,7 @@ work wrong if you don't know them. Read this before touching anything.
 
 2. THE PROJECT IS ONE REPOSITORY
 
-   It is github.com/math12345678/caterva, and that is where development
+   It is github.com/smyanator/caterva, and that is where development
    happens. The 18 split repositories (`tests`, `backend-main`,
    `frontend-main`, `wiring-main`, ...) under github.com/Terrium-sim were
    pushed once, on 2026-08-12, under the old name, and not since; all are

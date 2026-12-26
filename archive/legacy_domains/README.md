@@ -16,7 +16,7 @@ here, with their tests, rather than deleted.
 
 To run any of them, use v0.4.0: check out the `v0.4.0` tag, or install the
 wheel attached to the
-[v0.4.0 release](https://github.com/math12345678/caterva/releases/tag/v0.4.0).
+[v0.4.0 release](https://github.com/smyanator/caterva/releases/tag/v0.4.0).
 
 ## What this directory is not
 

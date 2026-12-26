@@ -18,7 +18,7 @@
 import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
-    static let repository = "https://github.com/math12345678/caterva"
+    static let repository = "https://github.com/smyanator/caterva"
     private static let routeKey = "Caterva.lastRoute"
     private static let firstRunKey = "Caterva.firstRunShown"
 

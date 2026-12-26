@@ -6,11 +6,11 @@ simulation, and shows its work — every number traceable to a citation that
 has been independently checked.
 
 ```bash
-git clone --recursive https://github.com/math12345678/caterva.git
+git clone --recursive https://github.com/smyanator/caterva.git
 cd caterva
 make setup     # creates .venv, installs everything
 make check     # verifies the stack genuinely works
-make test      # 9,972 tests (7,939 engine + 2,033 literature)
+make test      # 9,980 tests (7,939 engine + 2,041 literature)
 ```
 
 `make check` is not a version-string check. It builds a real
@@ -59,8 +59,8 @@ can drift out of sync.
 
 | repository | what |
 |---|---|
-| [`caterva`](https://github.com/math12345678/caterva) | the simulation engine — 5 domains, 7,939 tests |
-| [`tests`](https://github.com/Terrium-sim/tests) | the literature layer — BRENDA/PubMed resolvers, 2,033 tests |
+| [`caterva`](https://github.com/smyanator/caterva) | the simulation engine — 5 domains, 7,939 tests |
+| [`tests`](https://github.com/Terrium-sim/tests) | the literature layer — BRENDA/PubMed resolvers, 2,041 tests |
 | [`backend-main`](https://github.com/Terrium-sim/backend-main) | TypeScript library, CLI, web server |
 | [`frontend-main`](https://github.com/Terrium-sim/frontend-main) | the dashboard UI |
 | [`wiring-main`](https://github.com/Terrium-sim/wiring-main) | the 79 guards, CI, build config |
@@ -123,8 +123,8 @@ See [LICENSE](LICENSE). Citation metadata in
 
 ## Licence, and one thing worth knowing
 
-Apache-2.0. See [`LICENSE`](https://github.com/math12345678/caterva/blob/main/LICENSE)
-and [`NOTICE`](https://github.com/math12345678/caterva/blob/main/NOTICE) in the
+Apache-2.0. See [`LICENSE`](https://github.com/smyanator/caterva/blob/main/LICENSE)
+and [`NOTICE`](https://github.com/smyanator/caterva/blob/main/NOTICE) in the
 umbrella repository — NOTICE carries the BRENDA CC BY 4.0 attribution and the
 third-party software terms, and Apache-2.0 §4(d) makes it travel with any
 redistribution.
@@ -147,4 +147,4 @@ made directly into one of those is overwritten on the next split. Commit
 here.
 
 What your contribution arrives under:
-[`docs/INBOUND_LICENSE.md`](https://github.com/math12345678/caterva/blob/main/docs/INBOUND_LICENSE.md).
+[`docs/INBOUND_LICENSE.md`](https://github.com/smyanator/caterva/blob/main/docs/INBOUND_LICENSE.md).

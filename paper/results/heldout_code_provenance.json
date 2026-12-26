@@ -1,0 +1,51 @@
+{
+ "written": "2026-12-26 (UTC), after the held-out results were seen; see paper/heldout/AUDIT.md, check 4",
+ "git_rev_parse_HEAD_when_written": "6a8edd2c628323a534d74824489417390da26cfd",
+ "run_commit": "d324f2e1eef1f61874e6d67526e7017a9fa8ed44",
+ "run_commit_date": "2026-12-24T21:28:59+00:00",
+ "statement": "The held-out run was made on the tree at d324f2e with the three resolver files below unmodified. d324f2e contains the last commit touching each of them. The run itself did not record a commit or a hash: the statement rests on AUDIT.md, check 4 (files unmodified against HEAD d324f2e when audited), and on the replay below.",
+ "hash_method": "git show d324f2e:<path> | sha256sum (the committed content, not a working copy)",
+ "files": {
+  "Tests/fallback_logic.py": {
+   "sha256_at_run_commit": "aa3709247378beb151938de290126886ce4528780056b812bfe42478b815f156",
+   "git_log_last_commit": "51a5c5d247e5e881e73bdde208830b904134deff",
+   "last_commit_date": "2026-11-14T05:24:37-05:00",
+   "last_commit_is_ancestor_of_run_commit": true,
+   "same_content_at_head": true
+  },
+  "Tests/brenda_client.py": {
+   "sha256_at_run_commit": "b611312b0ce23fa1a4bf73cde94be495ba010839bc4d57613c50482a1e5bf34f",
+   "git_log_last_commit": "d2d94ba74fecac92d81adc054d0f14ea08112688",
+   "last_commit_date": "2026-11-13T00:38:23-05:00",
+   "last_commit_is_ancestor_of_run_commit": true,
+   "same_content_at_head": true
+  },
+  "Tests/http_retry.py": {
+   "sha256_at_run_commit": "dda6f8e099ec325cff6e0ce98b7e8df4c34f42b8100a3d7c7e74f395c290748e",
+   "git_log_last_commit": "40a8f611bc841ea861a05b306c505e9a0142ac64",
+   "last_commit_date": "2026-10-03T17:24:16-04:00",
+   "last_commit_is_ancestor_of_run_commit": true,
+   "same_content_at_head": true
+  }
+ },
+ "harness": {
+  "note": "paper/heldout/run_heldout.py was not yet committed when the run was made; it was committed afterwards, with the results, in results_commit.",
+  "results_commit": "3d131bd0852a772bd1fbd9a66c5937d3165573b0",
+  "paper/heldout/run_heldout.py sha256 at results_commit": "61392f0f8611f7902fe5758c58e0952060b897b280acaa06088dd7432953c209",
+  "paper/benchmark/run_devset.py sha256 at run_commit": "fb8caeb510e9af538f0086a74fe10668126cbf8383e5bf534dcdae59fe604be3"
+ },
+ "replay": {
+  "what": "run_heldout.py --offline --out <scratch directory> in an export of the d324f2e tree plus paper/, HTTP answers from paper/heldout/http_cache/ only, compared with the committed results",
+  "policy_lines_compared": 1419,
+  "columns_that_differ_and_on_how_many_lines": {
+   "c_seconds": 464
+  },
+  "heldout_rows_csv_identical": true,
+  "task_index_tsv_identical": true
+ },
+ "difference_from_audit": "AUDIT.md, check 4, gives 51a5c5d as the last commit touching both fallback_logic.py and brenda_client.py. git log gives 51a5c5d for fallback_logic.py and d2d94ba for brenda_client.py. Both are ancestors of run_commit.",
+ "update_2026-12-26": {
+  "what": "Commit 46229cf, made after the run, changed Tests/brenda_client.py and Tests/row_form.py (a page is parsed once per lookup). 'same_content_at_head: true' above therefore holds for the HEAD named above and not for later commits. Tests/fallback_logic.py and Tests/http_retry.py are unchanged since run_commit.",
+  "replay": "run_heldout.py --offline and run_supplement.py --offline were repeated at 11c4ae9, which contains 46229cf. 1419 and 87 policy lines and both row files equal the committed ones, except run times (c_seconds) and, in the supplement, request counters."
+ }
+}

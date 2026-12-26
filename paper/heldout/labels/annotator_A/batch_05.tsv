@@ -1,0 +1,150 @@
+id	organism_match	compound_match	row_status	note
+L6773d40098d12be6	no	same	usable	
+L3b02d8c38795d93b	yes	same	usable	
+Lc641f7a1205ef40e	yes	same	variant	
+L6c4ba5f0feec395c	yes	same	usable	
+Lf1016d095a1e4380	no	same	usable	
+Ld2e2683a7d130ab1	yes	same	usable	
+L3737bbca290f7140	yes	same	variant	
+L67c3f53a98e91b65	yes	same	variant	
+Ld21650ce16d22686	yes	same	usable	
+Ld37e1b77229d2594	yes	same	usable	
+Lbf0596ab8216ccc3	no	same	usable	
+L3a7ca9c9b50998fb	yes	same	usable	
+L58f4e52f7fb47312	no	same	variant	
+L0689530bcb176e63	no	same	usable	
+Lab96eb48d2f7b856	yes	same	usable	
+L57f8b7bebaf2df8f	yes	same	usable	
+L17aec861e413fd2a	yes	same	isozyme	wild-type, but names Dicer-2, one of two Drosophila Dicer paralogs
+Le8fc426cec7c9124	yes	same	usable	
+Lae09672841ea16d1	no	different	usable	2-deoxy derivative, not glucose
+L41a6de524943f0b5	yes	same	usable	
+L9cfd886e5cec5e8d	yes	same	usable	acetate as alternative co-substrate; still ordinary condition
+L0b664cff908e013c	no	same	usable	
+Lcad06b11717322ac	yes	same	variant	
+L5096301712315aef	yes	same	usable	
+Lc0b447a736f4d985	yes	same	variant	
+L8fcda02a279b1c98	yes	same	variant	
+Lafa8f815cbe1e54e	yes	unsure	usable	row compound field holds conditions text, not a compound name
+L4248697f020dd0fd	yes	same	usable	
+Lda9b5a690d4998fd	no	same	usable	
+Lf1a4a1b2c0fa1fdc	yes	same	variant	dsRBD deletion
+Ld85a802a9be6cfac	yes	same	usable	side reaction with carbamoyl phosphate
+L2efde5ad179794c6	yes	same	usable	
+L6d5e1b057913eca7	no	same	usable	
+Lb51bec3485a1cb02	yes	same	usable	
+Lbf02f6b5c50ca07b	yes	same	variant	
+L48ccfcdb716e73c9	yes	same	variant	
+L016848db6e340776	yes	same	usable	
+L559747d581484b71	yes	same	variant	His-tagged but also deletion mutant
+L6e998fb4a3e3b8ed	yes	same	usable	
+L56b7fc4d50290967	no	same	usable	
+Lfa810b3aec0df6a5	yes	same	usable	
+L15e1fdd50b43a451	yes	same	variant	
+L2c1d94f6e12c1e4f	yes	same	usable	
+L796940dba73c1fdc	yes	same	usable	
+L276d0b160d2cfe24	yes	same	usable	Mn2+ replaces Mg2+ as required metal; borderline altered
+Lf2fe87c3683543ff	yes	same	usable	
+L5cb5db1a78c0d652	yes	same	usable	
+Ldb99671ba01c996e	no	same	usable	
+Lf9d0d123fad07d94	yes	same	usable	
+L6a1157e7e2cae042	no	same	usable	
+L2a6fd17d003fb40c	yes	same	usable	
+Lcedc4873e46e4bf4	yes	same	variant	
+La65dbf4977054963	yes	same	usable	
+Ld79c58e432c30897	yes	different	usable	pre-tRNA(AU) is a specific engineered substrate, not generic pre-tRNA
+L6f57b994f9407972	yes	same	variant	
+L57aac68c22ae4744	no	different	usable	methyl derivative
+Ldf7e5afebccc654f	yes	same	variant	
+Le2f8a51689b4eec1	yes	same	usable	
+Lff1021b551078275	no	same	usable	
+La98377f0d1b40041	yes	same	usable	
+L4315e170c4b7c2a1	yes	same	usable	
+L3846c3a53385d306	yes	same	usable	
+L70c3e7034405ea2a	yes	same	usable	
+Lf20b9490d2135e2e	yes	same	usable	thyroxine is L by convention; apparent Km in TT cell line
+L5c29e543aacb94a9	yes	same	usable	
+L29c8f459afff5efe	yes	same	usable	
+L41bdbbbfba6ed727	yes	same	usable	
+L691540830b3272f6	yes	same	usable	
+Lf82ecb457bf19d31	yes	same	isozyme	liver isoform
+L325078799919491a	yes	same	variant	
+L179d7d55e377e3c0	yes	same	isozyme	L1210 isoform
+Lc4dc80d95a3edbd7	yes	same	usable	
+L44a33c9f77ed3b36	yes	same	variant	
+Ld2a69b2b7228690e	yes	same	usable	
+L5c15b7f78ef677fa	yes	same	usable	
+L8868d04c63e764c9	yes	same	variant	
+Lde9ab91a4a6739ed	yes	same	usable	
+L942ff90f618a8be0	yes	same	variant	
+L0078586fea22989e	yes	same	usable	
+Le33c73e92d1a7deb	yes	same	variant	
+L58cce61c7a787cea	yes	same	variant	
+L4d4b8022cc022108	yes	same	tagged	GST fusion on otherwise unmodified enzyme
+L1032fc638ff3e423	yes	same	variant	
+L1e406d7daec2c5ff	yes	same	isozyme	liver isoform
+L69741b6995f181fe	yes	same	variant	
+Lc453fc499a28f53d	yes	same	usable	
+Lc77ecc26e69ee334	yes	same	isozyme	isoform II
+L20e798dda7514511	yes	same	usable	
+Lbe9d34b19f405605	no	same	usable	
+Ldd2271fab11891b8	yes	same	usable	
+Le577ee4d8be57bc1	no	different	usable	pre-tRNA(AU) specific substrate vs generic pre-tRNA
+L10ff19da591d21b0	yes	same	isozyme	L1210 isoform
+Ldfb207177820fa9f	no	same	usable	
+L2631fe9e752ee1cc	yes	same	usable	
+Le3a701ecd0c4b0d8	yes	same	usable	
+L6f488bbed8d5fa21	yes	same	usable	
+L9c8003e08ad409c0	yes	same	usable	
+L30e813bfdfb863e9	yes	same	usable	
+L0b6ba0d5a639691d	yes	same	variant	
+Lb6d550d58ab5df88	yes	same	variant	
+L5e0df5997f81c513	yes	same	altered	storage at pH 6/-20°C gives a low-activity enzyme form
+L4bbd3af8d2465cdf	yes	same	usable	
+Le0fc431ba82ac8c7	yes	same	usable	
+Lf0fcda77a184751f	yes	same	usable	
+L2310ece41f331f49	yes	same	unsure	native membrane prep but after exercise; physiological pretreatment
+L329433c774c83bf9	yes	same	usable	
+Lf7c0228fe3a31166	yes	same	usable	
+Lfdd1f2ab11bf8d00	yes	same	usable	
+L94e418670f4ef03f	yes	same	variant	
+L914fa6ef2d6ddd36	yes	same	usable	
+L2a0919ab2a984921	yes	same	variant	
+Lb0c9feb076b40b02	yes	same	usable	
+L35ef8d20e95b9fa7	no	different	usable	methyl derivative
+L139dc2126c02a451	yes	same	variant	
+L1b2d4fc0c75891ac	yes	same	usable	
+L0d263d911f0d2149	yes	same	usable	
+L28ab2972cb270882	yes	same	usable	
+L4684b0913eab03c9	yes	same	variant	
+L79bd8f93d236bafd	yes	same	variant	
+Laf230058e3fd9469	yes	same	usable	
+L8fdc62c1505b5bbf	no	same	variant	
+L43e831b3a95cd3be	no	same	usable	tissue/fibre source only, no isoform named
+L933bb307487d7090	yes	same	usable	
+L8ff9c822ee4d139c	yes	same	usable	
+Lea2524159dd08c05	yes	same	usable	
+Lf586ce9c47d01494	no	same	usable	
+Lb99d3f038987a4c2	no	different	usable	
+Lb1e12f8ac728bc95	yes	same	variant	
+Lfafa03b19ec111a3	yes	same	usable	
+Lbadc3fc1a5c909b4	yes	same	variant	
+L5702660b3169eb08	no	same	usable	
+Lc543197fa23c8a7f	no	same	usable	
+Lc21299692472db47	yes	same	usable	
+Ld0791fa174019c3f	yes	same	usable	
+L1fd523689722c052	yes	same	variant	
+L5aaf118dd616e506	yes	same	variant	
+Leb065b651bf11ac2	yes	same	usable	Mg2+ is the normal required metal
+Lb8aca6b0608aa21e	yes	same	variant	
+Lf9d177d60a3991d3	no	same	usable	
+L6163ee932ea9db58	yes	different	variant	tetrachlorinated congener, not biphenyl
+L304805fa781e09b7	yes	same	variant	
+L74423663da4a3272	yes	same	variant	
+L8895e18254f2a483	yes	same	usable	
+L85bdbef40a1fb466	yes	same	variant	
+Ldba87d6b36a151df	yes	same	variant	
+L748b1c9ba60e0b55	no	same	usable	
+L0a9b65811816dac9	yes	same	usable	
+Le2e8287c3f0b84bd	yes	same	usable	
+Ldfc7600e43ccc48e	yes	same	variant	

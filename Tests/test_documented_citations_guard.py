@@ -109,6 +109,8 @@ def scratch_tree(tmp_path, *, readme: str, fixtures: bool = True,
     if surfaces:
         (root / "docs" / "DESIGN.md").write_text("", encoding="utf-8")
         (root / "CONTRIBUTING.md").write_text("", encoding="utf-8")
+        (root / "docs" / "guides").mkdir()
+        (root / "docs" / "guides" / "TYPESCRIPT_CLI.md").write_text("", encoding="utf-8")
     if fixtures:
         for fixture in sorted((REPO / "Tests" / "fixtures").glob("brenda_*.html")):
             (root / "Tests" / "fixtures" / fixture.name).write_text(

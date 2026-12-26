@@ -7,23 +7,27 @@ message: >-
   this Km value."
 title: Caterva
 abstract: >-
-  A biology simulation engine built on antimony/SBML/roadrunner, providing
-  validated enzyme kinetics (Michaelis-Menten), epidemiology (SIR/SEIR), and
-  PCR amplification models with literature-grounded parameter plausibility
-  checks.
+  Mechanistic models whose every number says where it came from. Caterva
+  builds enzyme-kinetics models (plain, competitively inhibited and composed
+  Michaelis-Menten mechanisms) and fills Km, kcat and Ki from BRENDA, each
+  with the reference it came from; a constant nobody has measured stays a
+  labelled placeholder instead of being invented. It also runs exact
+  stochastic chemical kinetics (Gillespie SSA), audits a PDB structure for
+  what a simulation setup would silently get wrong, writes molecular
+  dynamics setups (GROMACS) at the assay conditions of a cited constant,
+  analyses the resulting trajectories, and turns cited Ki values into
+  binding free-energy targets that a free-energy calculation is judged
+  against.
 
-  Caterva is NOT Tellurium. Tellurium is a separate, established
-  systems-biology environment from the Sauro lab at the University of
-  Washington and collaborators. Caterva is an unaffiliated personal
-  project: not a fork of Tellurium, not endorsed by its authors, and
-  making no claim to their work. Caterva is a consumer of that ecosystem,
-  running on libRoadRunner (Apache 2.0, University of Washington) and
-  generating Antimony (MIT). The project was called Terrium until 2026-09-27, too close to Tellurium's name; it has been Caterva since.
+  Caterva is not Tellurium and is unaffiliated with it or its authors; it
+  runs on libRoadRunner and generates Antimony.
 authors:
-  - name: Caterva
-    website: "https://github.com/math12345678/caterva"
+  - given-names: Smyan
+    family-names: Reddy
+    affiliation: Lambert High School
 license: Apache-2.0
-repository-code: "https://github.com/math12345678/caterva"
+repository-code: "https://github.com/smyanator/caterva"
+url: "https://github.com/smyanator/caterva"
 # The version matches caterva.__version__ (which pyproject.toml reads) and
 # package.json, kept equal to the release tag so "cite the version you
 # used" resolves to a real tag. package.json said 1.0.0 until 2026-08-29;

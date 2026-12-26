@@ -36,7 +36,7 @@ or yours. A number nobody measured is never presented as though someone did.
 ## Your first three minutes
 
 Get the folder for your machine from the
-[Releases page](https://github.com/math12345678/caterva/releases), unpack it,
+[Releases page](https://github.com/smyanator/caterva/releases), unpack it,
 and from a terminal inside the folder:
 
 ```bash
@@ -1342,7 +1342,7 @@ breaks the `caterva` command (`make doctor` detects this and says so):
 
 ```bash
 mkdir -p ~/Code && cd ~/Code
-git clone https://github.com/math12345678/caterva.git
+git clone https://github.com/smyanator/caterva.git
 cd caterva
 make setup
 source .venv/bin/activate

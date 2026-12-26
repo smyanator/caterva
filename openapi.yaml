@@ -21,8 +21,8 @@ info:
     Check which server you're targeting — wrong choice produces 404s.
   version: 1.0.0
   contact:
-    name: Caterva Team
-    url: https://github.com/math12345678/caterva
+    name: Smyan Reddy
+    url: https://github.com/smyanator/caterva
   license:
     name: Apache-2.0
     url: https://www.apache.org/licenses/LICENSE-2.0

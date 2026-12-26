@@ -1,0 +1,56 @@
+id	organism_match	compound_match	row_status	note
+Lb68301f740a82911	no	same	usable	Pseudothermotoga thermarum; aldouronic acids = plural of query; 80°C suits a thermophile
+Le4d5149a8cdccd36	no	same	variant	Arthrobacter globiformis; S101C mutant
+L959e61ea551044cb	yes	same	unsure	hypothyroid medium suggests cultured cells; preparation unclear
+L7782979598e18551	no	same	variant	Arthrobacter globiformis; N510L mutant
+L08fd285fd7146e50	no	different	variant	Paraburkholderia xenovorans, not Pseudomonas sp.; tetrachlorobiphenyl; S283M mutant
+L61614bcd8ad80ac3	no	same	usable	sheep, not pig
+La100cae725116203	yes	same	variant	D435A/D436A mutant
+L6a970bf7aa059454	no	same	variant	Arthrobacter globiformis; S101C mutant
+L101a28b40ace5290	yes	same	usable	
+Le042ca3b46d22df5	yes	same	usable	
+L2534e34122a1ab75	yes	same	usable	
+L200cef406f25b44b	no	same	usable	Papiliotrema laurentii, not Enterobacter
+Ld2e644b5fe13e417	no	different	usable	human, not Dictyostelium; dUMP, not UMP
+L4e5a318b911347cb	yes	same	usable	
+L16a12f955303700e	yes	same	usable	Mg2+ present
+Ld145de058f5b324d	yes	same	usable	assayed at 10°C; low temperature but not stated as extreme
+L41635c1b94e3ef56	yes	same	usable	side reaction with ADP; recombinant enzyme, ordinary conditions
+Le55fa08013c75a9e	yes	same	usable	
+L0fafa7b93e534cd5	yes	same	usable	ATP-PPi exchange (partial reaction) assay
+L71d0c9a1cf8e3c0b	yes	same	altered	immobilised on silica monolith
+Lb15f55aa88d687d4	yes	same	unsure	isolated reductase component only, not the complete dioxygenase system
+L2226212791a575bf	yes	same	usable	
+L2ee5ee853f17e269	yes	same	usable	free enzyme; apparent value but not whole cells
+L26b5ef03c784594a	yes	same	usable	
+L734059e3f8808d74	no	same	usable	Palaeococcus pacificus, not Flavobacterium; 95°C suits a hyperthermophile
+Lad0dda4c9a190256	yes	same	usable	recombinant wild-type from Pichia, glycosylated by host
+L36ccdbb55bcf2437	yes	same	usable	
+Le4797798ae0fd48b	yes	same	usable	assayed at 4°C; low temperature but not stated as extreme
+L557e22216af08d94	no	same	usable	Trypanosoma brucei, not mouse
+Lefac4802c49a34ae	no	same	variant	Aspergillus niger, not Shigella; E228K mutant
+L734ba3bf4ca89ef3	yes	same	usable	
+L0712cb65dcc551b2	yes	same	usable	
+L62e9e5a53e0267b8	yes	same	usable	
+Ld9c523663e2b7a56	yes	same	usable	
+L2c449c3117510c8f	no	same	variant	human, not Rattus; P135S mutant; L-thyroxine = thyroxine
+L49e0aa9ed1e6cd00	no	same	usable	Rattus, not human
+Lc3d1897c0070e227	yes	same	usable	
+La514f8f494a19622	no	same	usable	Octopus bimaculatus, not Pareledone
+La44e222b07636f04	yes	same	variant	D239A/D240A mutant
+Lcf4c17bce7f811d0	yes	same	variant	D417A/E420A mutant
+L513c028d4c997ed6	yes	same	usable	
+L1d146bf1fc5cb9a5	no	same	usable	Plasmodium falciparum, not human
+La1193cf44fd8d52d	yes	same	usable	
+La133a5b94afb0e8a	no	same	usable	Glycine max, not Plasmodium
+L84045554df08be08	yes	same	usable	L-thyroxine = thyroxine; DTT as reductant
+Le545c1e1e4dd7469	no	same	usable	Paracoccus, not Vigna; ATP-PPi exchange (partial reaction) assay; L-Cys = Cys
+L657bcc31e59975f6	yes	same	usable	
+Lf1b1f033fb97c52a	yes	same	usable	pH 2.5 and 60°C, not stated as extreme; plausible optimum for an acid phytase
+L8ad8c5ecc50050fd	no	same	variant	Arthrobacter globiformis; N510L mutant
+L14b4581203c6f7f4	no	different	usable	E. coli; row is the charged Cys-tRNACys, not tRNACys; no commentary
+L9b42b706cf62a23b	yes	same	isozyme	named isozyme b
+Lf0f2548f8ae0c814	no	same	variant	human, not E. coli; P135S mutant; L-thyroxine = thyroxine
+Lf18f1e6499805064	no	same	usable	E. coli, not human
+L530cf09aec6fccb4	no	same	usable	Trypanosoma brucei, not Achromobacter
+L4b32971aa31da6a8	yes	same	usable	recombinant wild-type from E. coli, nonglycosylated

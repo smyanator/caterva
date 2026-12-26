@@ -87,6 +87,11 @@ DOCS: tuple[str, ...] = (
     # One present-tense page naming the record behind each layer (ADR
     # 0179); every path it names in backticks must exist.
     "docs/ARCHITECTURE.md",
+    # Moved out of README.md on 2026-12-24 with the paths they name; a
+    # path that was checked on the front page stays checked where it went.
+    "docs/INSTALL.md",
+    "docs/DOMAINS.md",
+    "docs/guides/TYPESCRIPT_CLI.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
 )
 
@@ -97,7 +102,7 @@ _MIN_REFS = 20
 #: A backticked token containing a directory separator and a file suffix.
 _PATH_RE = re.compile(r"`([A-Za-z0-9_][A-Za-z0-9_./-]*/[A-Za-z0-9_./-]+\.[a-zA-Z]{2,4})`")
 
-#: A remote repository, not a file in this tree. `math12345678/caterva.git`
+#: A remote repository, not a file in this tree. `smyanator/caterva.git`
 #: has the shape of a repo-relative path -- one slash, a short suffix -- and
 #: is not one; it is the tail of a clone URL.
 #:

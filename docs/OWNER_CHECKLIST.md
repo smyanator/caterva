@@ -10,7 +10,10 @@ ones that need your GitHub login, and those say so.
 
 **Done for you:**
 
-- The repository is **<https://github.com/math12345678/caterva>**, public.
+- The repository is **<https://github.com/smyanator/caterva>**, public.
+  (Noted 2026-12-24: links were moved from `math12345678/caterva` to
+  `smyanator/caterva` on the owner's instruction; `origin` and the published
+  home are the same address.)
 - The name is Caterva everywhere: the website, the docs, the command
   (`caterva`), the Python package (`caterva`) and the downloads. The logo is the new dotted C, in ink on paper
   (`docs/brand/`).
@@ -32,7 +35,7 @@ The history was rewritten to remove the private files, so your
 ```bash
 cd ~/Code
 mv terrium terrium-old
-git clone https://github.com/math12345678/caterva.git
+git clone https://github.com/smyanator/caterva.git
 cd caterva
 make setup
 source .venv/bin/activate
@@ -45,8 +48,13 @@ You should see `caterva 0.7.1`. Then the real-data check:
 caterva compose "Michaelis Menten" --subject 2.7.1.1 --organism human --substrate glucose
 ```
 
-It ends in a table with Km 6.0 mM (BRENDA ref 641068) and kcat 40.1 1/s
-(BRENDA ref 739603), and the verdict at the top says **GROUNDED**.
+Under "Where the numbers come from" there is a table with Km 6.3 mM and
+kcat 40.1 1/s, both BRENDA ref 739603, and the verdict at the top says
+**GROUNDED**, qualified: the rows are glucokinase's, and the report says so.
+(Corrected 2026-12-24: this said Km 6.0 mM, BRENDA ref 641068. That was the
+pick before ADR 0182 took a Km and a kcat from one paper; against the
+recorded BRENDA page the command returns 6.3 mM, which
+`Tests/test_isozyme_notice_in_compose.py` asserts.)
 
 Once that works, `~/Code/terrium-old` can be deleted. `terrium` still works
 as a command, so old notes don't break.
@@ -71,7 +79,8 @@ still loads). The pull requests also hold copies. Only GitHub can purge them.
    listed).
 3. Paste this:
 
-> Repository: math12345678/caterva (formerly math12345678/terrium).
+> Repository: smyanator/caterva (formerly math12345678/caterva, and
+> before that math12345678/terrium).
 > On 2026-09-27 I rewrote the repository's history to remove sensitive
 > files, and force-pushed every branch and tag. Please run garbage
 > collection and remove cached views of the old commits, including those
@@ -89,7 +98,7 @@ them. That cannot be undone from here.
 
 GitHub does not let this be set from the command line.
 
-1. Open **<https://github.com/math12345678/caterva/settings>**.
+1. Open **<https://github.com/smyanator/caterva/settings>**.
 2. Under **Social preview**, click **Edit → Upload an image**.
 3. Choose `docs/brand/social-preview.png` from your `~/Code/caterva`
    folder (the logo on paper, at the 1280 x 640 size GitHub asks for).
@@ -98,10 +107,10 @@ GitHub does not let this be set from the command line.
 
 ## Step 4 — Check the release (2 minutes)
 
-Open **<https://github.com/math12345678/caterva/releases>**. **Caterva
+Open **<https://github.com/smyanator/caterva/releases>**. **Caterva
 v0.7.1** should be at the top, marked "Latest", with downloads for Mac,
 Linux and Windows. If it is not there, open
-**<https://github.com/math12345678/caterva/actions/workflows/release.yml>**,
+**<https://github.com/smyanator/caterva/actions/workflows/release.yml>**,
 and if the newest row has a red cross, click it, copy the last 40 lines of
 the red job, and paste them to Claude.
 

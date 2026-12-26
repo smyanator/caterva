@@ -319,7 +319,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "108 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "110 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -451,6 +451,16 @@ export const TEST_SUITES: TestSuite[] = [
         // fix/studio-real-values, Tests/ with pytest-xdist (-n 8): 2001
         // tests, 2001 passed, 0 skipped, 0 failed, 183 s, in one run.
         //
+        // Measured 2026-12-26 on claude/intelligent-ramanujan-pz2xyi, Tests/
+        // with pytest-xdist (-n 10): 2009 collected, 2007 passed, 2 failed,
+        // 0 skipped, 788 s, in one run. The two were
+        // test_every_directory_of_recordings_is_scanned and
+        // test_only_readers_test_configuration_tests_and_docs_name_them: the
+        // paper's benchmark scripts and their response cache were not
+        // registered with them. They are now, and both files' tests then
+        // passed (100 of 100 with test_page_is_parsed_once.py, 15 s). The
+        // whole suite was not run again after that change.
+        //
         // Measured 2026-12-26 (ADR 0183, the held-out benchmark's five
         // resolver faults), Tests/ in four parallel pytest processes, read
         // out of their junit-xml reports: 2033 tests, 2032 passed, 1
@@ -477,10 +487,17 @@ export const TEST_SUITES: TestSuite[] = [
         // and one more in test_literature_quality.py (the carbonic
         // anhydrase test became two: a slow kcat passed over, a kcat above
         // the range set aside).
-        passed: 2033,
+        //
+        // Measured again 2026-12-26 after merging main (which holds the
+        // 2009 above) into the ADR 0183 branch, same form, four parallel
+        // pytest processes, junit reports: 2041 tests, 2041 passed, 0
+        // failed, 0 skipped, 1780 s wall. 2041 is main's 2009 plus the 32
+        // above. The clone-URL failure is gone because main now documents
+        // the repository this checkout was cloned from.
+        passed: 2041,
         skipped: 0,
         failed: 0,
-        collected: 2033,
+        collected: 2041,
       },
     ],
   },

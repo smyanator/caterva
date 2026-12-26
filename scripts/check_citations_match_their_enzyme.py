@@ -73,7 +73,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURE_DIR = REPO_ROOT / "Tests" / "fixtures"
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from check_documented_citations_are_real import surfaces  # noqa: E402
+from check_documented_citations_are_real import (  # noqa: E402
+    recorded_enzyme_pages,
+    recorded_rows_by_reference,
+    surfaces,
+)
 
 #: Enzyme names as the documentation writes them, with their EC number.
 #:
@@ -114,6 +118,11 @@ def reference_owners() -> dict[str, set[str]]:
             continue
         for ref in set(re.findall(r"\b(\d{6,})\b", text)):
             owners.setdefault(ref, set()).update(ecs)
+    # The recorded whole pages (see `recorded_enzyme_pages`): each reference
+    # the page links is owned by the one EC number the file is named for.
+    for ec, _text, linked in recorded_enzyme_pages().values():
+        for ref in linked:
+            owners.setdefault(ref, set()).add(ec)
     return owners
 
 
@@ -226,6 +235,13 @@ def value_mismatches() -> tuple[list[str], int, int]:
         path.name: path.read_text(encoding="utf-8", errors="replace")
         for path in sorted(FIXTURE_DIR.glob("*.html"))
     }
+    # The recorded whole pages. "The value occurs on the page" means little
+    # on megabytes of HTML, so there the value has to be the first cell of a
+    # table row that cites the reference.
+    recorded: dict[str, dict[str, list[list[str]]]] = {
+        f"recorded/{name}": recorded_rows_by_reference(text)
+        for name, (_ec, text, _linked) in recorded_enzyme_pages().items()
+    }
     failures: list[str] = []
     checked = 0
     derived = 0
@@ -243,11 +259,17 @@ def value_mismatches() -> tuple[list[str], int, int]:
                     derived += 1
                     continue
                 citing = [n for n, t in pages.items() if re.search(r"\b" + ref + r"\b", t)]
-                if not citing:
+                citing_rows = {n: rows[ref] for n, rows in recorded.items() if ref in rows}
+                if not citing and not citing_rows:
                     # check_documented_citations_are_real owns this case.
                     continue
                 checked += 1
-                if not any(value in pages[n] for n in citing):
+                in_a_row = any(
+                    row and row[0] == value
+                    for rows in citing_rows.values() for row in rows
+                )
+                citing = citing + sorted(citing_rows)
+                if not in_a_row and not any(value in pages[n] for n in citing if n in pages):
                     failures.append(
                         f"{relative}:{number} shows {value} {unit} citing ref "
                         f"{ref}, and {value} does not occur on the page(s) "

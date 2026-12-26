@@ -1,0 +1,150 @@
+id	organism_match	compound_match	row_status	note
+L41535446222fe79c	yes	same	usable	
+Lf4636d4e1d3bbfb0	yes	same	variant	
+L5607c8c875a2bea1	yes	same	variant	
+L059765349c87d1e0	yes	same	tagged	
+Ldbdca11ff31651dd	yes	same	usable	wild-type; Mn2+ replaces Mg2+ as metal cofactor
+L19ec0889cc0fb7d4	yes	same	variant	
+Lcbfc5b11a8529556	yes	same	variant	
+L60c6c323a0ce8550	yes	same	variant	dsRBD deletion mutant
+L6f2b4874d39870d5	yes	same	variant	
+L9d4607e65845a25f	yes	same	variant	His-tagged but also point mutant
+L6dd3c0a8871ccf63	yes	same	usable	commentary only gives strain (former species name)
+Lcd9c603710cebef8	no	same	usable	
+Lfce80b08bd5ae216	yes	same	variant	
+Lac2510ab98253a8d	yes	same	usable	
+L836dc36b320f842e	yes	same	usable	
+L586c5f36462aad9e	yes	same	variant	
+Lc1c6695888dbfa2f	no	same	usable	
+L2cf2baf9aea4a8ea	yes	same	usable	ATP-PPi exchange partial reaction assay
+L64d2490323e4651d	yes	same	usable	
+L35421d9a56b2194e	yes	same	variant	
+Lff25898fc4db9403	yes	same	usable	fitted with substrate-inhibition model
+L58b690f35411e701	yes	same	usable	
+Lc2cd9efdeac4ac36	yes	same	usable	
+L829909b381feed63	yes	same	variant	
+L6efb95c85a86a51f	yes	same	variant	deletion mutant
+Lc92816adbc1059d6	yes	same	usable	
+L5768ec29b54e6198	yes	same	variant	
+L17ce75edb20dbf17	yes	same	usable	commentary only gives strain (former species name)
+L8a1983ba15f60c07	yes	same	usable	
+L97d6768fe1508905	no	same	usable	
+L453806f248ebdf62	no	same	usable	
+L47519e634d54d67f	yes	same	usable	
+L8a06a9e7634be483	yes	same	usable	
+L624e12db67eada33	yes	same	usable	
+L50414d1e89f279c3	yes	same	usable	
+L6ce775bcf22184b7	yes	same	variant	
+Lee80e216ba0cd44a	yes	same	usable	
+L44b6b6fc526444e5	yes	same	usable	
+L167fa6947e647870	no	same	usable	
+Lb4022aa4720dcc35	yes	same	variant	APOBEC3A with lengthened loop 1 (insertion)
+L2850c36c6e94da7e	yes	same	usable	tissue/membrane source only, no isoform named
+Lc13508ab24e6929f	yes	same	usable	
+L17c0f740f9caab2e	yes	same	variant	APOBEC3A with lengthened loop 1 (insertion)
+Ld6909dc5454eb292	yes	same	tagged	
+L3cb9d4117c0676c6	no	same	usable	
+Lee57f362660ea260	yes	same	variant	mutant, also imidazole rescue present
+L73ada99bd65c55f4	yes	same	variant	
+L677e58a4842f3240	no	same	usable	
+Lc0fd014d6f9e4d2f	yes	same	usable	APS is the cosubstrate
+Lfefa3692bda1715e	no	different	usable	2-deoxy derivative, not glucose
+Le8e9fab6fe843ad4	yes	same	usable	
+Lb7d6634bcd1505df	yes	same	usable	
+L48dd5257c6f59bd3	yes	same	variant	
+L7422078eed287d72	no	same	usable	membrane vesicle prep; growth pH only
+Ld510a4bdec0f868a	no	same	usable	
+Lb668e7b6099a23ba	yes	same	tagged	
+L49e72158f68b145a	yes	same	usable	Hill fit
+Lc41c16b7144f5e6a	no	different	usable	5,10-methylene derivative of query compound
+Lacab69c340795cbc	yes	same	usable	
+Lef53870ba6277e24	no	same	usable	
+L34523ad976b3a936	yes	same	tagged	GST fusion on otherwise wild-type enzyme
+L9189ab679a697cf8	yes	same	usable	
+L8e60eceb83b9c4b6	yes	same	altered	measured with spermidine, a modulator of K+ binding
+L0528a64b1981e56e	yes	same	variant	
+L22e67c3850477b39	yes	same	usable	
+Ld42e44ff81588720	yes	same	usable	
+Ld4bf61667da4b869	no	same	usable	
+Ld8387d2570201701	yes	same	variant	
+L1d55716ebbc34148	yes	same	variant	
+Lfcff962075be66d7	yes	same	variant	
+L5bd97785d2fd6129	yes	same	usable	
+Lb9c6a5f28958fff7	yes	same	usable	
+Le194944d9f758117	yes	same	usable	
+L57622acd23f19ccc	no	same	usable	
+L86855a4b442241aa	yes	same	usable	
+L791d45933545b4f5	yes	same	variant	
+Lde9aee5144fad5b0	yes	same	usable	
+Ld9fcf116c1de20c0	yes	same	usable	
+L4b98f5dbbdc4da04	yes	same	variant	
+L3dd83630214c0c63	no	same	usable	
+L25854264d0e22c63	yes	same	isozyme	isoform PDH2 named
+L9324322765d81a2e	yes	same	variant	
+L28db4cfb45521de2	yes	same	usable	
+L73f2e870ece9213b	yes	same	variant	
+L687826c3a9b20b77	no	same	usable	
+Lf0f78ad0a33c5313	yes	same	usable	
+L6dfefc9e200d6cad	yes	same	usable	ATP-PPi exchange partial reaction assay
+L2b18ecadd8346d97	no	same	usable	
+L8261956314b44982	yes	same	usable	
+L09dbbcbef4d6462f	no	same	usable	
+L34f102f572043340	yes	same	variant	His-tagged but also point mutant
+La7318d44033d37b5	yes	same	usable	
+Lc18b6d2deca38c94	no	same	usable	
+Laa4b5d2f9bf2d0d3	yes	same	usable	estimated true Km for open-chain form, not directly measured
+L134e84ba99bf785f	yes	same	usable	
+Lac7ee1e61ff42133	yes	different	usable	fructose 1,6-bisphosphate is not phosphate
+Lfe050ff78e147b2d	yes	same	variant	
+L7f025e3876c113c5	yes	same	variant	
+L02d5255a1c88ef56	yes	same	usable	
+L3101691bbc63ab12	yes	same	usable	
+L888d9b4c9d29d700	yes	same	variant	
+L203b93ddda6c43eb	yes	same	usable	
+Lc104289ebedbf9ff	no	same	usable	
+L04127cab820641c4	yes	same	variant	
+Lb0b0f5f9519c70f1	yes	same	usable	
+L31c646a16f666c59	yes	same	usable	
+Lb4ccb39904f3101f	yes	same	altered	Co2+-substituted enzyme (replaces native Zn2+), also His-tagged
+Lbd87b0201737d0f3	yes	same	variant	
+L47fe1a0169a9c27a	yes	same	usable	partial reaction with ADP
+L38e1d7246b5db23a	yes	same	usable	
+L456b3abd2697b607	no	same	usable	
+L87387b674d7f4374	yes	same	usable	
+L49a3d8bba588af4b	yes	same	usable	
+L241f512b5ab5287a	yes	same	variant	
+L09b192230397aa87	yes	same	altered	theophylline effector present; engineered riboswitch substrate
+L770d8a2652a8788f	no	same	usable	membrane vesicle prep; growth pH only
+Lc08822966bb3c78e	yes	same	usable	
+Lc3cad95e91f0cdb6	yes	same	usable	
+L83315e4b38e9593f	no	same	usable	
+L155d4054dc92713d	yes	same	usable	albumin additive may shift apparent Km; borderline altered
+Lf21fe19f0911b6bf	yes	same	usable	
+Lcc60f47e6025699c	yes	same	usable	substrate-inhibition constant
+L393990295ccf8fc8	yes	same	variant	
+Le727cb993ee0940b	yes	same	variant	
+L53b01c54167fcd84	yes	same	variant	
+L8254bf9e828447d2	no	same	usable	
+L4ba1abce4693643f	yes	different	usable	galactose is a monosaccharide, lactose a disaccharide
+Lc2b831901336a019	yes	same	usable	
+L477ef980ab0ff3b9	no	same	variant	
+L1f6e070ff1a0d101	no	same	usable	
+Lba9deb2b2f61d029	yes	same	variant	
+Le56d35e36bc1297d	yes	same	variant	
+Lfd3e2d1593a1d010	yes	same	usable	tissue and acclimation state only
+Ld361fecd12a847e6	yes	same	usable	
+L8cac2560d2ad82ad	yes	same	usable	
+L5b4f0eadc5547a09	yes	same	usable	
+L9fca8678ba8b5079	yes	same	variant	
+Lb326981626d50f14	yes	same	usable	
+L0dfcd58c58cfafe8	yes	same	usable	
+L02eb888c789f9308	yes	same	usable	
+Ld330db0cd3c0bc90	yes	same	usable	
+L38ea25297ad198db	yes	same	tagged	
+L5f023bb8a3adc31b	no	same	usable	
+L81df1d7bce486ef1	no	different	usable	5-fluoro analogue of dUTP
+Lae15b3ca030f9389	yes	same	variant	
+L456cdf8e866f28b7	no	same	usable	
+Lf58dbef65c70086f	yes	same	usable	
+Lc99a2477056e602c	yes	same	variant	APOBEC3A with lengthened loop 1 (insertion)
+L2d0aaabd6e4b92b9	yes	same	usable	

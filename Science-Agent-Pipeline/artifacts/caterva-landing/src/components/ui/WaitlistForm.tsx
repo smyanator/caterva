@@ -197,7 +197,7 @@ export const WaitlistForm: React.FC<{
             </a>{" "}
             to have it removed. What we collect and what we do not:{" "}
             <a
-              href="https://github.com/math12345678/caterva/blob/main/docs/PRIVACY.md"
+              href="https://github.com/smyanator/caterva/blob/main/docs/PRIVACY.md"
               className="underline hover:text-fg/76"
               target="_blank"
               rel="noreferrer"

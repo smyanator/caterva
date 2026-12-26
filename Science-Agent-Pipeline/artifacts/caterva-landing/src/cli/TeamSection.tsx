@@ -18,7 +18,7 @@ const CONTRIBUTORS: Contributor[] = [
     gradient: "from-signal to-signal-deep",
     links: [
       // github.com/smyan is somebody else's account; this one owns the repo.
-      { label: "github", href: "https://github.com/math12345678" },
+      { label: "github", href: "https://github.com/smyanator" },
       { label: "email", href: "mailto:admin.terrium@gmail.com" },
     ],
   },
@@ -32,7 +32,7 @@ const CONTRIBUTORS: Contributor[] = [
     links: [
       {
         label: "contributing guide",
-        href: "https://github.com/math12345678/caterva/blob/main/CONTRIBUTING.md",
+        href: "https://github.com/smyanator/caterva/blob/main/CONTRIBUTING.md",
       },
     ],
   },
@@ -236,12 +236,12 @@ export default function TeamSection() {
             <span className="text-fg/70">
               Caterva is Apache-2.0 licensed and public at{" "}
               <a
-                href="https://github.com/math12345678/caterva"
+                href="https://github.com/smyanator/caterva"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted/60 hover:text-muted transition-colors"
               >
-                github.com/math12345678/caterva
+                github.com/smyanator/caterva
               </a>
               . Issues and pull requests are welcome.
             </span>

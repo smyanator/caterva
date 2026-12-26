@@ -98,7 +98,7 @@ def test_the_appcast_describes_the_archive_it_is_given(tmp_path):
     assert item.find("s:hardwareRequirements", ns).text == "arm64"
     assert item.find("pubDate").text == "Sun, 04 Oct 2026 12:00:00 GMT"
     enclosure = item.find("enclosure")
-    assert enclosure.get("url") == ("https://github.com/math12345678/caterva/releases/download/v0.5.1/"
+    assert enclosure.get("url") == ("https://github.com/smyanator/caterva/releases/download/v0.5.1/"
                                     "Caterva-0.5.1-macos-arm64.zip")
     assert enclosure.get("length") == str((tmp_path / "Caterva-0.5.1-macos-arm64.zip").stat().st_size)
     assert enclosure.get(f"{{{appcast.SPARKLE_NS}}}edSignature") == SIGNATURE
@@ -191,7 +191,7 @@ def test_the_signed_length_must_be_the_archives_size(tmp_path):
 def test_the_check_names_what_is_wrong_with_a_feed(tmp_path):
     good = _write(tmp_path).read_text(encoding="utf-8")
     assert appcast.check_appcast("<rss")[0].startswith("not well-formed")
-    foreign = good.replace("github.com/math12345678", "example.com/someone")
+    foreign = good.replace("github.com/smyanator", "example.com/someone")
     assert any("not this repository" in p for p in appcast.check_appcast(foreign))
     unsigned = re.sub(r'sparkle:edSignature="[^"]*"', 'sparkle:edSignature=""', good)
     assert any("edSignature" in p for p in appcast.check_appcast(unsigned))
@@ -208,7 +208,7 @@ def _swift_stable() -> str:
 def test_the_stable_feed_is_the_one_the_app_and_the_appcast_agree_on():
     plist = plistlib.loads(TEMPLATE.encode("utf-8").replace(b"@VERSION@", b"1.0.0").replace(b"@BUILD@", b"1"))
     assert plist["SUFeedURL"] == appcast.STABLE_FEED == _swift_stable() == (
-        "https://github.com/math12345678/caterva/releases/latest/download/appcast.xml")
+        "https://github.com/smyanator/caterva/releases/latest/download/appcast.xml")
 
 
 # --- the app's Info.plist ------------------------------------------------------
@@ -426,7 +426,7 @@ def test_the_shell_never_follows_an_address_the_release_list_names_outside_the_r
 def test_the_shell_sends_nothing_about_the_person_to_github():
     source = SWIFT["Updater.swift"]
     assert "sendsSystemProfile" not in source
-    assert "https://api.github.com/repos/\\(repository)/releases" in source and 'repository = "math12345678/caterva"' in source
+    assert "https://api.github.com/repos/\\(repository)/releases" in source and 'repository = "smyanator/caterva"' in source
     assert 'forHTTPHeaderField: "Authorization"' not in source
 
 
