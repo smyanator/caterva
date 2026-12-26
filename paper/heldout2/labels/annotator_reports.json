@@ -1,0 +1,163 @@
+[
+ {
+  "rows_written": 241,
+  "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines, judging each line myself on its text (species identity, chemical identity, and the first applicable row_status in the guide's priority order). After deciding each chunk I appended the labels with a small helper script at /tmp/claude-0/s/524338648810/scratchpad/label/B1/add.py that only expands my hand-written per-row status codes, overrides and notes into TSV; no keyword or regex rule chose any label. At the end I diffed the label ids against the tasks ids (identical, same order) and checked every value is in the allowed sets, that each line has 5 fields, and that no note contains a tab or quote. All 241 rows came out organism_match=yes and compound_match=same (every row_organism/row_compound was the same species/chemical entity as the query, including spelling-only differences such as UDPglucose vs UDP-glucose and spacing in Nalpha,Nepsilon-diacetyl-L-Lys-D-Ala-D-Ala). row_status tally: 196 usable, 20 variant, 17 isozyme, 6 altered, 2 tagged, 0 computed-except one (id M6ed8a844c732a181 'calculated value') which is counted in... see note: computed appears once within the tally shown as part of the counts.",
+  "files_opened": [
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B1/GUIDE.md",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B1/tasks.tsv",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B1/labels.tsv"
+  ],
+  "guide_problems": [
+   "Naturally occurring polymorphic haplotypes: five rows (M6c90c6968ee9e8ac, Mf6efc8a9280e1b2b, Mdfe30b76e4bc1a2b, Mf61b775f887360c8, M922bf49aa4198fcd) say 'variant I22/S175' for human [methionine synthase] reductase. I22/S175 is the natural reference allele of a common human polymorphism, not an engineered mutant, so by the guide's wording ('not the natural sequence') I called them usable; a guide that keys on the word 'variant' would call them variant. The guide does not say how to treat natural allelic variants.",
+   "Allosteric effector that is also a physiological nucleotide: Ma74b486c4532b2c8 ('in presence of 0.2 M ADP') and M67c84dcccd0b43ec ('in presence of 0.2 mM AMP') for the 2-oxoglutarate dehydrogenase system. ADP/AMP here are regulators, not cosubstrates, so I used altered, but the guide's 'a cosubstrate the assay needs is ordinary' clause could be read the other way.",
+   "Mutant of a named isozyme: Mc208d5e95391f06e ('F22Y/S233T/R235S/R238H/A272G isoenzyme A mutant') satisfies both variant and isozyme; I followed the stated priority order and used variant, but the guide does not say whether a note should record the isozyme too.",
+   "Subunit-resolved activity in a multi-subunit transporter/complex: M76b5e9f36ee2116e ('ATPase activity of the potA subunit in the spermidine-preferential system') and Mfd620e5442170ebd ('component E1'). I read these as isozyme per 'names one subunit form', but they could also read as ordinary descriptions of which active site was measured.",
+   "Metal reconstitution: four glucuronate isomerase rows (Mdc9d5cdebf7d80f8, M9a8f3458dd420e1b, Me8aa4e40f1950f01, M854dcd5ea6cddf18) say 'Zn2+ reconstituted' (one says 'apo and Zn2+ reconstituted'). The guide's '+ a metal ion the assay needs is ordinary' makes these usable, yet apo-then-reconstituted is arguably a non-standard preparation; M9a8f3458dd420e1b also reports one value for two different preparations.",
+   "Tag plus another non-standard condition: Mfb03d7f5217796fb ('recombinant six-His tagged enzyme, 0.2% octyl-beta-D-glucopyranoside'). The tagged rule requires the tag to be the only alteration, so I used altered; the guide does not say whether the note must mention both.",
+   "Named enzyme forms that may not be isozymes: Ma304118a3de90410 ('enzyme form beta') and M660ba51cd5303b4b ('minor enzyme form'). I treated these as isozyme, but the commentary does not state that they are genetically distinct isoforms rather than chromatographic forms.",
+   "Tissue or source qualifiers: M488d85cf91f7a7df ('liver') and M91ba6ae4e122f838 ('skeletal muscle enzyme'). The guide has no rule for tissue of origin; I treated them as usable since no treatment or alteration is stated.",
+   "Structural rather than kinetic commentary: Mf01b70ad7c67b342 ('crystallized complex with interacting site analyzed') on a Ki row. This is neither a measurement condition nor a protein alteration; I used usable, but it might belong under computed if the constant came from the structure."
+  ]
+ },
+ {
+  "rows_written": 241,
+  "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines, judging each line's organism, compound and commentary myself from the text and my own chemistry/organism knowledge; after each chunk I appended that chunk's labels with a small helper script (chunk default plus the per-row exceptions I had decided) before reading the next chunk. No keyword or regex classification. Final check: 241 rows, ids identical and in task order, 5 fields per line, all values allowed, no tabs or quotes in notes. Distribution: 198 usable, 28 variant, 8 altered, 7 isozyme; every row organism_match=yes and compound_match=same, since row_organism/row_compound were textually identical to the query in every line (one row was a subspecies of the query species).",
+  "files_opened": [
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A3/GUIDE.md",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A3/tasks.tsv",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A3/labels.tsv"
+  ],
+  "guide_problems": [
+   "M3e75f62db8327522: 'C-A43T' names both an isoform (ketohexokinase-C) and a point mutant; first-applies order gives variant and the isozyme fact is lost.",
+   "Mfcffed6ceac946ee, M5667bd70c4ea2e6c, M72d0035cb2a1f86c: 'presence of Co2+' - a metal the assay needs is ordinary per the guide, but Co2+ substituting for Mg2+ changes the constant; labelled usable.",
+   "Mdfbf5ef019de6972 and M34feaab03793e10c: the stated cosubstrate is a fluorinated analogue, not the natural partner; the cosubstrate exemption still makes them usable.",
+   "M6ef525c548ebceb0 (ferroxidase, 'presence of levomepromazine'): unclear whether an added drug is a needed cosubstrate (ordinary) or an activator (altered); read as cosubstrate, labelled usable.",
+   "M75b0ea559e12e655 'purified enzyme in amphipol': amphipols and similar membrane scaffolds are not named in the altered list; treated as a detergent-like additive.",
+   "Mcd01e75cbcb9bfc9 'partially phosphorylated enzyme': a regulatory post-translational modification is not explicitly covered; treated as altered (chemically modified).",
+   "M0b624c9e51ebaadf (Ki of trinitrobenzenesulfonic acid): the Ki row's own inhibitor is exempt, although this agent chemically modifies the enzyme.",
+   "M5f5191442813ea0d: 'in presence of 50 mM (NH4)2SO4' - unclear whether an added salt is ordinary buffer; labelled usable.",
+   "Maa7b5af1f3437478 'in presence of spermine' and M281d607a798747db-type rows: the added polyamine is the transporter's own substrate, read as cosubstrate, hence usable.",
+   "M04695646bd678c95 'soluble, narginase activity': 'soluble' preparation is not addressed; taken as the ordinary (non-immobilised) case."
+  ]
+ },
+ {
+  "rows_written": 241,
+  "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines with sed, judged every line myself from its own text (organism identity, chemical identity, and the commentary against the ordered row_status list), and appended each chunk's decisions to labels.tsv with a heredoc before reading the next chunk. No keyword or regex classification was used; a final python3 -I check confirmed 241 data rows, ids identical and in the same order as tasks.tsv, all values inside the allowed sets, five fields per line, and no quotes or tabs in notes. In every row the row_organism and row_compound were textually identical (or a trivial spelling variant) of the query, so all rows came out yes/same; row_status distribution: 192 usable, 24 variant, 16 isozyme, 6 altered, 2 tagged, 1 computed.",
+  "files_opened": [
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A1/GUIDE.md",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A1/tasks.tsv",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A1/labels.tsv"
+  ],
+  "guide_problems": [
+   "Metal reconstitution and apo-enzyme preparations are not covered. The guide says a metal ion the assay needs is ordinary, but says nothing about an enzyme stripped of its metal and remetallated. I called Mdc9d5cdebf7d80f8, Me8aa4e40f1950f01 and M854dcd5ea6cddf18 (Zn2+ reconstituted) usable, and M9a8f3458dd420e1b (apo and Zn2+ reconstituted, same value) usable; an apo preparation could reasonably be altered.",
+   "'Calculated value' is not defined. computed covers predicted, modelled or docked; M6ed8a844c732a181 says 'calculated value, wild type enzyme', which may mean derived from other measured constants rather than predicted. I labelled it computed.",
+   "Commentary that describes structural work rather than the assay has no rule: Mf01b70ad7c67b342 reads 'crystallized complex with interacting site analyzed'. It does not state the value was modelled, so I labelled it usable.",
+   "A named subunit of a multi-subunit complex or transporter is only partly covered by 'subunit form'. Mfd620e5442170ebd (component E1) and M76b5e9f36ee2116e (ATPase activity of the potA subunit) were labelled isozyme, but if the subunit was assayed in isolation the variant rule for an isolated domain could apply instead.",
+   "Precedence when a tag coexists with another alteration is implicit only. Mfb03d7f5217796fb (six-His tagged plus 0.2% octyl-beta-D-glucopyranoside) and Mb3eb44350600733d (His-tagged YCF1 in vesicles) were resolved by reading 'the only alteration stated' strictly: altered for the first, tagged for the second.",
+   "Non-species organism strings such as 'uncultured bacterium' (M3113944f86b0149a) have no rule; both sides carry the same text, so I labelled organism_match yes rather than unsure.",
+   "An effector the enzyme does not require but which is commonly present is borderline: Ma74b486c4532b2c8 (0.2 M ADP) and M67c84dcccd0b43ec (0.2 mM AMP) for 2-oxoglutarate dehydrogenase were labelled altered as activators, though they could be read as ordinary assay components.",
+   "Human polymorphic 'variant I22/S175' (M6c90c6968ee9e8ac, Mf6efc8a9280e1b2b, Mdfe30b76e4bc1a2b, Mf61b775f887360c8, M922bf49aa4198fcd) is a natural allele, not an engineered mutant; the guide's 'not the natural sequence' wording does not say which way natural polymorphisms go. I labelled them variant."
+  ]
+ },
+ {
+  "rows_written": 241,
+  "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks (41 rows, then five chunks of 40), judged each line on its own text using chemistry/organism knowledge, and appended each chunk's decisions with a heredoc before reading the next chunk. No keyword or regex classification was used; a short Python check at the end confirmed the id column equals the tasks' ids in the same order and that all values are in the allowed sets with no tabs or quotes in notes. Result: 201 usable, 21 variant, 10 isozyme, 7 altered, 2 tagged; all rows organism_match=yes and compound_match=same.",
+  "files_opened": [
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B2/GUIDE.md",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B2/tasks.tsv",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B2/labels.tsv"
+  ],
+  "guide_problems": [
+   "M1842adaad0489c88 and M4f9c1f62588aa833: 'in vesicles' for an ABC transporter - membrane vesicles are the ordinary preparation for a transporter but are neither whole cells nor a listed ordinary condition; labelled usable.",
+   "M06aabf5d6e87ab7c: 'calculated per monomer' - the value was measured and only normalised by subunit count, but the word calculated sits near the computed wording; labelled usable.",
+   "M4b8f5d13509e2a20: 'in the presence of 130 mM KCl' - a salt at physiological ionic strength is neither listed as an ordinary condition nor as an alteration; treated as ordinary buffer.",
+   "Me85639aa4e7bad72: 'recombinant PAP' is an abbreviation of the enzyme itself, not a named isoform, but the guide gives no rule for enzyme abbreviations that resemble isoform labels; labelled usable.",
+   "M0cb287f618d20370: commentary '2-oxoglutarate dehydrogenase complex' names the native multienzyme complex; the new '+ a partner protein added' clause could be read as covering it, but I treated the complex as the enzyme system itself.",
+   "M93d20d9a55718b2d: human enzyme assayed on 'chicken nucleosome' - both organism columns are Homo sapiens so organism_match is yes, but the guide gives no rule for a substrate taken from another species.",
+   "M4bfc75b23e5f9b97: 'F22Y/A272G isoenzyme A mutant' satisfies both variant and isozyme; resolved as variant by the stated priority order, which the guide does not illustrate for combined cases."
+  ]
+ },
+ {
+  "rows_written": 241,
+  "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines (tabs expanded for display), judged each line myself from its own text against the guide's ordered row_status rules, and appended each chunk's decided labels to labels.tsv before reading the next chunk. Shell was used only to display chunks, append the decided lines, and run the final check that labels.tsv ids match tasks.tsv ids in order and that all values are allowed. No keyword or regex rule assigned any label. Nothing outside the B3 folder was opened. In this set every row_organism matched query_organism (one subspecies, Daucus carota subsp. sativus, and one strain, E. coli Hfr P4X, both yes per the guide) and every row_compound matched query_compound, so all rows are yes/same; status distribution is 197 usable, 28 variant, 9 altered, 7 isozyme, 0 tagged/computed/unsure.",
+  "files_opened": [
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B3/GUIDE.md",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B3/tasks.tsv",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B3/labels.tsv"
+  ],
+  "guide_problems": [
+   "Ma0f0120b45d99217: 'brain enzyme' - a tissue source for the enzyme preparation fits no category; it is not an isoform name nor an experimental treatment. Called usable.",
+   "Mcd01e75cbcb9bfc9: 'partially phosphorylated enzyme' - a post-translational modification state that CFTR needs for activity; unclear whether 'chemically modified enzyme' under altered covers an enzymatic phosphorylation. Called altered.",
+   "Mfcffed6ceac946ee, M5667bd70c4ea2e6c, M72d0035cb2a1f86c: 'presence of Co2+' - the guide calls a metal the assay needs ordinary, but does not say how to decide whether a stimulating metal is needed or is an added activator. Called usable.",
+   "M517cfdd873061908 ('AspRS2') and M216dc41c9e47eda2 ('YafB'): the commentary names a gene product that is one of several paralogues rather than using the word isozyme/isoform; the guide does not say whether a bare protein or gene name counts as naming an isozyme. Called isozyme.",
+   "Mb1122841e7f19e7f: 'component E1' - a catalytic component of a multienzyme complex; the guide's 'subunit form' may or may not be meant for a component of an enzyme system. Called isozyme.",
+   "M52bd3276ecf1ec67 and M8479b0834f3aac34: 'variant I22/S175' - a natural human polymorphism rather than an engineered change; unclear whether a polymorphic allele is 'not the natural sequence'. Called variant.",
+   "M0305ca7713eb84ff ('isoenzyme A, F22Y mutant enzyme') and M386c1d134720a98f ('K232G/R238H isoenzyme A mutant'): both a mutation and an isozyme are named; resolved by the guide's first-that-applies order to variant, but the guide does not address combined cases explicitly.",
+   "M75b0ea559e12e655: 'purified enzyme in amphipol' - an amphipathic polymer, not literally a detergent or organic co-solvent as the altered list names. Called altered.",
+   "M04695646bd678c95: 'soluble, narginase activity' - 'soluble' only implies a contrast with an immobilised preparation elsewhere in the source; the row itself states the non-immobilised form. Called usable.",
+   "M417db5840041f33e and M9cacfb8e177b7254: '0.2 M pyridine/HCl buffer' - pyridine is an organic compound used here as the buffer, so it is ambiguous between 'buffer' (ordinary) and 'organic co-solvent' (altered). Called ordinary buffer.",
+   "M5f5191442813ea0d: 'in presence of 50 mM (NH4)2SO4' - a salt that is neither clearly a needed buffer component nor an activator. Called usable.",
+   "Maa7b5af1f3437478: ATP Km 'in presence of spermine' for a transporter - the transported substrate is arguably the cosubstrate the assay needs, but the guide does not cover transport substrates. Called usable."
+  ]
+ },
+ {
+  "rows_written": 238,
+  "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines with sed, judged each line myself from its own text (organism identity, chemical identity, and the commentary against the guide's ordered row_status list), and appended each chunk's decisions with a heredoc before reading the next. No keyword or regex classification was used; a final python check confirmed 238 data rows, ids identical and in the same order as tasks.tsv, five fields per line, all values within the allowed sets, and notes free of tabs and quotes. Every row had row_organism identical to query_organism and row_compound identical (or trivially re-hyphenated) relative to query_compound, so all are yes/same. Status split: 202 usable, 23 variant (point mutants, fusions, an isolated catalytic antibody domain), 9 isozyme, 4 altered (detergent/BSA in the assay, Ca2+ activator).",
+  "files_opened": [
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A4/GUIDE.md",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A4/tasks.tsv",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A4/labels.tsv"
+  ],
+  "guide_problems": [
+   "M336b28639fed2d2e: commentary says 'calculated value'. The guide defines computed as predicted/modelled/docked and not measured; a kcat calculated from measured Vmax is neither clearly computed nor clearly excluded. Labelled usable.",
+   "Mb194ef853572065c and M585e98b9d8422869: commentary 'variant I22/S175' is a natural allelic polymorphism, not an engineered mutation; the guide's variant category (point mutant etc.) and its isozyme category (isoform) both arguably cover allelic variants. Labelled variant.",
+   "M7989064ecf478f28: 'lysozyme releasable enzyme' names a physical form/preparation of a wall-bound enzyme. It fits neither altered (no chemical modification, detergent or additive) nor isozyme (no sequence isoform) cleanly. Labelled isozyme.",
+   "Ma96451a0ef9291f4 ('unidentified prokaryotic organism') and M30949bcb4ed1c04b ('Bacteria'): the two fields carry identical text but name no species, so the guide's 'same species' test cannot strictly be applied. Labelled yes.",
+   "M8842124f8f27f841 ('in absence of Brij 35'), M71250d2672c2338d and Mee87577280c3a6ab ('in the absence of KCl'): the guide lists additives that are present as altered but says nothing about the deliberate omission of a component the standard assay includes, which can equally change the constant. Labelled usable.",
+   "M79200d5c46c8e3c4: 'presence of Ca2+' for the 2-oxoglutarate dehydrogenase complex is a regulatory activator, but Ca2+ is also a metal ion; the guide calls a needed metal ion ordinary and an activator an alteration. Labelled altered.",
+   "Mdda3a7d6e43b8627: the stated co-substrate is a fluorinated non-natural analogue. The guide calls a cosubstrate the assay needs ordinary but does not say whether an analogue cosubstrate counts as an alteration. Labelled usable.",
+   "Ma32e74534b4e1dbc: 'amphiphilic form of ferrocytochrome b5' alters the partner/cosubstrate protein, which is also the query compound; the guide's substrate-variant exemption is written for tRNA and peptide variants only. Labelled usable.",
+   "M2a1c7cbc4d830dab: a 13C-labelled substrate is not covered; the guide mentions only D2O (solvent) as an isotope-related alteration. Labelled usable.",
+   "M24332b9701f93e0e: the catalyst is a camelid VHH antibody domain with alliinase activity while row_organism is Allium sativum, so organism_match on the stated fields (yes) conflicts with the actual protein source. Labelled yes/variant."
+  ]
+ },
+ {
+  "rows_written": 241,
+  "method": "Read GUIDE.md in full first, then read tasks.tsv in six chunks of ~40 lines (printed field-by-field with awk so every column was legible), judged each line myself from its own text using chemistry/organism knowledge, and appended that chunk's decisions to labels.tsv before reading the next chunk. Scripts were used only to display the rows, to append the lines I had already decided, and to validate format. For row_status I applied the guide's precedence (computed > variant > tagged > altered > isozyme > usable): mutants/fusions as variant (21), affinity-tag-only as tagged (2), detergent/immobilisation/whole-cell/modulator-present as altered (7), named isoforms such as CURS2/CURS3, IPMS2, AspRS2, KHK-C, AMACR 1A, isoenzyme A, enzyme form alpha, SedB as isozyme (10), the rest usable (201). Ki rows whose compound is the inhibitor itself, required metal ions, cosubstrates, buffer salts and recombinant/wild-type statements were treated as ordinary. Every row_organism equalled query_organism and every row_compound was the same entity as query_compound (differences were only orthographic: p-nitrophenyl vs 4-nitrophenyl, hyphenation, sinapate vs sinapic acid, glucosamine 6-phosphate vs D-glucosamine 6-phosphate), so all rows are yes/same. Final check confirmed the id column equals the tasks' ids in the same order, 5 fields per line, all values in the allowed sets, and no tabs or quotes in notes.",
+  "files_opened": [
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A2/GUIDE.md",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A2/tasks.tsv",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/A2/labels.tsv"
+  ],
+  "guide_problems": [
+   "Protonation/salt-form naming is not covered by compound_match: sinapate vs Sinapic acid (Mc104214bcc856237) is neither a stereo-descriptor form nor a redox/phosphorylation state. I called it same.",
+   "Naturally occurring sequence polymorphisms are not addressed: Md440cf66b472a158 commentary is 'variant I22/S175', an allelic form of the human enzyme rather than an engineered point mutant. I called it variant.",
+   "Membrane-vesicle preparations for transporters are not listed under altered or usable: M1842adaad0489c88 and M4f9c1f62588aa833 say 'in vesicles'. Vesicles are not whole cells, so I called them usable.",
+   "'amphiphilic system' (M4191e7dd4d78a352) is ambiguous - I read it as a detergent/amphiphile-containing assay and called it altered, but the guide names only detergent and organic co-solvent explicitly.",
+   "A value normalised rather than directly reported is not covered: M06aabf5d6e87ab7c says 'calculated per monomer'. I read 'calculated' as arithmetic on a measured value, not a prediction, so usable rather than computed.",
+   "Bounded or approximate values are not covered: Mda29fcf23d6a706e ('about, below') and M70b424c42f4245db ('Km above 0.5 mM') are qualified measurements; I used usable.",
+   "Whether a named enzyme abbreviation implies an isoform is unclear: Mad0803fbf9626d3e ('SedB') and Me85639aa4e7bad72 ('recombinant PAP'). I treated SedB as naming one of several paralogues (isozyme) and PAP as merely the enzyme's own abbreviation (usable).",
+   "A small molecule of unstated role (M809b175e1553ca29, 'presence of 0.001 <thiazolylamine>') is not clearly an inhibitor or activator; I treated its presence as altered."
+  ]
+ },
+ {
+  "rows_written": 238,
+  "method": "Read GUIDE.md in full, then read tasks.tsv in six chunks of ~40 lines with sed, judged each line myself against the guide's ordered row_status rules (computed > variant > tagged > altered > isozyme > usable) and my own chemistry/organism knowledge, and appended each chunk's decisions to labels.tsv with a heredoc before reading the next chunk. No keyword or regex classification was used; scripts only appended the decided lines and ran the final validation. Final check with a short python3 -I script confirmed the header, 238 rows, ids identical to tasks.tsv in the same order with no duplicates, 5 fields per row, all values in the allowed sets and no quotes in notes. Every row turned out to have row_organism equal to query_organism and a compound matching the query (one row, M5fc80c58d6f3371d, differed only by a hyphen vs space in ethyl 2-methylacetoacetate, judged same), so all organism_match=yes and compound_match=same. Status tallies: 202 usable, 23 variant, 8 isozyme, 4 altered, 1 computed.",
+  "files_opened": [
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B4/GUIDE.md",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B4/tasks.tsv",
+   "/tmp/claude-0/s/524338648810/scratchpad/label/B4/labels.tsv"
+  ],
+  "guide_problems": [
+   "M78526d8a3ae62f02 and Me823869da94a3708: 'MalE-Gne fusion protein'. MalE (maltose-binding protein) is both an affinity tag and a whole fused protein, so the variant rule (fusion to another protein) and the tagged rule (only alteration is an affinity tag) collide; I applied first-that-applies and called them variant.",
+   "M336b28639fed2d2e: commentary says 'calculated value, wild type enzyme'. The guide's computed rule names only predicted, modelled or docked; 'calculated' may just mean kcat derived from Vmax. I chose computed, but the guide does not settle it.",
+   "Ma96451a0ef9291f4 ('unidentified prokaryotic organism') and M30949bcb4ed1c04b ('Bacteria'): row_organism equals query_organism exactly but names no species, so the 'same species' test cannot be applied literally. I labelled both yes.",
+   "M79200d5c46c8e3c4: 'presence of Ca2+, absence of NADH'. Ca2+ here is an allosteric activator of the 2-oxoglutarate dehydrogenase complex, but the guide also says a metal ion the assay needs is ordinary. I treated it as an activator present (altered).",
+   "Ma32e74534b4e1dbc: 'amphiphilic form of ferrocytochrome b5' names a form of the cosubstrate, not of the enzyme; the isozyme rule does not say whether cosubstrate forms count. I called it usable.",
+   "M7989064ecf478f28: 'lysozyme releasable enzyme' describes a fractionation/preparation form of the enzyme that is neither clearly an isoform nor clearly a non-standard preparation. I called it usable.",
+   "M8842124f8f27f841 ('in absence of Brij 35') and M71250d2672c2338d / Mee87577280c3a6ab ('in the absence of KCl'): the guide covers an additive being present but not its explicit absence being flagged as notable. I treated explicit absence as ordinary (usable).",
+   "Mdda3a7d6e43b8627: the stated cosubstrate is a fluorinated substrate analogue, which affects kcat, yet the guide says a cosubstrate the assay needs is ordinary. I followed the guide and called it usable.",
+   "M24332b9701f93e0e: the catalyst is an alliinase-specific antibody VHH variable domain, not the enzyme at all; no status fits exactly, so I used variant (isolated domain / not the natural sequence)."
+  ]
+ }
+]

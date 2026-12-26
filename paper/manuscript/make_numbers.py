@@ -59,6 +59,67 @@ to = lambda r: f"{one(r[0])} to {one(r[1])}"
 pair = lambda r: f"{r[0]}/{r[1]}"
 
 
+def second() -> None:
+    """Section 5.6 and Table 5: every number from paper/heldout2."""
+    folder = HERE.parent / "heldout2"
+    s = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
+    post = json.loads((folder / "posthoc.json").read_text(encoding="utf-8"))
+    main_, b = s["analyses"]["primary: annotator A"], s["analyses"]["annotator B"]
+    four = ("B2", "B3", "B5", "C")
+    two = lambda x: ("$-$" if x < 0 else "") + f"{abs(x):.2f}"
+    math = lambda x: ("$-" if x < 0 else "$+") + f"{abs(x):.2f}$"
+    ends = lambda r: f"{two(r[0])} to {two(r[1])}"
+    words = lambda r: (f"${r[0]:.2f}$" if r[0] < 0 else f"{r[0]:.2f}") + f" to {r[1]:.2f}"
+
+    def check(text: str, key: str, file: str = "summary.json") -> None:
+        if " ".join(text.split()) not in TEX:
+            MISSING.append(f"second sample: {text}   [{key}]")
+        LINES.append(f"| Second sample | {text.replace('$', '').replace(chr(92), '')} | `paper/heldout2/{file}` | {key} |")
+
+    P, key = main_["policies"], "analyses/primary: annotator A/"
+    check("Answered & " + " & ".join(str(P[p]["answered"]) for p in four) + r" \\", key + "policies/*/answered")
+    check(r"\textbf{Wrong} & " + " & ".join(str(P[p]["wrong"]) for p in four) + r" \\", key + "policies/*/wrong")
+    check(r"\quad percent & " + " & ".join(two(P[p]["wrong_per_query"]) for p in four) + r" \\", key + "policies/*/wrong_per_query")
+    check(r"\quad cluster 95\% & " + " & ".join("{:.2f}--{:.2f}".format(*P[p]["wrong_per_query_95"]) for p in four) + r" \\",
+          key + "policies/*/wrong_per_query_95")
+    check("Usable, percent & " + " & ".join(two(P[p]["usable_per_query"]) for p in four) + r" \\", key + "policies/*/usable_per_query")
+    d = [main_["C_minus_" + p] for p in ("B2", "B3", "B5")]
+    check(f"{two(d[0]['wrong_per_query'])} & \\textbf{{{two(d[1]['wrong_per_query'])}}} & {two(d[2]['wrong_per_query'])} &", key + "C_minus_*/wrong_per_query")
+    check(" & ".join(ends(x["wrong_per_query_95"]) for x in d) + " &", key + "C_minus_*/wrong_per_query_95")
+    check(" & ".join(two(x["usable_per_query"]) for x in d) + " &", key + "C_minus_*/usable_per_query")
+    check(" & ".join(ends(x["usable_per_query_95"]) for x in d) + " &", key + "C_minus_*/usable_per_query_95")
+    check(" & ".join(two(x["wrong_both_answered"]) for x in d) + " &", key + "C_minus_*/wrong_both_answered")
+    check(" & ".join(ends(x["wrong_both_answered_95"]) for x in d) + " &", key + "C_minus_*/wrong_both_answered_95")
+    kinds = s["error_classes_annotator_A"]
+    check("were {altered} altered assays or preparations, {variant} variants and {tagged} tagged".format(**kinds["C"]), "error_classes_annotator_A/C")
+    check("B3's 30 were {altered}, {variant} and {tagged}".format(**kinds["B3"]), "error_classes_annotator_A/B3")
+    check(f"On the {s['unanswerable']['C']['queries']} unanswerable queries no policy", "unanswerable")
+    for x, where in ((d[1], "B3"), (d[2], "B5")):
+        check(f"{math(x['wrong_per_query'])}", key + f"C_minus_{where}/wrong_per_query (abstract)")
+        check(words(x["wrong_per_query_95"]), key + f"C_minus_{where}/wrong_per_query_95 (abstract)")
+    check(f"the counts were {b['policies']['C']['wrong']} and {b['policies']['B3']['wrong']} "
+          f"({math(b['C_minus_B3']['wrong_per_query'])}, {words(b['C_minus_B3']['wrong_per_query_95'])})", "analyses/annotator B")
+    u = s["undisclosed_errors"]["annotator A"]
+    check(f"it had {u['C']['undisclosed']} and B3 {u['B3']['undisclosed']} ({math(u['C_minus_B3']['points'])} points, "
+          f"{words(u['C_minus_B3']['cluster_bootstrap_95'])})", "undisclosed_errors/annotator A")
+    check(f"and B5 {u['B5']['undisclosed']} ({math(u['C_minus_B5']['points'])}, {words(u['C_minus_B5']['cluster_bootstrap_95'])})",
+          "undisclosed_errors/annotator A")
+    fixed = post["annotator_B_nine_slips_corrected"]["as given otherwise"]["C_minus_B3"]
+    check(f"the counts are {fixed['C_wrong']} and {fixed['other_wrong']}", "annotator_B_nine_slips_corrected", "posthoc.json")
+    count = post["enzymes_with_an_error"]
+    check(f"in the second from {count['B2']}, {count['B3']} and {count['C']}, and {count['B5']} under B5", "enzymes_with_an_error", "posthoc.json")
+    many = s["analyses"]["A, queries with several matching rows"]
+    check(f"on {many['policies']['B2']['wrong_per_query']:.1f}\\% of the {many['queries']} with several", "analyses/A, queries with several matching rows")
+    e = post["C_errors"]
+    check(f"Of Caterva's {e['all']} errors, B5 refused on {e['B5_refused']}, was wrong too on {e['B5_wrong_too']}, and gave a row "
+          f"that was not wrong on {e['B5_gave_a_row_that_is_not_wrong']}", "C_errors", "posthoc.json")
+    check(f"in {e['with_a_disclosing_note']} of the {e['all']}", "C_errors/with_a_disclosing_note", "posthoc.json")
+    w = post["without_that_enzyme"]
+    check(f"{w['C_minus_B3']['C_wrong']} of {w['C_minus_B3']['queries']} each; difference {w['C_minus_B3']['points']:.2f}, "
+          f"{words(w['C_minus_B3']['cluster_bootstrap_95'])}", "without_that_enzyme/C_minus_B3", "posthoc.json")
+    check(f"({w['C_minus_B5']['points']:.2f}, {words(w['C_minus_B5']['cluster_bootstrap_95'])})", "without_that_enzyme/C_minus_B5", "posthoc.json")
+
+
 def main() -> None:
     A = "annotators/A/"
     ans, many = A + "answerable/", A + "several_rows/"
@@ -200,6 +261,7 @@ def main() -> None:
             MISSING.append(f"Table 2: {label} {n}")
         LINES.append(f"| Table 2, {label} | {n} | `paper/results/heldout_queries.csv` | lines with policy C, status refused, by c_source |")
 
+    second()
     if MISSING:
         raise SystemExit("not found in main.tex:\n" + "\n".join(MISSING))
     by_hand = [
@@ -217,6 +279,9 @@ def main() -> None:
         ("6, aldose-6-phosphate reductase", "202-fold", "paper/results/heldout_queries.csv", "1.1.1.200:kcat:a1, c_chosen_because (0.0011 and 0.222)"),
         ("7, Km of ADP", "0.036; 0.26; 0.49", "paper/results/heldout_rows.csv", "6.3.1.21:km:r5 to r7"),
         ("7, answers arguably another quantity", "3", "paper/results/heldout_summary.md", "1.21.99.4:km:a2, 7.2.2.13:km:a1, 7.2.2.13:ki:a2"),
+        ("5.6, protocol commit to first page", "34 s", "git log of 70b0011; paper/heldout2/fetch_log.tsv", "2026-12-26T06:51:56Z; 06:52:30Z"),
+        ("5.6, pages read; enzymes; ranks", "315; 80; from 201", "paper/heldout2/fetch_log.tsv", "lines; eligible = yes"),
+        ("5.6, errors on one enzyme", "10", "paper/heldout2/posthoc.json", "C_errors/its_errors"),
         ("2, Davidi et al.", "r2 0.62; 3.5-fold", "paper/related_work_notes.md", "abstract, PMID 26951675"),
         ("3 and Table S1, bounds", "kcat 1e-3 to 1e8 1/s; Km 1e-7 to 1e4 mM", "Tests/fallback_logic.py", "PLAUSIBLE_FOR_SELECTION"),
         ("S3, guard removal", "225; 211; 203; 7; 1; 14; 75 of 203", "paper/results/ablation_summary.md", "Totals; By error class"),

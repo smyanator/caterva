@@ -1,0 +1,109 @@
+{
+ "status": "post hoc, descriptive, annotator A",
+ "enzymes_with_an_error": {
+  "B2": 43,
+  "B3": 17,
+  "B5": 11,
+  "C": 16
+ },
+ "C_errors": {
+  "all": 40,
+  "with_a_disclosing_note": 15,
+  "only_one_matching_row": 19,
+  "B5_refused": 19,
+  "B5_wrong_too": 17,
+  "B5_gave_a_row_that_is_not_wrong": 4,
+  "enzyme_with_most": "1.16.1.8",
+  "its_errors": 10
+ },
+ "without_that_enzyme": {
+  "C_minus_B3": {
+   "queries": 788,
+   "C_wrong": 30,
+   "other_wrong": 30,
+   "points": 0.0,
+   "cluster_bootstrap_95": [
+    -0.72,
+    0.7
+   ]
+  },
+  "C_minus_B5": {
+   "queries": 788,
+   "C_wrong": 30,
+   "other_wrong": 19,
+   "points": 1.4,
+   "cluster_bootstrap_95": [
+    0.35,
+    2.62
+   ]
+  }
+ },
+ "annotator_B_nine_slips_corrected": {
+  "as given otherwise": {
+   "C_minus_B3": {
+    "queries": 800,
+    "C_wrong": 36,
+    "other_wrong": 30,
+    "points": 0.75,
+    "cluster_bootstrap_95": [
+     -0.37,
+     2.32
+    ]
+   },
+   "C_minus_B5": {
+    "queries": 800,
+    "C_wrong": 36,
+    "other_wrong": 19,
+    "points": 2.12,
+    "cluster_bootstrap_95": [
+     0.64,
+     3.91
+    ]
+   }
+  },
+  "I22/S175 all variant": {
+   "C_minus_B3": {
+    "queries": 800,
+    "C_wrong": 41,
+    "other_wrong": 30,
+    "points": 1.38,
+    "cluster_bootstrap_95": [
+     -0.37,
+     4.26
+    ]
+   },
+   "C_minus_B5": {
+    "queries": 800,
+    "C_wrong": 41,
+    "other_wrong": 19,
+    "points": 2.75,
+    "cluster_bootstrap_95": [
+     0.65,
+     5.83
+    ]
+   }
+  },
+  "I22/S175 all usable": {
+   "C_minus_B3": {
+    "queries": 800,
+    "C_wrong": 31,
+    "other_wrong": 30,
+    "points": 0.12,
+    "cluster_bootstrap_95": [
+     -0.5,
+     0.79
+    ]
+   },
+   "C_minus_B5": {
+    "queries": 800,
+    "C_wrong": 31,
+    "other_wrong": 19,
+    "points": 1.5,
+    "cluster_bootstrap_95": [
+     0.48,
+     2.69
+    ]
+   }
+  }
+ }
+}
