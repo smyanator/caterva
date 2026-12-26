@@ -62,7 +62,7 @@ Three are enough to start:
 ### 3. CI on pull requests — already done
 
 CI runs on every pull request to
-[math12345678/caterva](https://github.com/math12345678/caterva)
+[smyanator/caterva](https://github.com/smyanator/caterva)
 (`.github/workflows/tests.yml`), which is the only repository development
 happens in. A contributor gets a red or green within minutes of pushing,
 which teaches the standard faster than review comments do. If the planned

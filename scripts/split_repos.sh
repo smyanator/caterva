@@ -115,7 +115,7 @@ Nothing is silently absent: the exclusion is ANNOUNCED on stderr. A clean
 skip is indistinguishable from a pass in a CI summary, which is the defect
 `check_no_disabled_tests` exists to prevent.
 
-Under the umbrella checkout (`math12345678/caterva`, cloned --recursive) the
+Under the umbrella checkout (`smyanator/caterva`, cloned --recursive) the
 siblings ARE reachable, nothing is excluded, and the engine reports its
 full 1,014 tests.
 """
@@ -180,7 +180,7 @@ def pytest_ignore_collect(collection_path, config):
             "not in this checkout, so they were NOT COLLECTED -- they did not "
             "run, and did not pass.\n"
             "         For the full suite:\n"
-            "         git clone --recursive https://github.com/math12345678/caterva.git\n\n"
+            "         git clone --recursive https://github.com/smyanator/caterva.git\n\n"
             % len(NEEDS_SIBLINGS)
         )
     return True
@@ -427,7 +427,7 @@ fi
 DIRECT_SPLITS=$(cat <<'MAP'
 tests	Tests
 business	Business
-advanced-analysis	advanced_analysis
+advanced-analysis	legacy/advanced_analysis
 benchmark-results	benchmark_results
 landing	landing
 caterva-site	caterva-site
@@ -565,7 +565,7 @@ build_fileset() {
 
 Assembled from files at the monorepo root, which have no single directory to
 split, so this repository starts with one commit rather than a partial
-history. The full history is in math12345678/caterva."
+history. The full history is in smyanator/caterva."
   ok "$(printf '%-30s' "$repo") $staged file(s)  -> $dest"
 }
 

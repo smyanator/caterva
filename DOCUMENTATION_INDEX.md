@@ -21,13 +21,20 @@ replaced by the short list of documents that are actually true.
 
 | I want to… | Read |
 |---|---|
-| get it running | [`README.md`](README.md) → `make setup && make check && make test` |
+| know what Caterva is, in two minutes | [`README.md`](README.md) |
+| install it (Mac app, wheel, app folder, source, Windows, Docker) | [`docs/INSTALL.md`](docs/INSTALL.md); the Mac app step by step is [`docs/INSTALL_MACOS.md`](docs/INSTALL_MACOS.md) |
+| get a checkout running | [`README.md`](README.md) → `make setup && make check && make test` |
 | fix a broken setup | `make doctor` — it reports what it checked, not just a verdict |
+| use Caterva | [`docs/USING_CATERVA.md`](docs/USING_CATERVA.md) — the `caterva` command, a recipe per question |
 | contribute a change | [`CONTRIBUTING.md`](CONTRIBUTING.md), then `make pr` |
 | understand the ground rules | [`docs/CONSTITUTION.md`](docs/CONSTITUTION.md) |
 | find my way around the tree | [`docs/REPO_MAP.md`](docs/REPO_MAP.md) |
 | know why something is built that way | [`docs/adr/`](docs/adr/) — the decision records, indexed in its README |
-| use the CLI | [`docs/guides/COMPREHENSIVE_GUIDE.md`](docs/guides/COMPREHENSIVE_GUIDE.md) |
+| use the TypeScript CLI | [`docs/guides/TYPESCRIPT_CLI.md`](docs/guides/TYPESCRIPT_CLI.md) (the walkthrough that was in the README), then [`docs/guides/COMPREHENSIVE_GUIDE.md`](docs/guides/COMPREHENSIVE_GUIDE.md) |
+| know what the engine simulates and what each domain is checked against | [`docs/DOMAINS.md`](docs/DOMAINS.md) |
+| read the manuscript draft and re-run its experiments | [`paper/`](paper/) — a draft, not peer reviewed |
+| find code that is kept but no longer supported | [`legacy/`](legacy/README.md) and [`archive/`](archive/legacy_domains/README.md) |
+| see every document under `docs/` and what it is for | [`docs/README.md`](docs/README.md) |
 | call the HTTP API | [`docs/API.md`](docs/API.md) — kept true by `check_example_endpoints.py` |
 | run the api-server tests | [`docs/guides/RUN_TESTS.md`](docs/guides/RUN_TESTS.md) |
 | report a vulnerability | [`SECURITY.md`](SECURITY.md) |

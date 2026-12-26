@@ -122,7 +122,7 @@ REQUIREMENTS = [
     #
     # Added after it was found unchecked. Explicit rather than globbed,
     # keeping the property the comment above asks for.
-    REPO_ROOT / "advanced_analysis" / "requirements.txt",
+    REPO_ROOT / "legacy" / "advanced_analysis" / "requirements.txt",
     # The release workflow's freezer (ADR 0177). Same rule: a pin nobody
     # resolves is a pin nobody checked.
     REPO_ROOT / "requirements-release.txt",
@@ -133,7 +133,7 @@ REQUIREMENTS = [
 #:
 #: The version check above only ever looked at `==`, so a file using `>=`
 #: was parsed into zero pins and contributed nothing. That is how
-#: `advanced_analysis/requirements.txt` came to contain THREE entries that
+#: `legacy/advanced_analysis/requirements.txt` came to contain THREE entries that
 #: could not work:
 #:
 #:   * `python>=3.10`, which is not a distribution at all and made

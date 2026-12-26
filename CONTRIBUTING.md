@@ -57,9 +57,10 @@ the maintainers' private LEGAL_BRIEF_NAMING notes.
 
 ## Before you start
 
-Read `README.md` first, specifically the "Two gotchas worth knowing"
-section. Both gotchas documented there were real bugs that cost real time
-to find -- don't rediscover them.
+Read `README.md` first, then the "Two gotchas worth knowing" section of
+[`docs/DOMAINS.md`](docs/DOMAINS.md) (it was in the README until
+2026-12-24). Both gotchas documented there were real bugs that cost real
+time to find -- don't rediscover them.
 
 ## Getting set up
 

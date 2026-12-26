@@ -6,8 +6,8 @@
 >
 > | path | status |
 > |---|---|
-> | `advanced_analysis/scripts/generate_figures.py` | **real** — drives the engine, writes the ten figures below |
-> | `advanced_analysis/figures/*.png` | **real** — its output, 10 files |
+> | `legacy/advanced_analysis/scripts/generate_figures.py` | **real** — drives the engine, writes the ten figures below |
+> | `legacy/advanced_analysis/figures/*.png` | **real** — its output, 10 files |
 > | `requirements.txt` | real, and installable since 2026-08-23 |
 > | `README.md` | this file |
 >
@@ -49,15 +49,15 @@ pip install -r requirements.txt
 
 ## Figure Suite (working)
 
-The figure generator in `advanced_analysis/scripts/generate_figures.py` produces 10 publication-quality
+The figure generator in `legacy/advanced_analysis/scripts/generate_figures.py` produces 10 publication-quality
 figures that run the real engine and overlay the closed-form/statistical reference
 each domain is validated against:
 
 ```bash
 # From the repo root, using the project venv (has libroadrunner + matplotlib):
-.venv/bin/python advanced_analysis/scripts/generate_figures.py
+.venv/bin/python legacy/advanced_analysis/scripts/generate_figures.py
 
-# Outputs to advanced_analysis/figures/*.png (200 dpi)
+# Outputs to legacy/advanced_analysis/figures/*.png (200 dpi)
 ```
 
 | Figure | Contents |
@@ -143,7 +143,7 @@ Every directory below is unbuilt; see the notice at the top of this file
 for what is actually here.
 
 ```
-/advanced_analysis/            # PLANNED LAYOUT — see notice above
+/legacy/advanced_analysis/            # PLANNED LAYOUT — see notice above
 ├── architecture/
 │   ├── architecture_diagram.excalidraw  # Excalidraw JSON for architecture
 │   └── architecture_guide.md             # Documentation

@@ -74,6 +74,11 @@ PRESENT_TENSE_DOCS = [
     "docs/FIRST_TASKS.md",
     "docs/CONSTITUTION.md",
     "docs/API.md",
+    # Sections of README.md until 2026-12-24. A count that was checked on
+    # the front page stays checked on the page it moved to.
+    "docs/INSTALL.md",
+    "docs/DOMAINS.md",
+    "docs/guides/TYPESCRIPT_CLI.md",
 ] + sorted(
     # The drafted public READMEs for the 18-repository split in
     # `docs/PUBLISHING.md`. They are not live *yet*, which is why nothing

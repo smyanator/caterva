@@ -11,21 +11,21 @@ enum UpdaterSelfTest {
             if !condition { failures.append(what) }
         }
 
-        let base = "https://github.com/math12345678/caterva/releases/download"
+        let base = "https://github.com/smyanator/caterva/releases/download"
         expect(ReleaseFeed.isAcceptable("\(base)/v0.5.1/appcast.xml"), "a release's appcast is accepted")
         expect(ReleaseFeed.isAcceptable("\(base)/v0.5.1-rc.1/appcast.xml"), "a prerelease's appcast is accepted")
         expect(ReleaseFeed.isAcceptable(ReleaseFeed.stable) == false, "the stable address is not a per-tag address")
         for bad in [
-            "http://github.com/math12345678/caterva/releases/download/v1/appcast.xml",
-            "https://example.com/math12345678/caterva/releases/download/v1/appcast.xml",
-            "https://github.com.example.com/math12345678/caterva/releases/download/v1/appcast.xml",
+            "http://github.com/smyanator/caterva/releases/download/v1/appcast.xml",
+            "https://example.com/smyanator/caterva/releases/download/v1/appcast.xml",
+            "https://github.com.example.com/smyanator/caterva/releases/download/v1/appcast.xml",
             "https://github.com/someone-else/caterva/releases/download/v1/appcast.xml",
-            "https://github.com/math12345678/caterva/releases/download/v1/other.xml",
-            "https://github.com/math12345678/caterva/releases/download/v1/appcast.xml?x=1",
-            "https://github.com/math12345678/caterva/releases/download//appcast.xml",
-            "https://github.com/math12345678/caterva/releases/download/a/b/appcast.xml",
-            "https://github.com:8443/math12345678/caterva/releases/download/v1/appcast.xml",
-            "https://user@github.com/math12345678/caterva/releases/download/v1/appcast.xml",
+            "https://github.com/smyanator/caterva/releases/download/v1/other.xml",
+            "https://github.com/smyanator/caterva/releases/download/v1/appcast.xml?x=1",
+            "https://github.com/smyanator/caterva/releases/download//appcast.xml",
+            "https://github.com/smyanator/caterva/releases/download/a/b/appcast.xml",
+            "https://github.com:8443/smyanator/caterva/releases/download/v1/appcast.xml",
+            "https://user@github.com/smyanator/caterva/releases/download/v1/appcast.xml",
             "file:///tmp/appcast.xml",
             "",
         ] {

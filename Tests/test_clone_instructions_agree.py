@@ -3,23 +3,21 @@
 WHAT THIS COMES FROM
 --------------------
 `CONTRIBUTING.md` opens with "New here? Read START_HERE.md first."
-`START_HERE.md` line 44 said:
-
-    git clone --recursive https://github.com/math12345678/caterva.git
-    cd main
-
-`README.md` said:
-
-    git clone https://github.com/math12345678/caterva.git
-    cd caterva
-
-`git remote get-url origin` says neither — it says
-`math12345678/caterva.git`.
+`START_HERE.md` line 44 gave one `git clone --recursive` command followed by
+`cd main`; `README.md` gave a clone command for a different address,
+followed by `cd caterva`; and `git remote get-url origin` said neither.
 
 **Three answers to the first command a newcomer runs**, in the two files
 they are told to read first. A newcomer following START_HERE and one
-following README end up in differently-named directories, and neither URL
-matches the repository they are actually in.
+following README ended up in differently-named directories, and neither
+URL matched the repository they were actually in.
+
+WHERE IT STANDS NOW
+-------------------
+The repository is https://github.com/smyanator/caterva. That is what
+`origin` says and what every entry point says, and CANONICAL below pins it.
+(Noted 2026-12-24: links were moved from `math12345678/caterva` to
+`smyanator/caterva` on the owner's instruction.)
 
 `--recursive` was wrong on its own terms: there is no `.gitmodules` here,
 so it did nothing. It was presumably left over from the six-repository
@@ -36,11 +34,12 @@ WHAT THIS CHECKS
 
 WHAT IT DOES NOT CHECK
 ----------------------
-Whether the URL is *correct*. That needs network access this environment
-does not have, and `docs/RENAME_PLAN.md` has carried it as an open question
-since the naming review. Agreement is checkable; truth is not, from here.
+Whether the URL *resolves*. That needs the network, which a unit test does
+not use; `scripts/check_quickstart_clone_works.py` asks that question.
+What is checked here is agreement, and that the agreed address is the one
+the owner named.
 
-Agreement is still worth enforcing: three different answers is a worse
+Agreement is worth enforcing on its own: three different answers is a worse
 failure than one unverified answer, because it guarantees at least two are
 wrong.
 """
@@ -51,6 +50,10 @@ import re
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+#: The repository's home, named by the owner. Every clone command and every
+#: link into this repository's own files must use it.
+CANONICAL = "smyanator/caterva"
 
 #: The documents a newcomer is routed to first.
 ENTRY_POINTS = ("README.md", "START_HERE.md", "CONTRIBUTING.md")
@@ -140,10 +143,9 @@ def extract_self_links(text: str) -> list[tuple[str, str]]:
 def test_every_link_into_our_own_files_names_one_repository() -> None:
     """The New Issue page, which is reached before anything is cloned.
 
-    Its five `contact_links` pointed at `math12345678/caterva` while the clone
-    command said `math12345678/caterva`. Whichever is right, they could not
-    both be, and a broken link on that page is the first thing a would-be
-    contributor sees.
+    Its five `contact_links` pointed at one address while the clone command
+    gave another. Whichever was right, they could not both be, and a broken
+    link on that page is the first thing a would-be contributor sees.
     """
     links = self_links()
     assert links, (
@@ -195,7 +197,7 @@ def test_a_link_to_another_repository_is_not_treated_as_a_self_reference() -> No
     """Evidence, not a name.
 
     `docs/PUBLISHING.md` plans eighteen repositories. Their READMEs link to
-    each other — `Terrium-sim/frontend-main`, `math12345678/caterva` and the
+    each other — `Terrium-sim/frontend-main`, `smyanator/caterva` and the
     rest — and those are correct references to different repositories. A
     rule that demanded every `Terrium-sim/*` URL match the clone URL would
     fail on documents that are right, and a guard that fails on correct
@@ -203,10 +205,10 @@ def test_a_link_to_another_repository_is_not_treated_as_a_self_reference() -> No
 
     The discriminator is whether the linked path resolves *here*.
     """
-    ours = "see https://github.com/math12345678/caterva/blob/main/SECURITY.md"
+    ours = f"see https://github.com/{CANONICAL}/blob/main/SECURITY.md"
     theirs = "see https://github.com/Terrium-sim/frontend-main/blob/main/src/no/such/file.tsx"
 
-    assert extract_self_links(ours) == [("math12345678/caterva", "SECURITY.md")]
+    assert extract_self_links(ours) == [(CANONICAL, "SECURITY.md")]
     assert extract_self_links(theirs) == [], (
         "a link to a file that does not exist in this tree was read as a "
         "claim about this repository"
@@ -233,6 +235,12 @@ def test_the_links_and_the_clone_command_agree() -> None:
         f"links point at {sorted(linked)} and the clone command at "
         f"{sorted(cloned)}. A newcomer who clicks and a newcomer who clones "
         "end up in different repositories."
+    )
+    # Agreement on the wrong address would pass everything above, so the
+    # agreed address is also held to the one the owner named.
+    assert cloned == {CANONICAL}, (
+        f"clone commands and links agree on {sorted(cloned)}, which is not "
+        f"the repository's home, {CANONICAL}."
     )
 
 

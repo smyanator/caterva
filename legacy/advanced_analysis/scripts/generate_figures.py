@@ -10,7 +10,7 @@ on the canvas, matching ADR 0008: parameters resolved from literature carry
 their locatable citation (e.g. the BRENDA golden-set Km/Ki), while teaching
 values are explicitly labeled "default" and never claim a citation.
 
-Outputs PNG at 200 dpi into ``advanced_analysis/figures/``.
+Outputs PNG at 200 dpi into ``legacy/advanced_analysis/figures/``.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import sys
 
 import numpy as np
 
-_REPO = pathlib.Path(__file__).resolve().parents[2]
+_REPO = pathlib.Path(__file__).resolve().parents[3]
 if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 

@@ -66,7 +66,7 @@ Expected output:
 | `backend-main` | 17 | `src/` |
 | `caterva-site` | 10 | `caterva-site/` |
 | `landing` | 5 | `landing/` |
-| `advanced-analysis` | 2 | `advanced_analysis/` |
+| `advanced-analysis` | 2 | `advanced_analysis/` (at `legacy/advanced_analysis/` since 2026-12-24; a split run after that move returns only the commits made since it) |
 | `benchmark-results` | 1 | `benchmark_results/` |
 
 plus `main` (23 files), `archive` (68), `miscellaneous` (8),
@@ -98,7 +98,7 @@ exist, so nothing needs creating." The org does hold 18 private
 repositories, but 17 of them were created and pushed once, on 2026-08-12,
 under the old name (the 18th, `demo-repository`, is GitHub's demo), and
 nothing has been pushed to them since. Development happens only in
-[math12345678/caterva](https://github.com/math12345678/caterva), and the
+[smyanator/caterva](https://github.com/smyanator/caterva), and the
 procedure on this page has not been run again since that first push.
 
 ### If a push fails
@@ -144,12 +144,12 @@ git push
 Then a full checkout is:
 
 ```bash
-git clone --recursive https://github.com/math12345678/caterva.git
+git clone --recursive https://github.com/smyanator/caterva.git
 ```
 
 ## 4. Point the old repo at the new home
 
-`math12345678/caterva` holds all 218 commits and stays as the archive of
+`smyanator/caterva` holds all 218 commits and stays as the archive of
 record. Worth adding a line at the top of its README:
 
 > Development moved to [github.com/Terrium-sim](https://github.com/Terrium-sim).

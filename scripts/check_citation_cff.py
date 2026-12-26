@@ -88,10 +88,11 @@ def main() -> int:
     repository = re.search(r'^repository-code:\s*"?([^"\n]+)"?', text, re.M)
     if not repository:
         problems.append("no `repository-code`, so a reader cannot find the software")
-    elif "math12345678/caterva" not in repository.group(1):
+    elif "smyanator/caterva" not in repository.group(1):
         problems.append(
             f"`repository-code` is {repository.group(1)!r}, which is not this "
-            "repository. It pointed at the pre-rename org once already."
+            "repository (github.com/smyanator/caterva). It pointed at the "
+            "pre-rename org once already."
         )
 
     declared_licence = re.search(r"^license:\s*(\S+)", text, re.M)

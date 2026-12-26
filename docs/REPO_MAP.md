@@ -4,7 +4,7 @@
 published as 18 repositories under
 [github.com/Terrium-sim](https://github.com/Terrium-sim); today it is one
 repository,
-[math12345678/caterva](https://github.com/math12345678/caterva), and all
+[smyanator/caterva](https://github.com/smyanator/caterva), and all
 development happens there. `docs/PUBLISHING.md` holds the procedure. It was
 run once, on 2026-08-12, under the old name: 17 of the 18 Terrium-sim
 repositories exist from that push (the 18th, `demo-repository`, is
@@ -22,7 +22,7 @@ that does not exist and conclude they had lost it.
 (Corrected 2026-11-01: `backend-main` does exist, as one of the private
 Terrium-sim repositories from the 2026-08-12 push. A newcomer still cannot
 see it, since it is private and not kept up to date, so the point stands:
-look in math12345678/caterva.)
+look in smyanator/caterva.)
 
 After the split, `main` becomes an **umbrella**: top-level README, compose
 and container files, CI, and git submodules pointing at the others. No
@@ -33,7 +33,7 @@ everywhere else.
 Clone today:
 
 ```bash
-git clone https://github.com/math12345678/caterva.git
+git clone https://github.com/smyanator/caterva.git
 ```
 
 `--recursive` belongs on that command only once submodules exist. It was
@@ -53,7 +53,7 @@ back with the split rather than ahead of it.
 | `tests` | the literature layer — resolvers, BRENDA/PubMed clients | `Tests/` | preserved |
 | `business` | strategy, pitch material, and the build-stage record | `Business/` | preserved |
 | `documents` | ADRs, the constitution, architecture notes, Word deliverables | `docs/`, `Docw/` | preserved |
-| `advanced-analysis` | analysis scripts and generated figures | `advanced_analysis/` | preserved |
+| `advanced-analysis` | analysis scripts and generated figures | `legacy/advanced_analysis/` (was `advanced_analysis/` until 2026-12-24) | from the move forward, see below |
 | `benchmark-results` | benchmark output (CSV/JSON) | `benchmark_results/` | preserved |
 | `landing` | landing page components | `landing/` | preserved |
 | `caterva-site` | the marketing site (React + Vite) | `caterva-site/` | preserved |
@@ -101,6 +101,19 @@ single commit, because the path only exists from the rename forward. The
 history lives under the old path, so the split runs from a worktree at the
 commit *before* the rename (`-P Tellurium`, 71 commits) and the rename is
 replayed on top. Everything else splits directly, since no other path moved.
+
+### `advanced-analysis` moved under `legacy/`
+
+`advanced_analysis/` moved to `legacy/advanced_analysis/` on 2026-12-24, with
+`git mv`, on the owner's instruction that legacy directories nothing depends
+on leave the repository root (`legacy/README.md` says what is there and why
+the other candidates stayed). `scripts/split_repos.sh` splits it from the
+new path. A plain `git subtree split -P legacy/advanced_analysis` returns
+only the commits made since the move, for the same reason the `caterva`
+split needed two steps; the earlier history stays readable in the monorepo
+under the old path. No two-step replay was written for it: the split has
+not been run since 2026-08-12 and the directory is not part of the
+supported product.
 
 ### `worktrees` starts empty
 

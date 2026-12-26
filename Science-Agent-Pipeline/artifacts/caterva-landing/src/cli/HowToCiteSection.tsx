@@ -7,7 +7,7 @@ const BIBTEX_TEMPLATE = `@software{caterva,
   author       = {Smyan Reddy and Caterva Contributors},
   title        = {Caterva: Verified Scientific Simulations},
   year         = {2026},
-  url          = {https://github.com/math12345678/caterva},
+  url          = {https://github.com/smyanator/caterva},
   note         = {Simulation run: <span class="string">\${runId}</span>},
   version      = {<span class="string">pre-launch</span>},
   doi          = {<span class="string">10.5281/zenodo.XXXXXXX</span>},
@@ -15,15 +15,15 @@ const BIBTEX_TEMPLATE = `@software{caterva,
 
 const PLAINTEXT_TEMPLATE = `Reddy, S. & Caterva Contributors (2026).
 Caterva: Verified Scientific Simulations [Software].
-Retrieved from https://github.com/math12345678/caterva
+Retrieved from https://github.com/smyanator/caterva
 Simulation ID: <span class="string">\${runId}</span>`;
 
-const MARKDOWN_TEMPLATE = `[**Caterva**](https://github.com/math12345678/caterva) —  
+const MARKDOWN_TEMPLATE = `[**Caterva**](https://github.com/smyanator/caterva) —  
 *Verified Scientific Simulations*  
 Smyan Reddy & Caterva Contributors (2026).  
 Run ID: \`<span class="string">\${runId}</span>\``;
 
-const apaTemplate = `Reddy, S. & Caterva Contributors. (2026). <i>Caterva: Verified scientific simulations</i> [Software]. https://github.com/math12345678/caterva`;
+const apaTemplate = `Reddy, S. & Caterva Contributors. (2026). <i>Caterva: Verified scientific simulations</i> [Software]. https://github.com/smyanator/caterva`;
 
 export default function HowToCiteSection() {
   const [activeTab, setActiveTab] = useState<"bibtex" | "apa" | "markdown">(

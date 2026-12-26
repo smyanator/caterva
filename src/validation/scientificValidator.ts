@@ -278,7 +278,7 @@ function crossRefUserAgent(): string {
   const contact = process.env['CATERVA_CONTACT_EMAIL'];
   return contact
     ? `Caterva/1.0 (mailto:${contact})`
-    : 'Caterva/1.0 (https://github.com/math12345678/caterva)';
+    : 'Caterva/1.0 (https://github.com/smyanator/caterva)';
 }
 
 /** Registry lookups must not hang a validation pass. */

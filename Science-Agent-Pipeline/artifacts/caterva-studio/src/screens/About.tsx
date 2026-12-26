@@ -34,7 +34,7 @@ import { CAPABILITIES_KEY, probeNetwork, useCapabilities, useHealth } from "@/li
 import "./workspace/workspace.css";
 
 /** The public repository (CITATION.cff's repository-code). */
-export const REPOSITORY = "https://github.com/math12345678/caterva";
+export const REPOSITORY = "https://github.com/smyanator/caterva";
 
 const LICENCES = [
   { name: "Caterva", licence: "Apache License 2.0", href: "https://www.apache.org/licenses/LICENSE-2.0" },

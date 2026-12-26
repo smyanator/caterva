@@ -4,7 +4,7 @@
 // in ~/Library/Application Support/Caterva), so an update replaces code only.
 //
 // THE FEEDS (docs/studio/README.md, "Updates")
-//   stable      https://github.com/math12345678/caterva/releases/latest/download/appcast.xml
+//   stable      https://github.com/smyanator/caterva/releases/latest/download/appcast.xml
 //               GitHub serves the newest release that is not a prerelease.
 //   prereleases the appcast.xml attached to the newest release of any kind,
 //               whose address is read from the GitHub Releases API
@@ -39,7 +39,7 @@ protocol UpdateBridging: AnyObject {
 /// names a usable one. Kept free of Sparkle and the network so
 /// `Caterva --updater-selftest` can exercise them.
 enum ReleaseFeed {
-    static let repository = "math12345678/caterva"
+    static let repository = "smyanator/caterva"
     static let stable = "https://github.com/\(repository)/releases/latest/download/appcast.xml"
     static let listing = "https://api.github.com/repos/\(repository)/releases?per_page=15"
     static let assetName = "appcast.xml"

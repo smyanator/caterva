@@ -14,6 +14,26 @@ done: there was no release to version.
 
 ## [Unreleased]
 
+### Changed
+
+- Links, badges, clone commands, package metadata and the app's update feed name the repository as github.com/smyanator/caterva; they said math12345678/caterva. Moved on 2026-12-24 on the owner's instruction. Dated entries below, the ADRs, the status notes and the sentences in earlier release notes that state the address keep it as written. The Mac app's bundle identifier stays `io.github.math12345678.caterva` so an update installs over an older copy (`docs/studio/README.md`, "Updates").
+- `CITATION.cff` names the author (Smyan Reddy, Lambert High School), and its abstract describes what Caterva does today; it described the epidemiology and PCR models archived on 2026-09-27. `pyproject.toml` and `package.json` name the same author.
+- `advanced_analysis/` moved to `legacy/advanced_analysis/` with `git mv` (2026-12-24), and `legacy/README.md` says what it is. `archive/`, `mule/`, `landing/` and `caterva-site/` were considered for the same move and stayed, because guards, tests, the public site or released text depend on where they are; `legacy/README.md` gives the reason for each.
+- `README.md` is a front page (12 KB; it was 32 KB): what Caterva is, three ways to get it, one example, the commands, what it refuses to do, how it is checked, the paper draft, citation, data sources and licences. The sections that left it are kept as written in `docs/INSTALL.md` (release artifacts, the wheel, the app folder, source installs, timings, Windows, the container, the Python window, `pip install tellurium`), `docs/DOMAINS.md` (domains, how the tests are built, two gotchas), `docs/guides/TYPESCRIPT_CLI.md` (the `scientific` CLI walkthrough) and `docs/README.md` (the API server's documents). The link, path, count and citation guards read the three new pages. `START_HERE.md`, `docs/README.md` and `DOCUMENTATION_INDEX.md` point at them and at `paper/` and `legacy/`.
+- The README's headline example is `caterva compose "Michaelis-Menten kinetics of human hexokinase on glucose"`, with lines quoted from the report it prints against the recorded BRENDA page for EC 2.7.1.1: Km 6.3 mM and kcat 40.1 1/s, both BRENDA ref 739603, verdict GROUNDED and qualified as glucokinase's rows. `Tests/test_front_page_hexokinase_example.py` runs the command and fails if a quoted line is not in the report. `docs/USING_CATERVA.md` has a gossypol example of the kind it replaces.
+- `scripts/check_documented_citations_are_real.py` and `scripts/check_citations_match_their_enzyme.py` also read the recorded whole BRENDA pages under `Tests/fixtures/recorded/`: only the reference ids the page links as references, owned by the EC number in the file's name, and a quoted value has to be the first cell of a row citing the reference. They read only `Tests/fixtures/*.html` before, so reference 739603 was real, committed and unknown to them.
+
+### Fixed
+
+- A literature lookup reads its BRENDA page once. One Km lookup built the HTML tree of the same page three times (its Km rows, its Ki table's inhibitors, its papers' isoforms) and searched the whole tree again for each table. On the recorded hexokinase page the resolver took 19.2 s under a profiler with no request made, and takes 5.3 s now; a kcat lookup after it, 4.1 s and 0.2 s (2026-12-26). The parsed rows and isoform map of 40 stored pages are identical before and after. This is why `api-server` timed out in CI on 2026-11-21: for the hexokinase queries not a slow database, since that lookup makes no live request in the tests. `Tests/test_page_is_parsed_once.py` counts the parses.
+- The README's `scientific resolve` example showed `KM = 2.5 mM` with `BRENDA ref 740253` for human lactate dehydrogenase and pyruvate. No committed BRENDA page supports that pairing: reference 740253 holds the human (S)-lactate and NAD+ rows, and the human pyruvate rows are 0.03 mM (ref 286469) and 0.398 mM (ref 286442). The block, now in `docs/guides/TYPESCRIPT_CLI.md`, shows 0.03 mM and ref 286469, which is what the resolver returns for that query and what `Tests/test_front_page_example_is_what_the_tool_produces.py` asserts. It was not re-run through the TypeScript CLI (2026-12-24), and the page says so. The value guard missed it because the value and the reference were on different lines.
+- `docs/OWNER_CHECKLIST.md` told the owner to expect Km 6.0 mM (BRENDA ref 641068) from the hexokinase check. Since ADR 0182 the command returns 6.3 mM (ref 739603); the checklist says that now.
+- The README's layout diagram named a `Docw/` directory that is not in the repository. The diagram is gone; `START_HERE.md` has the table of directories.
+
+### Removed
+
+- `openapitools.json` at the repository root: a tracked, empty file that nothing read. The OpenAPI generator writes its own when it runs.
+
 ## [0.7.1] - 2026-11-17
 
 Plain-language questions reach measured, cited values (ADR 0181), and a named
