@@ -155,6 +155,10 @@ export interface ScienceAgentResult {
    * a misfiled row is far likelier than a measurement, so none is used.
    * Populated only when `source === "implausible_withheld"`. */
   implausibleValues?: string[];
+  /** Every row's value, "2 1/s (BRENDA ref 757201)", when the rows BRENDA has
+   * for the organism and compound asked for were all predicted or modelled,
+   * not measured. None is used. Empty when a measured row exists. */
+  computedValues?: string[];
   /** The isoforms BRENDA's rows measured, when the one asked for is not
    * among them. Populated only when `source === "isoform_withheld"`. */
   isoformsAvailable?: string[];

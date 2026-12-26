@@ -51,6 +51,7 @@ import time
 import warnings
 import zlib
 from pathlib import Path
+from time import monotonic
 from typing import Any
 
 import httpx
@@ -100,6 +101,7 @@ def _memo_key(url: str, kwargs: dict) -> tuple:
 def clear_memo() -> None:
     """Forget every remembered response (for tests that need a cold start)."""
     _MEMO.clear()
+    _REFUSED.clear()
 
 
 # ---------------------------------------------------------------------------
@@ -385,6 +387,35 @@ def _live_get(url: str, kwargs: dict) -> httpx.Response:
     return response
 
 
+#: How long a host that said this address is blocked is not asked again.
+REFUSED_FOR_S = 600.0
+#: host -> (when, its answer): hosts that said they refuse this address.
+_REFUSED: dict[str, tuple[float, httpx.Response]] = {}
+
+
+def _blocks_this_address(response: httpx.Response) -> bool:
+    """Whether a 429 or 503 says the caller is blocked, not merely early.
+
+    PubChem answers a blocked address 503 with "X-Throttling-Control: ...
+    Message: On the blacklist". Waiting 1, 2 and 4 seconds and asking again
+    cannot succeed, prolongs the block, and cost a single search several
+    minutes on such a network (2026-12-26)."""
+    said = (getattr(response, "headers", None) or {}).get("x-throttling-control") or ""
+    return response.status_code in (429, 503) and "blacklist" in said.lower()
+
+
+def _refusal_in_force(url: str) -> httpx.Response | None:
+    when, response = _REFUSED.get(httpx.URL(url).host, (0.0, None))
+    return response if response is not None and monotonic() - when < REFUSED_FOR_S else None
+
+
+def _refused(url: str, response: httpx.Response) -> httpx.HTTPStatusError:
+    return httpx.HTTPStatusError(
+        f"{httpx.URL(url).host} refuses this network address (HTTP {response.status_code}, on its "
+        f"blacklist); not asked again for {REFUSED_FOR_S / 60:g} minutes. Request: {url}",
+        request=response.request, response=response)
+
+
 def retry_get(
     url: str,
     *,
@@ -401,6 +432,10 @@ def retry_get(
 
     Each retry waits ``base_delay * 2**attempt`` seconds, so the default
     sequence is 1s / 2s / 4s.
+
+    A host that says this address is on its blacklist is not retried, and
+    is not asked again for REFUSED_FOR_S: every request to it until then
+    raises the same ``httpx.HTTPStatusError`` at once.
 
     Raises the last ``httpx.HTTPStatusError`` if all retries are exhausted.
     Other exceptions (timeout, connection error) are NOT retried --
@@ -429,6 +464,10 @@ def retry_get(
                 _MEMO[key] = replayed
             return replayed
 
+    refusal = _refusal_in_force(url)
+    if refusal is not None:
+        raise _refused(url, refusal)
+
     last_exc: Exception | None = None
 
     for attempt in range(max_retries + 1):
@@ -441,6 +480,9 @@ def retry_get(
                     if recorded_key is not None:
                         _record(recorded_key, r)
                 return r
+            if _blocks_this_address(r):
+                _REFUSED[httpx.URL(url).host] = (monotonic(), r)
+                raise _refused(url, r)
             # 429/502/503: retryable server-side blip.
             last_exc = httpx.HTTPStatusError(
                 f"Server error {r.status_code} for {url}",

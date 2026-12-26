@@ -3621,7 +3621,8 @@ def _a_variant(row: Any) -> bool:
         return True  # the parser's own verdict (defaults._Row), which the chooser counts by
     from caterva.checkout import literature_module
 
-    verdict = literature_module("protein_variant").classify(getattr(row, "conditions", "") or None)
+    verdict = literature_module("protein_variant").classify(
+        getattr(row, "conditions", "") or None, getattr(row, "compound", None))
     return verdict.status == "variant" and verdict.kind != "isozyme"
 
 

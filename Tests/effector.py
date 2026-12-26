@@ -130,6 +130,10 @@ _CONCENTRATION = r"\d+(?:\.\d+)?\s*[munMUN]?M"
 _EFFECTOR_RE = re.compile(
     rf"\b(?P<lead>{_ABSENT_LEAD}|{_PRESENT_LEAD})\s+"
     rf"(?:(?P<conc>{_CONCENTRATION})\s+)?"
+    # "presence of 0.001 4-(4-[[4-(trifluoromethyl)phenyl]..." (EC 3.4.11.4):
+    # an amount with no unit before a name that opens with a
+    # locant. Without it the name was not read at all.
+    r"(?:\d+\.\d+\s+(?=\d[\d,']*-[A-Za-z(]))?"
     rf"(?P<compound>{_COMPOUND})",
     re.IGNORECASE,
 )
@@ -177,6 +181,16 @@ _PROTEIN_CHANGE_RE = re.compile(
     r"truncat\w*|helix|strand|loop|domain|terminal|residues?)\b",
     re.IGNORECASE,
 )
+
+#: "with a His tag at the C-terminus" (EC 1.13.12.22): the tag is the
+#: construct's. Read as a compound added to the assay, it made the report say
+#: the tagged row had been passed over for "the same paper's control without
+#: it", another tagged row. The phrase must BE the tag: "His-tagged cyclin A"
+#: and "peptide from the C-terminus of p53" are things added to an assay.
+_TAG_RE = re.compile(
+    r"^(?:an?\s+|the\s+)?\(?(?:(?:poly|hexa|deca|\d+x?)-?)?(?:his|histidine|gst|mbp|flag|strep|sumo|affinity)"
+    r"\)?(?:x?\d+)?[- ]?tags?\b", re.IGNORECASE)
+_IN_PRESENCE_RE = re.compile(r"\bin\s+(?:the\s+)?(?:presence|absence)\s+of\b", re.IGNORECASE)
 
 #: "X or Y" / "X and Y" inside one clause, each side possibly with its own
 #: concentration: "beta-mercaptoethanol or 5 mM dithiothreitol".
@@ -265,6 +279,12 @@ def extract_effectors(commentary: str | None) -> list[Effector]:
         claimed.append((m.start(), m.end()))
         if _PROTEIN_CHANGE_RE.search(compound):
             # "enzyme with removed helix alpha13": the construct, not the assay.
+            continue
+        if _TAG_RE.search(compound):
+            # "with His-tag in the presence of 5 mM X": X is in the assay.
+            added = _IN_PRESENCE_RE.search(commentary, m.start("compound"), m.end())
+            if added:
+                found += extract_effectors(commentary[added.start():m.end()])
             continue
         presence = _presence_of(m.group("lead"))
         conc_after = None

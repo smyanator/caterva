@@ -57,6 +57,17 @@ def half_saturation(commentary: Optional[str]) -> Optional[str]:
 # -- Constructs and preparations -------------------------------------------------
 
 _NEGATED = re.compile(r"\b(?:without|absence\s+of|no)\b[^,;]*$", re.IGNORECASE)
+#: "after removal of the His-tag": an untagged enzyme again. Read for a tag or
+#: a fusion partner only: "after removal of the C-terminal domain" is a
+#: truncated enzyme, and the removal is what made it one.
+_TAKEN_OFF = re.compile(r"\b(?:removal|cleavage|removing|cleaving)\s+(?:of\s+)?[^,;]*$", re.IGNORECASE)
+#: What follows a tag's name when it is no longer there.
+TAG_IS_GONE = r"(?![- ](?:(?:was\s+|is\s+|has\s+been\s+)?(?:removed|cleaved)|free)\b)"
+#: The rest of the clause makes the words a substrate's: "with GST fusion
+#: c-Jun as substrate", "acid-treated protein substrate".
+_NOT_A_SUBSTRATE = r"(?![^,;]*\bsubstrate)"
+#: "mock-treated enzyme" is the control.
+_CONTROL = r"(?!(?:not|non|never|mock|sham|buffer|vehicle|control|un)[- ])"
 
 _COSOLVENTS = (r"methanol|ethanol|DMSO|dimethyl\s*sulfoxide|dimethylsulfoxide|glycerol|acetonitrile"
                r"|(?:iso)?propanol|dioxane|acetone|trifluoroethanol|dimethylformamide|DMF|formamide"
@@ -66,9 +77,12 @@ _COSOLVENTS = (r"methanol|ethanol|DMSO|dimethyl\s*sulfoxide|dimethylsulfoxide|gl
 _IONIC_LIQUIDS = (r"[\w,()-]*(?:imidazolium|pyridinium|pyrrolidinium|piperidinium|phosphonium"
                   r"|morpholinium)[\w-]*")
 #: Surfactants and detergents, and the ionic liquids, named as present.
-_SURFACTANTS = (r"cetyltrimethylammonium\w*|CTAB\b|CTAC\b|sodium\s+dodecyl\s+sulfate|SDS\b"
+_SURFACTANTS = (r"cetyltrimethylammonium\w*|CTAB\b|CTAC\b|sodium\s+dodecyl\s+sulfate|SDS\b(?!-PAGE)"
                 r"|dodecyltrimethylammonium\w*|DTAB\b|AOT\b|Aerosol[- ]OT|Triton\s*X-?\d+|Tween[- ]?\d+"
-                r"|Brij[- ]?\d+|CHAPSO?\b|n-?dodecyl[- ](?:sulfate|maltoside|beta-D-maltoside)|"
+                r"|Brij[- ]?\d+|CHAPSO?\b|(?:n-?)?dodecyl[- ](?:sulfate|maltoside|beta-D-maltoside)"
+                r"|DDM\b|Nonidet(?:\s*P-?40)?|NP-?40\b"
+                r"|(?:n-?)?(?:beta-)?octyl[- ]?(?:beta-(?:D-)?)?gluco(?:pyrano)?side|digitonin\b"
+                r"|(?:sodium\s+)?(?:deoxy)?cholate\b|lauryl\s+maltose\s+neopentyl\s+glycol|"
                 + _IONIC_LIQUIDS)
 
 #: (pattern, what the row measured). First match decides.
@@ -76,17 +90,39 @@ _SURFACTANTS = (r"cetyltrimethylammonium\w*|CTAB\b|CTAC\b|sodium\s+dodecyl\s+sul
 #: also measured the nonsulfated form.
 SULFATED_FORM = "the sulfated form of the enzyme"
 
+#: Labels saying what was in the assay, not what the protein was. The enzyme
+#: can be the native one, so its note says that instead (`construct_sentence`),
+#: and a preference reads the two apart (`altered_protein`, `altered_assay`).
+ASSAY_LABELS = frozenset({
+    "an assay with a cosolvent or denaturant added", "an assay with a compound added",
+    "an assay with a surfactant or ionic liquid added", "a solvent-isotope assay (in D2O)",
+    "the enzyme with another protein present", "the enzyme inside permeabilised cells"})
+
 _CONSTRUCTS = (
     (re.compile(r"\bchimer(?:a|ic)\w*|\bdomain[- ]swap\w*|\b\w+dom-\w+", re.IGNORECASE),
      "a chimeric construct"),
     (re.compile(r"\b(?:[NC]|carboxyl|amino)-?(?:terminal\s+)?(?:half|domain)\b|\b[NC]dom\b|\b(?:isolated|catalytic|catalyctic|single)"
-                r"\s+domain\b|\bdomain\s+(?:construct|only)\b", re.IGNORECASE),
+                r"\s+domain\b|\bdomain\s+(?:construct|only)\b"
+                # "isolated NBD1/NBD2 mixture", "the NBF1+R segment" (human
+                # CFTR, EC 5.6.1.6): fragments whose Km for ATP is 80 times
+                # below the full-length protein's, read as the native enzyme.
+                r"|\bisolated\s+NB[DF]\d|\bNB[DF]\d(?:\+R)?\s+(?:segment|fragment|domain)\b", re.IGNORECASE),
      "an isolated domain"),
+    # "pH 7.5, nucleotide binding domain 1 and 2" (the same page, ref 656248):
+    # whether as a fragment or as one site of the whole, it does not say.
+    (re.compile(r"(?:^|(?<=[,;]\s))nucleotide[- ]binding\s+(?:domain|fold)s?\s+\d(?:\s+and\s+\d)?(?=\s*(?:[,;]|$))",
+                re.IGNORECASE),
+     "a named domain of the enzyme"),
     (re.compile(r"\b[NC]-terminal\b[^,;]{0,30}\b(?:addition|extension|deletion|truncation)\b|\btruncat\w+|\bdeletion\s+(?:mutant|construct|variant)\b", re.IGNORECASE),
      "a truncated or extended construct"),
     # "recombinant wild-type enzyme in fusion with Aga2" (glucose oxidase,
     # ref 743744): yeast surface display, the enzyme tethered to a protein.
+    # "GST fusion UMP-CMP kinase" (human CMPK1, EC 2.7.4.14): the partner
+    # first and the enzyme after, chosen as the native row over a His-tagged one.
     (re.compile(r"\bfusion\s+(?:protein|enzyme|construct)\b|\bfused\s+(?:to|with)\b"
+                r"|\b(?:GST|MBP|SUMO|GFP|thioredoxin|Trx|NusA|glutathione\s+S-transferase"
+                r"|maltose[- ]binding\s+protein)[- ](?:fusion|fused)\b" + _NOT_A_SUBSTRATE +
+                
                 r"|\bin\s+fusion\s+with\b|\bfusion\s+with\b|\bsurface[- ]displayed\b", re.IGNORECASE),
      "a fusion construct"),
     # "in complex with monomer from Trypanosoma cruzi, pH 7.4, 25°C"
@@ -104,6 +140,9 @@ _CONSTRUCTS = (
                 r"(?:enzyme|crystal|aggregate)", re.IGNORECASE),
      "an immobilised enzyme"),
     (re.compile(r"\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-modified\b|\bchemically\s+modified\b"
+                # "S-nitrosoglutathione treated enzyme" (EC 1.11 series).
+                r"|(?<!non-)(?<!non )(?<!not )\b" + _CONTROL + r"[A-Za-z][\w-]*[- ]treated\s+(?:enzyme|protein)\b"
+                + _NOT_A_SUBSTRATE +
                 r"|\bmodified\s+enzyme\b|\bpegylat\w+|\bglycated\b|\bacetylated\s+enzyme\b"
                 # "enzyme with O-carboxymethyl-poly-beta-cyclodextrin attached
                 # to surface" (bovine trypsin and BAEE, ref 668032, beside its
@@ -173,14 +212,42 @@ _CONSTRUCTS = (
                 r"with\s+[^,;]{1,60}?\s+for\s+\d+\s*(?:days?|weeks?|months?)\b"
                 r"|\b(?:animals|mice|rats)\s+(?:were\s+)?treated\s+with\b", re.IGNORECASE),
      "the enzyme of animals treated in vivo"),
+    # "enzyme purified from plants exposed to simulated acid rain" (EC
+    # 7.1.2.1): the enzyme of a stressed organism, returned without a word.
+    (re.compile(r"\b(?:plants?|seedlings?|cells?|leaves|roots|animals|mice|rats|cultures?)\s+"
+                r"(?:were\s+)?(?:exposed|subjected)\s+to\b", re.IGNORECASE),
+     "the enzyme of an organism under an experimental treatment"),
+    # "enzyme in situ, toluene-treated cells" (EC 4.2.1.30): assayed inside
+    # cells whose membrane was opened, not as the isolated enzyme.
+    (re.compile(r"(?<!non-)(?<!not )\b(?:toluene|detergent|digitonin|saponin|Triton(?:\s*X-?\d+)?)[- ]treated\s+cells\b"
+                r"|(?<!non-)(?<!not )\bpermeabili[sz]ed\s+(?:\w+\s+){0,2}cells\b", re.IGNORECASE),
+     "the enzyme inside permeabilised cells"),
+    # "catalytic alliinase-specific variable domain of the heavy chain of a
+    # heavy-chain antibody" (EC 4.4.1.4): BRENDA files a catalytic antibody
+    # beside the enzyme it imitates.
+    (re.compile(r"\bcatalytic\s+(?:monoclonal\s+|polyclonal\s+)?antibod(?:y|ies)\b|\babzymes?\b"
+                r"|\bvariable\s+domain\b[^,;]{0,60}\bantibod(?:y|ies)\b", re.IGNORECASE),
+     "a catalytic antibody"),
+    # "wild-type Dicer-2 in presence of protein R2D2 at equimolar level"
+    # (EC 3.1.26.3): the enzyme with a partner protein, not the enzyme alone.
+    (re.compile(r"\b(?:in\s+(?:the\s+)?)?presence\s+of\s+(?:\S+\s+){0,2}?(?:partner\s+|accessory\s+"
+                r"|regulatory\s+|binding\s+)?protein\s+[A-Z][A-Za-z0-9-]*\d[A-Za-z0-9-]*\b"),
+     "the enzyme with another protein present"),
     # "recombinant His12-tagged wild type enzyme" (Streptomyces xylose
     # isomerase, ref 728730) beside the same paper's "native wild type
     # enzyme", whose kcat is 7-fold higher: a tagged construct (fifth
     # round, R5V1-12).
     # "His-taggged" (sic; human CES1, ref 752090) is a tag too: BRENDA's
     # typos are read, not trusted to miss (sixth round, NEW-08).
-    (re.compile(r"\b(?:His|histidine|hexahistidine|GST|MBP|FLAG|Strep|SUMO)\d*[- ]?(?:tag+(?:g*ed)?)\b"
-                r"|\b(?:N|C)-terminal(?:ly)?\s+(?:His|histidine)\d*[- ]?tag", re.IGNORECASE),
+    # "N-terminal polyhistidine tag" (EC 1.13.12.22) and "C-term tagged
+    # enzyme" (EC 1.1.1.200) are tags too, and were returned with no word of it.
+    (re.compile(r"\b(?:poly-?|hexa-?|deca-?|\d+x?-?)?(?:His|histidine|GST|MBP|FLAG|Strep|SUMO)"
+                r"\)?(?:x?\d+)?[- ]?(?:tag+(?:g*ed)?)\b" + TAG_IS_GONE +
+                r"|\b[NC]-?term(?:inal(?:ly)?|inus)?\.?[- ]+(?:[\w()-]+[- ])?tag(?:s|g*ed)?\b" + TAG_IS_GONE +
+                # "Sf/YCF1-His vesicles" (EC 7.2.2.2): the gene's name, then the tag.
+                # Capitals only: "Arg8-His9" is a peptide.
+                r"|(?<!substrate )(?<!peptide )(?-i:\b[A-Z]{2,5}\d{1,3}-His\d{0,2}\b)(?!-)",
+                re.IGNORECASE),
      "a tagged construct"),
     # "recombinant refolded His-taggged wild-type enzyme" (CES1, ref 752090):
     # an enzyme refolded from inclusion bodies is a preparation of its own,
@@ -201,7 +268,19 @@ _CONSTRUCTS = (
     (re.compile(r"\b(?:presence|addition)\s+of\s+(?:\d+(?:\.\d+)?\s*(?:[mµu]?M|%)\s*"
                 r"(?:\(?[vw]/[vw]\)?\s*)?)?(?:" + _SURFACTANTS + r")"
                 r"|\b\d+(?:\.\d+)?\s*(?:[mµu]?M|%)\s*(?:\(?[vw]/[vw]\)?\s*)?(?:" + _IONIC_LIQUIDS + r")"
-                r"|\bin\s+(?:an?\s+|the\s+)?ionic\s+liquids?\b", re.IGNORECASE),
+                r"|\bin\s+(?:an?\s+|the\s+)?ionic\s+liquids?\b"
+                # "50 mM Tris-HCl, 0.2% octyl-beta-D-glucopyranoside" (EC
+                # 5.1.99.4), "purified enzyme in amphipol" (5.6.1.6),
+                # "amphiphilic system" (1.14.18.2): the surfactant as one item
+                # of the conditions, with no "presence of" (second held-out
+                # benchmark, 2026-12-26).
+                # "0%" is the control. A molar amount is read for the ones no
+                # enzyme here has as its substrate (cholate and SDS can be).
+                r"|(?<![\d.])(?!0+(?:\.0*)?\s*%)\d+(?:\.\d+)?\s*%\s*(?:\(?[vw]/[vw]\)?\s*)?(?:" + _SURFACTANTS + r")"
+                r"|(?<![\d.])(?!0+(?:\.0*)?\s*[mµu]?M)\d+(?:\.\d+)?\s*[mµu]?M\s+(?:CHAPSO?\b|DDM\b|Triton\s*X-?\d+|Tween[- ]?\d+|Brij[- ]?\d+)"
+                r"|\bin\s+(?:Triton\s*X-?\d+|deoxycholate|cholate|CHAPSO?)/\w+"
+                r"|\bin\s+(?:an?\s+)?amphipols?\b|\bamphiphilic\s+system\b"
+                r"|\bin\s+[^,;]{0,60}\bdetergent\s+micelles\b", re.IGNORECASE),
      "an assay with a surfactant or ionic liquid added"),
     (re.compile(r"\bsubtype\s+[A-Z0-9]{1,3}\b|\bclade\s+[A-Z]\b|\bdrug[- ]resistant\b"
                 r"|\bmultidrug[- ]resistant\b", re.IGNORECASE),
@@ -261,15 +340,91 @@ def one_product_formed(commentary: Optional[str]) -> Optional[str]:
 def construct_of(commentary: Optional[str]) -> Optional[str]:
     """What non-native form of the enzyme, or what added cosolvent, the row
     names, with the words that say so: "an isolated domain ('C-domain')".
-    None for a row naming none. A mention after "without" / "absence of"
-    ("without addition of methanol") is the control, not the construct."""
+    None for a row naming none. The protein before the assay, when a row names
+    both. A mention after "without" / "absence of" ("without addition of
+    methanol") is the control, not the construct."""
+    return altered_protein(commentary) or altered_assay(commentary)
+
+
+def altered_protein(commentary: Optional[str]) -> Optional[str]:
+    """`construct_of`, for alterations of the protein alone."""
+    return _first_construct(commentary, assay=False)
+
+
+def altered_assay(commentary: Optional[str]) -> Optional[str]:
+    """`construct_of`, for what the assay had in it alone. Kept apart from the
+    protein: every row of one paper on EC 5.1.99.4 is in octyl glucoside, and
+    counted together with the tag, the detergent made its His-tagged row
+    (358 1/s) as good as its untagged one (450 1/s)."""
+    return _first_construct(commentary, assay=True)
+
+
+def construct_sentence(commentary: Optional[str]) -> Optional[str]:
+    """What a report says beside a value whose row names a construct or an
+    altered assay. A detergent in the buffer does not make the enzyme another
+    one, so only an altered protein is called "not the native enzyme"."""
+    protein, assay = altered_protein(commentary), altered_assay(commentary)
+    if not protein and not assay:
+        return None
+    if not protein:
+        return f"the row measured {assay}, and the constant can differ without that"
+    return (f"the row measured {protein}, not the native enzyme"
+            + (f", in {assay}" if assay and assay.startswith("an assay") else ""))
+
+
+#: "variant I22/S175" (human methionine synthase reductase, EC 1.16.1.8) is a
+#: natural polymorphism; "enzyme variant D9" (Aspergillus niger monoamine
+#: oxidase, ref 764280) is an evolved mutant. The commentary does not say which
+#: it is, so neither does the note. A splice variant is an isoform, and a
+#: deletion variant a construct, read elsewhere.
+_NAMED_VARIANT = re.compile(
+    r"(?<!splice )(?<!splicing )(?<!deletion )\bvariant\s+"
+    r"[ACDEFGHIKLMNPQRSTVWY]\d{1,4}(?:/[ACDEFGHIKLMNPQRSTVWY]\d{1,4})*\b(?!-)")
+
+
+def named_variant(commentary: Optional[str]) -> Optional[str]:
+    """"variant I22/S175" for a row naming a variant by residue and position
+    with no replacement, or None."""
+    m = _NAMED_VARIANT.search(commentary or "")
+    return m.group(0) if m else None
+
+
+def named_variant_sentence(commentary: Optional[str]) -> Optional[str]:
+    """What a report says beside such a row's value."""
+    name = named_variant(commentary)
+    return name and (f"the row measured one named variant of the enzyme ({name!r}); BRENDA does not say "
+                     "whether it is natural or engineered, and other forms can differ")
+
+
+def _first_construct(commentary: Optional[str], assay: bool) -> Optional[str]:
     text = commentary or ""
     for pattern, what in _CONSTRUCTS:
+        if (what in ASSAY_LABELS) != assay:
+            continue
         for m in pattern.finditer(text):
-            if _NEGATED.search(text[max(0, m.start() - 40):m.start()]):
+            before = text[max(0, m.start() - 40):m.start()]
+            if _NEGATED.search(before):
+                continue
+            if what in ("a tagged construct", "a fusion construct") and _TAKEN_OFF.search(before):
                 continue
             return f"{what} ({m.group(0).strip()!r})"
     return None
+
+
+_PHOSPHO_STATE = re.compile(
+    r"\b(?P<no>not\s+|un[- ]?|non[- ]?|de[- ]?)?(?:hyper|auto)?phosphorylated\s+"
+    r"(?:(?:wild[- ]type|recombinant|native)\s+)?(?:enzyme|kinase|form\s+of\s+the\s+(?:enzyme|kinase))\b"
+    + _NOT_A_SUBSTRATE, re.IGNORECASE)
+
+
+def phosphorylation_state(commentary: Optional[str]) -> Optional[str]:
+    """"phosphorylated" or "unphosphorylated" when the row says which form of
+    the enzyme it measured, else None. Said, never preferred: neither is "the
+    native enzyme". RNase III is isolated without the phosphate (EC 3.1.26.3),
+    and a protein kinase is often active only with it, so setting the
+    phosphorylated row aside carried a kinase's dead form."""
+    m = _PHOSPHO_STATE.search(commentary or "")
+    return None if not m else "unphosphorylated" if m.group("no") else "phosphorylated"
 
 
 #: A value computed, not measured: "predicted Ki value" (zanamivir and
@@ -801,6 +956,6 @@ def distinct_values(rows: Iterable[dict]) -> set:
 
 
 __all__ = [
-    "accessions", "condition_words", "construct_of", "half_saturation", "is_ion",
+    "accessions", "condition_words", "altered_assay", "altered_protein", "construct_of", "construct_sentence", "half_saturation", "is_ion",
     "isoforms_of_accessions", "mutant_twins", "proteins_in_organism_of", "same_measurement",
 ]

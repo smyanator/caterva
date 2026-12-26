@@ -433,8 +433,17 @@ for _filed, _is in _NATURAL_FORMS:
 del _filed, _is, _target
 
 
+#: "D-CMP", "D-ATP", "D-dCMP": the D- of the sugar, which every natural
+#: nucleotide has, written out by a paper comparing it with the L- form.
+_D_NUCLEOTIDE = re.compile(r"^D-(?=d{0,2}[ACGTUIX][MDT]P$)")
+
+
 def identity_key(name: str) -> str:
     """The key every spelling of one compound shares (module docstring)."""
+    # Before case and hyphens are folded, where "D-CMP" and "dCMP" become one
+    # key: a search for D-CMP, the ribonucleotide, answered with the
+    # deoxyribonucleotide's Km (UMP/CMP kinase, EC 2.7.4.14).
+    name = _D_NUCLEOTIDE.sub("", (name or "").strip())
     alias = _ALIAS_KEYS.get(_alias_key(name))
     if alias is not None:
         name = alias

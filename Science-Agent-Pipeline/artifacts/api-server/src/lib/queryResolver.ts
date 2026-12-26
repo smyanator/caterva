@@ -1367,6 +1367,21 @@ async function applyKineticResolution(
           agentResult.availableInTheOrganism ?? undefined,
         );
       }
+      const computed = agentResult.computedValues ?? [];
+      if (computed.length > 0) {
+        // The page has rows, all predicted: "nothing found" alone would send
+        // the reader to a page that seems to contradict it.
+        const existing = provenanceUpdates[key];
+        provenanceUpdates[key] = {
+          ...existing,
+          unresolvedReason: existing?.unresolvedReason ?? "not_found",
+          note: [
+            existing?.note,
+            `BRENDA's rows for it (${computed.join("; ")}) were predicted or modelled, ` +
+              `not measured, so none was used.`,
+          ].filter(Boolean).join(" "),
+        };
+      }
       // THE OFFER GOES IN THE PROVENANCE NOTE, NOT IN A FLAG.
       //
       // The first attempt pushed a flag. A probe showed why that reaches

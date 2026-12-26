@@ -107,6 +107,25 @@ _AA = "ACDEFGHIKLMNPQRSTVWY"
 #: matched in the first place.
 _POINT_MUTATION_RE = re.compile(rf"\b(?:[{_AA}]\d{{1,4}}[{_AA}])+\b")
 
+#: A change to the protein's sequence named by what was done to a loop:
+#: "APOBEC3A loop 1 lengthening" (EC 3.5.4.38), returned as APOBEC3A's own
+#: Km because it names neither a substitution nor the word "mutant".
+_LOOP_CHANGE_RE = re.compile(
+    r"(?<!stem[- ])(?<!hairpin[- ])(?<!anticodon[- ])\bloops?(?:\s+[A-Z]?\d+)?\s+(?:lengthening|shortening|swap(?:ped|ping)?|deletion|insertion"
+    r"|exchange|graft(?:ed|ing)?|replacement)\b", re.IGNORECASE)
+
+
+def _loop_change(text: str):
+    """The match of `_LOOP_CHANGE_RE`, unless its clause is about a substrate
+    or a nucleic acid ("dsRNA substrate with loop deletion")."""
+    m = _LOOP_CHANGE_RE.search(text)
+    if m:
+        start = max(text.rfind(",", 0, m.start()), text.rfind(";", 0, m.start())) + 1
+        clause = re.split(r"[,;]", text[start:], maxsplit=1)[0]
+        if re.search(r"\bsubstrate|[RD]NA", clause):
+            return None
+    return m
+
 #: "wild-type", "wild type", "wildtype", "native enzyme".
 #:
 #: "native" ALONE is not enough -- BRENDA also writes "native gel" and
@@ -178,8 +197,23 @@ class VariantVerdict(BaseModel):
         return self.status == "wild_type"
 
 
-def classify(commentary: str | None) -> VariantVerdict:
-    """Classify one BRENDA commentary cell.
+def _enzyme_text(text: str, compound: str | None) -> str:
+    """`text` without the substitution codes that belong to the compound.
+
+    BRENDA's EC 6.1.1.16 row for "tRNA3CysG57A" says "substrate tRNA3Cys
+    isoacceptor 3, containing a G57A mutation": the mutation is the tRNA's,
+    the enzyme is wild type, and the row was withheld as a mutant enzyme's.
+    A code is the compound's when the compound's own name carries it; any
+    other code, and the word "mutant", still speak of the enzyme."""
+    if not compound:
+        return text
+    return _POINT_MUTATION_RE.sub(
+        lambda m: " " if m.group(0) in compound else m.group(0), text)
+
+
+def classify(commentary: str | None, compound: str | None = None) -> VariantVerdict:
+    """Classify one BRENDA commentary cell, and the compound cell beside it
+    when the caller has it (`_enzyme_text`).
 
     Order matters. An explicit mutation code beats the word "wild-type",
     because BRENDA writes commentaries like "Y124C mutant of the wild-type
@@ -197,7 +231,8 @@ def classify(commentary: str | None) -> VariantVerdict:
     text = commentary.strip()
     recombinant = bool(_RECOMBINANT_RE.search(text))
 
-    point = _POINT_MUTATION_RE.search(text)
+    text = _enzyme_text(text, compound)
+    point = _POINT_MUTATION_RE.search(text) or _loop_change(text)
     word = _MUTANT_WORD_RE.search(text)
     if point or word:
         evidence = (point or word).group(0)

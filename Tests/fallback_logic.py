@@ -272,6 +272,13 @@ class KineticResult(BaseModel):
     #: none is reported as one.
     implausible_values: "list[str]" = []
 
+    #: Every row BRENDA holds for this enzyme, organism and compound, as
+    #: "2.0 1/s (BRENDA ref 698743)", when each says it was computed
+    #: ("predicted, in the presence of 5.6 mM external K+") and none was
+    #: measured. Set on a result that found nothing, so the refusal does not
+    #: read as "BRENDA has no such row" to someone looking at the row.
+    computed_values: "list[str]" = []
+
     #: Variant descriptors ("Y124C", "isozyme H4") for rows that WERE found
     #: and were withheld because they measure a variant rather than the
     #: enzyme. Populated only for source="variant_withheld".
@@ -662,6 +669,7 @@ def _brenda_entries(
     uniprot_provider: UniprotProvider,
     taxon_id_provider: TaxonIdProvider = enzyme_lookup.fetch_taxon_id,
     table_label: str = KM_TABLE_LABEL,
+    computed: "list | None" = None,
 ) -> list[BRENDAKmEntry]:
     html = html_provider(ec_number)
     fallback_uniprot = _resolve_fallback_uniprot(
@@ -700,7 +708,11 @@ def _brenda_entries(
     # they're data-quality problems, not answers.
     entries = [e for e in entries if not e.flagged]
     # Nor a computed value: "predicted Ki value" is no measurement
-    # (row_form.predicted; fifth round of the real-values review).
+    # (row_form.predicted; fifth round of the real-values review). The rows
+    # left out are kept where the caller asked for them, so a refusal can say
+    # that they are all there is.
+    if computed is not None:
+        computed.extend(e for e in entries if row_form.predicted(getattr(e, "conditions", None)))
     entries = [e for e in entries if not row_form.predicted(getattr(e, "conditions", None))]
     if table_label != KI_TABLE_LABEL and entries:
         inhibitors = _inhibitor_keys(ec_number, html) | _activator_keys(ec_number, html)
@@ -1199,16 +1211,38 @@ PLAUSIBLE_FOR_SELECTION = {
     "km": (1e-7, 1e4, "mM"),
 }
 
+
+#: The kcat below which a row is refused even with no other to prefer: less
+#: than one turnover a day (1/86400 s). Lower than the 1e-3 that sets a row
+#: aside, because the two questions differ. Beside an ordinary row, a kcat of
+#: 5e-4 is probably a unit slip and there is something better to carry. Alone,
+#: it is what the paper reports, and slow enzymes exist: human ethanolamine
+#: kinase 0.00016 1/s (BRENDA ref 642040), Drosophila Dicer-2 on a 515 bp RNA
+#: 0.0005 1/s (ref 716223). Both were refused as "a number no enzyme has"
+#: (held-out benchmark, 2026-12-24; ADR 0183). Such a value is carried with a
+#: note saying how slow it is (`_row_notes`).
+KCAT_WITHHOLD_BELOW_PER_S = 1.0 / 86400.0
+
+
+def _withhold_range(quantity):
+    """(low, high, unit) outside which a constant is refused, or None."""
+    bounds = PLAUSIBLE_FOR_SELECTION.get(quantity)
+    if bounds and quantity == "kcat":
+        return (KCAT_WITHHOLD_BELOW_PER_S, bounds[1], bounds[2])
+    return bounds
+
+
 def _implausible_withheld(best, rows, quantity, log, tier):
-    """A not-found result when the row chosen is outside the plausible range,
-    which `_best_evidenced` allows only when EVERY row is (it sets
-    implausible rows aside whenever a plausible one exists); None otherwise.
+    """A not-found result when the row chosen is outside the range a constant
+    can have (`_withhold_range`), which `_best_evidenced` allows only when
+    EVERY row is outside the plausible one (it sets implausible rows aside
+    whenever a plausible one exists); None otherwise.
 
     The carbonic anhydrase kcat of 1e-06 1/s was carried as GROUNDED while
     its rows had plausible company; with none, the choice would still be a
     number no enzyme has, so nothing is reported and the rows are named."""
     q = _quantity_of(rows, quantity)
-    bounds = PLAUSIBLE_FOR_SELECTION.get(q)
+    bounds = _withhold_range(q)
     if not bounds or best is None:
         return None
     low, high, unit = bounds
@@ -1216,7 +1250,7 @@ def _implausible_withheld(best, rows, quantity, log, tier):
         return None
     values = [f"{e.km_value:g} {getattr(e, 'unit', None) or unit} (BRENDA ref {_ref(e)})" for e in rows]
     log.append(f"{tier}: every candidate {q} row is outside the physically plausible range "
-               f"({low:g} to {high:g} {unit}): {'; '.join(values)}; none is reported as a "
+               f"({low:.2g} to {high:g} {unit}): {'; '.join(values)}; none is reported as a "
                f"measurement (a unit slip or a misfiled row is far likelier)")
     return KineticResult(
         found=False,
@@ -1489,14 +1523,24 @@ def _row_notes(entry, quantity) -> list:
                      + (f" (a Hill coefficient of {hill.group(1)})" if hill else "")
                      + ": the inhibitor binds at more than one site, as an allosteric inhibitor "
                        "does, and a one-site model of inhibition leaves that out")
+    slowest = PLAUSIBLE_FOR_SELECTION["kcat"][0]
+    if quantity == "kcat" and entry.km_value and entry.km_value < slowest:
+        hours = 1.0 / entry.km_value / 3600.0
+        notes.append(f"the turnover is very slow (one every {hours:.2g} hours; almost every enzyme is "
+                     f"faster than {slowest:g} 1/s): no faster row was left to choose from, so it is "
+                     "carried as reported, but a unit slip (per minute, or a specific activity) "
+                     "would look the same, so check the paper")
     if _is_mutant(entry):
         # Carried only when asked for ("IDH1 R132H") or when no wild-type
         # row exists; either way the reader is told it is a mutant's.
         notes.append(f"the row measured a mutant enzyme ({_variant_words(entry)!r}), not the "
                      "wild type")
-    construct = row_form.construct_of(text)
+    construct = row_form.construct_sentence(text)
     if construct:
-        notes.append(f"the row measured {construct}, not the native enzyme")
+        notes.append(construct)
+    phospho = row_form.phosphorylation_state(text)
+    if phospho:
+        notes.append(f"the row measured the {phospho} form of the enzyme; the other form's constant can differ")
     product = row_form.one_product_formed(text)
     if product:
         notes.append(f"the row measured the formation of one product ({product}), which is not "
@@ -1508,6 +1552,9 @@ def _row_notes(entry, quantity) -> list:
         # without a word (sixth round's polish, V6R1-05).
         notes.append(f"the row measured allozyme {allozyme.group(1)}, one named genetic variant of "
                      "the enzyme; other allozymes can differ")
+    named = row_form.named_variant_sentence(text)
+    if named and not _is_mutant(entry):
+        notes.append(named)
     reaction = _REACTION_NAMED.search(text or "")
     if reaction:
         # "CYP3A4, desulfuration ... to fenthion-oxon" (ref 706823) beside the
@@ -1903,6 +1950,11 @@ def _best_evidenced(
     set_aside = []
 
     bounds = PLAUSIBLE_FOR_SELECTION.get(q)
+    if bounds and not any(bounds[0] <= e.km_value <= bounds[1] for e in rows):
+        # No plausible row to prefer: what is refused outright is still set
+        # aside beside a merely slow one (Bacillus RNase P, 1.1e-05 beside
+        # 5.6e-05 1/s, both ref 655044, was refused whole for its median).
+        bounds = _withhold_range(q)
     if bounds and len(rows) > 1:
         low, high, unit = bounds
         implausible = [e for e in rows if not (low <= e.km_value <= high)]
@@ -1911,14 +1963,14 @@ def _best_evidenced(
             for e in implausible:
                 side = "below" if e.km_value < low else "above"
                 reason = (f"{e.km_value:g} {unit} is {side} the physically plausible range "
-                          f"for a {q} ({low:g} to {high:g} {unit})")
+                          f"for a {q} ({low:.2g} to {high:g} {unit})")
                 set_aside.append({"value": float(e.km_value), "unit": getattr(e, "unit", unit),
                                   "reference_id": getattr(e, "reference_id", None),
                                   "reason": reason})
             listed = "; ".join(f"{s['value']:g} {unit} (BRENDA ref {s['reference_id'] or '?'})"
                                for s in set_aside)
             passed_over.append(f"{len(implausible)} physically implausible row(s) set aside "
-                               f"(outside {low:g} to {high:g} {unit}): {listed}")
+                               f"(outside {low:.2g} to {high:g} {unit}): {listed}")
             log.append(f"{tier}: set aside {len(implausible)} of {len(entries)} row(s) as "
                        f"physically implausible for a {q}: {listed}")
 
@@ -2031,21 +2083,34 @@ def _best_evidenced(
                            + ") passed over for the same paper's row of the reaction as a whole"),
            "of the reaction as a whole where the same paper also measured one product's formation")
 
+    prefer(lambda e: not row_form.named_variant(getattr(e, "conditions", None)),
+           lambda n, out: (f"{n} row(s) of a named variant ("
+                           + ", ".join(sorted({row_form.named_variant(e.conditions) for e in out}))
+                           + ") passed over for rows naming none"),
+           "naming no variant of the enzyme")
+
     # Constructs (an isolated domain, a chimera, a modified or immobilised
-    # enzyme, a cosolvent, another subtype) after native rows.
-    prefer(lambda e: not row_form.construct_of(getattr(e, "conditions", None)),
+    # enzyme, another subtype) after native rows; then, of what is left, an
+    # assay with a cosolvent or detergent after a plain one. Two steps: a
+    # detergent in every row must not hide which of them is tagged.
+    prefer(lambda e: not row_form.altered_protein(getattr(e, "conditions", None)),
            lambda n, out: (f"{n} row(s) measuring a construct or altered preparation ("
-                           + "; ".join(sorted({row_form.construct_of(e.conditions) for e in out}))
+                           + "; ".join(sorted({row_form.altered_protein(e.conditions) for e in out}))
                            # A sulfated row beside its nonsulfated one: neither
                            # is called native (human trypsin is secreted
                            # sulfated; sixth round's polish, R6A1-02).
                            + (") passed over for rows without that alteration or modification "
                               "(which of the sulfated and nonsulfated forms is the native one is "
                               "not judged here)"
-                              if any((row_form.construct_of(e.conditions) or "").startswith(
+                              if any((row_form.altered_protein(e.conditions) or "").startswith(
                                   row_form.SULFATED_FORM) for e in out)
                               else ") passed over for rows of the native enzyme")),
-           "of the native enzyme (no construct, modification or cosolvent named)")
+           "of the native enzyme (no construct or modification named)")
+    prefer(lambda e: not row_form.altered_assay(getattr(e, "conditions", None)),
+           lambda n, out: (f"{n} row(s) measuring "
+                           + "; ".join(sorted({row_form.altered_assay(e.conditions) for e in out}))
+                           + " passed over for rows naming no such addition or treatment"),
+           "of a plain assay (no cosolvent, detergent or other addition named)")
 
     if q == "km":
         prefer(lambda e: not row_form.half_saturation(getattr(e, "conditions", None)),
@@ -3380,10 +3445,18 @@ def resolve_kinetic_value(
     model_substrate = model_substrate or None
 
     log.append(f"BRENDA exact: {enzyme_ec}, {organism}, {substrate} ({quantity})")
+    computed: list = []
     exact = _brenda_entries(
         enzyme_ec, organism, substrate, html_provider, uniprot_provider,
-        taxon_id_provider, table_label=table_label,
+        taxon_id_provider, table_label=table_label, computed=computed,
     )
+    # Only when they are all there is: beside a measured row they are noise.
+    computed_values = [] if exact else [
+        f"{e.km_value:g} {e.unit} (BRENDA ref {_ref(e)})" for e in computed]
+    if computed_values:
+        log.append(f"BRENDA's {len(computed_values)} {quantity} row(s) for {organism} and {substrate} "
+                   f"say they were predicted or modelled, not measured, and are not used: "
+                   + "; ".join(computed_values))
     if exclude_references and exact:
         excluded = {str(r) for r in exclude_references}
         kept = [e for e in exact if str(getattr(e, "reference_id", None)) not in excluded]
@@ -3584,6 +3657,7 @@ def resolve_kinetic_value(
         return KineticResult(
             found=False,
             source="cross_species_withheld",
+            computed_values=computed_values,
             cross_species_organisms_available=organisms,
             cross_species_variant_only=variant_only,
             cross_species_isozyme_only=isozyme_only,
@@ -3665,6 +3739,7 @@ def resolve_kinetic_value(
             return KineticResult(
                 found=False,
                 source="cross_species_too_distant",
+                computed_values=computed_values,
                 cross_species_organisms_available=sorted(
                     {e.organism for e in broad if e.organism}
                 ),
@@ -3815,6 +3890,7 @@ def resolve_kinetic_value(
             found=False,
             source="not_found",
             substrates_available=available,
+            computed_values=computed_values,
             search_log=log,
         )
 
@@ -3873,6 +3949,7 @@ def resolve_kinetic_value(
             literature_candidates=candidates,
             substrates_available=_nothing_matched(
                 enzyme_ec, substrate, html_provider, table_label, []),
+            computed_values=computed_values,
             search_log=log,
         )
 
@@ -3888,6 +3965,7 @@ def resolve_kinetic_value(
         found=False,
         source="not_found",
         substrates_available=available,
+        computed_values=computed_values,
         search_log=log,
     )
 

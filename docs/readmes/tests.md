@@ -2,7 +2,7 @@
 
 Part of [**Caterva**](https://github.com/smyanator/caterva) — scientific computing for teaching labs.
 
-The literature layer and its 96 files — 2,009 tests.
+The literature layer and its 96 files — 2,115 tests.
 
 This is what makes Caterva more than a solver: the resolvers that fetch real
 measured kinetic parameters from BRENDA and PubMed, the citation verifier, and the

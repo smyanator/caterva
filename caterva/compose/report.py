@@ -1560,13 +1560,12 @@ def _construct_note(record: Any) -> Optional[str]:
     try:
         from caterva.checkout import literature_module
 
-        construct = literature_module("row_form").construct_of(text)
+        construct = literature_module("row_form").construct_sentence(text)
     except Exception:  # noqa: BLE001 - without the literature layer, no such note
         return None
     if not construct:
         return None
-    return (f"the row measured {construct}, not the native enzyme: read the value as that "
-            "preparation's")
+    return f"{construct}: read the value as that preparation's" if "not the native" in construct else construct
 
 
 _ALLOZYME = re.compile(r"\ballozyme\s+([A-Z][A-Za-z0-9]{0,7})(?![A-Za-z0-9])")
@@ -1587,9 +1586,12 @@ def _named_variant_notes(record: Any) -> List[str]:
     try:
         from caterva.checkout import literature_module
 
-        product = literature_module("row_form").one_product_formed(text)
+        row_form = literature_module("row_form")
+        product, named = row_form.one_product_formed(text), row_form.named_variant_sentence(text)
     except Exception:  # noqa: BLE001 - without the literature layer, no such note
-        product = None
+        product = named = None
+    if named:
+        out.append(named)
     if product:
         out.append(f"the row measured the formation of one product ({product}), which is not the "
                    "turnover of the reaction as a whole when the enzyme makes several")
