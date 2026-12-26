@@ -43,5 +43,9 @@
   "heldout_rows_csv_identical": true,
   "task_index_tsv_identical": true
  },
- "difference_from_audit": "AUDIT.md, check 4, gives 51a5c5d as the last commit touching both fallback_logic.py and brenda_client.py. git log gives 51a5c5d for fallback_logic.py and d2d94ba for brenda_client.py. Both are ancestors of run_commit."
+ "difference_from_audit": "AUDIT.md, check 4, gives 51a5c5d as the last commit touching both fallback_logic.py and brenda_client.py. git log gives 51a5c5d for fallback_logic.py and d2d94ba for brenda_client.py. Both are ancestors of run_commit.",
+ "update_2026-12-26": {
+  "what": "Commit 46229cf, made after the run, changed Tests/brenda_client.py and Tests/row_form.py (a page is parsed once per lookup). 'same_content_at_head: true' above therefore holds for the HEAD named above and not for later commits. Tests/fallback_logic.py and Tests/http_retry.py are unchanged since run_commit.",
+  "replay": "run_heldout.py --offline and run_supplement.py --offline were repeated at 11c4ae9, which contains 46229cf. 1419 and 87 policy lines and both row files equal the committed ones, except run times (c_seconds) and, in the supplement, request counters."
+ }
 }

@@ -385,3 +385,19 @@ records used (plus a handful fetched and discarded as off-topic). PubMed
 hallucinated citations), `lookup_paper` three times, `get_paper_content` four
 times. bioRxiv `get_preprint` twice. Consensus `search` three times (all
 failed).
+
+## Added in revision (2026-12-26)
+
+- `Bekiaris2020AutoPACMEN` (PMID 31937255), metadata and abstract from PubMed:
+  automatic read-out and processing of enzymatic data from different databases.
+- `Domenzain2022GECKO2`: full text read (PMC9246944). Its automated retrieval
+  takes the BRENDA entries for non-mutant enzymes and, where an organism has
+  none, those of the phylogenetically closest organism. So dropping mutant
+  entries is existing practice and the manuscript says so.
+- `Davidi2016InVivo`: the abstract says that in vitro and in vivo values
+  generally concur (r2 = 0.62 on a log scale, root mean square difference
+  3.5-fold). It is cited in those words, not as evidence of disagreement.
+- No longer cited for claims their abstracts do not make: BarEven2011,
+  Smallbone2010, Stanford2013.
+- A PubMed search for papers on parsing BRENDA found no parser paper. No
+  journal version of `Li2021DLKcatPreprint` was found in PubMed.

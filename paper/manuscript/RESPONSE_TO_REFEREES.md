@@ -1,0 +1,95 @@
+# Response to the referees
+
+Three reports (statistics, enzymology, editor). The reports, like the labels, came from AI reviewers; no human has reviewed this manuscript. Section, table and figure numbers refer to the revised `main.tex`. "Done" means the manuscript or a file changed. "Limitation" means the request needs new human work or new data, so it is stated and not done.
+
+## The main change
+
+All three reports asked for a trivial filter that reads the commentary. It was run (`paper/heldout/keyword_baselines.py`). Dropping rows that say mutant, mutation, mutated or variant (B3) gives 16/376 errors against 17/368 for Caterva and 43/382 for the exact filter; usable answers are 346, 344 and 325. Caterva minus B3 is +0.3 points (95% cluster interval -0.6 to 1.3).
+
+The paper is rebuilt around this. Title, abstract, results, discussion and conclusion say that reading the commentary at all accounts for the whole measured gain and that the resolver showed no measurable advantage over the filter. They also say that this is not proof of equivalence. The original claim is reported as failed.
+
+A new script, `paper/heldout/followup_analyses.py`, computes everything below from existing files. It stops if it disagrees with the earlier result files.
+
+## Statistics
+
+| # | Finding | Action |
+|---|---|---|
+| 1 | No commentary-reading baseline (blocker) | Done. B3 and B5 in Table 3 and Figures 2 and 3; C minus B3 in Table 4. Methods say B3 and B4 are post hoc and B5 is informed by the results. |
+| 2 | No human adjudication, against the protocol (blocker) | Limitation. Cannot be done without an expert. Section 4 quotes the protocol's sentence and says that by its own protocol the manuscript is not ready for submission. Abstract and captions say the labels are provisional or unchecked. |
+| 3 | Statement on the labelling guide out of date; deviation 7 missing | Done. Section 7 names `paper/heldout/labels/GUIDE.md` and says it was added after labelling and scoring. Table S4 has entry 7; the paper's own items are now 8 to 10. |
+| 4 | Version history does not prove the order of protocol, code, labels and scores | Done. Section 4 says only the sampling rule, policies and scores are time-stamped before the data, that harness, labels and results were committed together more than 29 hours after the code commit, and that an earlier run differed in one row identifier. |
+| 5 | Headline analyses post hoc, no multiplicity correction, McNemar p | Done. "What is exploratory" in Section 4, one sentence in the abstract. The p-value is removed; no p-value is given. |
+| 6 | Single-row "no difference" is structural | Done. The column is gone. Section 5.2 explains why and gives the 270 single-row queries: B2 wrong on 5; B3 and Caterva each refused 4 of them. |
+| 7 | Unsure labels silently counted as correct | Done. Stated in Section 4. Table S2 has a line with unsure as error and one with the protocol's literal formula. |
+| 8 | Isozyme rows treated in different ways | Done. Section 5.4 and Table S2 give both schemes for every policy. The sentence on few usable rows withheld is removed. |
+| 9 | The parser selected the sample | Done as far as files allow. The page-rule set (386 queries) is reported beside the headline with intervals for B2, B3, C and C minus B3. Section 5.5 says the headline does not count the parser's misses, contrary to the protocol. Limitation: ineligible pages were not stored, so eligibility cannot be re-derived. |
+| 10 | The claim fails against an informative baseline; give the 11/17 split | Done. Sections 1, 5.3 and 6. For B3 the split is 11 and 5. |
+| 11 | A gain on organism or compound cannot be shown by this design | Done. Section 5.5 says these were hardly tested; Section 5.3 says the gain is confined to variants; the abstract gives the 33 variants of 43. |
+| 12 | Do not argue from overlapping intervals | Done. The comparison is made on paired differences only. |
+| 13 | Few clusters: other intervals | Done. BCa intervals and leave-one-enzyme-out ranges in Table 4. |
+| 14 | Causal wording about row choice | Done. Median selection without reading the commentary gives 43/382, as many as B2 (Section 5.2). |
+| 15 | Tie the replay to a commit | Done. Run commit `d324f2e`. Both replays were repeated at `11c4ae9`: every decision equal, only run times and request counters differ. |
+| 16 | Guard-removal section out of the main text | Done. One paragraph in Section S3. |
+| 17 | Novelty rests on thin searches | Done. Stated as weak evidence. GECKO 2.0 is described as already taking non-mutant entries only, so filtering is not claimed as new. |
+
+## Enzymology
+
+| # | Finding | Action |
+|---|---|---|
+| 1 | Keyword baseline | Done, see above. |
+| 2 | Labels read the same words as the filters | Done. 273 of the 280 distinct rows labelled variant contain a B3 word; 89 of Caterva's 344 usable answers have no commentary. Rates are called rates of declared error, and the undeclared part unknown. The word "lower bound" is not used, because labels can err both ways. |
+| 3 | Default target undefined | Done. "Default target" in Section 4, called a convention. The guide's classes are listed. |
+| 4 | Incomplete rule list; `not_found`; Figure 1 | Done. Table S1 lists the rules, read from the source. Table 2 corrects `not_found`. Figure 1 has the step for predicted values. |
+| 5 | The pH 7.4 preference and conditions | Done. Disclosed in Section 3; two examples in Section 5.5, which says the rule is hard to defend for alkaline optima. Limitation: conditions are not scored. |
+| 6 | Counting tags as errors | Partly. The protocol counts tagged protein as a variant, so the headline stays. The abstract now gives the rates without tags as well (9.4%, 1.3%, 1.9%), and Table 3 and Figure 3 show the class. |
+| 7 | Isozymes and accessions | Done. Section 5.4 for the two schemes; Section 7 for the 27 usable answers on pages with several accessions and for the annotator not seeing accessions. The count is ours; the referee's 25 uses another definition. Limitation: whether isozymes were missed needs an expert. |
+| 8 | Error kinds not measured (co-substrate, metal, site, not the quantity) | Limitation. Listed in Section 7 with an example (Km of ADP, EC 6.3.1.21) and the three answers that are arguably another quantity. Scoring them needs new labels. |
+| 9 | Stated reason false for a His-tagged row | Done. Section 5.3 reports it for both answers. The code is outside `paper/` and was not changed. |
+| 10 | Errors where a usable row existed | Done. 6 with, 11 without. |
+| 11 | The kcat floor rejects real values | Done. Called a design fault in Section 5.4 (10 rows, 4 EC numbers); Section S3 says it caused all 8 false refusals on the development set. |
+| 12 | Citations that do not support the text | Done. Davidi et al. reworded to what the abstract says; the sentences resting on Bar-Even, Smallbone and Stanford are removed; Kroll and Lercher limited to mutants outside the training data. SKiD and AutoPACMEN added. |
+| 13 | Size of the value differences | Done. Section 5.5: 12 of 23 pairs within 2-fold, 6 above 300-fold, beside the spread among usable rows. |
+| 14 | Expert advice reported selectively | Done. The text says outside advice was divided and the default and cut-off are the author's choices. |
+| 15 | Guide statement out of date | Done, see Statistics 3. |
+| 16 | BRENDA is a secondary source; example of a commentary that disagrees with its row | Partly. Limitation stated. The example was not used, because it was not checked against the paper. |
+| 17 | Length and format | Done, see Editor 4. |
+| - | Five of 60 blind labels questioned | Not acted on. Labels are not changed on a reviewer's reading; that is the adjudicator's task. The 60 rows are in `paper/results/heldout_for_adjudication.md`. |
+
+## Editor
+
+| # | Finding | Action |
+|---|---|---|
+| 1 | Keyword baseline | Done. |
+| 2 | Adjudication; captions | Limitation; captions of the result tables and figures say "provisional labels". |
+| 3 | Data not public, no DOI | Not done here: only the author can publish, tag and archive. Section 9 says plainly that neither existed at the time of writing. |
+| 4 | Article type, length, usage example, contact | Partly. Development set, guard removal, deviations, rule list and per-enzyme figure moved to a supplement in the same PDF. Setup and reproduction commands are given. No interactive usage example was added, since the paper no longer argues for using the tool. Venue and contact address must come from the author. |
+| 5 | Guide statement | Done. |
+| 6 | "Lists every departure" was false; pooled line mixes guides | Done. The sentence is gone. Section 5.5 says the page-rule line mixes two guides and gives the 23 queries alone. |
+| 7 | `not_found` for predicted rows | Done. Table 2 and Section 5.4. |
+| 8 | Split the false refusals by cause | Done. Section 5.4 gives the causes of all 14 refusals. |
+| 9 | Eight of 11 tagged answers without a note | Done. Section 5.3, with the phrases missed. |
+| 10 | One consistent claim; "coverage cost" in the title | Done. New title; the same finding in every section and in `paper/README.md`. |
+| 11 | Reference to a curator's advice | Done. Removed. |
+| 12 | Worked example, policy names, "C" as policy and panel | Done. Table 1; descriptive names in tables and figures; figures write "Caterva". |
+| 13 | Figure 1: caption colour, floating labels, missing step | Done. Redrawn. |
+| 14 | Figure 2 redesign | Done. Cluster intervals only, keyword filter added, zoomed axes, paired differences as panel C. |
+| 15 | Figure 3 thin segments | Done. It now shows errors only, by class. |
+| 16 | Figure 4 truncated names | Done. Figure S1, with short names and EC numbers, and B3 added. |
+| 17 | Tables; development table out of the main text | Done. |
+| 18 | Guard section too long | Done. |
+| 19 | Absolute paths in `ablation.json` | Done. Five lines now read `<repo>`; the summary regenerates identically. |
+| 20 | Provenance file out of date | Done. An update in `heldout_code_provenance.json` names the later commit and the repeated replay. |
+| 21 | Reproduction block incomplete, scripts overwrite results | Done. Section 9 and `paper/README.md`. |
+| 22 | References | Partly. AutoPACMEN added from PubMed. No journal version of the Li et al. preprint was found in PubMed, so the preprint stays. |
+| 23 | McNemar | Done. Removed. |
+| 24 | Role of AI | Done. Stated in Methods and in "Use of AI tools". The text does not say that the author checked the code or the references. |
+| 25 | Overclaiming phrases | Done. Both removed. |
+
+## Not addressed, and why
+
+- Expert adjudication, including the undeclared errors that only the primary papers show.
+- A new sample with the keyword filter fixed in advance. Everything about B3 rests on pages already seen.
+- A run with PubChem available. It refuses this network.
+- Running GECKO, AutoPACMEN or another existing pipeline as a comparator.
+- Public release, archive with DOI, target journal and contact address: the author's to do.
+- Changes to the resolver. They would be a new version and need a new test.

@@ -225,6 +225,14 @@ and what changed because of it, is in
 with the scripts and recorded data needed to re-run them. It is a draft and
 has not been peer reviewed.
 
+Its main result does not flatter the tool. On 382 lookups over 39 enzymes
+Caterva had never been tested on, a lookup that ignores BRENDA's commentary
+returned a mutant, tagged or otherwise altered enzyme in 11.3% of answers.
+Caterva did so in 4.6%, and a one-line filter that drops rows saying "mutant"
+or a similar word in 4.3%. No advantage of Caterva over that filter was
+detected. The labels behind these figures were assigned by an AI annotator
+and no expert has checked them ([`paper/README.md`](paper/README.md)).
+
 ## Cite
 
 [`CITATION.cff`](CITATION.cff) is the citation record (GitHub's "Cite this
