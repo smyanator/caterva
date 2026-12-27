@@ -10,21 +10,21 @@ Each row of the experiment takes one guard, removes it from the source with a re
 
 | quantity | n |
 |---|---:|
-| set files (`docs/mutations/adr-*.json`) | 55 |
-| set files with at least one mutation | 54 |
-| set files whose baseline was run | 55 |
-| sets with mutations whose unmodified test command was green on unmutated source | 52 |
+| set files (`docs/mutations/adr-*.json`) | 56 |
+| set files with at least one mutation | 55 |
+| set files whose baseline was run | 56 |
+| sets with mutations whose unmodified test command was green on unmutated source | 53 |
 | sets with at least one mutation judged with an adapted command or environment (see below) | 3 |
 | mutations judged with an adapted command or environment | 18 |
-| mutations recorded in the set files | 225 |
-| mutations with a result row | 225 |
-| patch applied (source changed and the test command was run) | 211 |
-| caught | 203 |
-| not caught | 7 |
-| patch did not apply (stale set file; nothing mutated) | 14 |
+| mutations recorded in the set files | 232 |
+| mutations with a result row | 232 |
+| patch applied (source changed and the test command was run) | 217 |
+| caught | 207 |
+| not caught | 9 |
+| patch did not apply (stale set file; nothing mutated) | 15 |
 | error / no verdict (baseline not green, suite did not run, crash, timeout) | 1 |
-| caught, as a share of mutations with a verdict (caught + not caught = 210) | 96.7% |
-| caught, as a share of all recorded mutations (225) | 90.2% |
+| caught, as a share of mutations with a verdict (caught + not caught = 216) | 95.8% |
+| caught, as a share of all recorded mutations (232) | 89.2% |
 | mutations whose test run itself modified tracked files (reverted with `git checkout`, see below) | 2 |
 | mutations after which the tree could not be restored | 0 |
 
@@ -46,9 +46,10 @@ The class of each mutation was assigned by hand, one row at a time, in `paper/ex
 | unit / plumbing (`unit_or_plumbing`) | 21 | 19 | 19 | 0 | 2 | 0 | 19/19 |
 | other: model analysis numerics (sensitivity, steady state), not literature (`model_analysis`) | 21 | 19 | 19 | 0 | 2 | 0 | 19/19 |
 | other: repository integrity (licences, attribution, public claims, doc counts, CI, guards of guards) (`repo_integrity`) | 84 | 81 | 75 | 6 | 3 | 0 | 75/81 |
-| **all** | **225** | **211** | **203** | **7** | **14** | **1** | **203/210** |
+| UNCLASSIFIED (`UNCLASSIFIED`) | 7 | 6 | 4 | 2 | 1 | 0 | 4/6 |
+| **all** | **232** | **217** | **207** | **9** | **15** | **1** | **207/216** |
 
-## Not caught (7)
+## Not caught (9)
 
 The patch applied, the suite ran, and every test passed with the guard removed.
 
@@ -61,8 +62,10 @@ The patch applied, the suite ran, and every test passed with the guard removed.
 | adr-0099-plain-asserts-quoted-cites.json | T2 | repo_integrity | `docs/REMOVE_CONFIDENTIAL_FROM_HISTORY.md` | one of the two quoted claims is removed (the exemption stays justified) | not caught, correctly | all 8 tests passed with the mutation applied. Either the behaviour is untested, or the branch cannot fail. |
 | adr-0119-confirm-the-system.json | Y4 | wrong_enzyme | `src/cli/suggestResolveCommand.ts` | the parser stops refusing a question that names nothing | (none recorded) | all 17 tests passed with the mutation applied. Either the behaviour is untested, or the branch cannot fail. |
 | adr-0151-the-front-page-the-guard-never-looked-at.json | F2 | repo_integrity | `Tests/pytest.ini` | Tests/pytest.ini loses `pythonpath = . ..` | caught (from Tests/ only) | all 31 tests passed with the mutation applied. Either the behaviour is untested, or the branch cannot fail. |
+| adr-0183-what-the-resolver-reads-in-a-row.json | T2 | UNCLASSIFIED | `Tests/fallback_logic.py` | fault 1: a tag is read as a compound added to the assay again | caught by test_a_tag_is_not_an_added_compound_whose_control_was_kept | all 46 tests passed with the mutation applied. Either the behaviour is untested, or the branch cannot fail. |
+| adr-0183-what-the-resolver-reads-in-a-row.json | D1 | UNCLASSIFIED | `Tests/compound_names.py` | fault 5: the hyphen after a stereo letter is folded away again, so D-CMP is dCMP | caught by TestDCmpIsNotDcmp | all 46 tests passed with the mutation applied. Either the behaviour is untested, or the branch cannot fail. |
 
-## Patch did not apply (14)
+## Patch did not apply (15)
 
 The set file no longer matches the source. Nothing was mutated; these say nothing about the tests.
 
@@ -82,6 +85,7 @@ The set file no longer matches the source. Nothing was mutated; these say nothin
 | adr-0174-the-empty-organism-lookup-reported-a-cross-species-minimum.json | O2 | wrong_organism | `Tests/brenda_client.py` | the per-row organism extraction in the any-organism branch is deleted | caught by test_unnamed_organism_values_carry_their_own_organism | the search string does not occur in the file, so nothing was mutated. The suite would have run against unmutated source and passed, which is not evidence about the tests. Check indentation and line breaks. |
 | adr-0175-a-threshold-finer-than-the-method.json | M5 | model_analysis | `caterva/compose/sensitivity.py` | the steady-state search drops back below the analysis module's measured default | caught by test_the_refusal_searches_at_least_as_hard_as_the_analysis_default and test_a_bistable_model_refuses_a_steady_state_derivative | the search string does not occur in the file, so nothing was mutated. The suite would have run against unmutated source and passed, which is not evidence about the tests. Check indentation and line breaks. |
 | adr-0175-a-threshold-finer-than-the-method.json | M11 | model_analysis | `caterva/compose/report.py` | the default ranking target goes back to the last product of the last reaction | caught by test_it_is_the_last_thing_the_mechanism_produces and test_it_is_not_the_last_product_of_the_last_reaction | the search string does not occur in the file, so nothing was mutated. The suite would have run against unmutated source and passed, which is not evidence about the tests. Check indentation and line breaks. |
+| adr-0183-what-the-resolver-reads-in-a-row.json | T1 | UNCLASSIFIED | `Tests/row_form.py` | fault 1: 'polyhistidine' is no longer a name for a tag | caught by TestACommentaryThatSaysTaggedIsReadAsTagged | the search string does not occur in the file, so nothing was mutated. The suite would have run against unmutated source and passed, which is not evidence about the tests. Check indentation and line breaks. |
 
 ## Error / no verdict (1)
 
@@ -171,18 +175,19 @@ The test command of each set on unmutated source. A set whose baseline is not gr
 | adr-0174-the-empty-organism-lookup-reported-a-cross-species-minimum.json | 0174 | test_count | yes | 0 | 2 | 0 | 2.93 | 2 |  |
 | adr-0175-a-threshold-finer-than-the-method.json | 0175 | test_count | yes | 0 | 181 | 0 | 129.86 | 21 |  |
 | adr-0176-the-frontier-carries-a-buffer-axis.json | 0176 | test_count | yes | 0 | 66 | 0 | 4.5 | 7 |  |
+| adr-0183-what-the-resolver-reads-in-a-row.json | 0183 | test_count | yes | 0 | 46 | 0 | 1.17 | 7 |  |
 
 ## Environment
 
-- git_head: `bb8893dacf26797ec28b2697dd7296bb0ef18ac3`
+- git_head: `064b1eb6d8e09dcb0bb45053f17c1246a92d21bf`
 - jest: `29.7.0`
 - node: `v22.24.0`
-- platform: `Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39`
+- platform: `Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39`
 - pytest: `pytest 9.1.1`
 - python: `Python 3.13.18`
 - vitest: `vitest/4.1.11 linux-x64 node-v22.24.0`
 - per-command timeout: 900 s
 - network: denied: HTTP(S)_PROXY points every test command at a local proxy that answers 403 to all requests
-- outbound requests the test commands attempted and were refused locally, by host (summed over completed invocations of this script): eutils.ncbi.nlm.nih.gov (3386), pubchem.ncbi.nlm.nih.gov (158), www.brenda-enzymes.org (102)
+- outbound requests the test commands attempted and were refused locally, by host (summed over completed invocations of this script): eutils.ncbi.nlm.nih.gov (3386), pubchem.ncbi.nlm.nih.gov (228), www.brenda-enzymes.org (102)
 - `import caterva` resolved to: `<repo>/caterva/__init__.py`
-- summed runtime of all recorded test-command invocations: 4327 s
+- summed runtime of all recorded test-command invocations: 4336 s
