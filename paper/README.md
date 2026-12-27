@@ -83,17 +83,17 @@ Run from the repository root after `make setup`. "Checked" says what was done wh
 
 | Result | Command | Checked |
 |---|---|---|
-| Ablation, summary from saved results | `.venv/bin/python paper/experiments/run_ablation.py --summarize` | re-run, output identical |
+| Ablation, summary from saved results | at commit `e665a8b`: `.venv/bin/python paper/experiments/run_ablation.py --summarize` | re-run there, output identical. `--summarize` counts the mutation files under `docs/mutations/`, which has grown since, so a later run reports more sets than the saved results hold |
 | Ablation, full run | `.venv/bin/python paper/experiments/run_ablation.py --force` | not re-run |
-| Development set | `.venv/bin/python paper/benchmark/run_devset.py` | re-run, result files identical |
+| Development set | at commit `efd966e` or earlier: `.venv/bin/python paper/benchmark/run_devset.py` | re-run there, result files identical. The script's page set is a glob over `Tests/fixtures`, and `9702c50` added `brenda_2.7.11.24.html.gz` for the API server's tests, so a later run reads 13 pages where the saved results have 12. The manuscript's development-set figures are the 12-page ones |
 | Held-out run, offline | `.venv/bin/python paper/heldout/run_heldout.py --offline --out replay` | re-run at commit `11c4ae9`, identical except run times |
 | Supplementary queries, offline | `.venv/bin/python paper/heldout/run_supplement.py --offline --out replay` | re-run, identical except run times and request counters |
 | Scores and intervals | `.venv/bin/python paper/heldout/score_heldout.py` | re-run, output identical |
 | Keyword filters | `.venv/bin/python paper/heldout/keyword_baselines.py` | re-run, output identical |
 | Follow-up analyses (every cluster interval in the manuscript) | `.venv/bin/python paper/heldout/followup_analyses.py` | re-run, output identical |
 | Second sample, answers, offline | at commit `70b0011`, with a copy of `heldout2/` as DIR: `.venv/bin/python paper/heldout2/benchmark.py run --offline --data DIR` | re-run, `queries.csv` and tasks identical |
-| Second sample, scores | `.venv/bin/python paper/heldout2/benchmark.py score`, then `paper/heldout2/posthoc.py` | run |
-| Third sample, answers, offline | at commit `00d1fd7`, with a copy of `heldout3/` as DIR: `.venv/bin/python paper/heldout3/benchmark.py run --offline --data DIR` | run; the saved HTTP answers replay without the network |
+| Second sample, scores | `.venv/bin/python paper/heldout2/benchmark.py score`, then `.venv/bin/python paper/heldout2/posthoc.py` | run |
+| Third sample, answers, offline | at commit `6ccc9c8`, the code these answers were produced by (they were committed at `00d1fd7`), with a copy of `heldout3/` as DIR: `.venv/bin/python paper/heldout3/benchmark.py run --offline --data DIR` | run; the saved HTTP answers replay without the network |
 | Third sample, scores | `.venv/bin/python paper/heldout3/benchmark.py score` | run |
 | Third sample, the rows a human should check | `.venv/bin/python paper/heldout3/for_adjudication.py` | run; 149 of the 963 labelled rows decide a score |
 | Figures | `python3 -m venv venv && venv/bin/pip install -r paper/figures/requirements.txt`, then `venv/bin/python paper/figures/make_figures.py` | run |

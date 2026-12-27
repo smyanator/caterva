@@ -2,7 +2,7 @@
 
 Part of [**Caterva**](https://github.com/smyanator/caterva) — scientific computing for teaching labs.
 
-The simulation engine. 64 files, 38 test modules, 7,954 engine tests.
+The simulation engine. 211 files besides its tests, 205 test modules, 7,954 engine tests.
 
 Michaelis-Menten (plain and competitively inhibited), composed enzyme
 mechanisms, Gillespie SSA (first-order decay, bimolecular, replicate
@@ -11,7 +11,7 @@ archived on 2026-09-27 (`archive/legacy_domains/`).
 
 ```bash
 python -m caterva.cli --help
-python -m caterva.cli wf --population-size 100 --generations 200 --seed 42
+python -m caterva.cli ssa --a0 1000 --k 0.5 --end 10 --seed 42
 ```
 
 ## The name
