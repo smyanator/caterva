@@ -13,13 +13,16 @@ This is paper/heldout2/benchmark.py with four changes, and nothing else:
 
 1. the walk starts at rank 516 and skips EC numbers either earlier benchmark
    read (`EARLIER`);
-2. a fifth policy, **C+**: the same resolver, in the same process, called with
-   `allow_altered=True` and `allow_variants=True`. Those two opt-ins return
-   exactly the rows C refuses since ADR 0184, so C minus C+ is the rule under
-   test and nothing else. `fallback_logic.resolve_kinetic_value` is swapped for
-   a wrapper that adds the flags while that arm runs, so no file of either
-   earlier benchmark is edited;
-3. the rivals C is compared against are B2, B3, B5 and C+, and the primary
+2. two more policies run on the same resolver in the same process, each with
+   one set of opt-ins added (`fallback_logic.resolve_kinetic_value` is swapped
+   for a wrapper that adds them while that arm runs, so no file of either
+   earlier benchmark is edited):
+   * **C+**, `allow_altered=True`: returns exactly the rows ADR 0184 refuses
+     and nothing else, so C minus C+ is that rule and nothing else;
+   * **C++**, `allow_altered=True` and `allow_variants=True`: every opt-in a
+     user can pass. It is NOT the behaviour before ADR 0184 -- laboratory
+     mutants have been withheld since long before it (DEVIATIONS.md, 1);
+3. the rivals C is compared against are B2, B3, B5, C+ and C++, and the primary
    outcome is C minus C+;
 4. `allele` is a row status, counted as an error in the primary analysis and as
    usable in a named sensitivity analysis (PROTOCOL.md, Labels).
@@ -60,12 +63,17 @@ import keyword_baselines as kb  # noqa: E402
 import page_reader as pr  # noqa: E402
 
 FIRST_RANK, TARGET, MAX_READ, MIN_KM_ROWS, WAIT_S = 516, 80, 450, 10, 10.0
-POLICIES = ("B2", "B3", "B5", "C", "C+")
-RIVALS = ("B2", "B3", "B5", "C+")
+POLICIES = ("B2", "B3", "B5", "C", "C+", "C++")
+RIVALS = ("B2", "B3", "B5", "C+", "C++")
 #: The arm the primary outcome compares C against (PROTOCOL.md, Outcomes).
 PRIMARY_RIVAL = "C+"
-#: The opt-ins that return the rows ADR 0184 refuses, and nothing else.
-OPT_INS = {"allow_altered": True, "allow_variants": True}
+#: Per arm, the opt-ins added to the resolver call. `allow_altered` alone is
+#: ADR 0184's rule and nothing else: on the second benchmark's pages
+#: (development data) adding `allow_variants` as well returned 13 laboratory
+#: mutants that the December 26 resolver had refused too, for a rule that
+#: predates ADR 0184 (DEVIATIONS.md, 1).
+OPT_INS = {"C+": {"allow_altered": True},
+           "C++": {"allow_altered": True, "allow_variants": True}}
 SEED, DRAWS = 20261227, 10_000
 BATCH = 300
 STATUSES = ("usable", "variant", "allele", "tagged", "isozyme", "altered", "computed", "unsure")
@@ -189,8 +197,8 @@ def page_index(entry, rows: list[dict]) -> tuple[int | None, str]:
 
 
 @contextlib.contextmanager
-def opt_ins():
-    """`fallback_logic.resolve_kinetic_value` with ADR 0184's two opt-ins on.
+def opt_ins(policy: str):
+    """`fallback_logic.resolve_kinetic_value` with one arm's opt-ins on.
 
     run_heldout.resolve looks the function up on the module when it calls it,
     so swapping the attribute here changes that one call and nothing else. No
@@ -198,8 +206,8 @@ def opt_ins():
     """
     import fallback_logic as fl
 
-    real = fl.resolve_kinetic_value
-    fl.resolve_kinetic_value = lambda *a, **kw: real(*a, **{**kw, **OPT_INS})
+    real, flags = fl.resolve_kinetic_value, OPT_INS[policy]
+    fl.resolve_kinetic_value = lambda *a, **kw: real(*a, **{**kw, **flags})
     try:
         yield
     finally:
@@ -241,8 +249,8 @@ def run(data: Path, offline: bool) -> int:
                 for policy, row in picked.items():
                     lines.append(dict(base, policy=policy, status="answered" if row else "refused",
                                       row_id=f"{ec}:{q}:p{row['index']}" if row else ""))
-                for policy in ("C", "C+"):
-                    with (opt_ins() if policy == "C+" else contextlib.nullcontext()):
+                for policy in ("C", "C+", "C++"):
+                    with (opt_ins(policy) if policy in OPT_INS else contextlib.nullcontext()):
                         answer = rh.resolve(query)
                     entry = answer.get("entry")
                     line = dict(base, policy=policy, status=answer["status"], row_id="",
@@ -255,7 +263,7 @@ def run(data: Path, offline: bool) -> int:
                         line["c_row_match"] = how
                         tail = qid.rsplit(":", 1)[1]
                         if index is None:
-                            line["row_id"] = f"{ec}:{q}:x{tail}" + ("+" if policy == "C+" else "")
+                            line["row_id"] = f"{ec}:{q}:x{tail}" + policy.count("+") * "+"
                             picked[policy] = {"organism": entry.organism, "compound": entry.substrate,
                                               "value_text": rh.value_text(entry), "commentary": entry.conditions or ""}
                         else:
@@ -293,9 +301,9 @@ def run(data: Path, offline: bool) -> int:
                        for p in POLICIES},
             "refusal_source": {p: dict(collections.Counter(
                 x.get("c_source", "") for x in lines if x["policy"] == p and x["status"] == "refused"))
-                for p in ("C", "C+")},
+                for p in ("C", "C+", "C++")},
             "row_match": {p: dict(collections.Counter(
-                x.get("c_row_match", "") for x in lines if x["policy"] == p)) for p in ("C", "C+")},
+                x.get("c_row_match", "") for x in lines if x["policy"] == p)) for p in ("C", "C+", "C++")},
             "network": rh.NET, "failures": rh.NET_FAILURES[:20]}
     (data / "run_meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(meta, indent=1))
@@ -417,12 +425,13 @@ def score(data: Path) -> int:
     for name, (error, usable) in rules.items():
         out["analyses"][name] = summary(lines, error, usable, enzymes, draws)
     notes = {(x["query_id"], x["row_id"]): x["c_notes"] for x in lines if x["policy"] == "C"}
-    notes.update({(x["query_id"], x["row_id"]): x["c_notes"] for x in lines if x["policy"] == "C+"})
+    for arm in ("C+", "C++"):
+        notes.update({(x["query_id"], x["row_id"]): x["c_notes"] for x in lines if x["policy"] == arm})
     # Only Caterva writes notes. Where a filter and Caterva return the same row,
     # the filter's error is still undisclosed: judged per policy below.
     silent = {w: {p: {x["query_id"]: undisclosed(lab[w][x["query_id"], x["row_id"]],
                                                  notes.get((x["query_id"], x["row_id"]), "")
-                                                 if p in ("C", "C+") else "")
+                                                 if p.startswith("C") else "")
                       for x in lines if x["policy"] == p and x["row_id"]} for p in POLICIES} for w in "AB"}
     out["undisclosed_errors"] = {}
     ec = {x["query_id"]: x["ec"] for x in lines}

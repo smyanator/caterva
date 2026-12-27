@@ -53,15 +53,24 @@ All rows whose organism and compound cells equal the query's are candidates.
   immobilised.
 * **C** Caterva as a user gets it: no cross-species value, no paper search, no
   opt-in. A value BRENDA holds only for an altered enzyme is refused (ADR 0184).
-* **C+** the same resolver, the same commit, called with `allow_altered=True`
-  and `allow_variants=True`: the two opt-ins that return exactly the rows C
-  refuses, each with its note. **This is the arm the primary outcome compares
-  against, and it is a reconstruction, not a replay.** It is the behaviour ADR
-  0184 replaced, produced by today's code; it is not the December 24 resolver,
-  which differs in the other fixes made since (ADR 0183 and this branch's). Any
-  difference it shows is therefore the difference the two flags make, which is
+* **C+** the same resolver, the same commit, called with `allow_altered=True`:
+  the one opt-in that returns exactly the rows ADR 0184 refuses, each with its
+  note. **This is the arm the primary outcome compares against, and it is a
+  reconstruction, not a replay.** It is the behaviour ADR 0184 replaced,
+  produced by today's code; it is not the December 24 or December 26 resolver,
+  which differ in the other fixes made since (ADR 0183 and this branch's). Any
+  difference it shows is therefore the difference that one flag makes, which is
   the rule under test, and not the difference a user would have seen between
-  two releases.
+  two releases. (The protocol first had `allow_variants=True` here as well;
+  `DEVIATIONS.md`, 1, records why that was removed, what was known at the time,
+  and that no answer on this sample existed yet. On the second benchmark's
+  pages that flag returned 13 laboratory mutants the December 26 resolver had
+  refused too, under a rule older than ADR 0184. With `allow_altered` alone,
+  C+ reproduces that run's answer-or-refuse decision on all 991 of its queries
+  and the identical row on 983, so the reconstruction is checked, not assumed.)
+* **C++** the same resolver with `allow_altered=True` and
+  `allow_variants=True`: every opt-in a user can pass. Reported as a secondary
+  arm, and never as the behaviour before ADR 0184.
 
 The filters' patterns are `RULES` in `paper/heldout/keyword_baselines.py`,
 unchanged. Their words were chosen on the first benchmark's pages; so were
@@ -103,8 +112,9 @@ multiplicity and so not as tests:
 1. **usable answers per query asked, C minus C+** — what refusing costs. A
    policy cannot raise this by refusing. The primary outcome is not to be
    quoted without it;
-2. the same two measures against B3, B5 and B2, which keeps this sample
-   comparable with the first two benchmarks;
+2. the same two measures against B3, B5, B2 and C++, which keeps this sample
+   comparable with the first two benchmarks and shows what asking for
+   everything costs;
 3. errors of the queries both arms answered (the first benchmark's measure);
 4. **undisclosed** errors: a wrong answer is disclosed if it is wrong only in
    its status and Caterva's own note on the row says it is not the native
