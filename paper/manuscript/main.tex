@@ -67,7 +67,7 @@ Value, s$^{-1}$ & Commentary & Returned by \\
 \end{tabular}
 \end{table}
 
-Caterva is an open-source program that builds enzyme-kinetics models and fills their constants from BRENDA. Its literature resolver applies a list of rules to the rows, then returns one real row or refuses and gives the reason. The study set out to test the claim that the resolver converts wrongly attributed constants into explicit refusals at a measured cost in coverage. \textbf{The held-out data do not support that claim.} Most of the improvement over an exact filter came from choosing a different row, not from refusing, and a one-line keyword filter improved as much. A second sample, with the comparator fixed in advance and the resolver repaired, gave the same answer (Section~\ref{sec:second}). What remains is a measurement: how often a lookup that ignores the commentary returns a wrongly attributed row, of which kinds, and how far simple reading helps.
+Caterva is an open-source program that builds enzyme-kinetics models and fills their constants from BRENDA. Its literature resolver applies a list of rules to the rows, then returns one real row or refuses and gives the reason. The study set out to test the claim that the resolver converts wrongly attributed constants into explicit refusals at a measured cost in coverage. \textbf{The held-out data do not support that claim.} Most of the improvement over an exact filter came from choosing a different row, not from refusing, and a one-line keyword filter improved as much. A second sample, with the comparator fixed in advance and the resolver repaired, gave the same answer (Section~\ref{sec:second}). A third, after a further round of repairs, found the resolver level with the keyword filter rather than behind it, and measured the one change made in response to the second sample: refusing a constant BRENDA holds only for an altered enzyme removed four errors in 791 queries at no cost in coverage, but removed no error that had not already been disclosed (Section~\ref{sec:third}). What remains is a measurement: how often a lookup that ignores the commentary returns a wrongly attributed row, of which kinds, and how far simple reading helps.
 
 I make no claim about the accuracy of the returned constants, the validity of models built from them, performance relative to machine-learning predictors, or databases other than BRENDA.
 
@@ -132,7 +132,7 @@ Label & Times & Meaning \\
 
 \paragraph{What is exploratory.} The protocol named no primary comparison, no hypothesis test and no correction for multiplicity. The restriction to answerable queries, the cluster intervals, the paired comparisons, the subsets, the sensitivity analyses and the keyword filters were all added after results were known. No correction was made and no $p$-value is given.
 
-\paragraph{Second sample.} The rest of this section describes the first sample. For the second, the comparator, primary outcome, sampling rule, labelling guide and scoring code were committed before its first page was read (Section~\ref{sec:second}).
+\paragraph{Later samples.} The rest of this section describes the first sample. For the second and third, the comparator, primary outcome, sampling rule, labelling guide and scoring code were committed before the first page of each was read (Sections~\ref{sec:second} and~\ref{sec:third}).
 
 \paragraph{Sample.} The population was the 8472 EC numbers in the enzyme index shipped with Caterva. EC numbers mentioned anywhere in the repository were excluded, leaving 7453. These were ranked by a hash of a fixed string and the EC number, and their BRENDA pages were read in that order. A page was eligible if Caterva's parser read at least 10 \Km{} rows. Reading stopped at the 200-page limit, before the target of 40 eligible enzymes, giving \textbf{39 enzymes}.
 
@@ -335,12 +335,54 @@ Caterva minus it, wrong where both & $-$8.52 & 0.00 & 0.26 & \\
 
 \paragraph{The rate for the exact filter was reproduced.} B2 was wrong on 14.6\% of queries (first sample 11.3\%), and on 36.3\% of the 267 with several matching rows (first sample 33.9\%).
 
+\subsection{A third sample: the repaired resolver, and the cost of refusing}
+\label{sec:third}
+
+\paragraph{Design.} The second sample prompted a second round of repairs, and with them a change of default: where BRENDA holds a constant only for an altered enzyme -- tagged, fused, truncated, chemically modified, immobilised, or a named variant -- the resolver now refuses instead of returning it with a note. A third protocol (\src{paper/heldout3/PROTOCOL.md}) was committed before the first new page was fetched. It continues the same ranking from rank 516 to 80 eligible enzymes, which took 315 pages, and skips every EC number either earlier sample read. Six arms were run on each query: B2, B3 and B5 unchanged, C as the resolver now refuses, C+ with \texttt{allow\_altered} alone, which is the answer it gave before this change, and C++ with both opt-ins. The primary outcome was named as wrong answers \emph{per query asked}, C minus C+, annotator A, with usable answers per query beside it, so that the gain and the cost of refusing are read together; the protocol forbids quoting one without the other. Two annotators again worked apart, four AI agents each, and the labelling guide gained one class for a sequence variant a row presents as natural, which the second sample had shown it lacked. The one correction made after the protocol was committed, and what was known when it was made, is recorded in \src{paper/heldout3/DEVIATIONS.md}. No human has checked these labels either.
+
+\begin{table}[tb]
+\centering\small
+\caption{\textbf{Third sample: 791 answerable queries on 80 new enzymes} (annotator A; provisional labels). Rates are per query asked, in percent, with enzyme-cluster bootstrap 95\% intervals. C+ is the answer the resolver gave before the refusal of Section~\ref{sec:third}; the difference against it is the primary outcome.}
+\label{tab:third}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & B2 & B3 & B5 & C & C+ & C++ \\
+ & exact & keyword & construct & Caterva & altered & both \\
+\midrule
+Answered & 791 & 778 & 774 & 765 & 769 & 789 \\
+\textbf{Wrong} & 104 & 23 & 16 & 15 & 19 & 32 \\
+\quad percent & 13.15 & 2.91 & 2.02 & 1.90 & 2.40 & 4.05 \\
+\quad cluster 95\% & 9.46--17.15 & 1.11--5.20 & 0.38--4.23 & 0.28--4.48 & 0.62--5.03 & 1.96--6.85 \\
+Usable, percent & 84.45 & 92.79 & 93.17 & 93.55 & 93.55 & 93.30 \\
+\midrule
+\textbf{C minus it}, wrong, points & $-$11.25 & $-$1.01 & $-$0.13 & & \textbf{$-$0.51} & $-$2.15 \\
+\quad cluster 95\% & $-$14.99 to $-$7.77 & $-$2.25 to 0.25 & $-$1.28 to 1.02 & & \textbf{$-$1.19 to 0.00} & $-$3.58 to $-$0.99 \\
+C minus it, usable, points & 9.10 & 0.76 & 0.38 & & 0.00 & 0.25 \\
+\quad cluster 95\% & 5.76 to 12.52 & $-$0.75 to 2.22 & $-$1.06 to 1.77 & & 0.00 to 0.00 & 0.00 to 0.78 \\
+C minus it, wrong where both & $-$9.54 & $-$0.52 & $-$0.13 & & 0.00 & 0.00 \\
+\quad answered; cluster 95\% & $-$13.08 to $-$6.21 & $-$1.79 to 0.72 & $-$1.32 to 1.05 & & 0.00 to 0.00 & 0.00 to 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Primary result: refusing removed four errors and cost nothing.} The rule withheld 4 of 791 answers. C+ returned all four, and the annotator called all four tagged, so the difference is $-$0.51 points of wrong answers per query ($-$1.19 to 0.00) with usable answers unchanged, 0.00 (0.00 to 0.00) (Table~\ref{tab:third}). Annotator B gives the same 15 and 19. On its own this is the cleanest result in the study: a change that removed errors at no measured cost in coverage.
+
+\paragraph{Two pre-registered secondaries withhold that reading.} Errors the resolver did not disclose number 15 either way, a difference of 0.00 points (0.00 to 0.00): every one of the four carried a note saying the row measured a tagged enzyme, so what the rule changed is a disclosed answer into a refusal, not a silent error into a refusal. And in the registered sensitivity analysis that counts a tagged construct as usable, C and C+ are wrong on 15 queries each and C+ answers 0.51 points more usefully ($-$1.19 to 0.00 for C minus C+ on usable answers). The sign of the effect therefore turns on the question the design could not settle -- whether an affinity tag alters the kinetics -- and the honest summary is that this is a defensible default with a small, conditional gain, not a demonstrated reduction in error.
+
+\paragraph{The rule reaches a small part of what it is for.} Of C's 15 remaining errors, 13 are rows the annotator calls altered, 1 a variant and 1 a wrong compound. Counting the four it withheld, 17 altered rows reached the answer set and the detector caught 4. Most altered rows say so in words the detector does not read.
+
+\paragraph{The gap behind the keyword filter closed.} On the second sample the resolver was 2.62 points worse than B5; here the difference is $-$0.13 points ($-1.28$ to 1.02), and $-$1.01 ($-2.25$ to 0.25) against B3. Neither interval excludes zero, so this shows no difference rather than an advantage, and these are secondary comparisons. But the deficit the second sample measured is gone on 80 enzymes neither earlier sample read. Part of that is repair fitted to faults the second sample exposed, which is why a third sample was held out at all; it cannot be read as evidence that further repairs would help again.
+
+\paragraph{The other arms behave as before.} B2 was wrong on 13.15\% of queries and on 36.0\% of the 261 with several matching rows, in line with both earlier samples. C++, which also admits laboratory mutants, was wrong on 32 queries, 2.15 points more than C ($-$3.58 to $-$0.99 for C minus it): the variant rule, which is older than this study, accounts for more errors avoided than the altered-enzyme rule measured here. Every arm refused all 179 unanswerable queries.
+
+\paragraph{Repeatability of the labels.} The two annotators gave the same error verdict on 963 of 963 rows and the same three labels on 960. As before, this shows that the annotator repeats itself, not that it is right.
+
 \section{Discussion}
 \label{sec:discussion}
 
 \paragraph{What the data support.} On these 39 pages, a lookup that matched organism and compound exactly but ignored the commentary returned a row for a mutant, a construct or an altered preparation in about one answer in nine, and in about one in three when it had several rows to choose from. Reading the commentary at all accounts for the whole measured gain. Looking for four words did as much as the resolver's full list of rules, within an interval of about a point either way. Anyone who takes values from BRENDA by program should at least do that, as some pipelines already do.
 
-\paragraph{What they do not support.} They do not show that Caterva's resolver is better than a keyword filter, and they do not show that it is equivalent to one. The second sample was drawn to give the repaired resolver a fair chance against a comparator fixed in advance, and it did not show an advantage either. The claim the study set out to test fails. Against B2 only 4 of 43 errors became refusals, the keyword filter refused the same number, and where no usable row existed the resolver answered 11 times when it should have refused.
+\paragraph{What they do not support.} They do not show that Caterva's resolver is better than a keyword filter, and they do not show that it is equivalent to one. The second sample was drawn to give the repaired resolver a fair chance against a comparator fixed in advance, and it did not show an advantage either. The third, after further repairs, closed the deficit the second had measured but still showed no advantage: $-$0.13 points against B5 and $-$1.01 against B3, both intervals spanning zero. The claim the study set out to test fails. Against B2 only 4 of 43 errors became refusals, the keyword filter refused the same number, and where no usable row existed the resolver answered 11 times when it should have refused.
 
 \paragraph{What was not tested.} The resolver also does things this benchmark did not exercise. It resolves compound names other than BRENDA's spelling, accepts requests for a named isoform, gives a reason when it refuses a value from another species, and keeps a record of how each value was chosen. Whether any of these helps a user is unknown. In the one place where the stated reasons were checked, two were false. I list these functions as untested, not as advantages.
 
@@ -363,16 +405,18 @@ Caterva minus it, wrong where both & $-$8.52 & 0.00 & 0.26 & \\
 \item \textbf{PubChem was unavailable} during the run, so the resolver was not tested in its normal state.
 \item \textbf{Simple baselines only.} No existing pipeline and no other retrieval tool was run.
 \item \textbf{No downstream test.} I did not test whether any of these errors changes the result of a model.
+\item \textbf{Repairs between samples.} Each sample was read, faults were fixed, and the next sample tested the result. That is an honest sequence, but it means the resolver evaluated in Section~\ref{sec:third} was shaped by the pages of the first two samples (Sections~\ref{sec:methods} and~\ref{sec:second}), and only the third sample's own 80 enzymes are held out from it. The improvement against the keyword filters across samples cannot be separated from that fitting.
+\item \textbf{One change, measured one way.} The refusal of Section~\ref{sec:third} acts on 4 of 791 queries. An effect that small is measured by the protocol's primary outcome and contradicted by two of its own secondaries; the design cannot say which reading a user should prefer, because it does not measure whether a tag changes the constant.
 \item \textbf{One author.} The same person directed the software, the protocol, the baselines and the analysis.
 \end{itemize}
 
 \section{Conclusion}
 
-On 39 held-out BRENDA pages, ignoring the commentary led an exact lookup to a wrongly attributed row in 43 of 382 answers. Reading it at all removed most of these errors, and this accounts for the whole measured gain. A rule-based resolver showed no measurable advantage over a one-line keyword filter (difference 0.3 points, $-0.6$ to 1.3). After the attribution faults found were fixed, a second sample of 80 enzymes with the comparator named in advance again showed no advantage: the difference was 1.25 points per query asked ($-0.51$ to 4.15), and 0.00 ($-0.72$ to 0.74) on the measure used for the first sample. A longer keyword filter made fewer errors than the resolver, by refusing where the resolver answered. All rates need expert adjudication before they are relied on.
+On 39 held-out BRENDA pages, ignoring the commentary led an exact lookup to a wrongly attributed row in 43 of 382 answers. Reading it at all removed most of these errors, and this accounts for the whole measured gain. A rule-based resolver showed no measurable advantage over a one-line keyword filter (difference 0.3 points, $-0.6$ to 1.3). After the attribution faults found were fixed, a second sample of 80 enzymes with the comparator named in advance again showed no advantage: the difference was 1.25 points per query asked ($-0.51$ to 4.15), and 0.00 ($-0.72$ to 0.74) on the measure used for the first sample. A longer keyword filter made fewer errors than the resolver, by refusing where the resolver answered. A third sample of 80 further enzymes, after another round of repairs, closed that gap without showing an advantage ($-$0.13 points against the longer filter, $-1.28$ to 1.02), and measured the repair itself: refusing a constant held only for an altered enzyme removed 4 wrong answers in 791 queries ($-$0.51 points, $-1.19$ to 0.00) with usable answers unchanged, while leaving undisclosed errors exactly as they were. All rates need expert adjudication before they are relied on.
 
 \section{Availability and reproduction}
 
-Caterva is at \url{https://github.com/smyanator/caterva} under the Apache License 2.0. The version evaluated on the first sample is 0.7.1, at commit \texttt{d324f2e}; on the second, commit \texttt{70b0011}. The data, labels, scripts and results belong to the \src{paper/} directory of the same repository. No archived snapshot with a DOI exists yet. One is needed before publication. From the repository root, after \src{make setup}:
+Caterva is at \url{https://github.com/smyanator/caterva} under the Apache License 2.0. The version evaluated on the first sample is 0.7.1, at commit \texttt{d324f2e}; on the second, commit \texttt{70b0011}; on the third, commit \texttt{6ccc9c8}. The data, labels, scripts and results belong to the \src{paper/} directory of the same repository. No archived snapshot with a DOI exists yet. One is needed before publication. From the repository root, after \src{make setup}:
 
 \begin{quote}\small
 \begin{verbatim}
@@ -389,6 +433,10 @@ $P paper/heldout/followup_analyses.py
 # then check out commit 70b0011
 $P paper/heldout2/benchmark.py run --offline --data DIR
 $P paper/heldout2/benchmark.py score --data DIR
+# third sample: copy paper/heldout3 of the latest commit to DIR,
+# then check out commit 6ccc9c8
+$P paper/heldout3/benchmark.py run --offline --data DIR
+$P paper/heldout3/benchmark.py score --data DIR
 # development set (overwrites its saved files)
 $P paper/benchmark/run_devset.py
 # guard removal: summary only, from the saved results

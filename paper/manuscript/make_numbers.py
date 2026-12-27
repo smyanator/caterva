@@ -59,6 +59,72 @@ to = lambda r: f"{one(r[0])} to {one(r[1])}"
 pair = lambda r: f"{r[0]}/{r[1]}"
 
 
+def third() -> None:
+    """Section 5.7 and Table 6: every number from paper/heldout3."""
+    s = json.loads((HERE.parent / "heldout3" / "summary.json").read_text(encoding="utf-8"))
+    A, B = s["analyses"]["primary: annotator A"], s["analyses"]["annotator B"]
+    six = ("B2", "B3", "B5", "C", "C+", "C++")
+    two = lambda x: ("$-$" if x < 0 else "") + f"{abs(x):.2f}"
+    ends = lambda r: f"{two(r[0])} to {two(r[1])}"
+    words = lambda r: (f"${r[0]:.2f}$" if r[0] < 0 else f"{r[0]:.2f}") + f" to {r[1]:.2f}"
+
+    def check(text: str, key: str) -> None:
+        if " ".join(text.split()) not in TEX:
+            MISSING.append(f"third sample: {text}   [{key}]")
+        LINES.append(f"| Third sample | {text.replace('$', '').replace(chr(92), '')} | `paper/heldout3/summary.json` | {key} |")
+
+    P, key = A["policies"], "analyses/primary: annotator A/"
+    check("Answered & " + " & ".join(str(P[p]["answered"]) for p in six) + r" \\", key + "policies/*/answered")
+    check(r"\textbf{Wrong} & " + " & ".join(str(P[p]["wrong"]) for p in six) + r" \\", key + "policies/*/wrong")
+    check(r"\quad percent & " + " & ".join(two(P[p]["wrong_per_query"]) for p in six) + r" \\", key + "policies/*/wrong_per_query")
+    check(r"\quad cluster 95\% & " + " & ".join("{:.2f}--{:.2f}".format(*P[p]["wrong_per_query_95"]) for p in six) + r" \\",
+          key + "policies/*/wrong_per_query_95")
+    check("Usable, percent & " + " & ".join(two(P[p]["usable_per_query"]) for p in six) + r" \\", key + "policies/*/usable_per_query")
+    d = {p: A["C_minus_" + p] for p in ("B2", "B3", "B5", "C+", "C++")}
+    check(f"{two(d['B2']['wrong_per_query'])} & {two(d['B3']['wrong_per_query'])} & {two(d['B5']['wrong_per_query'])} & & "
+          f"\\textbf{{{two(d['C+']['wrong_per_query'])}}} & {two(d['C++']['wrong_per_query'])}", key + "C_minus_*/wrong_per_query")
+    check(f"{ends(d['B2']['wrong_per_query_95'])} & {ends(d['B3']['wrong_per_query_95'])} & {ends(d['B5']['wrong_per_query_95'])} & & "
+          f"\\textbf{{{ends(d['C+']['wrong_per_query_95'])}}} & {ends(d['C++']['wrong_per_query_95'])}", key + "C_minus_*/wrong_per_query_95")
+    check(" & ".join(two(d[p]["usable_per_query"]) for p in ("B2", "B3", "B5")) + " & & "
+          + " & ".join(two(d[p]["usable_per_query"]) for p in ("C+", "C++")), key + "C_minus_*/usable_per_query")
+    check(" & ".join(ends(d[p]["usable_per_query_95"]) for p in ("B2", "B3", "B5")) + " & & "
+          + " & ".join(ends(d[p]["usable_per_query_95"]) for p in ("C+", "C++")), key + "C_minus_*/usable_per_query_95")
+    check(" & ".join(two(d[p]["wrong_both_answered"]) for p in ("B2", "B3", "B5")) + " & & "
+          + " & ".join(two(d[p]["wrong_both_answered"]) for p in ("C+", "C++")), key + "C_minus_*/wrong_both_answered")
+    check(" & ".join(ends(d[p]["wrong_both_answered_95"]) for p in ("B2", "B3", "B5")) + " & & "
+          + " & ".join(ends(d[p]["wrong_both_answered_95"]) for p in ("C+", "C++")), key + "C_minus_*/wrong_both_answered_95")
+    w = s["altered_withheld"]
+    check(f"The rule withheld {w['queries']} of {A['queries']} answers. C+ returned all four, and the annotator called all four "
+          f"{list(w['C+_status_annotator_A'])[0]}", "altered_withheld")
+    check(f"the difference is $-$0.51 points of wrong answers per query ($-$1.19 to 0.00) with usable answers unchanged, "
+          f"{two(d['C+']['usable_per_query'])} ({words(d['C+']['usable_per_query_95'])})", key + "C_minus_C+")
+    check(f"Annotator B gives the same {B['policies']['C']['wrong']} and {B['policies']['C+']['wrong']}", "analyses/annotator B")
+    u = s["undisclosed_errors"]["annotator A"]
+    check(f"number {u['C']['undisclosed']} either way, a difference of {u['C_minus_C+']['points']:.2f} points "
+          f"({words(u['C_minus_C+']['cluster_bootstrap_95'])})", "undisclosed_errors/annotator A/C_minus_C+")
+    t = s["analyses"]["A, tagged counted as usable"]
+    check(f"C and C+ are wrong on {t['policies']['C']['wrong']} queries each and C+ answers "
+          f"{abs(t['C_minus_C+']['usable_per_query']):.2f} points more usefully "
+          f"({ends(t['C_minus_C+']['usable_per_query_95'])} for C minus C+ on usable answers)",
+          "analyses/A, tagged counted as usable/C_minus_C+")
+    k = s["error_classes_annotator_A"]["C"]
+    check(f"Of C's {P['C']['wrong']} remaining errors, {k['altered']} are rows the annotator calls altered, {k['variant']} a variant "
+          f"and {k['wrong compound']} a wrong compound", "error_classes_annotator_A/C")
+    check(f"{k['altered'] + w['queries']} altered rows reached the answer set and the detector caught {w['queries']}", "altered_withheld/queries")
+    check(f"here the difference is {two(d['B5']['wrong_per_query'])} points ({words(d['B5']['wrong_per_query_95'])}), and "
+          f"{two(d['B3']['wrong_per_query'])} ({words(d['B3']['wrong_per_query_95'])}) against B3", key + "C_minus_B3, C_minus_B5")
+    many = s["analyses"]["A, queries with several matching rows"]
+    check(f"B2 was wrong on {P['B2']['wrong_per_query']:.2f}\\% of queries and on {many['policies']['B2']['wrong_per_query']:.1f}\\% "
+          f"of the {many['queries']} with several matching rows", "analyses/A, queries with several matching rows")
+    check(f"C++, which also admits laboratory mutants, was wrong on {P['C++']['wrong']} queries, "
+          f"{abs(d['C++']['wrong_per_query']):.2f} points more than C ({ends(d['C++']['wrong_per_query_95'])} for C minus it)",
+          key + "C_minus_C++")
+    check(f"Every arm refused all {s['unanswerable']['C']['queries']} unanswerable queries", "unanswerable")
+    g = s["agreement"]
+    check(f"the same error verdict on {g['same_error_verdict']} of {g['rows']} rows and the same three labels on {g['same_three_labels']}",
+          "agreement")
+
+
 def second() -> None:
     """Section 5.6 and Table 5: every number from paper/heldout2."""
     folder = HERE.parent / "heldout2"
@@ -262,6 +328,7 @@ def main() -> None:
         LINES.append(f"| Table 2, {label} | {n} | `paper/results/heldout_queries.csv` | lines with policy C, status refused, by c_source |")
 
     second()
+    third()
     if MISSING:
         raise SystemExit("not found in main.tex:\n" + "\n".join(MISSING))
     by_hand = [
@@ -282,6 +349,9 @@ def main() -> None:
         ("5.6, protocol commit to first page", "34 s", "git log of 70b0011; paper/heldout2/fetch_log.tsv", "2026-12-26T06:51:56Z; 06:52:30Z"),
         ("5.6, pages read; enzymes; ranks", "315; 80; from 201", "paper/heldout2/fetch_log.tsv", "lines; eligible = yes"),
         ("5.6, errors on one enzyme", "10", "paper/heldout2/posthoc.json", "C_errors/its_errors"),
+        ("5.7, protocol commit to first page", "1 min 44 s", "git log of e790edd; paper/heldout3/fetch_log.tsv", "2026-12-27T00:45:40Z; 00:47:24Z"),
+        ("5.7, pages read; enzymes; ranks", "315; 80; from 516", "paper/heldout3/fetch_log.tsv", "lines; eligible = yes"),
+        ("5.7, arms and the primary outcome", "six; C minus C+", "paper/heldout3/PROTOCOL.md", "Arms; Primary outcome"),
         ("2, Davidi et al.", "r2 0.62; 3.5-fold", "paper/related_work_notes.md", "abstract, PMID 26951675"),
         ("3 and Table S1, bounds", "kcat 1e-3 to 1e8 1/s; Km 1e-7 to 1e4 mM", "Tests/fallback_logic.py", "PLAUSIBLE_FOR_SELECTION"),
         ("S3, guard removal", "225; 211; 203; 7; 1; 14; 75 of 203", "paper/results/ablation_summary.md", "Totals; By error class"),

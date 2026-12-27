@@ -182,6 +182,29 @@ Each value was read from the file and found in main.tex.
 | Second sample | in 15 of the 40 | `paper/heldout2/posthoc.json` | C_errors/with_a_disclosing_note |
 | Second sample | 30 of 788 each; difference 0.00, -0.72 to 0.70 | `paper/heldout2/posthoc.json` | without_that_enzyme/C_minus_B3 |
 | Second sample | (1.40, 0.35 to 2.62) | `paper/heldout2/posthoc.json` | without_that_enzyme/C_minus_B5 |
+| Third sample | Answered & 791 & 778 & 774 & 765 & 769 & 789  | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/*/answered |
+| Third sample | textbf{Wrong} & 104 & 23 & 16 & 15 & 19 & 32  | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/*/wrong |
+| Third sample | quad percent & 13.15 & 2.91 & 2.02 & 1.90 & 2.40 & 4.05  | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/*/wrong_per_query |
+| Third sample | quad cluster 95% & 9.46--17.15 & 1.11--5.20 & 0.38--4.23 & 0.28--4.48 & 0.62--5.03 & 1.96--6.85  | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/*/wrong_per_query_95 |
+| Third sample | Usable, percent & 84.45 & 92.79 & 93.17 & 93.55 & 93.55 & 93.30  | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/*/usable_per_query |
+| Third sample | -11.25 & -1.01 & -0.13 & & textbf{-0.51} & -2.15 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/wrong_per_query |
+| Third sample | -14.99 to -7.77 & -2.25 to 0.25 & -1.28 to 1.02 & & textbf{-1.19 to 0.00} & -3.58 to -0.99 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/wrong_per_query_95 |
+| Third sample | 9.10 & 0.76 & 0.38 & & 0.00 & 0.25 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/usable_per_query |
+| Third sample | 5.76 to 12.52 & -0.75 to 2.22 & -1.06 to 1.77 & & 0.00 to 0.00 & 0.00 to 0.78 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/usable_per_query_95 |
+| Third sample | -9.54 & -0.52 & -0.13 & & 0.00 & 0.00 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/wrong_both_answered |
+| Third sample | -13.08 to -6.21 & -1.79 to 0.72 & -1.32 to 1.05 & & 0.00 to 0.00 & 0.00 to 0.00 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/wrong_both_answered_95 |
+| Third sample | The rule withheld 4 of 791 answers. C+ returned all four, and the annotator called all four tagged | `paper/heldout3/summary.json` | altered_withheld |
+| Third sample | the difference is -0.51 points of wrong answers per query (-1.19 to 0.00) with usable answers unchanged, 0.00 (0.00 to 0.00) | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_C+ |
+| Third sample | Annotator B gives the same 15 and 19 | `paper/heldout3/summary.json` | analyses/annotator B |
+| Third sample | number 15 either way, a difference of 0.00 points (0.00 to 0.00) | `paper/heldout3/summary.json` | undisclosed_errors/annotator A/C_minus_C+ |
+| Third sample | C and C+ are wrong on 15 queries each and C+ answers 0.51 points more usefully (-1.19 to 0.00 for C minus C+ on usable answers) | `paper/heldout3/summary.json` | analyses/A, tagged counted as usable/C_minus_C+ |
+| Third sample | Of C's 15 remaining errors, 13 are rows the annotator calls altered, 1 a variant and 1 a wrong compound | `paper/heldout3/summary.json` | error_classes_annotator_A/C |
+| Third sample | 17 altered rows reached the answer set and the detector caught 4 | `paper/heldout3/summary.json` | altered_withheld/queries |
+| Third sample | here the difference is -0.13 points (-1.28 to 1.02), and -1.01 (-2.25 to 0.25) against B3 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_B3, C_minus_B5 |
+| Third sample | B2 was wrong on 13.15% of queries and on 36.0% of the 261 with several matching rows | `paper/heldout3/summary.json` | analyses/A, queries with several matching rows |
+| Third sample | C++, which also admits laboratory mutants, was wrong on 32 queries, 2.15 points more than C (-3.58 to -0.99 for C minus it) | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_C++ |
+| Third sample | Every arm refused all 179 unanswerable queries | `paper/heldout3/summary.json` | unanswerable |
+| Third sample | the same error verdict on 963 of 963 rows and the same three labels on 960 | `paper/heldout3/summary.json` | agreement |
 
 ## Read by eye
 
@@ -204,6 +227,9 @@ Each value was read from the file and found in main.tex.
 | 5.6, protocol commit to first page | 34 s | `git log of 70b0011; paper/heldout2/fetch_log.tsv` | 2026-12-26T06:51:56Z; 06:52:30Z |
 | 5.6, pages read; enzymes; ranks | 315; 80; from 201 | `paper/heldout2/fetch_log.tsv` | lines; eligible = yes |
 | 5.6, errors on one enzyme | 10 | `paper/heldout2/posthoc.json` | C_errors/its_errors |
+| 5.7, protocol commit to first page | 1 min 44 s | `git log of e790edd; paper/heldout3/fetch_log.tsv` | 2026-12-27T00:45:40Z; 00:47:24Z |
+| 5.7, pages read; enzymes; ranks | 315; 80; from 516 | `paper/heldout3/fetch_log.tsv` | lines; eligible = yes |
+| 5.7, arms and the primary outcome | six; C minus C+ | `paper/heldout3/PROTOCOL.md` | Arms; Primary outcome |
 | 2, Davidi et al. | r2 0.62; 3.5-fold | `paper/related_work_notes.md` | abstract, PMID 26951675 |
 | 3 and Table S1, bounds | kcat 1e-3 to 1e8 1/s; Km 1e-7 to 1e4 mM | `Tests/fallback_logic.py` | PLAUSIBLE_FOR_SELECTION |
 | S3, guard removal | 225; 211; 203; 7; 1; 14; 75 of 203 | `paper/results/ablation_summary.md` | Totals; By error class |

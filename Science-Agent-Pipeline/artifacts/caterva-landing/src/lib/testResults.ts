@@ -151,7 +151,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "204 test files -- kinetics & Michaelis-Menten correctness, " +
+          "205 test files -- kinetics & Michaelis-Menten correctness, " +
           "stochastic simulation (Gillespie SSA), PDB structure lookup, " +
           "preparation audit and trajectory analysis, binding free-energy targets from cited Ki and the FEP setup held to them, complexes posed from the crystal, native MBAR/BAR/TI free-energy estimators, a native .xtc reader, " +
           "GROMACS setup, SBML export & provenance, compositional model " +
@@ -334,10 +334,18 @@ export const TEST_SUITES: TestSuite[] = [
         // caterva/tests/test_pins_guard_asks_again.py, which pins that
         // scripts/check_pins_resolve.py asks PyPI again after a dropped
         // connection and still refuses to call an unanswered package a pass.
-        passed: 7947,
+        //
+        // Measured again later on 2026-12-27, same form: 7954 tests, 1
+        // skipped, the same one root-only failure (27 of 27 as the
+        // unprivileged user). The six further tests are
+        // caterva/tests/test_parse_memo_knows_its_client.py, which pins that
+        // the parse memo tells whose rows an entry holds, after CPython's
+        // reuse of a freed client's address let one client read another's
+        // parse and failed the engine suite in CI.
+        passed: 7953,
         skipped: 1,
         failed: 0,
-        collected: 7948,
+        collected: 7954,
       },
     ],
   },

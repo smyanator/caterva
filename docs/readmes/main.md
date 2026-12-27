@@ -10,7 +10,7 @@ git clone --recursive https://github.com/smyanator/caterva.git
 cd caterva
 make setup     # creates .venv, installs everything
 make check     # verifies the stack genuinely works
-make test      # 10,136 tests (7,948 engine + 2,188 literature)
+make test      # 10,142 tests (7,954 engine + 2,188 literature)
 ```
 
 `make check` is not a version-string check. It builds a real
@@ -59,7 +59,7 @@ can drift out of sync.
 
 | repository | what |
 |---|---|
-| [`caterva`](https://github.com/smyanator/caterva) | the simulation engine — 5 domains, 7,948 tests |
+| [`caterva`](https://github.com/smyanator/caterva) | the simulation engine — 5 domains, 7,954 tests |
 | [`tests`](https://github.com/Terrium-sim/tests) | the literature layer — BRENDA/PubMed resolvers, 2,188 tests |
 | [`backend-main`](https://github.com/Terrium-sim/backend-main) | TypeScript library, CLI, web server |
 | [`frontend-main`](https://github.com/Terrium-sim/frontend-main) | the dashboard UI |
