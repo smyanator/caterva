@@ -4,6 +4,8 @@ Written by `benchmark.py score`. AI labels, no human adjudication. Percent; brac
 bootstrap intervals. Rates are per query asked unless the column says otherwise.
 Primary outcome: wrong answers per query asked, C minus C+, annotator A.
 
+**Primary reading, by the rule the protocol fixed: no difference shown.** C minus C+ is -0.51 points (-1.19 to 0.0); the interval does not exclude 0, and 5.13% of the 10,000 resamples give exactly no difference.
+
 ## primary: annotator A (791 queries)
 
 | policy | answered | wrong | wrong per query | usable per query | wrong, of answered |

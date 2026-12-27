@@ -65,10 +65,18 @@ def main() -> int:
                 if idx["query_id"] == a["query_id"]:
                     withheld.setdefault(task_id, set()).add(a["query_id"])
 
+    # A row decides a score if either annotator's label moves either measure.
+    # `is_error` (benchmark.py) fires on WRONG statuses and on a mismatched
+    # organism or compound; `is_usable` (keyword_baselines.py) needs
+    # ("yes", "same", "usable") exactly, so an `isozyme`, `computed` or
+    # `unsure` row is not a wrong answer but is not a usable one either, and
+    # the usable rate is the primary outcome's companion measure, which the
+    # protocol forbids quoting it without. Testing `in WRONG` alone left the
+    # sample's 24 isozyme rows out of this list.
     decisive = {i for i in labels
-                if labels[i]["A"]["row_status"] in WRONG or labels[i]["B"]["row_status"] in WRONG
-                or labels[i]["A"]["organism_match"] != "yes" or labels[i]["B"]["organism_match"] != "yes"
-                or labels[i]["A"]["compound_match"] != "same" or labels[i]["B"]["compound_match"] != "same"}
+                if any(labels[i][w]["row_status"] != "usable"
+                       or labels[i][w]["organism_match"] != "yes"
+                       or labels[i][w]["compound_match"] != "same" for w in "AB")}
     disagreed = {i for i in labels
                  if any(labels[i]["A"][f] != labels[i]["B"][f]
                         for f in ("organism_match", "compound_match", "row_status"))}

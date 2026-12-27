@@ -110,7 +110,11 @@ def third() -> None:
     k = s["error_classes_annotator_A"]["C"]
     check(f"Of C's {P['C']['wrong']} remaining errors, {k['altered']} are rows the annotator calls altered, {k['variant']} a variant "
           f"and {k['wrong compound']} a wrong compound", "error_classes_annotator_A/C")
-    check(f"{k['altered'] + w['queries']} altered rows reached the answer set and the detector caught {w['queries']}", "altered_withheld/queries")
+    pr = s["primary_reading"]
+    check(f"in {pr['resamples_exactly_zero'] * 100:.2f}\\% of the {s['draws']:,} resamples no enzyme carrying one of "
+          f"the four is drawn", "primary_reading/resamples_exactly_zero")
+    check(f"the result is ``{pr['reading']}''", "primary_reading/reading")
+    check(f"the rule withheld {w['queries']} answers that were wrong, cost no coverage at all", "altered_withheld")
     check(f"here the difference is {two(d['B5']['wrong_per_query'])} points ({words(d['B5']['wrong_per_query_95'])}), and "
           f"{two(d['B3']['wrong_per_query'])} ({words(d['B3']['wrong_per_query_95'])}) against B3", key + "C_minus_B3, C_minus_B5")
     many = s["analyses"]["A, queries with several matching rows"]
@@ -352,6 +356,8 @@ def main() -> None:
         ("5.7, protocol commit to first page", "1 min 44 s", "git log of e790edd; paper/heldout3/fetch_log.tsv", "2026-12-27T00:45:40Z; 00:47:24Z"),
         ("5.7, pages read; enzymes; ranks", "315; 80; from 516", "paper/heldout3/fetch_log.tsv", "lines; eligible = yes"),
         ("5.7, arms and the primary outcome", "six; C minus C+", "paper/heldout3/PROTOCOL.md", "Arms; Primary outcome"),
+        ("5.7, the reading rule the protocol fixed", "excludes 0, or no difference shown", "paper/heldout3/PROTOCOL.md", "Outcomes, first paragraph"),
+        ("5.7, the detector on C's 15 error rows", "no reason for any", "Tests/row_form.py altered_enzyme", "each commentary passed through it; the chimera is named FXIa/PKA4"),
         ("2, Davidi et al.", "r2 0.62; 3.5-fold", "paper/related_work_notes.md", "abstract, PMID 26951675"),
         ("3 and Table S1, bounds", "kcat 1e-3 to 1e8 1/s; Km 1e-7 to 1e4 mM", "Tests/fallback_logic.py", "PLAUSIBLE_FOR_SELECTION"),
         ("S3, guard removal", "225; 211; 203; 7; 1; 14; 75 of 203", "paper/results/ablation_summary.md", "Totals; By error class"),

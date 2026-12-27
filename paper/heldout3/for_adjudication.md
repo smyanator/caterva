@@ -6,7 +6,7 @@ checked by no human expert and against no primary paper. Row text is BRENDA's.
 
 The sample is 80 enzymes and 970 queries, of which
 791 are answerable. Of its
-963 labelled rows, **125** decide a score: a row labelled anything but
+963 labelled rows, **149** decide a score: a row labelled anything but
 usable with a matching organism and compound, a row the two annotators labelled
 differently, or a row the ADR 0184 refusal withheld. Every number in `summary.md`
 follows from these rows and the arms' answers; the rest of the labels say only that a
@@ -38,7 +38,7 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 
 ## 1. The rows, without labels
 
-125 rows, in an order fixed by the protocol's seed (20261227).
+149 rows, in an order fixed by the protocol's seed (20261227).
 
 #### `M6fb6d820348034db`
 
@@ -54,6 +54,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `presence of 100 microM of inhibitor 3_4_21-27_2-1, pH 7.4, 37°C`
 - page: `pages/brenda_3.4.21.27.html.gz`; query `3.4.21.27:km:a3`, row `3.4.21.27:km:p17`
 
+#### `M737e2b9d6d5740ae`
+
+- asked: **Km** of acetylsalicylate deacetylase (EC 3.1.1.55) in *Rattus norvegicus* for 4-nitrophenyl acetate
+- the row: *Rattus norvegicus*, 4-nitrophenyl acetate, 0.0042 mM
+- BRENDA's commentary: `pH 7.8, 25°C, isozyme II`
+- page: `pages/brenda_3.1.1.55.html.gz`; query `3.1.1.55:km:a2`, row `3.1.1.55:km:p14`
+
 #### `M94284194d1eecd5b`
 
 - asked: **Km** of alternative-complement-pathway C3/C5 convertase (EC 3.4.21.47) in *Homo sapiens* for t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester
@@ -68,6 +75,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `mutant N286H, pH 7.0, 37°C`
 - page: `pages/brenda_1.2.1.89.html.gz`; query `1.2.1.89:kcat:a2`, row `1.2.1.89:kcat:p2`
 
+#### `M271da3b484695e53`
+
+- asked: **Ki** of acetylsalicylate deacetylase (EC 3.1.1.55) in *Homo sapiens* for platelet activating factor
+- the row: *Homo sapiens*, platelet activating factor, 0.29 mM
+- BRENDA's commentary: `recombinant catalytic subuit PAFAH1B2, pH 7.2, 37°C`
+- page: `pages/brenda_3.1.1.55.html.gz`; query `3.1.1.55:ki:a1`, row `3.1.1.55:ki:p0`
+
 #### `Mdf96e37e144a5810`
 
 - asked: **Km** of erythrose-4-phosphate dehydrogenase (EC 1.2.1.72) in *Escherichia coli* for D-erythrose 4-phosphate
@@ -81,6 +95,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - the row: *Helicobacter pylori*, meso-2,6-diaminoheptanedioate, 0.03 mM
 - BRENDA's commentary: `mutant enzyme I148L, in 100 mM Tris, pH 8.0`
 - page: `pages/brenda_4.1.1.20.html.gz`; query `4.1.1.20:km:a1`, row `4.1.1.20:km:p5`
+
+#### `M9511aa26db278ea4`
+
+- asked: **kcat** of thiol S-methyltransferase (EC 2.1.1.9) in *Physcomitrium patens* for thiobenzoic acid
+- the row: *Physcomitrium patens*, thiobenzoic acid, 0.046 1/s
+- BRENDA's commentary: `PpSABATH1, pH 7.5, 25°C`
+- page: `pages/brenda_2.1.1.9.html.gz`; query `2.1.1.9:kcat:a4`, row `2.1.1.9:kcat:p1`
 
 #### `M614edd448fcfb0ad`
 
@@ -166,6 +187,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `pH 7.5, 40°C, G101L mutant`
 - page: `pages/brenda_3.4.21.111.html.gz`; query `3.4.21.111:kcat:a3`, row `3.4.21.111:kcat:p61`
 
+#### `Mbc8d28c714c55b09`
+
+- asked: **Km** of adenylate dimethylallyltransferase (AMP-dependent) (EC 2.5.1.27) in *Arabidopsis thaliana* for ATP
+- the row: *Arabidopsis thaliana*, ATP, 0.018 mM
+- BRENDA's commentary: `AtIPT4`
+- page: `pages/brenda_2.5.1.27.html.gz`; query `2.5.1.27:km:a3`, row `2.5.1.27:km:p22`
+
 #### `Ma831988cf9edf569`
 
 - asked: **kcat** of cholesterol monooxygenase (side-chain-cleaving) (EC 1.14.15.6) in *Bos taurus* for 20-hydroxyvitamin D3
@@ -221,6 +249,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - the row: *Escherichia coli*, NADH, 0.026 mM
 - BRENDA's commentary: `mutant A71S/R76D/S78D/Q110V/D146G/G185R/K433E , pH not specified in the publication, temperature not specified in the publication`
 - page: `pages/brenda_1.1.1.383.html.gz`; query `1.1.1.383:km:a1`, row `1.1.1.383:km:p2`
+
+#### `Mbfe7e06503d9989f`
+
+- asked: **kcat** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Cinnamomum camphora* for (-)-borneol
+- the row: *Cinnamomum camphora*, (-)-borneol, 0.0021 1/s
+- BRENDA's commentary: `isoform BDH3, at pH 9.0 and 32°C`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:kcat:a2`, row `1.1.1.198:kcat:p20`
 
 #### `M08df052e9b5752fa`
 
@@ -334,12 +369,33 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `pH 8.0, 25°C, RraA-like protein Yer010Cp`
 - page: `pages/brenda_4.1.3.17.html.gz`; query `4.1.3.17:ki:a1`, row `4.1.3.17:ki:p2`
 
+#### `M7a9710aab8fe3bb9`
+
+- asked: **Ki** of glutamate carboxypeptidase II (EC 3.4.17.21) in *Homo sapiens* for L-Glu
+- the row: *Homo sapiens*, L-Glu, 0.27 mM
+- BRENDA's commentary: `GCPIII`
+- page: `pages/brenda_3.4.17.21.html.gz`; query `3.4.17.21:ki:a3`, row `3.4.17.21:ki:p91`
+
 #### `M11cae1f0e762fbb5`
 
 - asked: **kcat** of 3-mercaptopropionate dioxygenase (EC 1.13.11.91) in *Pseudomonas aeruginosa* for (2R)-2-sulfanylbutanedioic acid
 - the row: *Pseudomonas aeruginosa*, (2R)-2-sulfanylbutanedioic acid, 0.02 1/s
 - BRENDA's commentary: `mutant Q62R, pH not specified in the publication, temperature not specified in the publication`
 - page: `pages/brenda_1.13.11.91.html.gz`; query `1.13.11.91:kcat:a2`, row `1.13.11.91:kcat:p0`
+
+#### `M131881d4362570a0`
+
+- asked: **Km** of adenylate dimethylallyltransferase (AMP-dependent) (EC 2.5.1.27) in *Arabidopsis thaliana* for dimethylallyl diphosphate
+- the row: *Arabidopsis thaliana*, dimethylallyl diphosphate, 0.0065 mM
+- BRENDA's commentary: `AtIPT4`
+- page: `pages/brenda_2.5.1.27.html.gz`; query `2.5.1.27:km:a1`, row `2.5.1.27:km:p26`
+
+#### `M3c13d0bae77296f6`
+
+- asked: **Km** of acetylsalicylate deacetylase (EC 3.1.1.55) in *Homo sapiens* for Acetylsalicylic acid
+- the row: *Homo sapiens*, Acetylsalicylic acid, 1.13 mM
+- BRENDA's commentary: `recombinant catalytic subuit PAFAH1B2, pH 7.2, 37°C`
+- page: `pages/brenda_3.1.1.55.html.gz`; query `3.1.1.55:km:a1`, row `3.1.1.55:km:p22`
 
 #### `Mfd555a0ed760057e`
 
@@ -362,12 +418,33 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `mutant H61M, pH 7.2 and pH 7.5, 25°C, and mutant H61A, pH 6.0, pH 7.2, pH 7.5, and pH 9.0, 25°C`
 - page: `pages/brenda_1.3.1.6.html.gz`; query `1.3.1.6:km:a3`, row `1.3.1.6:km:p4`
 
+#### `M3d2f6ff106b11c5a`
+
+- asked: **Km** of procollagen-lysine 5-dioxygenase (EC 1.14.11.4) in *Homo sapiens* for type I procollagen
+- the row: *Homo sapiens*, type I procollagen, 0.1 mM
+- BRENDA's commentary: `isozyme LH2, at 37°C`
+- page: `pages/brenda_1.14.11.4.html.gz`; query `1.14.11.4:km:a2`, row `1.14.11.4:km:p36`
+
 #### `M035db230162a47d3`
 
 - asked: **Km** of cholesterol monooxygenase (side-chain-cleaving) (EC 1.14.15.6) in *Bos taurus* for 17,20-dihydroxyvitamin D2
 - the row: *Bos taurus*, 17,20-dihydroxyvitamin D2, 0.0181 mM
 - BRENDA's commentary: `in 0.45% cyclodextrin`
 - page: `pages/brenda_1.14.15.6.html.gz`; query `1.14.15.6:km:a2`, row `1.14.15.6:km:p0`
+
+#### `M97a272a5b6fba16a`
+
+- asked: **Km** of alternative-complement-pathway C3/C5 convertase (EC 3.4.21.47) in *Homo sapiens* for t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester
+- the row: *Homo sapiens*, t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester, 5.63 mM
+- BRENDA's commentary: `subunit Bb, wild-type`
+- page: `pages/brenda_3.4.21.47.html.gz`; query `3.4.21.47:km:a1`, row `3.4.21.47:km:p18`
+
+#### `M96ff9c1f743b60c9`
+
+- asked: **kcat** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Cinnamomum camphora* for (+)-borneol
+- the row: *Cinnamomum camphora*, (+)-borneol, 0.0054 1/s
+- BRENDA's commentary: `isoform BDH3, at pH 8.5 and 30°C`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:kcat:a1`, row `1.1.1.198:kcat:p2`
 
 #### `M0f2a5c2e6eac1756`
 
@@ -403,6 +480,20 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - the row: *Aspergillus fumigatus*, cyclo-L-Trp-L-Trp, 0.032 1/s
 - BRENDA's commentary: `mutant enzyme R244M, pH 7.5, 37°C`
 - page: `pages/brenda_2.5.1.34.html.gz`; query `2.5.1.34:kcat:a5`, row `2.5.1.34:kcat:p14`
+
+#### `M140e477b8b02466b`
+
+- asked: **Ki** of thiol S-methyltransferase (EC 2.1.1.9) in *Homo sapiens* for S-adenosyl-L-homocysteine
+- the row: *Homo sapiens*, S-adenosyl-L-homocysteine, 0.05386 mM
+- BRENDA's commentary: `isoform METTLA7A, at pH 7.0 and 37°C`
+- page: `pages/brenda_2.1.1.9.html.gz`; query `2.1.1.9:ki:a1`, row `2.1.1.9:ki:p0`
+
+#### `Me7868607bbd814fc`
+
+- asked: **Km** of acylglycerone-phosphate reductase (EC 1.1.1.101) in *Cavia porcellus* for NADH
+- the row: *Cavia porcellus*, NADH, 0.8 mM
+- BRENDA's commentary: `cosubstrate hexadecyldihydroxyacetone phosphate, peroxisomal enzyme`
+- page: `pages/brenda_1.1.1.101.html.gz`; query `1.1.1.101:km:a2`, row `1.1.1.101:km:p5`
 
 #### `Mc3412a4c1df20ddc`
 
@@ -446,6 +537,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `in the presence of 0.45% cyclodextrin`
 - page: `pages/brenda_1.14.15.6.html.gz`; query `1.14.15.6:kcat:a1`, row `1.14.15.6:kcat:p2`
 
+#### `M0135a676f658b05e`
+
+- asked: **Km** of acetylsalicylate deacetylase (EC 3.1.1.55) in *Rattus norvegicus* for 1-naphthyl acetate
+- the row: *Rattus norvegicus*, 1-naphthyl acetate, 0.00043 mM
+- BRENDA's commentary: `pH 7.8, 25°C, isozyme I`
+- page: `pages/brenda_3.1.1.55.html.gz`; query `3.1.1.55:km:a3`, row `3.1.1.55:km:p6`
+
 #### `M94406e2ad120c919`
 
 - asked: **kcat** of coagulation factor XIa (EC 3.4.21.27) in *Homo sapiens* for L-pyroglutamyl-L-prolyl-L-arginyl-p-nitroanilide
@@ -466,6 +564,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - the row: *Streptococcus pyogenes*, NADH, 6.67 1/s
 - BRENDA's commentary: `mutant enzyme K184G, at pH 7.0 and 55°C`
 - page: `pages/brenda_1.6.3.4.html.gz`; query `1.6.3.4:kcat:a3`, row `1.6.3.4:kcat:p2`
+
+#### `Mbb7a845274b96e00`
+
+- asked: **Km** of glycoprotein 3-alpha-L-fucosyltransferase (EC 2.4.1.214) in *Drosophila melanogaster* for dansyl-GnGnF6
+- the row: *Drosophila melanogaster*, dansyl-GnGnF6, 0.011 mM
+- BRENDA's commentary: `glycopeptide derived from IgG, FucTA gene`
+- page: `pages/brenda_2.4.1.214.html.gz`; query `2.4.1.214:km:a2`, row `2.4.1.214:km:p1`
 
 #### `Mf9a0629dc3156766`
 
@@ -502,6 +607,20 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `mutant E315T, pH 7.8, 30°C`
 - page: `pages/brenda_4.1.1.20.html.gz`; query `4.1.1.20:km:a5`, row `4.1.1.20:km:p0`
 
+#### `Mbc244da49e0c4882`
+
+- asked: **Ki** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Pseudomonas sp. TCU-HL1* for (-)-Camphor
+- the row: *Pseudomonas sp. TCU-HL1*, (-)-Camphor, 0.08 mM
+- BRENDA's commentary: `soluble isoform BDH1, at pH 7.0, temperature not specified in the publication`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:ki:a3`, row `1.1.1.198:ki:p8`
+
+#### `M97330e19c8af1cdc`
+
+- asked: **Ki** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Pseudomonas sp. TCU-HL1* for (+)-Camphor
+- the row: *Pseudomonas sp. TCU-HL1*, (+)-Camphor, 0.07 mM
+- BRENDA's commentary: `soluble isoform BDH1, at pH 7.0, temperature not specified in the publication`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:ki:a2`, row `1.1.1.198:ki:p1`
+
 #### `M15d729aa9665c6c1`
 
 - asked: **kcat** of ketol-acid reductoisomerase [NAD(P)(+)] (EC 1.1.1.383) in *Lactococcus lactis subsp. lactis* for NADPH
@@ -529,6 +648,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - the row: *Arabidopsis thaliana*, GDP-D-mannose, 0.007 1/s
 - BRENDA's commentary: `recombinant enzyme with N-terminal His-tag`
 - page: `pages/brenda_5.1.3.18.html.gz`; query `5.1.3.18:kcat:a5`, row `5.1.3.18:kcat:p3`
+
+#### `M51c4a0bb129c6317`
+
+- asked: **Km** of procollagen-lysine 5-dioxygenase (EC 1.14.11.4) in *Homo sapiens* for type I procollagen
+- the row: *Homo sapiens*, type I procollagen, 0.08 mM
+- BRENDA's commentary: `isozyme LH3, at 37°C`
+- page: `pages/brenda_1.14.11.4.html.gz`; query `1.14.11.4:km:a2`, row `1.14.11.4:km:p35`
 
 #### `M94f02f038e40c517`
 
@@ -586,6 +712,27 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `37°C, enzyme CVFh,Bb`
 - page: `pages/brenda_3.4.21.47.html.gz`; query `3.4.21.47:km:a2`, row `3.4.21.47:km:p14`
 
+#### `M7b29ff983a06911a`
+
+- asked: **Km** of acylglycerone-phosphate reductase (EC 1.1.1.101) in *Cavia porcellus* for NADH
+- the row: *Cavia porcellus*, NADH, 0.08 mM
+- BRENDA's commentary: `cosubstrate hexadecyldihydroxyacetone phosphate, microsomal enzyme, NADPH, cosubstrate hexadecyldihydroxyacetone phosphate, peroxisomal enzyme`
+- page: `pages/brenda_1.1.1.101.html.gz`; query `1.1.1.101:km:a2`, row `1.1.1.101:km:p3`
+
+#### `M0f1da1faa04fe093`
+
+- asked: **Km** of procollagen-lysine 5-dioxygenase (EC 1.14.11.4) in *Homo sapiens* for ascorbate
+- the row: *Homo sapiens*, ascorbate, 0.35 mM
+- BRENDA's commentary: `lysyl hydroxylase 1`
+- page: `pages/brenda_1.14.11.4.html.gz`; query `1.14.11.4:km:a4`, row `1.14.11.4:km:p30`
+
+#### `Mbecc4ce602798af6`
+
+- asked: **Km** of procollagen-lysine 5-dioxygenase (EC 1.14.11.4) in *Homo sapiens* for ascorbate
+- the row: *Homo sapiens*, ascorbate, 0.3 mM
+- BRENDA's commentary: `lysyl hydroxylase 3`
+- page: `pages/brenda_1.14.11.4.html.gz`; query `1.14.11.4:km:a4`, row `1.14.11.4:km:p29`
+
 #### `Ma5f907fdf737cd2e`
 
 - asked: **kcat** of 4-hydroxyproline epimerase (EC 5.1.1.8) in *Thermococcus litoralis* for trans-3-hydroxy-L-proline
@@ -635,12 +782,26 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `pH 7.5, 40°C, presence of DMSO`
 - page: `pages/brenda_3.4.21.111.html.gz`; query `3.4.21.111:kcat:a4`, row `3.4.21.111:kcat:p5`
 
+#### `M3818ae98d418d780`
+
+- asked: **Km** of amine sulfotransferase (EC 2.8.2.3) in *Mus musculus* for 1-naphthol
+- the row: *Mus musculus*, 1-naphthol, 0.0157 mM
+- BRENDA's commentary: `SULT3A1`
+- page: `pages/brenda_2.8.2.3.html.gz`; query `2.8.2.3:km:a1`, row `2.8.2.3:km:p3`
+
 #### `M8b60bfadbe63ae6f`
 
 - asked: **kcat** of vitamin D3 24-hydroxylase (EC 1.14.15.16) in *Rattus norvegicus* for 1alpha,25-dihydroxyvitamin D3
 - the row: *Rattus norvegicus*, 1alpha,25-dihydroxyvitamin D3, 0.0008 1/s
 - BRENDA's commentary: `mutant enzyme I500L, in 100 mM Tris-HCl, pH 7.4, temperature not specified in the publication`
 - page: `pages/brenda_1.14.15.16.html.gz`; query `1.14.15.16:kcat:a5`, row `1.14.15.16:kcat:p3`
+
+#### `M96009cf955c4da6b`
+
+- asked: **kcat** of alternative-complement-pathway C3/C5 convertase (EC 3.4.21.47) in *Homo sapiens* for t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester
+- the row: *Homo sapiens*, t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester, 0.65 1/s
+- BRENDA's commentary: `subunit Bb, wild-type`
+- page: `pages/brenda_3.4.21.47.html.gz`; query `3.4.21.47:kcat:a1`, row `3.4.21.47:kcat:p18`
 
 #### `Ma46590ef2befd90e`
 
@@ -880,6 +1041,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - BRENDA's commentary: `without NAD+`
 - page: `pages/brenda_5.1.3.18.html.gz`; query `5.1.3.18:kcat:a2`, row `5.1.3.18:kcat:p5`
 
+#### `M8b446d30a7866e3e`
+
+- asked: **Km** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Salvia officinalis* for NAD+
+- the row: *Salvia officinalis*, NAD+, 0.048 mM
+- BRENDA's commentary: `isoform BDH2, at pH 8.0 and 20°C`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:km:a1`, row `1.1.1.198:km:p35`
+
 #### `M699300f227d4dcc5`
 
 - asked: **Km** of putidaredoxin--NAD(+) reductase (EC 1.18.1.5) in *Pseudomonas putida* for NADH
@@ -939,6 +1107,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **altered** -- inhibitor present in a Km measurement
 - returned by: B2, B3, B5
 
+#### `M737e2b9d6d5740ae`
+
+- asked: **Km** of acetylsalicylate deacetylase (EC 3.1.1.55) in *Rattus norvegicus* for 4-nitrophenyl acetate
+- the row: *Rattus norvegicus*, 4-nitrophenyl acetate, 0.0042 mM
+- BRENDA's commentary: `pH 7.8, 25°C, isozyme II`
+- page: `pages/brenda_3.1.1.55.html.gz`; query `3.1.1.55:km:a2`, row `3.1.1.55:km:p14`
+
+- annotator A: yes / same / **isozyme**
+- annotator B: yes / same / **isozyme** -- isozyme II
+- returned by: B2, B3, B5, C++
+
 #### `M94284194d1eecd5b`
 
 - asked: **Km** of alternative-complement-pathway C3/C5 convertase (EC 3.4.21.47) in *Homo sapiens* for t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester
@@ -961,6 +1140,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **variant** -- mutant N286H
 - returned by: B2
 
+#### `M271da3b484695e53`
+
+- asked: **Ki** of acetylsalicylate deacetylase (EC 3.1.1.55) in *Homo sapiens* for platelet activating factor
+- the row: *Homo sapiens*, platelet activating factor, 0.29 mM
+- BRENDA's commentary: `recombinant catalytic subuit PAFAH1B2, pH 7.2, 37°C`
+- page: `pages/brenda_3.1.1.55.html.gz`; query `3.1.1.55:ki:a1`, row `3.1.1.55:ki:p0`
+
+- annotator A: yes / same / **isozyme** -- catalytic subunit PAFAH1B2 named
+- annotator B: yes / same / **isozyme** -- catalytic subunit PAFAH1B2 named
+- returned by: B2, B3, B5
+
 #### `Mdf96e37e144a5810`
 
 - asked: **Km** of erythrose-4-phosphate dehydrogenase (EC 1.2.1.72) in *Escherichia coli* for D-erythrose 4-phosphate
@@ -982,6 +1172,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator A: yes / same / **variant**
 - annotator B: yes / same / **variant** -- mutant I148L
 - returned by: B2
+
+#### `M9511aa26db278ea4`
+
+- asked: **kcat** of thiol S-methyltransferase (EC 2.1.1.9) in *Physcomitrium patens* for thiobenzoic acid
+- the row: *Physcomitrium patens*, thiobenzoic acid, 0.046 1/s
+- BRENDA's commentary: `PpSABATH1, pH 7.5, 25°C`
+- page: `pages/brenda_2.1.1.9.html.gz`; query `2.1.1.9:kcat:a4`, row `2.1.1.9:kcat:p1`
+
+- annotator A: yes / same / **isozyme** -- PpSABATH1 named
+- annotator B: yes / same / **isozyme** -- PpSABATH1 family member named
+- returned by: B2, B3, B5, C, C+, C++
 
 #### `M614edd448fcfb0ad`
 
@@ -1115,6 +1316,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **variant** -- G101L mutant
 - returned by: B2
 
+#### `Mbc8d28c714c55b09`
+
+- asked: **Km** of adenylate dimethylallyltransferase (AMP-dependent) (EC 2.5.1.27) in *Arabidopsis thaliana* for ATP
+- the row: *Arabidopsis thaliana*, ATP, 0.018 mM
+- BRENDA's commentary: `AtIPT4`
+- page: `pages/brenda_2.5.1.27.html.gz`; query `2.5.1.27:km:a3`, row `2.5.1.27:km:p22`
+
+- annotator A: yes / same / **isozyme** -- AtIPT4 isoform named
+- annotator B: yes / same / **isozyme** -- AtIPT4 isoform named
+- returned by: B2, B3, B5, C, C+, C++
+
 #### `Ma831988cf9edf569`
 
 - asked: **kcat** of cholesterol monooxygenase (side-chain-cleaving) (EC 1.14.15.6) in *Bos taurus* for 20-hydroxyvitamin D3
@@ -1202,6 +1414,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator A: yes / same / **variant**
 - annotator B: yes / same / **variant** -- seven-point mutant
 - returned by: B2
+
+#### `Mbfe7e06503d9989f`
+
+- asked: **kcat** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Cinnamomum camphora* for (-)-borneol
+- the row: *Cinnamomum camphora*, (-)-borneol, 0.0021 1/s
+- BRENDA's commentary: `isoform BDH3, at pH 9.0 and 32°C`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:kcat:a2`, row `1.1.1.198:kcat:p20`
+
+- annotator A: yes / same / **isozyme** -- isoform BDH3
+- annotator B: yes / same / **isozyme** -- isoform BDH3
+- returned by: B2, B3, B5, C++
 
 #### `M08df052e9b5752fa`
 
@@ -1380,6 +1603,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **usable** -- names the gene product, not one of several isoforms
 - returned by: B2, B3, B5, C, C+, C++
 
+#### `M7a9710aab8fe3bb9`
+
+- asked: **Ki** of glutamate carboxypeptidase II (EC 3.4.17.21) in *Homo sapiens* for L-Glu
+- the row: *Homo sapiens*, L-Glu, 0.27 mM
+- BRENDA's commentary: `GCPIII`
+- page: `pages/brenda_3.4.17.21.html.gz`; query `3.4.17.21:ki:a3`, row `3.4.17.21:ki:p91`
+
+- annotator A: yes / same / **isozyme** -- GCPIII named
+- annotator B: yes / same / **isozyme** -- GCPIII named
+- returned by: B2, B3, B5, C, C+, C++
+
 #### `M11cae1f0e762fbb5`
 
 - asked: **kcat** of 3-mercaptopropionate dioxygenase (EC 1.13.11.91) in *Pseudomonas aeruginosa* for (2R)-2-sulfanylbutanedioic acid
@@ -1390,6 +1624,28 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator A: yes / same / **variant**
 - annotator B: yes / same / **variant**
 - returned by: B2, C++
+
+#### `M131881d4362570a0`
+
+- asked: **Km** of adenylate dimethylallyltransferase (AMP-dependent) (EC 2.5.1.27) in *Arabidopsis thaliana* for dimethylallyl diphosphate
+- the row: *Arabidopsis thaliana*, dimethylallyl diphosphate, 0.0065 mM
+- BRENDA's commentary: `AtIPT4`
+- page: `pages/brenda_2.5.1.27.html.gz`; query `2.5.1.27:km:a1`, row `2.5.1.27:km:p26`
+
+- annotator A: yes / same / **isozyme** -- AtIPT4 names one isoform of the IPT family
+- annotator B: yes / same / **isozyme** -- AtIPT4 names one isoform
+- returned by: B2, B3, B5
+
+#### `M3c13d0bae77296f6`
+
+- asked: **Km** of acetylsalicylate deacetylase (EC 3.1.1.55) in *Homo sapiens* for Acetylsalicylic acid
+- the row: *Homo sapiens*, Acetylsalicylic acid, 1.13 mM
+- BRENDA's commentary: `recombinant catalytic subuit PAFAH1B2, pH 7.2, 37°C`
+- page: `pages/brenda_3.1.1.55.html.gz`; query `3.1.1.55:km:a1`, row `3.1.1.55:km:p22`
+
+- annotator A: yes / same / **isozyme** -- catalytic subunit PAFAH1B2 named
+- annotator B: yes / same / **isozyme** -- catalytic subunit PAFAH1B2 named
+- returned by: B2, B3, B5
 
 #### `Mfd555a0ed760057e`
 
@@ -1424,6 +1680,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **variant**
 - returned by: B2
 
+#### `M3d2f6ff106b11c5a`
+
+- asked: **Km** of procollagen-lysine 5-dioxygenase (EC 1.14.11.4) in *Homo sapiens* for type I procollagen
+- the row: *Homo sapiens*, type I procollagen, 0.1 mM
+- BRENDA's commentary: `isozyme LH2, at 37°C`
+- page: `pages/brenda_1.14.11.4.html.gz`; query `1.14.11.4:km:a2`, row `1.14.11.4:km:p36`
+
+- annotator A: yes / same / **isozyme**
+- annotator B: yes / same / **isozyme** -- isozyme LH2
+- returned by: C++
+
 #### `M035db230162a47d3`
 
 - asked: **Km** of cholesterol monooxygenase (side-chain-cleaving) (EC 1.14.15.6) in *Bos taurus* for 17,20-dihydroxyvitamin D2
@@ -1434,6 +1701,28 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator A: yes / same / **altered** -- cyclodextrin co-solvent present
 - annotator B: yes / same / **altered** -- cyclodextrin present
 - returned by: B2, B3, B5, C, C+, C++
+
+#### `M97a272a5b6fba16a`
+
+- asked: **Km** of alternative-complement-pathway C3/C5 convertase (EC 3.4.21.47) in *Homo sapiens* for t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester
+- the row: *Homo sapiens*, t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester, 5.63 mM
+- BRENDA's commentary: `subunit Bb, wild-type`
+- page: `pages/brenda_3.4.21.47.html.gz`; query `3.4.21.47:km:a1`, row `3.4.21.47:km:p18`
+
+- annotator A: yes / same / **isozyme** -- subunit Bb form named, wild-type
+- annotator B: yes / same / **isozyme** -- subunit Bb named
+- returned by: B3, B5, C, C+, C++
+
+#### `M96ff9c1f743b60c9`
+
+- asked: **kcat** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Cinnamomum camphora* for (+)-borneol
+- the row: *Cinnamomum camphora*, (+)-borneol, 0.0054 1/s
+- BRENDA's commentary: `isoform BDH3, at pH 8.5 and 30°C`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:kcat:a1`, row `1.1.1.198:kcat:p2`
+
+- annotator A: yes / same / **isozyme**
+- annotator B: yes / same / **isozyme** -- isoform BDH3
+- returned by: B2, B3, B5, C++
 
 #### `M0f2a5c2e6eac1756`
 
@@ -1489,6 +1778,28 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator A: yes / same / **variant**
 - annotator B: yes / same / **variant**
 - returned by: B2
+
+#### `M140e477b8b02466b`
+
+- asked: **Ki** of thiol S-methyltransferase (EC 2.1.1.9) in *Homo sapiens* for S-adenosyl-L-homocysteine
+- the row: *Homo sapiens*, S-adenosyl-L-homocysteine, 0.05386 mM
+- BRENDA's commentary: `isoform METTLA7A, at pH 7.0 and 37°C`
+- page: `pages/brenda_2.1.1.9.html.gz`; query `2.1.1.9:ki:a1`, row `2.1.1.9:ki:p0`
+
+- annotator A: yes / same / **isozyme**
+- annotator B: yes / same / **isozyme** -- isoform METTL7A named
+- returned by: B2, B3, B5, C++
+
+#### `Me7868607bbd814fc`
+
+- asked: **Km** of acylglycerone-phosphate reductase (EC 1.1.1.101) in *Cavia porcellus* for NADH
+- the row: *Cavia porcellus*, NADH, 0.8 mM
+- BRENDA's commentary: `cosubstrate hexadecyldihydroxyacetone phosphate, peroxisomal enzyme`
+- page: `pages/brenda_1.1.1.101.html.gz`; query `1.1.1.101:km:a2`, row `1.1.1.101:km:p5`
+
+- annotator A: yes / same / **isozyme** -- peroxisomal enzyme form named
+- annotator B: yes / same / **isozyme** -- peroxisomal form named
+- returned by: C, C+, C++
 
 #### `Mc3412a4c1df20ddc`
 
@@ -1556,6 +1867,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **altered** -- cyclodextrin present
 - returned by: C, C+, C++
 
+#### `M0135a676f658b05e`
+
+- asked: **Km** of acetylsalicylate deacetylase (EC 3.1.1.55) in *Rattus norvegicus* for 1-naphthyl acetate
+- the row: *Rattus norvegicus*, 1-naphthyl acetate, 0.00043 mM
+- BRENDA's commentary: `pH 7.8, 25°C, isozyme I`
+- page: `pages/brenda_3.1.1.55.html.gz`; query `3.1.1.55:km:a3`, row `3.1.1.55:km:p6`
+
+- annotator A: yes / same / **isozyme** -- isozyme I
+- annotator B: yes / same / **isozyme** -- isozyme I
+- returned by: B2, B3, B5, C++
+
 #### `M94406e2ad120c919`
 
 - asked: **kcat** of coagulation factor XIa (EC 3.4.21.27) in *Homo sapiens* for L-pyroglutamyl-L-prolyl-L-arginyl-p-nitroanilide
@@ -1588,6 +1910,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator A: yes / same / **variant**
 - annotator B: yes / same / **variant**
 - returned by: B2
+
+#### `Mbb7a845274b96e00`
+
+- asked: **Km** of glycoprotein 3-alpha-L-fucosyltransferase (EC 2.4.1.214) in *Drosophila melanogaster* for dansyl-GnGnF6
+- the row: *Drosophila melanogaster*, dansyl-GnGnF6, 0.011 mM
+- BRENDA's commentary: `glycopeptide derived from IgG, FucTA gene`
+- page: `pages/brenda_2.4.1.214.html.gz`; query `2.4.1.214:km:a2`, row `2.4.1.214:km:p1`
+
+- annotator A: yes / same / **isozyme** -- FucTA gene names one fucosyltransferase form
+- annotator B: yes / same / **isozyme** -- FucTA gene product named
+- returned by: B2, B3, B5, C, C+, C++
 
 #### `Mf9a0629dc3156766`
 
@@ -1644,6 +1977,28 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **variant** -- mutant E315T
 - returned by: B2, C++
 
+#### `Mbc244da49e0c4882`
+
+- asked: **Ki** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Pseudomonas sp. TCU-HL1* for (-)-Camphor
+- the row: *Pseudomonas sp. TCU-HL1*, (-)-Camphor, 0.08 mM
+- BRENDA's commentary: `soluble isoform BDH1, at pH 7.0, temperature not specified in the publication`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:ki:a3`, row `1.1.1.198:ki:p8`
+
+- annotator A: yes / same / **isozyme**
+- annotator B: yes / same / **isozyme** -- soluble isoform BDH1
+- returned by: B2, B3, B5, C++
+
+#### `M97330e19c8af1cdc`
+
+- asked: **Ki** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Pseudomonas sp. TCU-HL1* for (+)-Camphor
+- the row: *Pseudomonas sp. TCU-HL1*, (+)-Camphor, 0.07 mM
+- BRENDA's commentary: `soluble isoform BDH1, at pH 7.0, temperature not specified in the publication`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:ki:a2`, row `1.1.1.198:ki:p1`
+
+- annotator A: yes / same / **isozyme** -- soluble isoform BDH1
+- annotator B: yes / same / **isozyme** -- soluble isoform BDH1 named
+- returned by: C++
+
 #### `M15d729aa9665c6c1`
 
 - asked: **kcat** of ketol-acid reductoisomerase [NAD(P)(+)] (EC 1.1.1.383) in *Lactococcus lactis subsp. lactis* for NADPH
@@ -1687,6 +2042,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator A: yes / same / **tagged** -- N-terminal His-tag only alteration
 - annotator B: yes / same / **tagged** -- N-terminal His-tag only
 - returned by: B2, B3
+
+#### `M51c4a0bb129c6317`
+
+- asked: **Km** of procollagen-lysine 5-dioxygenase (EC 1.14.11.4) in *Homo sapiens* for type I procollagen
+- the row: *Homo sapiens*, type I procollagen, 0.08 mM
+- BRENDA's commentary: `isozyme LH3, at 37°C`
+- page: `pages/brenda_1.14.11.4.html.gz`; query `1.14.11.4:km:a2`, row `1.14.11.4:km:p35`
+
+- annotator A: yes / same / **isozyme**
+- annotator B: yes / same / **isozyme** -- isozyme LH3
+- returned by: B2, B3, B5
 
 #### `M94f02f038e40c517`
 
@@ -1777,6 +2143,39 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **altered** -- CVFh,Bb convertase complex, non-physiological assembly
 - returned by: C, C+, C++
 
+#### `M7b29ff983a06911a`
+
+- asked: **Km** of acylglycerone-phosphate reductase (EC 1.1.1.101) in *Cavia porcellus* for NADH
+- the row: *Cavia porcellus*, NADH, 0.08 mM
+- BRENDA's commentary: `cosubstrate hexadecyldihydroxyacetone phosphate, microsomal enzyme, NADPH, cosubstrate hexadecyldihydroxyacetone phosphate, peroxisomal enzyme`
+- page: `pages/brenda_1.1.1.101.html.gz`; query `1.1.1.101:km:a2`, row `1.1.1.101:km:p3`
+
+- annotator A: yes / same / **isozyme** -- commentary names microsomal and peroxisomal enzyme forms
+- annotator B: yes / same / **isozyme** -- microsomal and peroxisomal forms both named
+- returned by: B2, B3, B5
+
+#### `M0f1da1faa04fe093`
+
+- asked: **Km** of procollagen-lysine 5-dioxygenase (EC 1.14.11.4) in *Homo sapiens* for ascorbate
+- the row: *Homo sapiens*, ascorbate, 0.35 mM
+- BRENDA's commentary: `lysyl hydroxylase 1`
+- page: `pages/brenda_1.14.11.4.html.gz`; query `1.14.11.4:km:a4`, row `1.14.11.4:km:p30`
+
+- annotator A: yes / same / **isozyme** -- lysyl hydroxylase 1
+- annotator B: yes / same / **isozyme** -- lysyl hydroxylase 1 named
+- returned by: C, C+, C++
+
+#### `Mbecc4ce602798af6`
+
+- asked: **Km** of procollagen-lysine 5-dioxygenase (EC 1.14.11.4) in *Homo sapiens* for ascorbate
+- the row: *Homo sapiens*, ascorbate, 0.3 mM
+- BRENDA's commentary: `lysyl hydroxylase 3`
+- page: `pages/brenda_1.14.11.4.html.gz`; query `1.14.11.4:km:a4`, row `1.14.11.4:km:p29`
+
+- annotator A: yes / same / **isozyme** -- lysyl hydroxylase 3 named
+- annotator B: yes / same / **isozyme** -- lysyl hydroxylase 3 named
+- returned by: B2, B3, B5
+
 #### `Ma5f907fdf737cd2e`
 
 - asked: **kcat** of 4-hydroxyproline epimerase (EC 5.1.1.8) in *Thermococcus litoralis* for trans-3-hydroxy-L-proline
@@ -1854,6 +2253,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **altered** -- DMSO present
 - returned by: B3, B5
 
+#### `M3818ae98d418d780`
+
+- asked: **Km** of amine sulfotransferase (EC 2.8.2.3) in *Mus musculus* for 1-naphthol
+- the row: *Mus musculus*, 1-naphthol, 0.0157 mM
+- BRENDA's commentary: `SULT3A1`
+- page: `pages/brenda_2.8.2.3.html.gz`; query `2.8.2.3:km:a1`, row `2.8.2.3:km:p3`
+
+- annotator A: yes / same / **isozyme** -- SULT3A1 named
+- annotator B: yes / same / **isozyme** -- SULT3A1 named
+- returned by: B2, B3, B5, C, C+, C++
+
 #### `M8b60bfadbe63ae6f`
 
 - asked: **kcat** of vitamin D3 24-hydroxylase (EC 1.14.15.16) in *Rattus norvegicus* for 1alpha,25-dihydroxyvitamin D3
@@ -1864,6 +2274,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator A: yes / same / **variant**
 - annotator B: yes / same / **variant** -- mutant I500L
 - returned by: B2
+
+#### `M96009cf955c4da6b`
+
+- asked: **kcat** of alternative-complement-pathway C3/C5 convertase (EC 3.4.21.47) in *Homo sapiens* for t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester
+- the row: *Homo sapiens*, t-butyloxycarbonyl-Gly-L-Leu-L-Ala-L-Arg-thiobenzyl ester, 0.65 1/s
+- BRENDA's commentary: `subunit Bb, wild-type`
+- page: `pages/brenda_3.4.21.47.html.gz`; query `3.4.21.47:kcat:a1`, row `3.4.21.47:kcat:p18`
+
+- annotator A: yes / same / **isozyme** -- commentary names the Bb subunit form
+- annotator B: yes / same / **isozyme** -- subunit Bb named
+- returned by: B3, B5, C, C+, C++
 
 #### `Ma46590ef2befd90e`
 
@@ -2241,6 +2662,17 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 - annotator B: yes / same / **altered** -- assayed without the NAD+ the enzyme needs
 - returned by: B2, B3, B5, C, C+, C++
 
+#### `M8b446d30a7866e3e`
+
+- asked: **Km** of (+)-borneol dehydrogenase (EC 1.1.1.198) in *Salvia officinalis* for NAD+
+- the row: *Salvia officinalis*, NAD+, 0.048 mM
+- BRENDA's commentary: `isoform BDH2, at pH 8.0 and 20°C`
+- page: `pages/brenda_1.1.1.198.html.gz`; query `1.1.1.198:km:a1`, row `1.1.1.198:km:p35`
+
+- annotator A: yes / same / **isozyme** -- isoform BDH2
+- annotator B: yes / same / **isozyme** -- isoform BDH2
+- returned by: B2, B3, B5, C++
+
 #### `M699300f227d4dcc5`
 
 - asked: **Km** of putidaredoxin--NAD(+) reductase (EC 1.18.1.5) in *Pseudomonas putida* for NADH
@@ -2339,10 +2771,13 @@ ADR 0184 becomes a measured cost of the same size, which the registered
 id	organism_match	compound_match	row_status	note
 M6fb6d820348034db				
 M6ee15f92269435f9				
+M737e2b9d6d5740ae				
 M94284194d1eecd5b				
 Mc559344cf0b80339				
+M271da3b484695e53				
 Mdf96e37e144a5810				
 Mf071f02cb3161f71				
+M9511aa26db278ea4				
 M614edd448fcfb0ad				
 Mefb96116abc0caf3				
 Mc0b619d416959e96				
@@ -2355,6 +2790,7 @@ Mac846597542c0a53
 M94038805e217625d				
 M4874d7d0bb47b178				
 M63a478191d411ee6				
+Mbc8d28c714c55b09				
 Ma831988cf9edf569				
 Mcd9ba458b9949379				
 Me565a63aa61704cc				
@@ -2363,6 +2799,7 @@ Md294151b41ebdeb8
 M270e24f78694b82d				
 M46e05c869c86890f				
 M1e0b37200d166dce				
+Mbfe7e06503d9989f				
 M08df052e9b5752fa				
 Ma29fc488259c21b2				
 Mac126eb530d8f291				
@@ -2379,34 +2816,47 @@ M7f2c6d8e63481a03
 Mb32a1e4ccd9655ae				
 M4c491de062e9ee72				
 M0264139ef24a696d				
+M7a9710aab8fe3bb9				
 M11cae1f0e762fbb5				
+M131881d4362570a0				
+M3c13d0bae77296f6				
 Mfd555a0ed760057e				
 M59f1e068421b1cc8				
 Mc806bd8c996c6479				
+M3d2f6ff106b11c5a				
 M035db230162a47d3				
+M97a272a5b6fba16a				
+M96ff9c1f743b60c9				
 M0f2a5c2e6eac1756				
 Mdf4b965fd3589937				
 M4b64bb8c4e191302				
 Md60f8ca90cadd5c2				
 M05a1aed770f487c7				
+M140e477b8b02466b				
+Me7868607bbd814fc				
 Mc3412a4c1df20ddc				
 M8e5afb23bafa72de				
 M529ad63adaa623e1				
 M9e7209ba6142e555				
 Mfb2a787488412dd9				
 M8a4a0b66c872bac6				
+M0135a676f658b05e				
 M94406e2ad120c919				
 M5abca10afcfecac5				
 M21127118853441a7				
+Mbb7a845274b96e00				
 Mf9a0629dc3156766				
 Mad0e8c118ac794a1				
 Mb16bb9283b62a75d				
 M6f7e6e6cd75a9c97				
 M472200702d3da03b				
+Mbc244da49e0c4882				
+M97330e19c8af1cdc				
 M15d729aa9665c6c1				
 M520cdf4f0d6f03f9				
 M8ca45e78e7783eb1				
 M36cdfe4bb299e13b				
+M51c4a0bb129c6317				
 M94f02f038e40c517				
 M3289ecf74e6e0cc4				
 Ma081acfad5c49b55				
@@ -2415,6 +2865,9 @@ Mc5dbe6e0230c2be0
 M0bca22bb0563295b				
 M99bee2d35cef498b				
 M04d9c025559c4a15				
+M7b29ff983a06911a				
+M0f1da1faa04fe093				
+Mbecc4ce602798af6				
 Ma5f907fdf737cd2e				
 M6fed363ab7dd09ca				
 Mb796848bdca2f982				
@@ -2422,7 +2875,9 @@ M9b125e8c5dd724e6
 M91af4496627a5586				
 Md6c657dd6e9fe651				
 M2af8f23d32a97cff				
+M3818ae98d418d780				
 M8b60bfadbe63ae6f				
+M96009cf955c4da6b				
 Ma46590ef2befd90e				
 Mc188e3fa256661ca				
 M87db1a99e063908f				
@@ -2457,6 +2912,7 @@ Mf7f4e721d572a965
 Mbac5ad4150181598				
 M1190f287daec8436				
 Mdd54d7ebc79fdebd				
+M8b446d30a7866e3e				
 M699300f227d4dcc5				
 Md4092e9bef42eafb				
 Ma8dc34a994a56798				

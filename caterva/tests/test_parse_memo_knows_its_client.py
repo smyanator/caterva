@@ -95,7 +95,11 @@ def test_the_stale_entry_is_dropped_not_left_to_be_hit_again(defaults, served):
     second = _client(["substrate-09"])
     stale = (id(second),) + key[1:]
     defaults._PARSED[stale] = defaults._PARSED.pop(key)
-    served(second)
+    # Name the content, not just the equality of two calls: comparing
+    # _memo(...) with served(...) alone holds whatever the entry contains, so
+    # it would pass on a memo that served the first client's rows to both.
+    assert [r.compound for r in served(second)] == ["substrate-09"], (
+        "the second client read the first client's parse")
     assert defaults._memo(stale, second) == tuple(served(second)), (
         "the entry under that key is now the second client's own")
 

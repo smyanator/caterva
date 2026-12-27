@@ -1781,6 +1781,17 @@
    }
   }
  },
+ "primary_reading": {
+  "contrast": "C minus C+, wrong answers per query asked, annotator A",
+  "points": -0.51,
+  "cluster_bootstrap_95": [
+   -1.19,
+   0.0
+  ],
+  "interval_excludes_zero": false,
+  "resamples_exactly_zero": 0.0513,
+  "reading": "no difference shown"
+ },
  "agreement": {
   "rows": 963,
   "same_error_verdict": 963,

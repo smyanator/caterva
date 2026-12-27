@@ -446,6 +446,38 @@ def score(data: Path) -> int:
             block["C_minus_" + p] = {"points": round(100 * table[:, 0].sum() / table[:, 1].sum(), 2),
                                      "cluster_bootstrap_95": [round(float(x), 2) for x in ends]}
         out["undisclosed_errors"]["annotator " + w] = block
+    # The protocol's own reading rule, applied here rather than left to prose:
+    # "Refusing is said to lower (or raise) the error rate only if the interval
+    # excludes 0. Otherwise the result is 'no difference shown'." The interval
+    # can end exactly at 0 because the difference is a count of whole queries
+    # over a count of whole queries: with 4 queries separating the arms, a
+    # resample that draws none of their enzymes gives exactly 0, and enough
+    # such resamples put 0 at the 97.5th percentile. That share is reported so
+    # the boundary is visible and not mistaken for rounding.
+    primary_wrong = {}
+    for p in (PRIMARY_RIVAL,):
+        at = {e: i for i, e in enumerate(enzymes)}
+        ec_of = {x["query_id"]: x["ec"] for x in lines}
+        row_of = {(x["query_id"], x["policy"]): x["row_id"] for x in lines}
+        table = np.zeros((len(enzymes), 2))
+        for i in sorted(ec_of):
+            c = int(bool(row_of.get((i, "C"))) and is_error(a[i, row_of[i, "C"]]))
+            r = int(bool(row_of.get((i, p))) and is_error(a[i, row_of[i, p]]))
+            table[at[ec_of[i]]] += (c - r, 1)
+        total = table[draws].sum(1)
+        spread = 100 * total[:, 0] / total[:, 1]
+        low, high = np.percentile(spread, [2.5, 97.5])
+        primary_wrong = {
+            "contrast": f"C minus {p}, wrong answers per query asked, annotator A",
+            "points": round(100 * table[:, 0].sum() / table[:, 1].sum(), 2),
+            "cluster_bootstrap_95": [round(float(low), 2), round(float(high), 2)],
+            "interval_excludes_zero": bool(low > 0 or high < 0),
+            "resamples_exactly_zero": round(float((spread == 0).mean()), 4),
+            "reading": ("refusing lowers the error rate"
+                        if high < 0 else "refusing raises the error rate"
+                        if low > 0 else "no difference shown"),
+        }
+    out["primary_reading"] = primary_wrong
     many = [x for x in lines if int(x["matching_rows"]) > 1]
     out["analyses"]["A, queries with several matching rows"] = summary(many, *rules["primary: annotator A"], enzymes, draws)
     out["agreement"] = {
@@ -477,7 +509,16 @@ def score(data: Path) -> int:
     md = ["# Third held-out benchmark: scores", "",
           "Written by `benchmark.py score`. AI labels, no human adjudication. Percent; brackets: 95% enzyme-cluster",
           "bootstrap intervals. Rates are per query asked unless the column says otherwise.",
-          f"Primary outcome: {out['primary']}.", ""]
+          f"Primary outcome: {out['primary']}.",
+          "",
+          f"**Primary reading, by the rule the protocol fixed: {out['primary_reading']['reading']}.** "
+          f"C minus C+ is {out['primary_reading']['points']} points "
+          f"({out['primary_reading']['cluster_bootstrap_95'][0]} to "
+          f"{out['primary_reading']['cluster_bootstrap_95'][1]}); the interval "
+          + ("excludes" if out['primary_reading']['interval_excludes_zero'] else "does not exclude")
+          + " 0, and "
+          f"{out['primary_reading']['resamples_exactly_zero'] * 100:.2f}% of the {out['draws']:,} resamples "
+          "give exactly no difference.", ""]
 
     def cell(block, name):
         return f"{block[name]} [{block[name + '_95'][0]}, {block[name + '_95'][1]}]"

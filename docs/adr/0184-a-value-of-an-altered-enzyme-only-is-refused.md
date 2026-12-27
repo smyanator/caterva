@@ -135,7 +135,18 @@ alone for a value that would then be refused.
   **-0.5 points (95% enzyme-cluster interval -1.2 to 0.0), with usable answers
   unchanged (0.0, 0.0 to 0.0)**. The rule withheld four of 791 answers; with
   `allow_altered` all four came back, and the annotator called all four
-  tagged, so refusing removed four wrong answers and cost no usable one.
+  tagged, so refusing withheld four wrong answers and cost no usable one.
+
+  **By the protocol's own rule that is "no difference shown", not a
+  reduction.** The protocol fixed the reading before any page was read:
+  refusing is said to lower the error rate only if the interval excludes 0.
+  This interval ends at exactly 0, and not by rounding -- the difference is a
+  count of whole queries, and in 5.13% of the 10,000 resamples no enzyme
+  carrying one of the four is drawn, so the difference is exactly 0.
+  `benchmark.py score` now prints that verdict itself
+  (`summary.json`, `primary_reading`). What the sample shows is that the rule
+  costs nothing and that a benefit of this size is below what 80 enzymes can
+  resolve.
 
   Two pre-registered secondaries temper that. Undisclosed errors are 15 either
   way (0.0 points, 0.0 to 0.0): every one of the four was disclosed before, so
@@ -147,10 +158,16 @@ alone for a value that would then be refused.
   of default, now with a measured cost of nothing and a measured gain that is
   small and conditional.
 
-  The same sample also found the rule's reach short: 13 of Caterva's 15
-  remaining errors are rows the annotator calls altered, so the detector
-  caught 4 of the 17 altered rows in its own answer set. The numbers in
-  `paper/` belong to the versions they name and are unchanged.
+  What is left after the rule is mostly outside it. Thirteen of Caterva's 15
+  remaining errors are rows the annotator calls `altered`, which in the label
+  guide means a non-standard assay or preparation (cyclodextrin, 35% DMSO, an
+  inhibitor present, a missing cofactor, iron for zinc, a complex with a
+  partner protein) rather than an altered enzyme. Passing all 15 commentaries
+  through `row_form.altered_enzyme` returns no reason for any of them,
+  including the one chimera, which BRENDA names only as "FXIa/PKA4". So the
+  rule withheld every row it can read and missed none; the residue is a class
+  this rule does not address and the benchmark counts as wrong anyway. The
+  numbers in `paper/` belong to the versions they name and are unchanged.
 * A paper whose rows are all of one tagged construct loses all of them at
   once. Human LDH's two Ki rows for a quinoline sulfonamide (BRENDA ref
   739793) are both His-tagged, so both are refused and both are listed.

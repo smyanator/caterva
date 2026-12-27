@@ -199,7 +199,9 @@ Each value was read from the file and found in main.tex.
 | Third sample | number 15 either way, a difference of 0.00 points (0.00 to 0.00) | `paper/heldout3/summary.json` | undisclosed_errors/annotator A/C_minus_C+ |
 | Third sample | C and C+ are wrong on 15 queries each and C+ answers 0.51 points more usefully (-1.19 to 0.00 for C minus C+ on usable answers) | `paper/heldout3/summary.json` | analyses/A, tagged counted as usable/C_minus_C+ |
 | Third sample | Of C's 15 remaining errors, 13 are rows the annotator calls altered, 1 a variant and 1 a wrong compound | `paper/heldout3/summary.json` | error_classes_annotator_A/C |
-| Third sample | 17 altered rows reached the answer set and the detector caught 4 | `paper/heldout3/summary.json` | altered_withheld/queries |
+| Third sample | in 5.13% of the 10,000 resamples no enzyme carrying one of the four is drawn | `paper/heldout3/summary.json` | primary_reading/resamples_exactly_zero |
+| Third sample | the result is ``no difference shown'' | `paper/heldout3/summary.json` | primary_reading/reading |
+| Third sample | the rule withheld 4 answers that were wrong, cost no coverage at all | `paper/heldout3/summary.json` | altered_withheld |
 | Third sample | here the difference is -0.13 points (-1.28 to 1.02), and -1.01 (-2.25 to 0.25) against B3 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_B3, C_minus_B5 |
 | Third sample | B2 was wrong on 13.15% of queries and on 36.0% of the 261 with several matching rows | `paper/heldout3/summary.json` | analyses/A, queries with several matching rows |
 | Third sample | C++, which also admits laboratory mutants, was wrong on 32 queries, 2.15 points more than C (-3.58 to -0.99 for C minus it) | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_C++ |
@@ -230,6 +232,8 @@ Each value was read from the file and found in main.tex.
 | 5.7, protocol commit to first page | 1 min 44 s | `git log of e790edd; paper/heldout3/fetch_log.tsv` | 2026-12-27T00:45:40Z; 00:47:24Z |
 | 5.7, pages read; enzymes; ranks | 315; 80; from 516 | `paper/heldout3/fetch_log.tsv` | lines; eligible = yes |
 | 5.7, arms and the primary outcome | six; C minus C+ | `paper/heldout3/PROTOCOL.md` | Arms; Primary outcome |
+| 5.7, the reading rule the protocol fixed | excludes 0, or no difference shown | `paper/heldout3/PROTOCOL.md` | Outcomes, first paragraph |
+| 5.7, the detector on C's 15 error rows | no reason for any | `Tests/row_form.py altered_enzyme` | each commentary passed through it; the chimera is named FXIa/PKA4 |
 | 2, Davidi et al. | r2 0.62; 3.5-fold | `paper/related_work_notes.md` | abstract, PMID 26951675 |
 | 3 and Table S1, bounds | kcat 1e-3 to 1e8 1/s; Km 1e-7 to 1e4 mM | `Tests/fallback_logic.py` | PLAUSIBLE_FOR_SELECTION |
 | S3, guard removal | 225; 211; 203; 7; 1; 14; 75 of 203 | `paper/results/ablation_summary.md` | Totals; By error class |
