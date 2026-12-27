@@ -69,6 +69,13 @@ EXPECTED = {
     'LDHA': 'LDH-A',
     'isozyme HKI': 'HK-I',
     'isozyme HKII': 'HK-II',
+    # Tests/fixtures/recorded/brenda_2.7.11.24.html.gz, recorded 2026-12-27 so
+    # that the API server's suite stops fetching a 4.58 MB page live. The page
+    # adds 136 rows, 15 distinct commentaries, and these three readings: the
+    # rows say "p38 isozyme alpha", and alpha is what they measured.
+    'pH 7.0, 30°C, wild-type p38 isozyme alpha': 'alpha',
+    'pH 7.0, 30°C, mutant G110A of p38 isozyme alpha': 'alpha',
+    'pH 7.0, 30°C, mutant G110D of p38 isozyme alpha': 'alpha',
     # Tests/fixtures/brenda_hexokinase_fixture.html
     'hexokinase I, at 37°C, pH 8.1': 'HK-I',
     'hexokinase Ib, at 37°C, pH 7.2': 'HK-Ib',
@@ -310,7 +317,11 @@ class TestTheWholeCorpus:
     def test_it_is_the_corpus_the_audit_read(self, corpus):
         """The figures the audit was made on. A new page, or a parser change,
         changes them; the expected table then needs the new rows checked."""
-        assert len({page for page, _, _ in corpus}) == 14
+        # 14 until 2026-12-27: BRENDA's EC 2.7.11.24 page was recorded, so
+        # the API server's gapClassification tests stop fetching 4.58 MB live
+        # (Tests/fixtures/recorded/README.md). It is a committed page, so the
+        # audit reads it too.
+        assert len({page for page, _, _ in corpus}) == 15
         # 2798 until 2026-11-11: a single-table fixture asked for a table it
         # does not have (the LDH Km fixture asked for "Ki Values") was
         # scanned whole-page and its Km rows counted again as Ki and kcat
@@ -325,7 +336,8 @@ class TestTheWholeCorpus:
         # "Mammalia", "Rhizopus oryzae ATCC 9363"). None of the 2372 was
         # lost; ten changed only in the organism's spacing ("Agama
         # stelliostellio" is "Agama stellio stellio").
-        assert len(corpus) == 2427
+        # 2563 since 2026-12-27: the 136 rows of the EC 2.7.11.24 page.
+        assert len(corpus) == 2563
         # 615 until 2026-11-11. Rows on the hexokinase page whose BRENDA
         # reference has five digits ("94720") had no reference read, and the
         # longest cell stood in for the commentary: three rows carried
@@ -338,7 +350,11 @@ class TestTheWholeCorpus:
         # Mammalia's "type I isozyme" and its three siblings, and "RLDHB, in
         # the presence of 0.25 mM NADH", are names it does not know. The
         # ninth names none.
-        assert len({c for _, _, c in corpus if c}) == 625
+        # 640 since 2026-12-27: the 15 commentaries of that page. Three name
+        # an isoform (EXPECTED, p38 alpha); the rest name none -- pH and
+        # temperature, "in the presence of 1 mM MgCl2", and mutants named
+        # without an isoform.
+        assert len({c for _, _, c in corpus if c}) == 640
 
     def test_every_row_reads_as_checked_by_hand(self, corpus):
         wrong = {}
@@ -402,7 +418,11 @@ class TestTheWholeCorpus:
         # two plain words. Ten are LDHA or LDHB of Rhizopus oryzae ATCC 9363
         # (missed by the old reader), three HKI or HKII of Brassica rapa
         # subsp. oleifera (respelled HK-I, HK-II).
-        assert kinds == {"same": 1940, "missed": 207, "cut short or misread": 45,
+        # 2076 since 2026-12-27: the EC 2.7.11.24 page's 136 rows. Both
+        # readers agree on every one of them, the three p38 alpha rows
+        # included -- "isozyme alpha" is the one shape the old pattern did
+        # read -- so only "same" moves.
+        assert kinds == {"same": 2076, "missed": 207, "cut short or misread": 45,
                          "respelled": 7, "not an isoform": 2}
 
 

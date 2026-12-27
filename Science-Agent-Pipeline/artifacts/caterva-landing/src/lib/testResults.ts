@@ -151,7 +151,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "203 test files -- kinetics & Michaelis-Menten correctness, " +
+          "204 test files -- kinetics & Michaelis-Menten correctness, " +
           "stochastic simulation (Gillespie SSA), PDB structure lookup, " +
           "preparation audit and trajectory analysis, binding free-energy targets from cited Ki and the FEP setup held to them, complexes posed from the crystal, native MBAR/BAR/TI free-energy estimators, a native .xtc reader, " +
           "GROMACS setup, SBML export & provenance, compositional model " +
@@ -326,10 +326,18 @@ export const TEST_SUITES: TestSuite[] = [
         // same form (-n 3, junit report): 7942 tests, 1 skipped, the same
         // one root-only failure, and that file 27 of 27 as the unprivileged
         // user. The merge changed no engine count.
-        passed: 7941,
+        //
+        // Measured again 2026-12-27 on the same branch, same form (-n 3,
+        // junit report): 7948 tests, 1 skipped, the same one root-only
+        // failure, and test_studio_workspace.py 27 of 27 as the
+        // unprivileged user. The six new tests are
+        // caterva/tests/test_pins_guard_asks_again.py, which pins that
+        // scripts/check_pins_resolve.py asks PyPI again after a dropped
+        // connection and still refuses to call an unanswered package a pass.
+        passed: 7947,
         skipped: 1,
         failed: 0,
-        collected: 7942,
+        collected: 7948,
       },
     ],
   },

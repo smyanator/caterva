@@ -103,6 +103,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -186,6 +187,21 @@ def named_distributions(path: pathlib.Path) -> list[str]:
     return out
 
 
+#: How many times one package is asked of PyPI before it is called
+#: unreachable, and the pause before each retry.
+#:
+#: One request per package used to be the whole policy, and a single blip
+#: failed the guard and with it the job: 2026-12-26 "could not reach PyPI
+#: for 1 package(s): antimony" and 2026-12-27 the same for beautifulsoup4,
+#: on commits whose diffs touched no pin, while the other 67 packages
+#: answered. A retry does not let an unverified pin pass -- a package that
+#: never answers is still unreachable and the guard still refuses to call
+#: that a pass. It only stops one dropped connection out of 68 from
+#: standing in for an answer.
+PYPI_ATTEMPTS = 4
+PYPI_BACKOFF_S = (1.0, 2.0, 4.0)
+
+
 def released_versions(package: str) -> set[str] | None:
     """Versions with at least one published file. None if PyPI is unreachable.
 
@@ -196,23 +212,34 @@ def released_versions(package: str) -> set[str] | None:
 
     A version key with an EMPTY file list is not a release -- reserved,
     yanked, or never uploaded -- so files are counted rather than keys.
+
+    Asked up to PYPI_ATTEMPTS times for a transient failure. A 404 is an
+    answer and is never retried; neither is any other definitive status,
+    because asking again cannot change it.
     """
     url = f"https://pypi.org/pypi/{package}/json"
-    try:
-        with urllib.request.urlopen(url, timeout=30) as response:
-            releases = json.load(response).get("releases", {})
-            return {
-                version for version, files in releases.items()
-                if isinstance(files, list) and len(files) > 0
-            }
-    except urllib.error.HTTPError as exc:
-        # 404 is an answer: the package does not exist. Distinguished from
-        # "could not ask", because they need different responses.
-        if exc.code == 404:
-            return set()
-        return None
-    except Exception:  # noqa: BLE001
-        return None
+    for attempt in range(1, PYPI_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                releases = json.load(response).get("releases", {})
+                return {
+                    version for version, files in releases.items()
+                    if isinstance(files, list) and len(files) > 0
+                }
+        except urllib.error.HTTPError as exc:
+            # 404 is an answer: the package does not exist. Distinguished
+            # from "could not ask", because they need different responses.
+            if exc.code == 404:
+                return set()
+            # 429 and 5xx are the server saying "not now"; anything else it
+            # states definitively, so asking again would only be noise.
+            if exc.code != 429 and exc.code < 500:
+                return None
+        except Exception:  # noqa: BLE001 - transport, timeout or malformed body
+            pass
+        if attempt < PYPI_ATTEMPTS:
+            time.sleep(PYPI_BACKOFF_S[attempt - 1])
+    return None
 
 
 def main() -> int:
