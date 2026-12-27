@@ -2,7 +2,7 @@
 
 A manuscript about Caterva's literature resolver, with the data and scripts behind it.
 
-**Status: provisional.** The held-out labels were made by an AI annotator and no human expert has adjudicated them. The work should not be submitted before that is done (list of rows to check: `results/heldout_for_adjudication.md`). The first sample's main comparison was chosen after the results were known; a second sample, with the comparator fixed in advance, has now been run and agrees with it. This is a small benchmark with a negative main result: suited to a preprint now, and to a specialist journal after adjudication, not to a top general journal.
+**Status: provisional.** The held-out labels were made by an AI annotator and no human expert has adjudicated them. The work should not be submitted before that is done (list of rows to check: `results/heldout_for_adjudication.md`). The first sample's main comparison was chosen after the results were known; a second sample, with the comparator fixed in advance, has now been run and agrees with it. A third, also pre-registered, finds the repaired resolver level with the keyword filters rather than behind them, and measures the refusal introduced in ADR 0184. This is a small benchmark whose main result is still negative: suited to a preprint now, and to a specialist journal after adjudication, not to a top general journal.
 
 ## The finding
 
@@ -37,6 +37,26 @@ After those results the resolver was repaired, and tested on 80 new enzymes (800
 - Ten of the 40 are one enzyme's natural variant ("variant I22/S175"), on which the guide is silent and the annotators differ. Post hoc, without that enzyme, Caterva and B3 tie (30 each) and B5 is still better.
 - The resolver has been changed again since, to name what these pages showed it missing. That is a repair, not evidence: these pages are now development data too.
 
+### The third sample
+
+The repairs the second sample prompted were tested on 80 enzymes again -- new ones, from rank 516 down, none read by either earlier sample -- and this sample also measures ADR 0184, which refuses a constant BRENDA holds only for an altered enzyme instead of returning it with a note. Sample rule, queries, arms, outcomes, label guide and scorer were committed before the first page was read (`heldout3/PROTOCOL.md`, commit `e790edd`); the one correction made afterwards, and what was known when it was made, is in `heldout3/DEVIATIONS.md`. 970 queries, 791 of them answerable. Annotator A, per query asked, from `heldout3/summary.json`:
+
+| Policy | Wrong | Usable | C minus it, wrong, points (95%) |
+|---|---|---|---|
+| B2 | 104/791 = 13.2% | 84.5% | -11.3 (-15.0 to -7.8) |
+| B3 | 23/791 = 2.9% | 92.8% | -1.0 (-2.3 to 0.3): no difference shown |
+| B5 | 16/791 = 2.0% | 93.2% | -0.1 (-1.3 to 1.0): no difference shown |
+| C, Caterva as it now refuses | 15/791 = 1.9% | 93.6% | |
+| C+, C with `allow_altered` (the pre-0184 answer) | 19/791 = 2.4% | 93.6% | **-0.5 (-1.2 to 0.0): the primary outcome** |
+| C++, C with both opt-ins | 32/791 = 4.1% | 93.3% | -2.2 (-3.6 to -1.0) |
+
+- The resolver is no longer behind the keyword filters. On the second sample it was 2.6 points worse than B5; here the difference is -0.1 points, and -1.0 against B3. Neither interval excludes zero, so this shows no difference rather than an advantage -- but the gap the second sample measured is gone, and these 80 enzymes are new. Part of that is repair fitted to what the second sample exposed, which is why a sample was held out again.
+- **The pre-registered primary outcome is -0.5 points (-1.2 to 0.0) at no cost in usable answers (0.0, 0.0 to 0.0).** ADR 0184 withheld four of 791 answers. C+ answered all four, and the annotator called all four tagged, so refusing removed four wrong answers and no usable one.
+- **Two pre-registered secondaries say that reading is not the only one.** Undisclosed errors, C minus C+: 0.0 points (0.0 to 0.0) -- C+ disclosed every one of the four, so measured that way the rule buys nothing and only changes a disclosed answer into a refusal. And in the registered sensitivity analysis that counts a tagged construct as usable, C and C+ make 15 errors each and C+ gives 0.5 points more usable answers: the sign of the effect turns on whether an affinity tag is taken to alter the enzyme. The honest summary is that ADR 0184 is a defensible default, not a measured reduction in error.
+- Of C's 15 remaining errors, 13 are rows the annotator calls altered, one a variant and one a wrong compound. The detector therefore caught 4 of the 17 altered rows in its own answer set; most of what it set out to stop, it still returns.
+- Every arm refused all 179 unanswerable queries. The two annotators gave the same error verdict on 963 of 963 rows and the same three labels on 960; what each says the guide does not settle is in `heldout3/labels/annotator_reports.json`.
+- These labels are AI labels too. No human expert has adjudicated them, and the caveat on the first two samples applies unchanged here.
+
 Name resolution, isoform requests, cross-species refusals with reasons and the provenance record were not tested. The manuscript makes no claim about the accuracy of constants, the validity of models, superiority to predictors, or databases other than BRENDA.
 
 ## Contents
@@ -54,6 +74,7 @@ Name resolution, isoform requests, cross-species refusals with reasons and the p
 | `heldout/keyword_baselines.py` | the keyword filters B3, B4 and B5 (post hoc) |
 | `heldout/followup_analyses.py` | all policies side by side: paired differences, cluster intervals, sensitivity lines, fates, refusals (post hoc) |
 | `heldout2/` | the second sample: protocol, pages, saved web answers, every policy's answers, labels, `summary.md`, `posthoc.py`, `DEVIATIONS.md` |
+| `heldout3/` | the third sample: protocol, pages, saved web answers, six arms' answers, two annotators' labels and reports, `summary.md`, `DEVIATIONS.md` |
 | `results/` | all result files of the first sample |
 
 ## Reproduction
@@ -72,6 +93,8 @@ Run from the repository root after `make setup`. "Checked" says what was done wh
 | Follow-up analyses (every cluster interval in the manuscript) | `.venv/bin/python paper/heldout/followup_analyses.py` | re-run, output identical |
 | Second sample, answers, offline | at commit `70b0011`, with a copy of `heldout2/` as DIR: `.venv/bin/python paper/heldout2/benchmark.py run --offline --data DIR` | re-run, `queries.csv` and tasks identical |
 | Second sample, scores | `.venv/bin/python paper/heldout2/benchmark.py score`, then `paper/heldout2/posthoc.py` | run |
+| Third sample, answers, offline | at commit `00d1fd7`, with a copy of `heldout3/` as DIR: `.venv/bin/python paper/heldout3/benchmark.py run --offline --data DIR` | run; the saved HTTP answers replay without the network |
+| Third sample, scores | `.venv/bin/python paper/heldout3/benchmark.py score` | run |
 | Figures | `python3 -m venv venv && venv/bin/pip install -r paper/figures/requirements.txt`, then `venv/bin/python paper/figures/make_figures.py` | run |
 | PDF | `cd paper/manuscript && latexmk -pdf -interaction=nonstopmode main.tex` | run |
 | Table of number sources | `.venv/bin/python paper/manuscript/make_numbers.py` | run, every value found in `main.tex` |

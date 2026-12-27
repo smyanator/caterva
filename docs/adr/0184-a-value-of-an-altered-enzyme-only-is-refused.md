@@ -126,10 +126,31 @@ alone for a value that would then be refused.
   answers into refusals in the first and 19 of 786 in the second. No refusal
   became an answer. These pages are now development data: the replay says how
   often the rule acts, not how good it is.
-* **Whether this lowers the error rate has not been measured.** Both held-out
-  samples were used to find faults like this one, so they cannot test the fix.
-  A new sample, with its protocol fixed beforehand, would be needed. The
-  numbers in `paper/` belong to the versions they name and are unchanged.
+* **It has now been measured, on a third sample, and the answer is mixed.**
+  `paper/heldout3/` is 80 enzymes none of the earlier samples read, with the
+  arms, outcomes and label guide committed before the first page was fetched
+  (`heldout3/PROTOCOL.md`, commit `e790edd`; the one later correction is in
+  `heldout3/DEVIATIONS.md`). The pre-registered primary outcome is wrong
+  answers per answerable query, this rule on minus off, annotator A:
+  **-0.5 points (95% enzyme-cluster interval -1.2 to 0.0), with usable answers
+  unchanged (0.0, 0.0 to 0.0)**. The rule withheld four of 791 answers; with
+  `allow_altered` all four came back, and the annotator called all four
+  tagged, so refusing removed four wrong answers and cost no usable one.
+
+  Two pre-registered secondaries temper that. Undisclosed errors are 15 either
+  way (0.0 points, 0.0 to 0.0): every one of the four was disclosed before, so
+  by that measure the rule turns a disclosed answer into a refusal and nothing
+  more. And the registered sensitivity analysis that counts a tagged construct
+  as usable leaves both at 15 errors and gives the opt-in 0.5 points more
+  usable answers -- the sign of the effect turns on the very question ADR 0092
+  could not settle, whether a tag alters the enzyme. So this remains a choice
+  of default, now with a measured cost of nothing and a measured gain that is
+  small and conditional.
+
+  The same sample also found the rule's reach short: 13 of Caterva's 15
+  remaining errors are rows the annotator calls altered, so the detector
+  caught 4 of the 17 altered rows in its own answer set. The numbers in
+  `paper/` belong to the versions they name and are unchanged.
 * A paper whose rows are all of one tagged construct loses all of them at
   once. Human LDH's two Ki rows for a quinoline sulfonamide (BRENDA ref
   739793) are both His-tagged, so both are refused and both are listed.
