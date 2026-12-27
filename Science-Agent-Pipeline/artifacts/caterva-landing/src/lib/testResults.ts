@@ -545,10 +545,16 @@ export const TEST_SUITES: TestSuite[] = [
         // 195 s, in one run. The 31 more are the merged branch's
         // test_heldout_followup.py and test_literature_quality.py tests,
         // less the two this branch retired with its own ADR 0185.
-        passed: 2188,
+        //
+        // Measured again on 2026-12-27, same branch, same form (-n 4, junit
+        // report): 2191 tests, 2191 passed, 0 skipped, 0 failed, 107 s. The
+        // three more are test_http_replay.py's, for the three runner
+        // payloads recorded that day -- the last requests the API tests
+        // still made live.
+        passed: 2191,
         skipped: 0,
         failed: 0,
-        collected: 2188,
+        collected: 2191,
       },
     ],
   },
