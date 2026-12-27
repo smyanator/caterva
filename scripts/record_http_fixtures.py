@@ -241,12 +241,50 @@ PAYLOADS: list[tuple[tuple[str, ...], dict]] = [
     (("customModelRoute.test.ts",), _name_only("not a real enzyme at all")),
     # gapClassification: "michaelis menten kinetics for a MAP kinase cascade".
     (("gapClassification.test.ts",), _name_only("menten map cascade")),
+    # gapClassification again, through the other door: the same test also
+    # asks for EC 2.7.11.24 directly, which BRENDA answers from the page
+    # recorded for it, and the runner then asks UniProt for the reviewed
+    # human accession of that EC. That one lookup was the last live request
+    # any API test made; it is recorded here (2026-12-27) so the suite needs
+    # no network at all.
+    (
+        ("gapClassification.test.ts",),
+        {
+            "enzymeName": "", "substrate": "", "organism": "Homo sapiens",
+            "ecNumber": "2.7.11.24", "parameterType": "", "quantity": "km",
+            "allowCrossSpecies": False, "allowVariants": False,
+        },
+    ),
     # frontDoorCoverage (and frontDoorRouteCoverage, which imports its
     # QUERIES and so runs its describe block too): the words the keyword
     # extractor takes for an enzyme name in six of the twenty questions.
     (
         ("frontDoorCoverage.test.ts", "frontDoorRouteCoverage.test.ts"),
         _name_only("map cascade negative feedback"),
+    ),
+    # frontDoorCoverage, found on 2026-12-27 by logging every payload the
+    # suite sends (the method this file's README describes): two payloads
+    # the earlier recording missed, because they come from the TypeScript
+    # resolver's own reading of the question rather than from the keyword
+    # extractor. The second is the only payload in the suite that reaches
+    # PubMed: with no EC for "map kinase" and a substrate BRENDA has no row
+    # for, the runner falls back to a literature search, two esearches and
+    # one esummary. They were the last live requests the API tests made.
+    (
+        ("frontDoorCoverage.test.ts", "frontDoorRouteCoverage.test.ts"),
+        {
+            "enzymeName": "hexokinase", "substrate": "", "organism": "Homo sapiens",
+            "ecNumber": "2.7.1.1", "parameterType": "", "quantity": "km",
+            "allowCrossSpecies": False, "allowVariants": False,
+        },
+    ),
+    (
+        ("frontDoorCoverage.test.ts", "frontDoorRouteCoverage.test.ts"),
+        {
+            "enzymeName": "map kinase", "substrate": "negative feedback",
+            "organism": "Homo sapiens", "parameterType": "", "quantity": "km",
+            "allowCrossSpecies": False, "allowVariants": False,
+        },
     ),
     (
         ("frontDoorCoverage.test.ts", "frontDoorRouteCoverage.test.ts"),

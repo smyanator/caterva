@@ -53,6 +53,23 @@ nothing the API server runs. It is recorded here now, for the same reason
 the hexokinase page is. The recorder below refuses to finish if a payload
 fetched any BRENDA page live.
 
+Recording that page left one live request behind it. With the page in hand,
+the runner resolves EC 2.7.11.24 and then asks UniProt for the reviewed
+human accession of that EC -- a request the earlier recording never saw,
+because the live BRENDA fetch it followed was what the tests used to do. It
+was recorded on 2026-12-27 as an EC-only payload, the one the API server
+sends once the EC is known.
+
+Running the whole suite that day with `CATERVA_HTTP_RECORD` pointed at an
+empty directory -- the test that settles the question, because it writes a
+file for every request that goes live -- then showed two more payloads the
+November recording had missed, both from `frontDoorCoverage.test.ts`:
+hexokinase with an EC and no substrate, and `map kinase` with the substrate
+`negative feedback`. The second is the only payload in the suite that
+reaches PubMed: with no EC resolved and no BRENDA row to match, the runner
+falls back to a literature search (two esearches and an esummary). Both are
+recorded, and the same empty-directory run now writes nothing at all.
+
 ## Everything else the runner asks (`CATERVA_HTTP_RECORDED`, `http/`)
 
 Read by `Tests/http_retry.py` `retry_get`, the one function every other
@@ -115,7 +132,7 @@ one (not gzip, truncated, not JSON, no status or body) is treated as
 absent: the request goes live and a `RuntimeWarning` names the file. Re-run
 the recorder to replace it.
 
-**Which requests, and why.** `MANIFEST.json` lists the 13 runner payloads
+**Which requests, and why.** `MANIFEST.json` lists the 16 runner payloads
 the API tests send, the test files that send each one, the recordings each
 one needs and the answer the live run gave (value, citation, taxon id).
 They were found by running every API test file with `CATERVA_PYTHON` pointed
