@@ -55,7 +55,7 @@ The repairs the second sample prompted were tested on 80 enzymes again -- new on
 - **Two pre-registered secondaries say that reading is not the only one.** Undisclosed errors, C minus C+: 0.0 points (0.0 to 0.0) -- C+ disclosed every one of the four, so measured that way the rule buys nothing and only changes a disclosed answer into a refusal. And in the registered sensitivity analysis that counts a tagged construct as usable, C and C+ make 15 errors each and C+ gives 0.5 points more usable answers: the sign of the effect turns on whether an affinity tag is taken to alter the enzyme. The honest summary is that ADR 0184 is a defensible default, not a measured reduction in error.
 - Of C's 15 remaining errors, 13 are rows the annotator calls altered, one a variant and one a wrong compound. The detector therefore caught 4 of the 17 altered rows in its own answer set; most of what it set out to stop, it still returns.
 - Every arm refused all 179 unanswerable queries. The two annotators gave the same error verdict on 963 of 963 rows and the same three labels on 960; what each says the guide does not settle is in `heldout3/labels/annotator_reports.json`.
-- These labels are AI labels too. No human expert has adjudicated them, and the caveat on the first two samples applies unchanged here.
+- These labels are AI labels too. No human expert has adjudicated them, and the caveat on the first two samples applies unchanged here. `heldout3/for_adjudication.md` lists the 125 rows of the 963 whose labels decide a score -- every row labelled anything but a plain match, every row the two annotators labelled differently, and the four the refusal withheld -- first with no labels and no policy, then with both, so that a biochemist can check the result itself rather than the whole sample.
 
 Name resolution, isoform requests, cross-species refusals with reasons and the provenance record were not tested. The manuscript makes no claim about the accuracy of constants, the validity of models, superiority to predictors, or databases other than BRENDA.
 
@@ -74,7 +74,7 @@ Name resolution, isoform requests, cross-species refusals with reasons and the p
 | `heldout/keyword_baselines.py` | the keyword filters B3, B4 and B5 (post hoc) |
 | `heldout/followup_analyses.py` | all policies side by side: paired differences, cluster intervals, sensitivity lines, fates, refusals (post hoc) |
 | `heldout2/` | the second sample: protocol, pages, saved web answers, every policy's answers, labels, `summary.md`, `posthoc.py`, `DEVIATIONS.md` |
-| `heldout3/` | the third sample: protocol, pages, saved web answers, six arms' answers, two annotators' labels and reports, `summary.md`, `DEVIATIONS.md` |
+| `heldout3/` | the third sample: protocol, pages, saved web answers, six arms' answers, two annotators' labels and reports, `summary.md`, `DEVIATIONS.md`, `for_adjudication.md` |
 | `results/` | all result files of the first sample |
 
 ## Reproduction
@@ -95,6 +95,7 @@ Run from the repository root after `make setup`. "Checked" says what was done wh
 | Second sample, scores | `.venv/bin/python paper/heldout2/benchmark.py score`, then `paper/heldout2/posthoc.py` | run |
 | Third sample, answers, offline | at commit `00d1fd7`, with a copy of `heldout3/` as DIR: `.venv/bin/python paper/heldout3/benchmark.py run --offline --data DIR` | run; the saved HTTP answers replay without the network |
 | Third sample, scores | `.venv/bin/python paper/heldout3/benchmark.py score` | run |
+| Third sample, the rows a human should check | `.venv/bin/python paper/heldout3/for_adjudication.py` | run; 125 of the 963 labelled rows decide a score |
 | Figures | `python3 -m venv venv && venv/bin/pip install -r paper/figures/requirements.txt`, then `venv/bin/python paper/figures/make_figures.py` | run |
 | PDF | `cd paper/manuscript && latexmk -pdf -interaction=nonstopmode main.tex` | run |
 | Table of number sources | `.venv/bin/python paper/manuscript/make_numbers.py` | run, every value found in `main.tex` |
