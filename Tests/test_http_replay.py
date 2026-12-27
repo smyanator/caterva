@@ -74,6 +74,7 @@ COMMITTED_RECORDINGS = (
     # so it can be re-run offline (paper/heldout/run_heldout.py --offline).
     TESTS.parent / "paper" / "heldout" / "http_cache",
     TESTS.parent / "paper" / "heldout2" / "http_cache",
+    TESTS.parent / "paper" / "heldout3" / "http_cache",
 )
 
 #: How http_retry.recording_name names a recording: the key's sha256.
