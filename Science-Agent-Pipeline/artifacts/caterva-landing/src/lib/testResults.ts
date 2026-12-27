@@ -355,7 +355,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "113 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "114 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -551,10 +551,16 @@ export const TEST_SUITES: TestSuite[] = [
         // three more are test_http_replay.py's, for the three runner
         // payloads recorded that day -- the last requests the API tests
         // still made live.
-        passed: 2191,
+        //
+        // Measured again later on 2026-12-27, same form: 2204 tests, 2204
+        // passed, 0 skipped, 0 failed, 101 s. The 13 more are
+        // test_third_heldout_reading.py's, which hold the third sample's
+        // primary outcome to the reading its protocol fixed in advance, and
+        // every document that quotes it to that reading.
+        passed: 2204,
         skipped: 0,
         failed: 0,
-        collected: 2191,
+        collected: 2204,
       },
     ],
   },
