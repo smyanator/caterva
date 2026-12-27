@@ -92,6 +92,7 @@ import hashlib
 import json
 import re
 import sys
+import weakref
 from collections import Counter
 from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
@@ -277,12 +278,47 @@ class _Row:
     named_form: Optional[str] = None
 
 
-#: (client, page digest, ec, table, organism) -> rows. A page fetched again
-#: (a new process, or the memo cleared) is a new digest, so a stale parse is
-#: never served for a page that changed; the client is in the key so a test
-#: that serves a page through another client never reads this one's parse.
-_PARSED: Dict[Tuple[int, str, str, str, Optional[str]], Tuple[_Row, ...]] = {}
+#: (client, page digest, ec, table, organism) -> (what still holds that
+#: client, rows). A page fetched again (a new process, or the memo cleared)
+#: is a new digest, so a stale parse is never served for a page that changed;
+#: the client is in the key so a page served through another client never
+#: reads this one's parse.
+#:
+#: id() alone cannot say that, because CPython gives a new object the address
+#: of one it has freed. Two clients that serve the same page for the same EC
+#: then share a key, and the second reads the first's rows -- which is how
+#: `pytest caterva/tests/test_compose_literature.py` failed in CI on
+#: 2026-12-27: "substrate-09" came back as "Boc-Ala-Ala-Asp-SBzl", the
+#: substrate of the stand-in client two tests earlier, whose address the
+#: later one had been given. So each entry also carries a way to ask for its
+#: own client, and an entry whose client is not this one is not read.
+_PARSED: Dict[Tuple[int, str, str, str, Optional[str]], Tuple[Any, Tuple[_Row, ...]]] = {}
 _PARSED_MAX = 64
+
+
+def _keeper(client: Any) -> Any:
+    """A callable giving `client` back while it lives, and None once it does
+    not. A weak reference where the object takes one -- the real client is a
+    module, which does; so does a class instance. Where it does not, among
+    them types.SimpleNamespace, the fallback is a closure, which keeps that
+    client alive for as long as its at most `_PARSED_MAX` entries. Either way
+    the memo can tell whose rows an entry holds, which is the point."""
+    try:
+        return weakref.ref(client)
+    except TypeError:  # no __weakref__: a slotted object, some C extensions
+        return lambda: client
+
+
+def _memo(key: Tuple[int, str, str, str, Optional[str]], client: Any) -> Optional[Tuple[_Row, ...]]:
+    """The rows cached under `key` for this very `client`, or None. An entry
+    left by a freed client that shared its address is dropped, not read."""
+    entry = _PARSED.get(key)
+    if entry is None:
+        return None
+    if entry[0]() is client:
+        return entry[1]
+    del _PARSED[key]
+    return None
 
 
 def _client():
@@ -331,14 +367,16 @@ def table_rows(ec: str, table: str, organism: Optional[str]) -> Tuple[_Row, ...]
     client = _client()
     html = _page(ec)
     key = (id(client), _digest(html), ec, table, organism)
-    if key in _PARSED:
-        return _PARSED[key]
+    cached = _memo(key, client)
+    if cached is not None:
+        return cached
     # An organism's rows are the every-organism parse filtered, when that
     # parse is already made: one parse per table instead of two. Only for a
     # plain binomial: any other name is matched exactly, below.
     every = (id(client), _digest(html), ec, table, None)
-    if organism and every in _PARSED and _BINOMIAL.fullmatch(organism):
-        out = _of_organism(_PARSED[every], organism, client)
+    every_rows = _memo(every, client) if organism else None
+    if every_rows is not None and _BINOMIAL.fullmatch(organism or ""):
+        out = _of_organism(every_rows, organism, client)
     else:
         parse = {"km": client.parse_brenda_km_html,
                  "kcat": getattr(client, "parse_brenda_turnover_html", None),
@@ -387,7 +425,7 @@ def table_rows(ec: str, table: str, organism: Optional[str]) -> Tuple[_Row, ...]
             del _PARSED[stale]
         if len(_PARSED) >= _PARSED_MAX:
             _PARSED.clear()
-    _PARSED[key] = out
+    _PARSED[key] = (_keeper(client), out)
     return out
 
 
