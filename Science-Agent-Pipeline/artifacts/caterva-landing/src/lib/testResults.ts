@@ -557,10 +557,16 @@ export const TEST_SUITES: TestSuite[] = [
         // test_third_heldout_reading.py's, which hold the third sample's
         // primary outcome to the reading its protocol fixed in advance, and
         // every document that quotes it to that reading.
-        passed: 2204,
+        //
+        // Measured again later still on 2026-12-27, same form: 2205 tests,
+        // 2205 passed, 0 skipped, 0 failed, 102 s. The one more is
+        // test_heldout_followup.py's assertion that the effector reader
+        // itself never counts a tag as a compound the assay added -- the
+        // guard the ablation found no test was holding.
+        passed: 2205,
         skipped: 0,
         failed: 0,
-        collected: 2204,
+        collected: 2205,
       },
     ],
   },

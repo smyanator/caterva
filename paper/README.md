@@ -83,7 +83,7 @@ Run from the repository root after `make setup`. "Checked" says what was done wh
 
 | Result | Command | Checked |
 |---|---|---|
-| Ablation, summary from saved results | at commit `e665a8b`: `.venv/bin/python paper/experiments/run_ablation.py --summarize` | re-run there, output identical. `--summarize` counts the mutation files under `docs/mutations/`, which has grown since, so a later run reports more sets than the saved results hold |
+| Ablation, summary from saved results | `.venv/bin/python paper/experiments/run_ablation.py --summarize` | re-run, output identical. The set `docs/mutations/` had gained since the saved run (ADR 0183's seven mutations) was run on 2026-12-27, so the saved results cover every set again: 56 sets, 232 mutations, 209 caught, 8 not caught, 14 patches that no longer apply, 1 error |
 | Ablation, full run | `.venv/bin/python paper/experiments/run_ablation.py --force` | not re-run |
 | Development set | at commit `efd966e` or earlier: `.venv/bin/python paper/benchmark/run_devset.py` | re-run there, result files identical. The script's page set is a glob over `Tests/fixtures`, and `9702c50` added `brenda_2.7.11.24.html.gz` for the API server's tests, so a later run reads 13 pages where the saved results have 12. The manuscript's development-set figures are the 12-page ones |
 | Held-out run, offline | `.venv/bin/python paper/heldout/run_heldout.py --offline --out replay` | re-run at commit `11c4ae9`, identical except run times |
