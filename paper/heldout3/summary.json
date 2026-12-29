@@ -1720,6 +1720,292 @@
     ]
    }
   },
+  "A, altered assays counted as usable (post hoc)": {
+   "queries": 791,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 791,
+     "wrong": 91,
+     "usable": 681,
+     "wrong_per_query": 11.5,
+     "wrong_per_query_95": [
+      8.17,
+      15.1
+     ],
+     "usable_per_query": 86.09,
+     "usable_per_query_95": [
+      82.29,
+      89.67
+     ],
+     "wrong_of_answered": 11.5,
+     "wrong_of_answered_95": [
+      8.17,
+      15.1
+     ],
+     "enzymes_with_an_error": 38,
+     "errors_on_the_worst_enzyme": {
+      "ec": "2.5.1.28",
+      "errors": 6
+     }
+    },
+    "B3": {
+     "answered": 778,
+     "wrong": 9,
+     "usable": 748,
+     "wrong_per_query": 1.14,
+     "wrong_per_query_95": [
+      0.14,
+      2.4
+     ],
+     "usable_per_query": 94.56,
+     "usable_per_query_95": [
+      92.18,
+      96.62
+     ],
+     "wrong_of_answered": 1.16,
+     "wrong_of_answered_95": [
+      0.14,
+      2.44
+     ],
+     "enzymes_with_an_error": 5,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 4
+     }
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 4,
+     "usable": 749,
+     "wrong_per_query": 0.51,
+     "wrong_per_query_95": [
+      0.0,
+      1.55
+     ],
+     "usable_per_query": 94.69,
+     "usable_per_query_95": [
+      92.33,
+      96.76
+     ],
+     "wrong_of_answered": 0.52,
+     "wrong_of_answered_95": [
+      0.0,
+      1.59
+     ],
+     "enzymes_with_an_error": 1,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 4
+     }
+    },
+    "C": {
+     "answered": 765,
+     "wrong": 2,
+     "usable": 753,
+     "wrong_per_query": 0.25,
+     "wrong_per_query_95": [
+      0.0,
+      0.64
+     ],
+     "usable_per_query": 95.2,
+     "usable_per_query_95": [
+      93.26,
+      96.91
+     ],
+     "wrong_of_answered": 0.26,
+     "wrong_of_answered_95": [
+      0.0,
+      0.66
+     ],
+     "enzymes_with_an_error": 2,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 1
+     }
+    },
+    "C+": {
+     "answered": 769,
+     "wrong": 6,
+     "usable": 753,
+     "wrong_per_query": 0.76,
+     "wrong_per_query_95": [
+      0.13,
+      1.51
+     ],
+     "usable_per_query": 95.2,
+     "usable_per_query_95": [
+      93.26,
+      96.91
+     ],
+     "wrong_of_answered": 0.78,
+     "wrong_of_answered_95": [
+      0.13,
+      1.55
+     ],
+     "enzymes_with_an_error": 5,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.5.1.25",
+      "errors": 2
+     }
+    },
+    "C++": {
+     "answered": 789,
+     "wrong": 19,
+     "usable": 751,
+     "wrong_per_query": 2.4,
+     "wrong_per_query_95": [
+      1.21,
+      3.85
+     ],
+     "usable_per_query": 94.94,
+     "usable_per_query_95": [
+      92.77,
+      96.8
+     ],
+     "wrong_of_answered": 2.41,
+     "wrong_of_answered_95": [
+      1.21,
+      3.86
+     ],
+     "enzymes_with_an_error": 13,
+     "errors_on_the_worst_enzyme": {
+      "ec": "2.4.1.143",
+      "errors": 3
+     }
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 765,
+    "only_C_wrong": 1,
+    "only_this_wrong": 90,
+    "only_C_usable": 76,
+    "only_this_usable": 4,
+    "wrong_per_query": -11.25,
+    "wrong_per_query_95": [
+     -14.81,
+     -7.91
+    ],
+    "usable_per_query": 9.1,
+    "usable_per_query_95": [
+     5.92,
+     12.42
+    ],
+    "wrong_both_answered": -9.54,
+    "wrong_both_answered_95": [
+     -12.96,
+     -6.4
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 764,
+    "only_C_wrong": 1,
+    "only_this_wrong": 8,
+    "only_C_usable": 9,
+    "only_this_usable": 4,
+    "wrong_per_query": -0.88,
+    "wrong_per_query_95": [
+     -1.95,
+     0.0
+    ],
+    "usable_per_query": 0.63,
+    "usable_per_query_95": [
+     -0.51,
+     1.85
+    ],
+    "wrong_both_answered": -0.39,
+    "wrong_both_answered_95": [
+     -1.35,
+     0.27
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 764,
+    "only_C_wrong": 1,
+    "only_this_wrong": 3,
+    "only_C_usable": 8,
+    "only_this_usable": 4,
+    "wrong_per_query": -0.25,
+    "wrong_per_query_95": [
+     -1.14,
+     0.37
+    ],
+    "usable_per_query": 0.51,
+    "usable_per_query_95": [
+     -0.62,
+     1.69
+    ],
+    "wrong_both_answered": -0.26,
+    "wrong_both_answered_95": [
+     -1.18,
+     0.39
+    ]
+   },
+   "C_minus_C+": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 4,
+    "only_C_usable": 0,
+    "only_this_usable": 0,
+    "wrong_per_query": -0.51,
+    "wrong_per_query_95": [
+     -1.19,
+     0.0
+    ],
+    "usable_per_query": 0.0,
+    "usable_per_query_95": [
+     0.0,
+     0.0
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 17,
+    "only_C_usable": 2,
+    "only_this_usable": 0,
+    "wrong_per_query": -2.15,
+    "wrong_per_query_95": [
+     -3.58,
+     -0.99
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C+_minus_C++": {
+    "both_answered": 769,
+    "only_C+_wrong": 0,
+    "only_C++_wrong": 13,
+    "wrong_per_query": -1.64,
+    "wrong_per_query_95": [
+     -2.96,
+     -0.61
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
   "A, queries with several matching rows": {
    "queries": 261,
    "neither_answered_nor_refused": 0,
@@ -2005,6 +2291,39 @@
      0.0
     ]
    }
+  }
+ },
+ "error_predicate": {
+  "rows_labelled": 963,
+  "organism_no": 0,
+  "compound_different": 1,
+  "row_status_in_wrong": 121
+ },
+ "same_row_where_both_answered": {
+  "B2": {
+   "both_answered": 765,
+   "same_row": 618,
+   "different_row": 147
+  },
+  "B3": {
+   "both_answered": 764,
+   "same_row": 674,
+   "different_row": 90
+  },
+  "B5": {
+   "both_answered": 764,
+   "same_row": 677,
+   "different_row": 87
+  },
+  "C+": {
+   "both_answered": 765,
+   "same_row": 765,
+   "different_row": 0
+  },
+  "C++": {
+   "both_answered": 765,
+   "same_row": 763,
+   "different_row": 2
   }
  },
  "undisclosed_errors": {

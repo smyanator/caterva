@@ -447,9 +447,39 @@ def score(data: Path) -> int:
             lambda *k: is_error(as_usable(a[k], "tagged")), lambda *k: is_usable(as_usable(a[k], "tagged"))),
         "A, natural alleles counted as usable": (
             lambda *k: is_error(as_usable(a[k], "allele")), lambda *k: is_usable(as_usable(a[k], "allele"))),
+        # POST HOC, added 2026-12-29 after a referee pass, registered by no
+        # protocol. Section 5.7 asks the reader to discount the altered class
+        # because the rule's own detector reads none of those rows; that
+        # argument needs the number it implies, and the number flatters the
+        # resolver, so it has to be printed rather than described.
+        "A, altered assays counted as usable (post hoc)": (
+            lambda *k: is_error(as_usable(a[k], "altered")), lambda *k: is_usable(as_usable(a[k], "altered"))),
     }
     for name, (error, usable) in rules.items():
         out["analyses"][name] = summary(lines, error, usable, enzymes, draws)
+    # WHICH CLAUSE FIRES, AND WHETHER A ZERO IS AN IDENTITY (added 2026-12-29,
+    # after a referee pass). is_error has three clauses; if two of them fire on
+    # almost nothing, every arm in the table is separated by row_status alone and
+    # the reader should be told. And a difference that is zero on every enzyme of
+    # the observed data is zero in every resample: that is an identity, not an
+    # estimate, and its interval carries no information.
+    rows_labelled = sorted({(x["query_id"], x["row_id"]) for x in lines if x["row_id"]})
+    out["error_predicate"] = {
+        "rows_labelled": len(rows_labelled),
+        "organism_no": sum(a[k]["organism_match"] == "no" for k in rows_labelled),
+        "compound_different": sum(a[k]["compound_match"] == "different" for k in rows_labelled),
+        "row_status_in_wrong": sum(a[k]["row_status"] in WRONG_STATUSES for k in rows_labelled),
+    }
+    rows_of = {(x["query_id"], x["policy"]): x["row_id"] for x in lines}
+    ids = sorted({x["query_id"] for x in lines})
+    out["same_row_where_both_answered"] = {}
+    for p in RIVALS:
+        both = [i for i in ids if rows_of.get((i, "C")) and rows_of.get((i, p))]
+        out["same_row_where_both_answered"][p] = {
+            "both_answered": len(both),
+            "same_row": sum(rows_of[i, "C"] == rows_of[i, p] for i in both),
+            "different_row": sum(rows_of[i, "C"] != rows_of[i, p] for i in both),
+        }
     notes = {(x["query_id"], x["row_id"]): x["c_notes"] for x in lines if x["policy"] == "C"}
     for arm in ("C+", "C++"):
         notes.update({(x["query_id"], x["row_id"]): x["c_notes"] for x in lines if x["policy"] == arm})

@@ -572,10 +572,19 @@ export const TEST_SUITES: TestSuite[] = [
         // contrast that separates the variant rule from the altered-enzyme
         // rule, after a second referee pass found the manuscript blaming the
         // sample's size instead.
-        passed: 2210,
+        //
+        // And again on 2026-12-29 after a third referee pass: 2219 tests, 2219
+        // passed, 0 skipped, 0 failed, 132 s. The nine more hold the paper to
+        // what the code and the labels actually say -- that the resolver's
+        // preference order does claim about the class its refusal rule
+        // disclaims, that four queries had a usable row it passed over, that a
+        // zero difference between an arm and its own opt-in is an identity
+        // rather than an estimate, and that no machine address survives in the
+        // third sample's run record.
+        passed: 2219,
         skipped: 0,
         failed: 0,
-        collected: 2210,
+        collected: 2219,
       },
     ],
   },

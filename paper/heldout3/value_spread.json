@@ -1,0 +1,113 @@
+{
+ "B2": {
+  "status": "post hoc, descriptive; registered by no protocol",
+  "against": "B2",
+  "queries_both_answered_with_different_rows": 147,
+  "of_those_with_two_positive_numbers": 144,
+  "not_a_positive_number": 3,
+  "resolver_higher": 124,
+  "resolver_lower": 9,
+  "same_value_different_row": 11,
+  "geometric_mean_C_over_rival": 4.847,
+  "median_C_over_rival": 2.374,
+  "smallest": 0.0085,
+  "largest": 220000.0,
+  "by_quantity": {
+   "km": {
+    "pairs": 73,
+    "resolver_higher": 64,
+    "resolver_lower": 5,
+    "same_value_different_row": 4,
+    "geometric_mean_C_over_rival": 2.317
+   },
+   "kcat": {
+    "pairs": 68,
+    "resolver_higher": 59,
+    "resolver_lower": 4,
+    "same_value_different_row": 5,
+    "geometric_mean_C_over_rival": 11.392
+   },
+   "ki": {
+    "pairs": 3,
+    "resolver_higher": 1,
+    "resolver_lower": 0,
+    "same_value_different_row": 2,
+    "geometric_mean_C_over_rival": 1.175
+   }
+  }
+ },
+ "B3": {
+  "status": "post hoc, descriptive; registered by no protocol",
+  "against": "B3",
+  "queries_both_answered_with_different_rows": 90,
+  "of_those_with_two_positive_numbers": 87,
+  "not_a_positive_number": 3,
+  "resolver_higher": 67,
+  "resolver_lower": 8,
+  "same_value_different_row": 12,
+  "geometric_mean_C_over_rival": 2.069,
+  "median_C_over_rival": 1.621,
+  "smallest": 0.0085,
+  "largest": 1866.7,
+  "by_quantity": {
+   "km": {
+    "pairs": 50,
+    "resolver_higher": 41,
+    "resolver_lower": 5,
+    "same_value_different_row": 4,
+    "geometric_mean_C_over_rival": 1.976
+   },
+   "kcat": {
+    "pairs": 34,
+    "resolver_higher": 25,
+    "resolver_lower": 3,
+    "same_value_different_row": 6,
+    "geometric_mean_C_over_rival": 2.327
+   },
+   "ki": {
+    "pairs": 3,
+    "resolver_higher": 1,
+    "resolver_lower": 0,
+    "same_value_different_row": 2,
+    "geometric_mean_C_over_rival": 1.175
+   }
+  }
+ },
+ "B5": {
+  "status": "post hoc, descriptive; registered by no protocol",
+  "against": "B5",
+  "queries_both_answered_with_different_rows": 87,
+  "of_those_with_two_positive_numbers": 84,
+  "not_a_positive_number": 3,
+  "resolver_higher": 64,
+  "resolver_lower": 8,
+  "same_value_different_row": 12,
+  "geometric_mean_C_over_rival": 2.073,
+  "median_C_over_rival": 1.678,
+  "smallest": 0.0085,
+  "largest": 1866.7,
+  "by_quantity": {
+   "km": {
+    "pairs": 49,
+    "resolver_higher": 40,
+    "resolver_lower": 5,
+    "same_value_different_row": 4,
+    "geometric_mean_C_over_rival": 1.995
+   },
+   "kcat": {
+    "pairs": 32,
+    "resolver_higher": 23,
+    "resolver_lower": 3,
+    "same_value_different_row": 6,
+    "geometric_mean_C_over_rival": 2.318
+   },
+   "ki": {
+    "pairs": 3,
+    "resolver_higher": 1,
+    "resolver_lower": 0,
+    "same_value_different_row": 2,
+    "geometric_mean_C_over_rival": 1.175
+   }
+  }
+ }
+}

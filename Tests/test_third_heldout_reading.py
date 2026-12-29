@@ -138,3 +138,107 @@ def test_the_one_flag_contrast_is_reported_and_is_not_the_joint_one():
     tex = " ".join((ROOT / "paper/manuscript/main.tex").read_text(encoding="utf-8").split())
     assert "C+ minus C++ is $-$1.64 points" in tex
     assert "that is their joint effect" in tex
+
+
+# -- What the rule addresses, and what the resolver claims --------------------
+#
+# A third referee pass (2026-12-29) found Section 5.7 excusing the 15 remaining
+# errors as "one class the resolver makes no claim about". The detector of
+# ADR 0184 reads none of them, which is true; but the resolver's preference
+# order claims about exactly this class, and on four queries a usable row was in
+# the matching set and the resolver took the altered one. These tests hold the
+# paper to both facts, which are facts about the code and the data, not readings.
+
+SUMMARY_A = SUMMARY["analyses"]["primary: annotator A"]
+
+
+def test_the_resolver_does_prefer_against_the_class_its_rule_disclaims():
+    """If these preferences are ever removed, the manuscript's sentence about
+    them becomes false, and this test is where that is noticed."""
+    source = (ROOT / "Tests/fallback_logic.py").read_text(encoding="utf-8")
+    for phrase in ("measured without an inhibitor or other effector in the assay",
+                   "passed over for the same paper's control without it",
+                   "of the native enzyme (no construct or modification named)",
+                   "of a plain assay (no cosolvent, detergent or other addition named)"):
+        assert phrase in source, f"the preference {phrase!r} is gone; Section 5.7 still cites it"
+
+
+def test_the_detector_has_a_metal_substituted_class_that_the_missed_row_evades():
+    """The paper names this as the gap it is: a class in scope, a wording out of
+    reach. Both halves have to stay true or the sentence misleads."""
+    import sys
+    sys.path.insert(0, str(ROOT / "Tests"))
+    import row_form
+    assert row_form.altered_enzyme("cobalt-substituted enzyme"), "the metal class is gone"
+    assert row_form.altered_enzyme("Zn in acitve site changed to Fe") is None, (
+        "the resolver now reads the row the manuscript says it misses")
+
+
+def test_four_queries_had_a_usable_row_the_resolver_passed_over():
+    """B2 reads no commentary at all. Where it is right and C is wrong, a row the
+    annotator calls usable was in the set and the resolver chose another."""
+    d = SUMMARY_A["C_minus_B2"]
+    assert d["only_C_wrong"] == 4, d
+    assert d["only_this_wrong"] == 93, d
+    tex = " ".join((ROOT / "paper/manuscript/main.tex").read_text(encoding="utf-8").split())
+    assert "B2, which reads no commentary at all, was right where C was wrong" in tex
+    assert "the resolver makes no claim about and the benchmark" not in tex, (
+        "the sentence the referee pass removed is back")
+
+
+def test_the_nulls_rest_on_single_digit_discordance_and_the_paper_says_so():
+    for rival, pair in (("B5", (4, 5)), ("B3", (4, 12)), ("B2", (4, 93))):
+        d = SUMMARY_A["C_minus_" + rival]
+        assert (d["only_C_wrong"], d["only_this_wrong"]) == pair, (rival, d)
+    tex = " ".join((ROOT / "paper/manuscript/main.tex").read_text(encoding="utf-8").split())
+    assert "a margin of one query in 791" in tex
+
+
+def test_a_zero_difference_between_C_and_its_opt_ins_is_an_identity():
+    """C and C+ return the same row on every query both answer, so the
+    both-answered zero cannot be read as a measured equivalence."""
+    sr = SUMMARY["same_row_where_both_answered"]
+    assert sr["C+"]["different_row"] == 0 and sr["C+"]["same_row"] == 765
+    assert sr["C++"]["different_row"] == 2
+    assert sr["B5"]["different_row"] == 87, "the B5 contrast is the one that is informative"
+    tex = " ".join((ROOT / "paper/manuscript/main.tex").read_text(encoding="utf-8").split())
+    assert "carries no information" in tex
+    assert "The same caveat this paper applies to C minus B5 applies here" not in tex
+
+
+def test_the_error_predicate_is_one_clause_in_this_sample():
+    e = SUMMARY["error_predicate"]
+    assert e["organism_no"] == 0 and e["compound_different"] == 1, e
+    assert e["rows_labelled"] == 963
+
+
+def test_the_altered_class_has_a_size_and_not_only_a_description():
+    p = SUMMARY["analyses"]["A, altered assays counted as usable (post hoc)"]["policies"]
+    assert (p["C"]["wrong"], p["B5"]["wrong"], p["B3"]["wrong"], p["B2"]["wrong"]) == (2, 4, 9, 91)
+    tex = " ".join((ROOT / "paper/manuscript/main.tex").read_text(encoding="utf-8").split())
+    assert "a reading no protocol registers and this paper adds post hoc" in tex
+
+
+def test_the_value_spread_sentence_names_its_arm_and_its_quantity():
+    """The figures are B3's; the advice they qualify is about B5. Both have to be
+    in the sentence, and the kcat claim needs the kcat pairs."""
+    v = json.loads((ROOT / "paper/heldout3/value_spread.json").read_text(encoding="utf-8"))
+    assert v["B3"]["resolver_higher"] == 67 and v["B5"]["resolver_higher"] == 64
+    assert v["B3"]["same_value_different_row"] == 12
+    k = v["B5"]["by_quantity"]["kcat"]
+    assert (k["pairs"], k["resolver_higher"], k["resolver_lower"]) == (32, 23, 3)
+    assert v["B5"]["by_quantity"]["km"]["pairs"] > k["pairs"], "Km is the majority of the pairs"
+    tex = " ".join((ROOT / "paper/manuscript/main.tex").read_text(encoding="utf-8").split())
+    assert "B3 and the resolver answered with different rows" in tex
+    assert "Against B5 the advice's own filter" in tex
+
+
+def test_no_machine_address_survives_in_the_third_samples_run_record():
+    """NCBI echoes the caller's address in its rate-limit message. The second
+    sample redacted those; the third did not until a referee pass found them."""
+    import re
+    text = (ROOT / "paper/heldout3/run_meta.json").read_text(encoding="utf-8")
+    assert not re.search(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text), "an address is back in run_meta.json"
+    assert "(address removed)" in text
+    assert "Fifteen taxonomy requests were refused for rate" in (
+        ROOT / "paper/heldout3/DEVIATIONS.md").read_text(encoding="utf-8")

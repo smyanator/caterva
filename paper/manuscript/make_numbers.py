@@ -98,9 +98,13 @@ def third() -> None:
     check(" & ".join(ends(d[p]["wrong_both_answered_95"]) for p in ("B2", "B3", "B5")) + " & & "
           + " & ".join(ends(d[p]["wrong_both_answered_95"]) for p in ("C+", "C++")), key + "C_minus_*/wrong_both_answered_95")
     w = s["altered_withheld"]
+    status = w["C+_status_annotator_A"]
+    if set(status) != {"tagged"} or status.get("tagged") != w["queries"]:
+        MISSING.append(f"third sample: the withheld rows are no longer all tagged: {status}   [altered_withheld]")
     check(f"The rule withheld {w['queries']} of {A['queries']} answers. C+ returned all four, and the annotator called all four "
-          f"{list(w['C+_status_annotator_A'])[0]}", "altered_withheld")
-    check(f"the difference is $-$0.51 points of wrong answers per query ($-$1.19 to 0.00) with usable answers unchanged, "
+          f"{next(iter(status))}", "altered_withheld")
+    check(f"the difference is {two(d['C+']['wrong_per_query'])} points of wrong answers per query "
+          f"({ends(d['C+']['wrong_per_query_95'])}) with usable answers unchanged, "
           f"{two(d['C+']['usable_per_query'])} ({words(d['C+']['usable_per_query_95'])})", key + "C_minus_C+")
     check(f"Annotator B gives the same {B['policies']['C']['wrong']} and {B['policies']['C+']['wrong']}", "analyses/annotator B")
     u = s["undisclosed_errors"]["annotator A"]
@@ -127,11 +131,14 @@ def third() -> None:
     one_flag = A["C+_minus_C++"]
     check(f"C+ minus C++ is {two(one_flag['wrong_per_query'])} points ({ends(one_flag['wrong_per_query_95'])})",
           key + "C+_minus_C++/wrong_per_query")
-    check(f"on the {d['C++']['both_answered']} queries C and C++ both answered they are wrong on "
-          f"{P['C']['wrong']} each, {two(d['C++']['wrong_both_answered'])} points "
-          f"({ends(d['C++']['wrong_both_answered_95'])}), undisclosed errors are {u['C++']['undisclosed']} either way, "
-          f"and all {d['C++']['only_this_wrong']} queries where they differ are C refusals",
-          key + "C_minus_C++/wrong_both_answered")
+    sr = s["same_row_where_both_answered"]
+    check(f"all {d['C++']['only_this_wrong']} queries where C and C++ differ are C refusals, and on the "
+          f"{sr['C++']['both_answered']} both answered they return the same row {sr['C++']['same_row']} times",
+          "same_row_where_both_answered/C++")
+    check(f"the same row on {sr['C+']['same_row']} of {sr['C+']['both_answered']}", "same_row_where_both_answered/C+")
+    check(f"the two arms return different rows on {sr['B5']['different_row']} of the {sr['B5']['both_answered']} both answered",
+          "same_row_where_both_answered/B5")
+    check(f"Undisclosed errors are {u['C++']['undisclosed']} either way", "undisclosed_errors/annotator A/C++")
     check(f"from 41, 11 and 6, and 6 under B5, with {P['C']['errors_on_the_worst_enzyme']['errors']} of Caterva's "
           f"{P['C']['wrong']} errors on one EC number, {P['C']['errors_on_the_worst_enzyme']['ec']}",
           key + "policies/C/errors_on_the_worst_enzyme")
@@ -145,6 +152,41 @@ def third() -> None:
           f"{abs(d['C++']['wrong_per_query']):.2f} points more than C ({ends(d['C++']['wrong_per_query_95'])} for C minus it)",
           key + "C_minus_C++")
     check(f"Every arm refused all {s['unanswerable']['C']['queries']} unanswerable queries", "unanswerable")
+    check("Wrong only under C, both answered & "
+          + " & ".join(str(d[p]["only_C_wrong"]) if p in d else "---" for p in six) + r" \\",
+          key + "C_minus_*/only_C_wrong")
+    check("Wrong only under this arm & "
+          + " & ".join(str(d[p]["only_this_wrong"]) if p in d else "---" for p in six) + r" \\",
+          key + "C_minus_*/only_this_wrong")
+    check(f"C alone is wrong on {d['B5']['only_C_wrong']} and B5 alone on {d['B5']['only_this_wrong']}, "
+          f"C alone on {d['B3']['only_C_wrong']} and B3 alone on {d['B3']['only_this_wrong']}, and against B2, "
+          f"C alone on {d['B2']['only_C_wrong']} and B2 alone on {d['B2']['only_this_wrong']}",
+          key + "C_minus_*/only_C_wrong, only_this_wrong")
+    e = s["error_predicate"]
+    check(f"the organism clause fires on none of the {e['rows_labelled']} labelled rows and the compound clause on one"
+          if e["organism_no"] == 0 and e["compound_different"] == 1 else "THE ERROR PREDICATE HAS CHANGED",
+          "error_predicate")
+    alt = s["analyses"]["A, altered assays counted as usable (post hoc)"]["policies"]
+    check(f"C is wrong on {alt['C']['wrong']} queries of {A['queries']} ({alt['C']['wrong_per_query']:.2f}\\%), "
+          f"B5 on {alt['B5']['wrong']}, B3 on {alt['B3']['wrong']} and B2 on {alt['B2']['wrong']}",
+          "analyses/A, altered assays counted as usable (post hoc)")
+    v = json.loads((HERE.parent / "heldout3" / "value_spread.json").read_text(encoding="utf-8"))
+    b3, b5 = v["B3"], v["B5"]
+    check(f"different rows on {b3['queries_both_answered_with_different_rows']} of the "
+          f"{s['same_row_where_both_answered']['B3']['both_answered']} queries both answered, and on the "
+          f"{b3['of_those_with_two_positive_numbers']} of those where both values parse the resolver's is the higher in "
+          f"{b3['resolver_higher']}, the lower in {b3['resolver_lower']} and the same number from a different row in "
+          f"{b3['same_value_different_row']} -- {b3['geometric_mean_C_over_rival']:.2f}-fold higher in geometric mean "
+          f"(median {b3['median_C_over_rival']:.2f}; the extremes are {b3['smallest']}-fold and "
+          f"{b3['largest']:.0f}-fold)", "value_spread.json/B3")
+    check(f"the differing queries are {b5['queries_both_answered_with_different_rows']}, of which "
+          f"{b5['of_those_with_two_positive_numbers']} parse: {b5['resolver_higher']} higher, {b5['resolver_lower']} lower, "
+          f"{b5['same_value_different_row']} equal, geometric mean {b5['geometric_mean_C_over_rival']:.2f}",
+          "value_spread.json/B5")
+    k = b5["by_quantity"]["kcat"]
+    check(f"against B5 there are {k['pairs']} of them, the resolver's value higher in {k['resolver_higher']} and lower in "
+          f"{k['resolver_lower']}, {k['geometric_mean_C_over_rival']:.2f}-fold in geometric mean",
+          "value_spread.json/B5/by_quantity/kcat")
     g = s["agreement"]
     check(f"the same error verdict on {g['same_error_verdict']} of {g['rows']} rows and the same three labels on {g['same_three_labels']}",
           "agreement")
@@ -360,14 +402,23 @@ def main() -> None:
     verdicts = collections.Counter(r.get("verdict") for r in DATA["ablation.json"]["rows"].values())
     applied = sum(n for v, n in verdicts.items() if v != "patch_did_not_apply")
     add("S3, guard removal, edits recorded", "ablation.json", "rows",
-        lambda rows: str(len(rows)), "The project records {} source edits")
+        lambda rows: str(len(rows)), "The project records {} edits")
     add("S3, guard removal, verdicts", "ablation.json", "rows",
         lambda _: f"{applied}: {verdicts['caught']} were caught, {verdicts['not_caught']} were not "
                   f"and {verdicts['error']} gave no verdict",
         "The edit still applied for {}.")
-    add("S3, guard removal, stale edits", "ablation.json", "rows",
-        lambda _: str(verdicts["patch_did_not_apply"]),
-        "is among the {} that no longer applied")
+    # Stale AT THIS COMMIT, which is not the same as the harness's own count: the
+    # rows were produced in six runs on two days, so "patch_did_not_apply" is
+    # applicability when each ran. Recomputed here against the working tree.
+    stale_now = 0
+    for edit in DATA["ablation.json"]["rows"].values():
+        spec = json.loads((HERE.parent.parent / "docs" / "mutations"
+                           / Path(edit["set_file"]).name).read_text(encoding="utf-8"))
+        m = next(x for x in spec["mutations"] if x["id"] == edit["mutation_id"])
+        f = HERE.parent.parent / m["file"]
+        stale_now += not (f.exists() and m["find"] in f.read_text(encoding="utf-8", errors="ignore"))
+    add("S3, guard removal, no longer applied at this commit", "ablation.json", "rows",
+        lambda _: str(stale_now), "is among the {} that no longer apply")
 
     if MISSING:
         raise SystemExit("not found in main.tex:\n" + "\n".join(MISSING))

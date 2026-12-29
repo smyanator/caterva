@@ -1,7 +1,10 @@
 # Third held-out benchmark: every departure from the protocol
 
-Each entry says what changed, when, and what was known at the time. Nothing
-here was written after a score of this sample was seen; the dates say so.
+Each entry says what changed, when, and what was known at the time. Entry 1
+was written before any answer on this sample existed. Entry 2 was written
+after the scores, and says so in its own heading: it records a run incident
+that should have been entered when it happened and was not. The dates say
+which is which.
 
 ## 1. The C+ arm lost `allow_variants` (2026-12-27, before any answer on this sample)
 
@@ -50,3 +53,25 @@ fetched and 5 were eligible. No query of this sample had been enumerated, no
 answer computed, no row labelled, and no score of any kind existed for it. The
 evidence for the change comes only from the second benchmark's pages, which
 this repository already treats as development data.
+
+## 2. Fifteen taxonomy requests were refused for rate (recorded 2026-12-29, after the scores)
+
+The protocol says deviations are written here as they happen. This one was
+not: a referee pass on 2026-12-29 found that `run_meta.json` records 15
+requests to `eutils.ncbi.nlm.nih.gov` refused with HTTP 429 during the run,
+and that the second sample treats its own two such refusals as a deviation
+(`paper/heldout2/DEVIATIONS.md`, entry 3) while this file said nothing. The
+omission is itself the deviation and is recorded as one.
+
+NCBI's taxonomy service backs the resolver's cross-species gate. A refusal
+there cannot turn a row into a different row: the gate either has an answer or
+does not, and without one the resolver keeps the organism as written, which is
+the conservative direction. All 15 refusals are listed in `run_meta.json` with
+their query and their error, and the run's answers were produced from the saved
+pages, so the replay does not depend on the service.
+
+**What changed in this file's wake.** NCBI's error message echoes the caller's
+outbound address in its `api-key` field, so the 15 saved error strings carried
+six of this machine's addresses. They are replaced with `(address removed)`,
+the wording the second sample used, on 2026-12-29. Nothing else in
+`run_meta.json` changed, and no answer, label or score depends on it.

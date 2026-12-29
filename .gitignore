@@ -168,3 +168,12 @@ caterva/_literature/
 # Where scripts/worktree.sh checks out one worktree per agent. Each is a
 # full working tree; tracking any of it would nest checkouts in the index.
 /Caterva.worktrees/
+
+# LaTeX build products of paper/manuscript (main.pdf is tracked on purpose)
+paper/manuscript/*.aux
+paper/manuscript/*.bbl
+paper/manuscript/*.blg
+paper/manuscript/*.fdb_latexmk
+paper/manuscript/*.fls
+paper/manuscript/*.log
+paper/manuscript/*.out

@@ -94,7 +94,8 @@ Run from the repository root after `make setup`. "Checked" says what was done wh
 | Second sample, answers, offline | at commit `70b0011`, with a copy of `heldout2/` as DIR: `.venv/bin/python paper/heldout2/benchmark.py run --offline --data DIR` | re-run, `queries.csv` and tasks identical |
 | Second sample, scores | `.venv/bin/python paper/heldout2/benchmark.py score`, then `.venv/bin/python paper/heldout2/posthoc.py` | run |
 | Third sample, answers, offline | at commit `6ccc9c8`, the code these answers were produced by (they were committed at `00d1fd7`), with a copy of `heldout3/` as DIR: `.venv/bin/python paper/heldout3/benchmark.py run --offline --data DIR` | run; the saved HTTP answers replay without the network |
-| Third sample, scores | `.venv/bin/python paper/heldout3/benchmark.py score` | run |
+| Third sample, scores | return to the latest commit first -- the primary reading, the clustering it prints, the one-flag contrast and the altered-as-usable analysis were all added to `score` after `6ccc9c8`: `.venv/bin/python paper/heldout3/benchmark.py score --data DIR` | run |
+| Third sample, how far apart the values are | `.venv/bin/python paper/heldout3/value_spread.py --against B3 --write` (also `--against B5`) | run; post hoc, registered by no protocol. Writes `paper/heldout3/value_spread.json`, which `make_numbers.py` checks the manuscript against |
 | Third sample, the rows a human should check | `.venv/bin/python paper/heldout3/for_adjudication.py` | run; 149 of the 963 labelled rows decide a score |
 | Figures | `python3 -m venv venv && venv/bin/pip install -r paper/figures/requirements.txt`, then `venv/bin/python paper/figures/make_figures.py` | run |
 | PDF | `cd paper/manuscript && latexmk -pdf -interaction=nonstopmode main.tex` | run |
