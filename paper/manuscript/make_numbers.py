@@ -221,6 +221,35 @@ def third() -> None:
     check("Errors over queries \\emph{asked} & "
           + " & ".join(f"{mA[a]['errors']}/{mA[a]['asked']}" for a in ("B1", "B2", "B3", "B5", "C")),
           "heldout_median_baselines.json/errors_over_queries_asked")
+    # Section 7: the order-permutation control. Every figure in that paragraph
+    # is read back out of the JSON the script writes, so the paragraph cannot
+    # drift from the experiment -- which matters more here than elsewhere,
+    # because this paragraph corrects an earlier claim of this same section.
+    op = json.loads((HERE.parent / "results" / "heldout_order_permutation.json").read_text(encoding="utf-8"))
+    arms = op["annotators"]["A"]["arms"]
+    mc = op["annotators"]["A"]["monte_carlo"]
+    con = op["annotators"]["A"]["contrasts"]
+    check(f"B2's error rate goes from {arms['B2']['error_first_percent']}\\% to "
+          f"{arms['B2']['error_random_percent']}\\%", "order_permutation/B2")
+    check(f"B3's from {arms['B3']['error_first_percent']}\\% to "
+          f"{arms['B3']['error_random_percent']}\\%", "order_permutation/B3")
+    check(f"B5's from {arms['B5']['error_first_percent']:.2f}\\% to "
+          f"{arms['B5']['error_random_percent']}\\%", "order_permutation/B5")
+    check(f"gives {mc['B2']['mean_error_percent']}\\%, {mc['B3']['mean_error_percent']}\\% and "
+          f"{mc['B5']['mean_error_percent']}\\% in the mean", "order_permutation/monte carlo")
+    for arm, text in (("B3", "worth $+{p}$ points to B3 (${lo}$ to {hi})"),
+                      ("B5", "$+{p}$ to B5 (${lo}$ to {hi})")):
+        r = arms[arm]
+        check(text.format(p=r["order_effect_points"], lo=r["order_effect_interval"][0],
+                          hi=r["order_effect_interval"][1]), f"order_permutation/{arm} effect")
+    r = arms["B2"]
+    check(f"it is worth ${r['order_effect_points']}$ to B2 (${r['order_effect_interval'][0]}$ to "
+          f"{r['order_effect_interval'][1]})", "order_permutation/B2 effect")
+    check(f"worth {con['B2 first - B5 first']['points']} points on the real page order",
+          "order_permutation/words, real order")
+    check(f"and {con['B2 random - B5 random']['points']} with the order destroyed",
+          "order_permutation/words, order destroyed")
+
     # Limitations: the adjudication packet's own counts.
     pk = json.loads((HERE.parent / "adjudication" / "packet" / "packet.json").read_text(encoding="utf-8"))
     tiers = {t: sum(b["tiers"].get(t, 0) for b in pk["samples"]) for t in

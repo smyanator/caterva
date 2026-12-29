@@ -62,6 +62,28 @@ def is_usable(label: dict) -> bool:
             and label.get("row_status") == "usable")
 
 
+#: The bands of REVISION_RULE.md, as (upper bound on d, name, what it forces).
+#: The file and this tuple are held together by Tests/test_adjudication_packet.py,
+#: so a threshold cannot be edited in one place alone -- which is the mechanical
+#: half of that file's rule "no threshold moves after the fact".
+BANDS = (
+    (0.05, "A", "the published rates stand; report d, kappa and the tier-2 bound"),
+    (0.15, "B", "recompute every rate on the adjudicated rows and report it beside the registered one"),
+    (0.30, "C", "demote the AI-labelled rates to a sensitivity analysis; narrow the title to the subsample"),
+    (1.01, "D", "the labelling is not fit for purpose: withdraw the rates, publish the benchmark and the disagreement"),
+)
+
+
+def band(d: float) -> tuple:
+    """The band a disagreement rate falls in. Boundaries are closed below, so
+    d = 0.15 exactly is band C, not B: the rule says there is no rounding
+    toward the band the author would prefer."""
+    for upper, name, forces in BANDS:
+        if d < upper:
+            return name, forces
+    return BANDS[-1][1], BANDS[-1][2]
+
+
 def kappa(pairs: list) -> float:
     """Cohen's kappa on a binary verdict. nan when one rater never varies."""
     if not pairs:
@@ -186,6 +208,7 @@ def main() -> int:
                   f"{s['human_usable']:15} {s['A_usable']:11}")
 
     # 3. The undeclared-error bound, from the rows every annotator called usable.
+    tier1 = [i for i in done if key.get(i, {}).get("tier") == "decides a score"]
     tier2 = [i for i in done if key.get(i, {}).get("tier") == "labelled usable"]
     undeclared = [i for i in tier2 if is_error(sheet[i])]
     report["undeclared_error"] = {"checked": len(tier2), "wrong": len(undeclared),
@@ -196,6 +219,34 @@ def main() -> int:
     if undeclared:
         print("  " + ", ".join(sorted(undeclared)[:12]))
         print("  These are the rows the paper's scores count as right and a person did not.")
+
+    # 3b. The band, and what REVISION_RULE.md says it forces. Printed rather
+    # than chosen: the rule was committed before any row was read, and the point
+    # of printing it here is that the author does not get to pick afterwards.
+    report["bands"] = {}
+    print("\n" + "=" * 72)
+    print("REVISION RULE -- what this adjudication forces (paper/adjudication/REVISION_RULE.md)")
+    worst = None
+    for name, rows in (("tier 1", tier1), ("tier 2", tier2)):
+        have = [i for i in rows if i in ai]   # rows already filled; need an AI label to compare
+        if not have:
+            print(f"  {name}: no rows adjudicated yet")
+            continue
+        wrong = sum(is_error(sheet[i]) != is_error(ai[i]) for i in have)
+        d = wrong / len(have)
+        which, forces = band(d)
+        report["bands"][name] = {"adjudicated": len(have), "error_verdict_differs": wrong,
+                                 "d": round(d, 4), "band": which, "forces": forces}
+        print(f"  {name}: d = {wrong}/{len(have)} = {100 * d:.1f}%  ->  band {which}")
+        if worst is None or which > worst:
+            worst = which
+    if worst:
+        forces = next(f for _, n, f in BANDS if n == worst)
+        report["bands"]["governing"] = {"band": worst, "forces": forces}
+        print(f"\n  The worse band governs: band {worst}.")
+        print(f"  {forces}.")
+        if worst == "D":
+            print("  This is a withdrawal of the result, not a reframing of it.")
 
     # 4. What is still unread.
     no_paper = [i for i in sheet if not (sheet[i].get("citation") or "").strip()]

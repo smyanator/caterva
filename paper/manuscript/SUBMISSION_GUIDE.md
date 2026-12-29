@@ -63,6 +63,17 @@ Two things the list does not yet cover, and both matter:
 Both gaps are now scoped rather than merely named, which is the only part of
 this step that could be done without a biochemist. The reading itself cannot.
 
+**Before the first row is read**, `paper/adjudication/REVISION_RULE.md` fixes what
+the result is allowed to do to this paper: four bands on the disagreement rate of
+the error verdict, what each band forces (from "the rates stand" through
+"recompute and report both" to "withdraw the rates and publish the benchmark and
+the disagreement"), and the procedural rules that bind regardless of band -- no
+moving a threshold afterwards, no re-reading a row because its verdict was
+inconvenient, no reporting tier 1 without tier 2. `score_adjudicated.py` prints
+the band rather than leaving it to be chosen, and `Tests/test_adjudication_packet.py`
+fails if the document's thresholds and the script's stop agreeing. A rule written
+after the disagreement rate is known is not a rule, which is why it is already in.
+
 Minimum defensible version: two people with enzymology training, blind to which
 arm returned which row, each labelling the same stratified subset; disagreements
 to a third; agreement reported per class with a chance-corrected statistic, not
@@ -216,6 +227,7 @@ cd paper/manuscript && latexmk -pdf main.tex && grep -c Overfull main.log
 make guards
 ```
 
+- [x] 1.1a the revision rule fixed in advance (`paper/adjudication/REVISION_RULE.md`)
 - [ ] 1.1 adjudication done (`paper/adjudication/`), and the Limitations
       bullet rewritten to match
 - [ ] 1.2 annotator provenance recorded in all three `run_meta.json`

@@ -75,7 +75,7 @@ blinding protects. If you want a smaller packet from the start:
 
 ## What to do
 
-**Do not open `key.tsv` until you have finished a worksheet.** It holds the AI
+**Do not open `REVISION_RULE.md` or `key.tsv` until you have finished a worksheet.** It holds the AI
 labels, which arms returned the row, and the tier. Reading it first makes the
 exercise worthless, and nothing else protects against that.
 
