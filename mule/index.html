@@ -753,11 +753,12 @@
       </div>
       <div>
         <p class="label label--micro">Status</p>
-        <!-- Test count: README.md:127, "8,679 tests (7,057 engine + 1,622
-             literature)". check_documented_counts.py pins the README to the
-             repository; this copy is static, so change it with the README. -->
+        <!-- Test count: README.md, "10,221 tests". check_documented_counts.py
+             pins the README to the repository; this copy is static, so change
+             it with the README. test_investor_claims.py fails when the two
+             drift more than 15%, which is how the stale 8,679 was found. -->
         <ul class="footer__list mono">
-          <li>8,679 tests / engine + literature</li>
+          <li>10,221 tests / engine + literature</li>
           <li>Verified against closed-form solutions</li>
           <li>Pre-validation</li>
           <li>Seeking course-pilot partners</li>

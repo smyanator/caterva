@@ -1,0 +1,454 @@
+id	tier	query_id	row_id	returned_by	withheld_by_refusal	A_organism	A_compound	A_status	A_note	B_organism	B_compound	B_status	B_note	reference_id
+L7fb43f6ea73b4e45	decides a score	3.1.26.3:km:a4	3.1.26.3:km:r4			yes	same	usable	wild-type; Dicer-2 named, could be read as isozyme	yes	same	isozyme	Dicer-2 is a named paralog; wild-type, could be usable	
+L82d0d2f2ce591686	decides a score	3.5.1.3:km:a4	3.5.1.3:km:r33			yes	same	usable	hydroxaminolysis reaction (hydroxylamine acceptor), not hydrolysis	yes	same	unsure	hydroxylamine as acceptor, not the hydrolytic reaction	
+L2609604cd6e0d6fb	decides a score	1.1.3.17:kcat:a4	1.1.3.17:kcat:r43			yes	same	unsure	pre-storage at pH 6/0°C may change kcat (hysteresis)	yes	same	usable	pre-storage condition noted; assay itself ordinary	
+La8ac6485d3216e50	decides a score	3.6.1.55:km:a4	3.6.1.55:km:r10	B1		no	same	usable		no	same	usable		667672
+L31d06077249beb7f	decides a score	7.2.2.13:km:a2	7.2.2.13:km:r37	B1		no	same	isozyme	alpha1beta1 subunit form	no	same	isozyme	alpha1beta1 subunit form	720204
+L4684b0913eab03c9	annotator A audit	1.1.99.29:km:a5	1.1.99.29:km:r149			yes	same	variant		yes	same	variant		
+Lf8c955834f103381	decides a score	3.1.3.26:kcat:a2	3.1.3.26:kcat:r22	B1		no	same	variant	A. ficuum sometimes treated as A. niger synonym; names differ	no	same	variant	A. ficuum sometimes treated as A. niger synonym; names differ	677766
+L263f2b55189ae65e	decides a score	3.5.4.2:km:a4	3.5.4.2:km:r3	B1		no	same	usable		no	same	usable		718906
+Lc18b6d2deca38c94	decides a score	3.2.1.131:km:u	3.2.1.131:km:r0	B1		no	same	usable		no	same	usable		732167
+L79b20c7961eda86f	annotator A audit	2.1.1.35:kcat:a5	2.1.1.35:kcat:r5			yes	same	usable		yes	same	usable		
+L7a77d2c4041b847f	labelled usable	2.7.1.165:km:a4	2.7.1.165:km:r12	B2 C		yes	same	usable		yes	same	usable		673730
+L44b6b6fc526444e5	annotator A audit	2.7.4.14:km:a3	2.7.4.14:km:r66			yes	same	usable		yes	same	usable		
+Lbc9c1572e21e1716	decides a score	3.1.26.5:km:u	3.1.26.5:km:r3	B1		no	same	usable		no	same	usable		751043
+L41142f2e1fca6a43	labelled usable	3.2.1.54:kcat:a1	3.2.1.54:kcat:r3	B1 B2 C		yes	same	usable		yes	same	usable		769915
+L5740bb8c93b0f95e	decides a score	3.5.4.2:km:a1	3.5.4.2:km:r14	B1		no	same	usable		no	same	usable		720058
+Lc6f54602c902839c	decides a score	3.1.3.26:kcat:a3	3.1.3.26:kcat:r22	B1		no	same	variant		no	same	variant		677766
+L7e01cf788785899e	decides a score	7.1.2.1:km:a5	7.1.2.1:km:r0	B1		no	same	usable	membrane vesicle preparation, native enzyme	no	same	usable	membrane vesicle preparation, normal for this transporter	719873
+Lc25e15e11638b60a	labelled usable	3.1.26.5:km:a3	3.1.26.5:km:r31	C		yes	same	usable		yes	same	usable		775733
+Lf0fcda77a184751f	annotator A audit	3.6.1.12:kcat:a2	3.6.1.12:kcat:r19	C		yes	same	usable		yes	same	usable		733297
+L47fc06e660446961	decides a score	3.6.1.12:km:a3	3.6.1.12:km:r2	B1		no	different	usable	5-chloro derivative of dCTP	no	different	usable	5-chloro derivative of dCTP	722230
+Lff1021b551078275	decides a score	7.2.2.13:ki:u	7.2.2.13:ki:r5	B1		no	same	usable		no	same	usable		766663
+L6e28aea1bced1692	decides a score	2.7.7.5:kcat:u	2.7.7.5:kcat:r0	B1		no	same	usable		no	same	usable		722268
+L471176c7557e442d	decides a score	3.1.26.3:km:u	3.1.26.3:km:r0	B1		no	different	usable	query is generic RNA; row a specific hairpin RNA	no	different	usable	generic RNA vs a specific hairpin substrate	716385
+Lb7ae51424799bb0a	decides a score	1.21.99.4:km:a3	1.21.99.4:km:r3	B1		no	same	isozyme	type I deiodinase	no	same	isozyme	type I deiodinase	639410
+L27757dd5385ffa11	decides a score	6.3.2.17:ki:a5	6.3.2.17:ki:r19	B1 B2		yes	same	isozyme	L1210 isoform stated; L1210 is a cell line	yes	same	isozyme	L1210 isoform stated; L1210 is really a cell line	650131
+Lb85fde4a5307eaea	decides a score	2.7.1.165:ki:u	2.7.1.165:ki:r2	B1		no	same	usable		no	same	usable		722247
+Lfecff17870c299f1	decides a score	6.3.2.17:kcat:a2	6.3.2.17:kcat:r0	B1		no	different	usable		no	different	usable		1089
+L70c3e7034405ea2a	labelled usable	6.3.2.17:km:a5	6.3.2.17:km:r227	B2		yes	same	usable		yes	same	usable		1069
+L6aef03d2ed6123fa	decides a score	1.1.99.29:km:a4	1.1.99.29:km:r181	B1		no	same	usable	different Agaricus species	no	same	usable	different Agaricus species	740138
+L7efef0c066bc5dad	decides a score	1.1.1.200:ki:a5	1.1.1.200:ki:r0	B1		no	different	usable		no	different	usable		762130
+L2b18ecadd8346d97	decides a score	2.7.1.82:km:a1	2.7.1.82:km:r12	B1		no	same	usable		no	same	usable		642039
+L68d6a927f25c383f	decides a score	6.2.1.15:km:a5	6.2.1.15:km:r14	B1		no	same	usable		no	same	usable		641
+Lda65a824c0d5b0eb	decides a score	1.14.12.18:kcat:u	1.14.12.18:kcat:r0	B1		no	different	variant		no	different	variant		766045
+Lae8dbd682cc7dd08	decides a score	3.5.4.2:km:a3	3.5.4.2:km:r18	B2 C		yes	same	unsure	whole cells and crude extracts, not a purified-enzyme constant	yes	same	unsure	whole cells/crude extracts, not purified enzyme	172180
+Ldc89b2b7368d5619	annotator A audit	1.13.12.22:kcat:a1	1.13.12.22:kcat:r0	B1 B2 C		yes	same	usable		yes	same	usable		742892
+L7435e1591f6e3777	annotator A audit	2.3.1.274:kcat:a4	2.3.1.274:kcat:r22			yes	same	variant		yes	same	variant		
+L601e6080227a1280	labelled usable	2.7.7.5:km:a4	2.7.7.5:km:r5	B2 C		yes	same	usable		yes	same	usable		722268
+L75c40bde4ffc269c	decides a score	6.3.1.21:kcat:u	6.3.1.21:kcat:r0	B1		no	same	usable		no	same	usable		485732
+L0d88adbc1aacfb02	decides a score	3.2.1.54:kcat:u	3.2.1.54:kcat:r3	B1		no	same	usable		no	same	usable		769915
+L7af6505c8575dd28	labelled usable	1.1.1.200:km:a4	1.1.1.200:km:r10	C		yes	same	usable	hyphenation difference only	yes	same	usable	hyphenation difference only	655664
+L748b1c9ba60e0b55	decides a score	3.1.3.26:kcat:u	3.1.3.26:kcat:r0	B1		no	same	usable		no	same	usable		94780
+L5c1d52e24392eeed	decides a score	2.7.1.130:kcat:a2	2.7.1.130:kcat:r0	B1 B2		yes	same	variant		yes	same	variant		738621
+L2b751e536657b41d	labelled usable	1.3.1.3:km:a4	1.3.1.3:km:r17	C		yes	same	usable		yes	same	usable		762984
+L57ba85e8d0d386ae	decides a score	2.3.1.274:kcat:a4	2.3.1.274:kcat:r1	B1		yes	different	usable	palmitoyl phosphate, not phosphate	yes	different	usable	palmitoyl phosphate is not inorganic phosphate	756464
+L8ff9c822ee4d139c	labelled usable	1.1.1.122:km:a2	1.1.1.122:km:r13	B2 C		yes	same	usable		yes	same	usable		285805
+L8fdc62c1505b5bbf	decides a score	3.5.4.38:km:u	3.5.4.38:km:r5	B1		no	same	variant		no	same	variant		769182
+L6257c0aa1aa4a949	decides a score	2.7.1.165:km:a4	2.7.1.165:km:r5	B1		no	same	usable		no	same	usable		685823
+Lf76f3ada17090175	labelled usable	6.3.2.17:ki:a1	6.3.2.17:ki:r10	B1 B2 C		yes	same	usable		yes	same	usable		653856
+L2332be2b6a361664	decides a score	3.1.3.26:km:a1	3.1.3.26:km:r69	B1		no	same	usable		no	same	usable		692418
+L0528a64b1981e56e	annotator A audit	1.1.99.29:km:a5	1.1.99.29:km:r141			yes	same	variant		yes	same	variant		
+L551fe207ef72f44c	decides a score	3.6.1.12:kcat:u	3.6.1.12:kcat:r11	B1		no	same	usable		no	same	usable		719287
+L35ef8d20e95b9fa7	decides a score	3.5.1.3:kcat:a5	3.5.1.3:kcat:r0	B1		no	different	usable	methyl derivative	no	different	usable	methyl ester derivative	711316
+L2cf2baf9aea4a8ea	annotator A audit	6.1.1.16:km:a3	6.1.1.16:km:r38	B2 C		yes	same	usable	ATP-PPi exchange partial reaction assay	yes	same	usable	exchange assay rather than aminoacylation; enzyme unaltered	187
+Lb97c06d81ca0fcf5	decides a score	1.13.12.22:km:u	1.13.12.22:km:r4	B1		no	same	variant		no	same	variant		729205
+Ld6909dc5454eb292	decides a score	1.1.1.200:kcat:a1	1.1.1.200:kcat:r0	B1 B2 C		yes	same	tagged		yes	same	tagged		696497
+L549bdf8ff8583476	labelled usable	3.1.3.26:kcat:a5	3.1.3.26:kcat:r4	B1 B2 C		yes	same	usable		yes	same	usable		94780
+L6206a8f5f8c2768a	decides a score	6.1.1.16:kcat:u	6.1.1.16:kcat:r18	B1		no	same	variant		no	same	variant		727889
+Ldd4f9ca005000b9f	annotator A audit	2.3.1.274:km:a4	2.3.1.274:km:r14			yes	same	variant		yes	same	variant		
+Lc84f269a66fcd2b9	decides a score	1.1.3.17:km:a5	1.1.3.17:km:r13	B1		no	same	usable		no	same	usable		655800
+L6f6e22e451eaf6c5	annotator A audit	2.7.1.130:km:a2	2.7.1.130:km:r24			yes	same	variant		yes	same	variant		
+L559747d581484b71	decides a score	6.1.1.16:kcat:a4	6.1.1.16:kcat:r51	B2		yes	same	variant	His-tagged but also deletion mutant	yes	same	variant	deletion mutant, also His-tagged	675435
+Le00aaa396f7b3ef0	decides a score	3.1.26.3:kcat:a4	3.1.26.3:kcat:r0	B1		no	different	usable	specific 16S micro-hairpin RNA, not generic RNA	no	different	usable	specific 16S micro-hairpin RNA versus generic RNA	716385
+Ld37e1b77229d2594	labelled usable	2.7.1.165:km:a3	2.7.1.165:km:r8	C		yes	same	usable		yes	same	usable		673501
+L5e10320463c00317	labelled usable	3.2.1.131:kcat:a3	3.2.1.131:kcat:r4	B1 B2 C		yes	same	usable		yes	same	usable		646737
+L294928aaf6e0fd60	decides a score	2.8.2.15:km:a5	2.8.2.15:km:r47	B1		no	same	variant	truncated form of isoform SULT2B1b	no	same	variant	truncated form of isoform SULT2B1b	673295
+L372b308123c90b87	annotator A audit	3.6.1.55:ki:a1	3.6.1.55:ki:r13			yes	same	usable	Mg2+ is the normal cofactor	yes	same	usable	Mg2+ is the ordinary cofactor	
+Lee80e216ba0cd44a	labelled usable	1.1.1.286:ki:a4	1.1.1.286:ki:r2	B1 B2 C		yes	same	usable		yes	same	usable		696220
+L0a9b65811816dac9	labelled usable	3.1.26.3:km:a2	3.1.26.3:km:r0	B1 B2 C		yes	same	usable		yes	same	usable		716385
+Lac7ee1e61ff42133	decides a score	1.1.1.200:ki:a1	1.1.1.200:ki:r0	B1		yes	different	usable	fructose 1,6-bisphosphate is not phosphate	yes	different	usable		762130
+L477ef980ab0ff3b9	decides a score	2.7.1.130:kcat:u	2.7.1.130:kcat:r15	B1		no	same	variant		no	same	variant		737675
+L5aaf118dd616e506	annotator A audit	7.1.2.1:ki:a2	7.1.2.1:ki:r1			yes	same	variant		yes	same	variant		
+Ld4bf61667da4b869	decides a score	1.1.3.17:kcat:u	1.1.3.17:kcat:r1	B1		no	same	usable		no	same	usable		654371
+L458a2e734b4a875e	decides a score	1.1.1.286:km:u	1.1.1.286:km:r5	B1		no	different	tagged	isocitrate vs homoisocitrate (one CH2 longer)	no	different	tagged	isocitrate vs homoisocitrate	740021
+Le2f168249be1a753	labelled usable	2.1.1.35:ki:a1	2.1.1.35:ki:r1	B1 B2 C		yes	same	usable		yes	same	usable		441374
+Lb6fc030fa287c288	decides a score	3.2.1.54:kcat:a4	3.2.1.54:kcat:r7	B2		yes	same	variant		yes	same	variant		776021
+L21c23704f62d27be	decides a score	3.5.4.2:kcat:a3	3.5.4.2:kcat:r9	B1		no	same	variant		no	same	variant		718893
+Ldba87d6b36a151df	decides a score	2.3.1.274:km:a5	2.3.1.274:km:r16	B2		yes	same	variant		yes	same	variant		756464
+La26298fd1223247b	decides a score	1.13.12.22:kcat:u	1.13.12.22:kcat:r0	B1		no	same	usable		no	same	usable		742892
+L96b04a042d9a1971	labelled usable	6.1.1.16:km:a4	6.1.1.16:km:r35	B2 C		yes	same	usable		yes	same	usable		192
+Lf507abf0e808c87d	labelled usable	3.4.24.25:km:a1	3.4.24.25:km:r9	B1 B2 C		yes	same	usable		yes	same	usable		31110
+Ldfb207177820fa9f	decides a score	1.1.1.200:km:a3	1.1.1.200:km:r2	B1		no	same	usable		no	same	usable		347839
+L5427c59d70070258	decides a score	3.1.26.5:km:a2	3.1.26.5:km:r32	B1		no	same	usable		no	same	usable		134442
+Lb9c6a5f28958fff7	labelled usable	3.2.1.131:kcat:a4	3.2.1.131:kcat:r10	B1 B2 C		yes	same	usable		yes	same	usable		732167
+Lda753f6a509f479a	labelled usable	3.5.4.2:kcat:a1	3.5.4.2:kcat:r32	B2 C		yes	same	usable		yes	same	usable		696861
+L4622d79a5aac5f00	decides a score	3.6.1.55:km:u	3.6.1.55:km:r10	B1		no	same	usable		no	same	usable		667672
+L92538c2894aa7b2a	annotator A audit	2.7.1.130:kcat:a2	2.7.1.130:kcat:r4			yes	same	variant		yes	same	variant		
+L770d8a2652a8788f	decides a score	7.1.2.1:km:a1	7.1.2.1:km:r0	B1		no	same	usable	membrane vesicle prep; growth pH only	no	same	usable	native membrane vesicles; growth condition only	719873
+L81f0756bfc1c0ebf	labelled usable	1.1.1.45:km:a3	1.1.1.45:km:r7	B1 B2 C		yes	same	usable		yes	same	usable		286905
+L2545b83ea477cb30	labelled usable	2.8.2.15:ki:a1	2.8.2.15:ki:r8	B1 B2 C		yes	same	usable		yes	same	usable		738099
+L711e348f8e2a2571	decides a score	6.3.2.17:kcat:u	6.3.2.17:kcat:r2	B1		no	same	usable		no	same	usable		1089
+L83315e4b38e9593f	decides a score	2.7.1.165:kcat:a2	2.7.1.165:kcat:r8	B1		no	same	usable		no	same	usable		759053
+L82cf6558372e636d	decides a score	1.1.1.286:km:a2	1.1.1.286:km:r5	B1		no	different	tagged	isocitrate vs homoisocitrate	no	different	tagged	isocitrate vs homoisocitrate	740021
+Lcc60f47e6025699c	labelled usable	2.7.1.165:ki:a2	2.7.1.165:ki:r0	B1 B2 C		yes	same	usable	substrate-inhibition constant	yes	same	usable		722247
+L6482bc693c98c765	decides a score	3.1.26.5:ki:u	3.1.26.5:ki:r0	B1		no	same	usable		no	same	usable		692177
+L2efde5ad179794c6	annotator A audit	2.7.1.165:kcat:a3	2.7.1.165:kcat:r7	B2 C		yes	same	usable		yes	same	usable		673501
+L10ff19da591d21b0	decides a score	6.3.2.17:kcat:a5	6.3.2.17:kcat:r20	B1 B2		yes	same	isozyme	L1210 isoform	yes	same	isozyme		650131
+Lde9ab91a4a6739ed	labelled usable	3.5.1.3:kcat:a1	3.5.1.3:kcat:r9	B2 C		yes	same	usable		yes	same	usable		711316
+Lc3d9ec93bb3db7b4	decides a score	3.6.1.12:kcat:a2	3.6.1.12:kcat:r15	B1		no	same	variant	truncated protein, residues 22-134	no	same	variant	truncated protein	773556
+Le9e1b3e0be9c5617	annotator A audit	1.1.3.17:kcat:a4	1.1.3.17:kcat:r53			yes	same	usable		yes	same	usable		
+Lcc7e36d84e119a48	labelled usable	2.3.1.35:km:a1	2.3.1.35:km:r17	B2 C		yes	same	usable		yes	same	usable		486802
+L677e58a4842f3240	decides a score	2.3.1.35:km:a3	2.3.1.35:km:r11	B1		no	same	usable		no	same	usable		486796
+Lf586ce9c47d01494	decides a score	1.3.1.3:kcat:a3	1.3.1.3:kcat:r25	B1		no	same	usable		no	same	usable		390591
+Ldfc7600e43ccc48e	annotator A audit	1.1.3.17:kcat:a4	1.1.3.17:kcat:r35			yes	same	variant		yes	same	variant		
+Laff1aee36755866e	decides a score	3.6.1.55:ki:a1	3.6.1.55:ki:r6	B1		yes	different	usable	8-oxo-dGMP vs dGMP	yes	different	usable	8-oxo derivative of dGMP	654634
+L9d4607e65845a25f	decides a score	1.1.1.286:kcat:a3	1.1.1.286:kcat:r1	B2		yes	same	variant	His-tagged but also point mutant	yes	same	variant	tagged, but also point mutant	740021
+L001d8d1c31cc0192	decides a score	7.2.2.13:km:a3	7.2.2.13:km:r0	B1		no	same	isozyme	gamma subunit co-expressed; specific subunit composition	no	same	isozyme	gamma-subunit-containing form; hermit crab vs pig	687113
+L0b664cff908e013c	decides a score	1.3.1.3:km:a2	1.3.1.3:km:r46	B1		no	same	usable		no	same	usable		390591
+Lafa8f815cbe1e54e	decides a score	1.1.3.17:kcat:a3	1.1.3.17:kcat:r8	C		yes	unsure	usable	row compound field holds conditions text, not a compound name	yes	unsure	usable	row_compound field holds conditions text, not a compound	655800
+L09b4493ef4f8f812	labelled usable	2.8.2.15:ki:a5	2.8.2.15:ki:r11			yes	same	usable		yes	same	usable		
+L24b49e4473a76a79	decides a score	2.3.1.35:km:u	2.3.1.35:km:r11	B1		no	same	usable		no	same	usable		486796
+Leff59c946acee436	decides a score	2.8.2.15:km:a5	2.8.2.15:km:r54	B2 C		yes	same	isozyme	BNST4 isoform named	yes	same	isozyme	BNST4 isoform named	663165
+La70b147aa0f1fa49	decides a score	3.6.1.55:km:a2	3.6.1.55:km:r1	B1		yes	different	usable	8-oxo-GTP is an oxidised derivative of GTP	yes	different	usable	8-oxo derivative of GTP	667672
+L65f333267085ca1e	decides a score	6.1.1.16:km:a4	6.1.1.16:km:r0	B1		no	same	usable	Cys taken as L-Cys; ATP-PPi exchange assay	no	same	usable	Cys taken as L-Cys	58
+L5f023bb8a3adc31b	decides a score	7.1.2.1:km:a4	7.1.2.1:km:r0	B1		no	same	usable		no	same	usable	native membrane vesicles; growth condition only	719873
+L47ed970acfd43ec4	labelled usable	2.7.1.165:ki:a1	2.7.1.165:ki:r2	B1 B2 C		yes	same	usable		yes	same	usable		722247
+L574bc9a3caa66c86	decides a score	3.5.4.2:km:a2	3.5.4.2:km:r0	B1		yes	different	usable	row has extra 2-amino group (guanine analogue)	yes	different	usable	row compound carries an extra 2-amino group	172174
+Lbf0596ab8216ccc3	decides a score	1.1.3.17:km:a4	1.1.3.17:km:r13	B1		no	same	usable		no	same	usable		655800
+L6b1ae685f26e64dc	decides a score	3.5.4.2:kcat:a4	3.5.4.2:kcat:r9	B1		no	same	variant		no	same	variant		718893
+L681b81b9ff27c1bf	decides a score	1.1.1.45:kcat:u	1.1.1.45:kcat:r0	B1		no	same	usable		no	same	usable		286910
+L7c4819e0ec569f3d	labelled usable	1.14.12.18:kcat:a1	1.14.12.18:kcat:r9			yes	same	usable		yes	same	usable		
+Lc104289ebedbf9ff	decides a score	3.6.1.55:kcat:a2	3.6.1.55:kcat:r0	B1		no	same	usable		no	same	usable		715113
+Laa3f592910edc657	decides a score	2.7.1.165:kcat:a5	2.7.1.165:kcat:r8	B1		no	same	usable		no	same	usable		759053
+L8aae44ad55bf45fe	decides a score	1.1.99.29:km:a2	1.1.99.29:km:r196	B1		no	same	usable		no	same	usable		710969
+Lfafa03b19ec111a3	annotator A audit	1.1.1.45:km:a5	1.1.1.45:km:r39	B2 C		yes	same	usable		yes	same	usable		286905
+L974e15e7e7c5fc42	decides a score	2.3.1.274:kcat:u	2.3.1.274:kcat:r1	B1		no	same	usable		no	same	usable		756464
+L57c3c860db4fe44e	decides a score	3.2.1.54:km:a5	3.2.1.54:km:r63	B1		no	same	usable		no	same	usable		136615
+Ld42e44ff81588720	labelled usable	3.4.24.25:kcat:a4	3.4.24.25:kcat:r2	B1 B2 C		yes	same	usable		yes	same	usable		31111
+L4c877d73edfbf410	annotator A audit	1.1.3.17:km:a5	1.1.3.17:km:r40	B2 C		yes	same	usable		yes	same	usable		287801
+L85a358fdf93ebf31	decides a score	1.3.1.3:kcat:a5	1.3.1.3:kcat:r35	B1		no	same	usable		no	same	usable		763145
+Leb065b651bf11ac2	annotator A audit	3.6.1.55:ki:a1	3.6.1.55:ki:r10	B2		yes	same	usable	Mg2+ is the normal required metal	yes	same	usable		654634
+L3c07ac35e1657cb6	labelled usable	2.1.1.35:km:a3	2.1.1.35:km:r7	B1 B2 C		yes	same	usable		yes	same	usable		441379
+L01b01c973b2d5867	decides a score	1.13.12.22:km:a1	1.13.12.22:km:r5	C		yes	same	tagged	wild-type with N-terminal His tag	yes	same	tagged	wild-type with N-terminal His tag	729205
+Lfce80b08bd5ae216	annotator A audit	1.13.12.22:km:a1	1.13.12.22:km:r6			yes	same	variant		yes	same	variant		
+L6163ee932ea9db58	decides a score	1.14.12.18:kcat:a1	1.14.12.18:kcat:r0	B1		yes	different	variant	tetrachlorinated congener, not biphenyl	yes	different	variant		766045
+L02be15b243352354	decides a score	1.1.1.45:km:a5	1.1.1.45:km:r35	B1		no	same	usable		no	same	usable		669147
+Laf230058e3fd9469	annotator A audit	1.1.99.29:km:a5	1.1.99.29:km:r144			yes	same	usable		yes	same	usable		
+Lb8ceca9d11300f8b	labelled usable	1.14.12.18:km:a3	1.14.12.18:km:r7	B1 B2 C		yes	same	usable	commentary gives old strain name only	yes	same	usable	P. pseudoalcaligenes strain is a synonym of the row organism	672667
+L7e0b9bdd1831453b	labelled usable	1.3.1.3:km:a5	1.3.1.3:km:r11	B1 B2 C		yes	same	usable		yes	same	usable		726120
+L5d256c7e53dd41d0	labelled usable	3.4.24.25:kcat:a3	3.4.24.25:kcat:r1	B1 B2 C		yes	same	usable		yes	same	usable		31112
+L8d15a9c33b0ac832	labelled usable	1.1.1.286:kcat:a2	1.1.1.286:kcat:r9	B2 C		yes	same	usable		yes	same	usable		660907
+L41434acbbcdac833	labelled usable	7.2.2.13:km:a5	7.2.2.13:km:r18			yes	same	usable	tissue/membrane fraction source only	yes	same	usable	tissue/membrane source only, no isoform named	
+Lf7de9260a725628f	labelled usable	2.1.1.35:km:a1	2.1.1.35:km:r12	B1 B2 C		yes	same	usable		yes	same	usable		441365
+L5234c75d8f1cdb33	decides a score	2.3.1.35:ki:u	2.3.1.35:ki:r0	B1		no	same	usable		no	same	usable		756592
+L5f832974cd66f322	decides a score	2.7.7.5:km:a4	2.7.7.5:km:r2	B1		no	same	usable		no	same	usable		393933
+L1b3c95aa01eed8c6	decides a score	1.1.1.286:kcat:a4	1.1.1.286:kcat:r5	B1		no	same	variant	Thermus vs Thermococcus, different genera	no	same	variant	Thermus (bacterium) vs Thermococcus (archaeon)	740021
+L20e798dda7514511	labelled usable	3.5.1.3:kcat:a4	3.5.1.3:kcat:r1	B2 C		yes	same	usable		yes	same	usable		711316
+L796940dba73c1fdc	labelled usable	3.1.3.26:kcat:a3	3.1.3.26:kcat:r61	B2 C		yes	same	usable		yes	same	usable		690580
+L512cc27b1af448d0	decides a score	3.5.1.3:km:u	3.5.1.3:km:r7	B1		no	same	usable		no	same	usable		288888
+L223ba33cffc20ea8	labelled usable	3.2.1.54:kcat:a5	3.2.1.54:kcat:r50	B2 C		yes	same	usable		yes	same	usable		665761
+Lfffa83e62ca1fe45	decides a score	1.1.1.200:km:a2	1.1.1.200:km:r2	B1		no	same	usable		no	same	usable		347839
+L32fd1740bb394989	decides a score	2.7.7.5:km:a1	2.7.7.5:km:r2	B1		no	same	usable		no	same	usable		393933
+Lecc831936ddc4596	decides a score	2.8.2.15:km:a3	2.8.2.15:km:r3	B1 B2		yes	same	isozyme		yes	same	isozyme	Sult1d1	702138
+L25627e096821eadc	decides a score	3.5.1.3:kcat:a4	3.5.1.3:kcat:r0	B1		yes	different	usable	methyl derivative of the query compound	yes	different	usable	row compound is the monomethyl derivative	711316
+L72769061dee88585	decides a score	2.3.1.274:km:a5	2.3.1.274:km:r2	B1		yes	different	usable	palmitoyl phosphate is not inorganic phosphate	yes	different	usable	palmitoyl phosphate is an acyl phosphate, not inorganic phosphate	756464
+Lcd9c603710cebef8	decides a score	3.6.1.12:kcat:a1	3.6.1.12:kcat:r11	B1		no	same	usable		no	same	usable	BSA and DTT are ordinary buffer additives	719287
+L0689530bcb176e63	decides a score	3.1.3.26:km:a3	3.1.3.26:km:r69	B1		no	same	usable		no	same	usable		692418
+L157ef87aa152b342	decides a score	1.13.12.22:kcat:a2	1.13.12.22:kcat:r9	C		yes	same	tagged		yes	same	tagged		729205
+L09b192230397aa87	decides a score	3.1.26.5:km:a3	3.1.26.5:km:r30	B1 B2		yes	same	altered	theophylline effector present; engineered riboswitch substrate	yes	same	altered	theophylline ligand switches the riboswitch substrate	775733
+L757e6ef63291cb1c	decides a score	1.1.99.29:kcat:u	1.1.99.29:kcat:r89	B1		no	same	usable		no	same	usable		741362
+L57aac68c22ae4744	decides a score	3.5.1.3:km:a2	3.5.1.3:km:r4	B1		no	different	usable	methyl derivative	no	different	usable	methyl ester derivative	711316
+L823e8ebffe90216e	decides a score	1.1.1.45:km:a2	1.1.1.45:km:r0	B1		yes	different	usable	2,3-diketo-L-gulonate is a different compound	yes	different	usable	diketo derivative of gulonate	286905
+Lf9d177d60a3991d3	decides a score	2.7.7.5:km:a2	2.7.7.5:km:r2	B1		no	same	usable		no	same	usable		393933
+Lca4d99754156fd1e	decides a score	1.2.1.103:kcat:u	1.2.1.103:kcat:r0	B1		no	same	usable		no	same	usable		757173
+L6d6a917919a3a6ee	decides a score	3.1.26.3:kcat:a1	3.1.26.3:kcat:r4	B1 B2		yes	same	variant	also Mn2+ replacing Mg2+	yes	same	variant		650060
+Le577ee4d8be57bc1	decides a score	3.1.26.5:kcat:u	3.1.26.5:kcat:r1	B1		no	different	usable	pre-tRNA(AU) specific substrate vs generic pre-tRNA	no	different	usable	pre-tRNA(AU) specific substrate vs generic pre-tRNA	774620
+L6a1638d3a1ba19e4	decides a score	2.7.1.130:km:a2	2.7.1.130:km:r15	B1 B2		yes	same	variant		yes	same	variant		737675
+Lc41c16b7144f5e6a	decides a score	6.3.2.17:km:a3	6.3.2.17:km:r10	B1		no	different	usable	5,10-methylene derivative of query compound	no	different	usable	5,10-methylene derivative	1005
+Ldb99671ba01c996e	decides a score	7.2.2.13:ki:a4	7.2.2.13:ki:r14	B1		no	same	usable		no	same	usable		734461
+Lc3cad95e91f0cdb6	labelled usable	2.1.1.35:kcat:a4	2.1.1.35:kcat:r2	B1 B2 C		yes	same	usable		yes	same	usable		441379
+L927ece0db3cdf848	decides a score	1.1.1.122:km:u	1.1.1.122:km:r3	B1		no	same	usable		no	same	usable		285802
+L1ba061e5eb18aa19	labelled usable	2.7.1.82:kcat:a2	2.7.1.82:kcat:r0	B1 B2		yes	same	usable		yes	same	usable		642040
+L85b724ed20b5fce0	decides a score	1.1.1.286:km:a4	1.1.1.286:km:r31	B1		no	same	tagged		no	same	tagged		740021
+L17c0f740f9caab2e	decides a score	3.5.4.38:km:a1	3.5.4.38:km:r7	C		yes	same	variant	APOBEC3A with lengthened loop 1 (insertion)	yes	same	variant	loop 1 lengthening is an insertion; APOBEC3A also named	769182
+Ldd2d45d42b12e5fe	labelled usable	6.2.1.15:km:a3	6.2.1.15:km:r10	C		yes	same	usable		yes	same	usable		650483
+L56b7fc4d50290967	decides a score	2.7.1.165:kcat:a1	2.7.1.165:kcat:r0	B1		no	same	usable		no	same	usable		5083
+L2adb4957340a431d	decides a score	7.1.2.1:ki:a2	7.1.2.1:ki:r0	B1 B2		yes	same	variant		yes	same	variant		733367
+L6a1157e7e2cae042	decides a score	1.3.1.3:km:u	1.3.1.3:km:r10	B1		no	same	usable		no	same	usable		726492
+L57622acd23f19ccc	decides a score	3.6.1.12:km:a5	3.6.1.12:km:r29	B1		no	same	usable		no	same	usable		733297
+Ld64df16c479d9322	decides a score	2.7.1.165:kcat:a3	2.7.1.165:kcat:r2	B1		no	same	usable		no	same	usable		5083
+L1fe581bdd0f0b3a8	decides a score	1.1.1.286:kcat:a3	1.1.1.286:kcat:r0	B1		no	same	usable		no	same	usable		660918
+Lf7741c93ddfcaee2	decides a score	7.1.2.1:ki:u	7.1.2.1:ki:r0	B1		no	same	variant		no	same	variant		733367
+Lb99d3f038987a4c2	decides a score	1.1.99.29:km:a3	1.1.99.29:km:r4	B1		no	different	usable		no	different	usable		686372
+Lc3f96142f680a8a4	decides a score	3.2.1.54:kcat:a2	3.2.1.54:kcat:r32	B1		no	same	usable		no	same	usable		769915
+L6d5e1b057913eca7	decides a score	2.7.7.5:km:a3	2.7.7.5:km:r8	B1		no	same	usable		no	same	usable		643453
+L5d53dc8513b5761c	annotator A audit	6.2.1.15:km:a4	6.2.1.15:km:r8	B1 B2 C		yes	same	usable		yes	same	usable		641
+L6d9307f97570cf66	decides a score	6.2.1.15:km:u	6.2.1.15:km:r1	B1		no	same	usable		no	same	usable		635
+L12194fecc08a2e54	decides a score	1.1.1.45:km:u	1.1.1.45:km:r1	B1		no	same	usable		no	same	usable		286905
+L26165f507ca1a7ee	decides a score	1.13.12.22:kcat:a2	1.13.12.22:kcat:r4	B1 B2		yes	same	variant		yes	same	variant		729205
+L45cc88aa19e37c1b	annotator A audit	3.5.4.38:km:a1	3.5.4.38:km:r6			yes	same	variant		yes	same	variant		
+L7422078eed287d72	decides a score	7.1.2.1:km:u	7.1.2.1:km:r0	B1		no	same	usable	membrane vesicle prep; growth pH only	no	same	usable	native membrane vesicles; growth condition only	719873
+L4b98f5dbbdc4da04	annotator A audit	2.7.1.130:kcat:a1	2.7.1.130:kcat:r20			yes	same	variant		yes	same	variant		
+L456b3abd2697b607	decides a score	7.1.2.1:kcat:u	7.1.2.1:kcat:r0	B1		no	same	usable		no	same	usable		685157
+L0b6ba0d5a639691d	decides a score	1.13.12.22:km:a1	1.13.12.22:km:r4	B1 B2		yes	same	variant		yes	same	variant		729205
+L64d2490323e4651d	annotator A audit	3.5.4.2:kcat:a4	3.5.4.2:kcat:r39	B2 C		yes	same	usable		yes	same	usable		718906
+L59979a8f9a9cc704	decides a score	3.1.26.3:kcat:u	3.1.26.3:kcat:r4	B1		no	same	variant		no	same	variant		650060
+L637f251b3b5b88cb	decides a score	6.3.2.17:km:a4	6.3.2.17:km:r0	B1		no	different	usable	5,10-dideaza analogue	no	different	usable	5,10-dideaza analogue	663005
+L94d1bd1e1343182a	decides a score	3.5.4.2:kcat:u	3.5.4.2:kcat:r9	B1		no	same	variant		no	same	variant		718893
+Lef10a4de47413ed3	labelled usable	7.2.2.13:ki:a4	7.2.2.13:ki:r18	B2 C		yes	same	usable		yes	same	usable		686200
+L192f4e0b243599c5	decides a score	3.5.4.2:kcat:a3	3.5.4.2:kcat:r35	B2		yes	same	variant		yes	same	variant		755347
+L17ce75edb20dbf17	labelled usable	1.14.12.18:kcat:a5	1.14.12.18:kcat:r4	B1 B2 C		yes	same	usable	commentary only gives strain (former species name)	yes	same	usable	commentary gives old species name and strain only	672667
+L8a9e17837d51ef48	decides a score	1.14.12.18:km:a4	1.14.12.18:km:r2	B1 B2		yes	same	variant		yes	same	variant		766045
+L2c6b584f4856a136	decides a score	3.5.4.2:kcat:a5	3.5.4.2:kcat:r9	B1		no	same	variant		no	same	variant		718893
+Lad7c9dfa8aa83494	decides a score	2.7.1.82:kcat:a1	2.7.1.82:kcat:r0	B1		no	same	usable		no	same	usable		642040
+L164b6da1e57bae6b	decides a score	1.3.1.3:km:a4	1.3.1.3:km:r16	B2		yes	same	variant		yes	same	variant		762984
+L8630ddcb3d237a8e	decides a score	1.1.1.286:kcat:a2	1.1.1.286:kcat:r5	B1		no	same	variant		no	same	variant		740021
+Lf484872bea7a9195	decides a score	1.14.12.18:km:a1	1.14.12.18:km:r3	B1 B2		yes	same	variant		yes	same	variant		766045
+Lb7d64a5b66125696	decides a score	1.21.99.4:km:a2	1.21.99.4:km:r33	B1		yes	same	variant	thyroxine taken as L-thyroxine; mutant of type 2 isozyme	yes	same	variant	thyroxine taken as L-thyroxine; mutant, type 2 isozyme	714839
+Lce9b6f42d70aac11	decides a score	3.1.26.5:km:a2	3.1.26.5:km:r34	B2 C		yes	same	isozyme	nuclear form as opposed to organellar	yes	same	isozyme	nuclear vs mitochondrial RNase P form	656352
+L982eeb46a7103342	decides a score	2.3.1.274:km:a4	2.3.1.274:km:r3	B1 B2		yes	same	variant		yes	same	variant		756464
+Lc53cd6ebff649544	decides a score	3.2.1.54:km:a3	3.2.1.54:km:r44	B1		no	same	usable		no	same	usable		696419
+Le3a701ecd0c4b0d8	labelled usable	3.1.26.3:km:a3	3.1.26.3:km:r15			yes	same	usable		yes	same	usable		
+L3b02d8c38795d93b	labelled usable	3.1.26.5:kcat:a2	3.1.26.5:kcat:r2	B1 B2 C		yes	same	usable		yes	same	usable		774620
+L31c1346608662cfb	decides a score	1.3.1.124:km:a2	1.3.1.124:km:r9	B1		no	same	usable		no	same	usable	no albumin; treated as ordinary condition	390725
+Lef53870ba6277e24	decides a score	1.1.3.17:ki:u	1.1.3.17:ki:r10	B1		no	same	usable		no	same	usable		654371
+L8a06a9e7634be483	labelled usable	6.2.1.15:km:a5	6.2.1.15:km:r18	B2 C		yes	same	usable		yes	same	usable		645
+L1f6e070ff1a0d101	decides a score	6.1.1.16:km:a1	6.1.1.16:km:r40	B1		no	same	usable		no	same	usable		192
+Lfce1730f50c0d3e0	decides a score	1.14.12.18:kcat:a2	1.14.12.18:kcat:r0	B1		no	different	variant	tetrachlorinated biphenyl congener	no	different	variant		766045
+Lac2510ab98253a8d	labelled usable	1.3.1.124:kcat:a1	1.3.1.124:kcat:r0	B1 B2 C		yes	same	usable		yes	same	usable		390722
+Lda0419e792acd516	labelled usable	1.1.3.17:ki:a5	1.1.3.17:ki:r13	B1 B2 C		yes	same	usable		yes	same	usable		654371
+L58f4e52f7fb47312	decides a score	1.14.12.18:km:u	1.14.12.18:km:r3	B1		no	same	variant		no	same	variant		766045
+Lc8da8f137e97fc84	decides a score	2.3.1.274:km:u	2.3.1.274:km:r2	B1		no	same	usable		no	same	usable		756464
+L5702660b3169eb08	decides a score	1.1.1.286:ki:u	1.1.1.286:ki:r1	B1		no	same	usable		no	same	usable		696220
+L3359d2c6a646e330	decides a score	2.7.1.82:km:a2	2.7.1.82:km:r12	B1		no	same	usable		no	same	usable		642039
+L39d1b96f83a584a6	annotator A audit	2.8.2.15:ki:a1	2.8.2.15:ki:r9			yes	same	usable		yes	same	usable		
+Le6e1777e110670b1	decides a score	3.1.26.5:km:a4	3.1.26.5:km:r32	B1		no	same	usable	generic tRNA precursor; substrate from S. pombe genes	no	same	usable		134442
+L451a52b9bf1731a4	decides a score	3.5.1.3:km:a4	3.5.1.3:km:r4	B1		no	different	usable		no	different	usable		711316
+L544b57e8766d5c2f	annotator A audit	7.1.2.1:ki:a2	7.1.2.1:ki:r3			yes	same	variant		yes	same	variant		
+L11e2a60783108be8	annotator A audit	2.3.1.274:km:a4	2.3.1.274:km:r12			yes	same	variant		yes	same	variant		
+Le22d367ef56fc864	decides a score	2.7.4.14:kcat:a3	2.7.4.14:kcat:r12	B1 B2		yes	same	variant		yes	same	variant		739215
+L9681bd98752b683a	decides a score	3.5.4.38:kcat:u	3.5.4.38:kcat:r4	B1		no	same	variant		no	same	variant		769182
+L03ec1f64b3a3d3c9	labelled usable	3.1.26.5:km:a4	3.1.26.5:km:r35	B2 C		yes	same	usable	salt and Mg2+ are ordinary assay components	yes	same	usable	salts are ordinary assay buffer components	654918
+L96f728a45e1555ce	decides a score	3.6.1.12:km:u	3.6.1.12:km:r4	B1		no	same	usable		no	same	usable		733297
+Lc680ca7ed75f5668	decides a score	3.5.4.2:kcat:a1	3.5.4.2:kcat:r9	B1		no	same	variant		no	same	variant		718893
+L47fe3617c4928fd6	decides a score	6.1.1.16:kcat:a1	6.1.1.16:kcat:r18	B1 B2		yes	same	variant		yes	same	variant		727889
+L549de24257daeb39	labelled usable	7.1.2.1:km:a1	7.1.2.1:km:r37	B2 C		yes	same	usable	value stated for both wild-type and His-tagged enzyme	yes	same	usable	same value reported for untagged wild type and His-tagged	246931
+Lf9db421a4a394fbb	decides a score	3.6.1.55:ki:u	3.6.1.55:ki:r6	B1		no	different	usable	8-oxo-dGMP vs dGMP; Mg2+ is normal cofactor	no	different	usable	8-oxo-dGMP is not dGMP; Mg2+ is normal cofactor	654634
+L81df1d7bce486ef1	decides a score	3.6.1.12:km:a2	3.6.1.12:km:r3	B1		no	different	usable	5-fluoro analogue of dUTP	no	different	usable	5-fluoro derivative	722230
+Ldcb8e7d6573a590e	decides a score	1.1.1.286:km:a5	1.1.1.286:km:r5	B1		no	same	tagged		no	same	tagged		740021
+Lc5a8be8e5b994a5a	decides a score	1.1.1.200:kcat:u	1.1.1.200:kcat:r0	B1		no	same	tagged		no	same	tagged		696497
+L40ecedf6aa405cbb	annotator A audit	3.2.1.54:km:a1	3.2.1.54:km:r79			yes	same	isozyme		yes	same	isozyme	named isoenzyme, possibly alternative start-codon form	
+Ldce82a6f9a343cec	decides a score	1.3.1.124:km:a3	1.3.1.124:km:r2	B1 B2 C		yes	same	variant	truncated (and His-tagged) enzyme	yes	same	variant	truncated as well as His-tagged	654376
+Lb668e7b6099a23ba	decides a score	1.1.1.200:kcat:a2	1.1.1.200:kcat:r2	B1 B2 C		yes	same	tagged		yes	same	tagged		696497
+L22e67c3850477b39	labelled usable	1.1.1.45:km:a2	1.1.1.45:km:r24	B2 C		yes	same	usable		yes	same	usable		286905
+L264f694655dcdac6	decides a score	2.7.4.14:kcat:a5	2.7.4.14:kcat:r3	B1		no	different	tagged	ara-CMP is an arabinosyl analogue of CMP	no	different	tagged	arabinosyl analogue of CMP; GST fusion	645162
+Lf50fe4849c322561	decides a score	2.7.4.14:km:a3	2.7.4.14:km:r88	C		yes	different	tagged	D-CMP is ribo CMP; dCMP is deoxy; GST fusion	yes	different	tagged	dCMP is deoxy; D-CMP is ribo CMP	645162
+L0e6e330982e20364	decides a score	1.3.1.3:ki:u	1.3.1.3:ki:r0	B1		no	same	usable		no	same	usable		725633
+Lebf6a343723feb18	decides a score	6.2.1.15:km:a2	6.2.1.15:km:r1	B1		no	same	usable		no	same	usable		635
+L302397de1504c53c	decides a score	6.1.1.16:km:a2	6.1.1.16:km:r66	B1		no	same	usable	ATP-PPi exchange partial reaction assay	no	same	usable		58
+L3dd83630214c0c63	decides a score	3.1.3.26:ki:a3	3.1.3.26:ki:r6	B1		no	same	usable		no	same	usable		649584
+L34523ad976b3a936	decides a score	2.7.4.14:ki:a4	2.7.4.14:ki:r8	B1 B2 C		yes	same	tagged	GST fusion on otherwise wild-type enzyme	yes	same	tagged	GST fusion on otherwise wild-type enzyme	645162
+Lfd8cfefd529591f8	decides a score	1.21.99.4:km:u	1.21.99.4:km:r3	B1		no	same	isozyme	type I deiodinase	no	same	isozyme	type I deiodinase	639410
+Lfc797ba6f69d4be9	decides a score	3.4.24.25:kcat:u	3.4.24.25:kcat:r4	B1		no	same	usable		no	same	usable		31112
+L453806f248ebdf62	decides a score	2.7.4.14:kcat:u	2.7.4.14:kcat:r2	B1		no	same	usable		no	same	usable		739215
+L765a52f328ff0245	decides a score	6.1.1.16:km:a3	6.1.1.16:km:r0	B1		no	same	usable	Cys taken as L-Cys	no	same	usable		58
+Lc8bc40d4b5952c5b	labelled usable	6.3.2.17:kcat:a2	6.3.2.17:kcat:r4	B2 C		yes	same	usable		yes	same	usable		1061
+L6191c4e8fc5e3378	decides a score	3.1.26.3:kcat:a5	3.1.26.3:kcat:r20	B2		yes	same	tagged		yes	same	tagged		656708
+L3cb9d4117c0676c6	decides a score	3.2.1.54:kcat:a5	3.2.1.54:kcat:r48	B1		no	same	usable		no	same	usable		665761
+L1b5ddf769d1eab99	decides a score	1.1.1.286:kcat:a5	1.1.1.286:kcat:r5	B1		no	same	variant	tagged and mutant; mutant dominates	no	same	variant	tagged and point mutant	740021
+L9f20fc43b4af4e78	decides a score	3.2.1.54:km:a1	3.2.1.54:km:r77	B1 B2		yes	same	isozyme		yes	same	isozyme		682670
+L6fd482dc7abc60f6	decides a score	3.5.4.2:kcat:a2	3.5.4.2:kcat:r9	B1		no	same	variant		no	same	variant		718893
+L2310ece41f331f49	decides a score	7.2.2.13:km:a5	7.2.2.13:km:r13	C		yes	same	unsure	native membrane prep but after exercise; physiological pretreatment	yes	same	unsure	post-exercise muscle membrane; physiological treatment of source tissue	695495
+Lc3560cf02745c3f7	decides a score	2.3.1.35:km:a2	2.3.1.35:km:r2	B1		no	same	usable		no	same	usable		486074
+L3b4da824675942e1	annotator A audit	7.1.2.1:ki:a2	7.1.2.1:ki:r4			yes	same	variant		yes	same	variant		
+L78030f7779313aad	decides a score	1.1.1.286:km:a1	1.1.1.286:km:r5	B1		no	different	tagged	His6-tagged wild-type	no	different	tagged	homoisocitrate is not isocitrate; His6 tag on wild-type	740021
+Lb657c52237bf6924	decides a score	1.1.3.17:km:u	1.1.3.17:km:r11	B1		no	same	usable		no	same	usable		654364
+L1a34e6a11f2ee429	decides a score	2.7.7.5:kcat:a2	2.7.7.5:kcat:r0	B1		no	same	usable		no	same	usable		722268
+L02e516da57569001	labelled usable	2.7.1.165:km:a1	2.7.1.165:km:r4	B2 C		yes	same	usable		yes	same	usable		672720
+L36a060c41191db04	decides a score	7.2.2.13:kcat:a2	7.2.2.13:kcat:r0	B1 B2		yes	same	unsure	value stated as predicted, not measured	yes	same	unsure	predicted, not measured; value is a range	675720
+L9d4ce47e849c21ae	decides a score	3.1.26.5:kcat:a5	3.1.26.5:kcat:r10	B1		no	unsure	usable	row specifies human pre-tRNATyr; query source unspecified	no	unsure	usable	row specifies human pre-tRNATyr; query source unspecified	655044
+Lec984f2ad02459fa	decides a score	1.3.1.3:kcat:a1	1.3.1.3:kcat:r25	B1		no	same	usable		no	same	usable		390591
+L9f75211fc0110a92	decides a score	7.2.2.13:km:u	7.2.2.13:km:r10	B1		no	same	usable	tissue/membrane source only	no	same	usable	tissue/membrane source only	695495
+Lf511a8494c5bcef2	decides a score	3.6.1.55:kcat:u	3.6.1.55:kcat:r0	B1		no	same	usable		no	same	usable		715113
+L5da40d190a84a88f	decides a score	3.1.26.3:kcat:a1	3.1.26.3:kcat:r8	C		yes	same	altered	phosphorylated enzyme; covalently modified form	yes	same	altered	phosphorylated enzyme, a covalently modified form	752191
+L6ca9f0dd31aee22c	decides a score	1.21.99.4:km:a1	1.21.99.4:km:r3	B1		no	same	isozyme	type I deiodinase	no	same	isozyme	type I deiodinase	639410
+Lc829f193028f59ec	decides a score	6.1.1.16:kcat:a4	6.1.1.16:kcat:r0	B1		no	different	usable	row is the charged (cysteinylated) tRNA, query uncharged tRNA	no	different	usable	row compound is the charged product, not free tRNA	181
+L8e72b4706b0e707f	decides a score	3.1.26.5:km:a5	3.1.26.5:km:r32	B1		no	same	usable		no	same	usable		134442
+Ld85a802a9be6cfac	labelled usable	6.3.1.21:km:a1	6.3.1.21:km:r7			yes	same	usable	side reaction with carbamoyl phosphate	yes	same	usable		
+Lac74ce3b92dc4e22	decides a score	2.8.2.15:km:a2	2.8.2.15:km:r1	B1		no	different	usable	ethynylestradiol is a derivative	no	different	usable	ethynyl derivative of estradiol	661577
+L49d94fccf7f0b8d6	labelled usable	1.1.99.29:km:a5	1.1.99.29:km:r138	B1 B2		yes	same	usable		yes	same	usable		686372
+L3826a334cce49f4e	decides a score	2.3.1.35:km:a1	2.3.1.35:km:r11	B1		no	same	usable		no	same	usable		486796
+L5333e666d95b7cbf	decides a score	1.3.1.3:km:a4	1.3.1.3:km:r11	B1		no	same	usable		no	same	usable		726120
+L9c8003e08ad409c0	labelled usable	3.1.26.5:km:a1	3.1.26.5:km:r3	B1 B2 C		yes	same	usable		yes	same	usable		751043
+Le568f66050eae346	labelled usable	1.3.1.3:kcat:a3	1.3.1.3:kcat:r26	B2 C		yes	same	usable		yes	same	usable		726492
+L79f56e91c4d137d3	annotator A audit	1.1.3.17:kcat:a4	1.1.3.17:kcat:r29			yes	same	variant		yes	same	variant		
+Lc105896b4f44a673	labelled usable	2.1.1.35:ki:a3	2.1.1.35:ki:r0	B1 B2 C		yes	same	usable		yes	same	usable		441362
+L9d66d13f570faa80	decides a score	2.7.1.165:km:a3	2.7.1.165:km:r5	B1		no	same	usable		no	same	usable		685823
+L9a3a4cf4c1e9fb8f	annotator A audit	1.1.1.286:kcat:a3	1.1.1.286:kcat:r2			yes	same	variant	tagged mutant	yes	same	variant	His-tagged but also point mutant	
+L7a057f43454d4b0b	decides a score	1.3.1.3:km:a3	1.3.1.3:km:r46	B1		no	same	usable		no	same	usable		390591
+L928b7d8bd4ae8574	decides a score	3.1.26.3:km:a3	3.1.26.3:km:r12	C		yes	same	altered	phosphorylated enzyme form; covalent modification changes kinetics	yes	same	altered	phosphorylated enzyme form	752191
+L329433c774c83bf9	labelled usable	2.8.2.15:km:a2	2.8.2.15:km:r18	B2 C		yes	same	usable		yes	same	usable		645727
+L0327d489cfa4d828	annotator A audit	3.5.4.38:km:a2	3.5.4.38:km:r2	C		yes	same	usable		yes	same	usable		769182
+Lf5f505c30c863e81	decides a score	6.1.1.16:kcat:a4	6.1.1.16:kcat:r58	C		yes	same	tagged		yes	same	tagged		675435
+L38cdbd2f7647f3d7	decides a score	2.8.2.15:km:u	2.8.2.15:km:r11	B1		no	same	usable		no	same	usable		724741
+L9cbf44896b8f8675	decides a score	2.7.1.165:km:a2	2.7.1.165:km:r13	B1		no	same	usable		no	same	usable		673501
+Lb51bec3485a1cb02	annotator A audit	2.7.7.5:km:a2	2.7.7.5:km:r6	B2 C		yes	same	usable		yes	same	usable		643455
+Ldaf8360b36b51f01	decides a score	1.1.1.286:km:a3	1.1.1.286:km:r5	B1 B2 C		yes	same	tagged		yes	same	tagged		740021
+Lb67e16f0b9bf5532	annotator A audit	6.3.2.17:ki:a2	6.3.2.17:ki:r13	B1 B2 C		yes	same	usable		yes	same	usable		653856
+Ld2e2683a7d130ab1	annotator A audit	1.1.3.17:kcat:a4	1.1.3.17:kcat:r44			yes	same	usable		yes	same	usable		
+Lf2fe87c3683543ff	labelled usable	2.7.7.5:km:a3	2.7.7.5:km:r10	B2 C		yes	same	usable		yes	same	usable		643457
+Ld361fecd12a847e6	annotator A audit	3.6.1.12:km:a3	3.6.1.12:km:r25	C		yes	same	usable		yes	same	usable		733297
+Ld510a4bdec0f868a	decides a score	6.2.1.15:km:a3	6.2.1.15:km:r8	B1		no	same	usable		no	same	usable		641
+L945b1ee62c822e96	decides a score	7.1.2.1:km:a4	7.1.2.1:km:r5	B2 C		yes	same	altered	enzyme from acid-rain-stressed plants; non-standard source treatment	yes	same	altered	enzyme from acid-rain-stressed plants, non-standard source treatment	766611
+L38cde90f145c8ff6	decides a score	3.2.1.54:km:a4	3.2.1.54:km:r44	B1		no	same	usable		no	same	usable		696419
+Lb1e12f8ac728bc95	decides a score	3.2.1.54:kcat:a3	3.2.1.54:kcat:r35	B2		yes	same	variant		yes	same	variant		776021
+Ldd2271fab11891b8	labelled usable	1.3.1.3:ki:a3	1.3.1.3:ki:r2	B1 B2 C		yes	same	usable		yes	same	usable		687723
+L4e187b5b5b1ff422	labelled usable	6.2.1.15:km:a1	6.2.1.15:km:r5			yes	same	usable		yes	same	usable		
+L47875b803a945520	decides a score	2.7.1.130:km:u	2.7.1.130:km:r0	B1		no	same	usable		no	same	usable		738621
+Ld1fbee4dff0b00c5	labelled usable	1.13.12.22:kcat:a3	1.13.12.22:kcat:r2	B1 B2 C		yes	same	usable		yes	same	usable		742892
+L9d0d46e85f129f50	annotator A audit	2.7.1.165:kcat:a2	2.7.1.165:kcat:r12	B2 C		yes	same	usable		yes	same	usable		673501
+L57f8b7bebaf2df8f	labelled usable	3.1.3.26:km:a1	3.1.3.26:km:r126	B2		yes	same	usable		yes	same	usable		682689
+L1a086a50fde2bf5f	labelled usable	3.2.1.54:km:a4	3.2.1.54:km:r50	B2 C		yes	same	usable		yes	same	usable		136618
+L691540830b3272f6	labelled usable	1.1.1.45:km:a4	1.1.1.45:km:r4	B1 B2 C		yes	same	usable		yes	same	usable		286905
+Lb0fc16315581b831	labelled usable	7.2.2.13:ki:a3	7.2.2.13:ki:r6	B1 B2 C		yes	same	usable		yes	same	usable		766663
+Le4659237ac73b1ae	decides a score	1.1.1.286:kcat:u	1.1.1.286:kcat:r0	B1		no	same	usable		no	same	usable		660918
+L49a8865788558d7d	annotator A audit	2.7.8.2:km:a1	2.7.8.2:km:r22	B1 B2		yes	same	usable	added lipid is the acceptor cosubstrate	yes	same	usable	alkylacetylglycerol is the cosubstrate	693986
+L167fa6947e647870	decides a score	3.1.3.26:km:a4	3.1.3.26:km:r69	B1		no	same	usable		no	same	usable		692418
+L2db1d59efd22631e	decides a score	2.7.1.82:km:a5	2.7.1.82:km:r12	B1		no	same	usable		no	same	usable		642039
+L8e60eceb83b9c4b6	annotator A audit	7.2.2.13:km:a1	7.2.2.13:km:r17			yes	same	altered	measured with spermidine, a modulator of K+ binding	yes	same	altered	spermidine present as modulator of K+ affinity	
+Lebb5132ebb299f5b	decides a score	3.1.26.3:km:a4	3.1.26.3:km:r2	B1 B2		yes	same	altered	wild-type Dicer-2 with partner protein Loquacious-PB present; arguably isozyme	yes	same	altered	partner protein Loquacious-PB present, modulates Dicer-2 kinetics	716223
+L2b40d75f23bec074	labelled usable	1.1.1.286:ki:a1	1.1.1.286:ki:r1	B1 B2 C		yes	same	usable		yes	same	usable		696220
+L84601775fdbfecad	decides a score	2.7.8.2:km:u	2.7.8.2:km:r22	B1		no	same	usable	alkylacetylglycerol is the lipid cosubstrate	no	same	usable	alkylacetylglycerol is the acceptor cosubstrate	693986
+L59f897688655f41b	labelled usable	1.3.1.3:ki:a2	1.3.1.3:ki:r1	B1 B2 C		yes	same	usable		yes	same	usable		390649
+L0313d5a68ad5252e	decides a score	3.6.1.12:ki:a3	3.6.1.12:ki:r0	B1		yes	different	usable	hydroxylated derivative of triptonide	yes	different	usable	hydroxylated derivative of triptonide	719287
+Ld93aad24a54b8f94	annotator A audit	1.1.99.29:km:a4	1.1.99.29:km:r195	B2 C		yes	same	usable		yes	same	usable		740138
+L802211c9f5696a5d	decides a score	6.3.1.21:km:u	6.3.1.21:km:r5	B1		no	same	usable		no	same	usable		760556
+L8254bf9e828447d2	decides a score	2.7.4.14:km:a5	2.7.4.14:km:r23	B1		no	same	usable		no	same	usable		645153
+L686167b3f6bb6771	decides a score	3.5.1.3:kcat:a2	3.5.1.3:kcat:r0	B1		yes	different	usable	row is a methyl 2-oxo derivative of glutaramate	yes	different	usable	methyl-substituted 2-oxo derivative	711316
+L071c1c4cd2e8f6f7	decides a score	1.1.3.17:km:a3	1.1.3.17:km:r47	B1 B2		yes	same	variant		yes	same	variant		762669
+Lbfebb6f079cdcc8c	decides a score	2.3.1.35:km:a5	2.3.1.35:km:r11	B1		no	same	usable		no	same	usable		486796
+L47d69800dbb2dada	annotator A audit	1.1.3.17:kcat:a4	1.1.3.17:kcat:r46			yes	same	usable		yes	same	usable		
+Lf47ce5c8d87086bb	decides a score	2.7.1.165:km:a1	2.7.1.165:km:r0	B1		no	same	usable		no	same	usable		685823
+Lb1d11ffdbb1fd9b4	decides a score	1.1.1.122:km:a2	1.1.1.122:km:r0	B1		no	different	usable	3-amino-3-deoxy derivative	no	different	usable	3-amino-3-deoxy derivative	285806
+Lc21299692472db47	labelled usable	6.3.2.17:kcat:a4	6.3.2.17:kcat:r0	B1 B2 C		yes	same	usable		yes	same	usable		1089
+Lce54937fde9f3538	labelled usable	1.1.1.122:km:a1	1.1.1.122:km:r3	B1 B2 C		yes	same	usable		yes	same	usable		285802
+L8ecfc299ea7ca835	labelled usable	3.2.1.54:kcat:a4	3.2.1.54:kcat:x0	C		yes	same	usable	subspecies of query species	yes	same	usable	subspecies of query species	770841
+L09dbbcbef4d6462f	decides a score	2.7.7.5:km:u	2.7.7.5:km:r2	B1		no	same	usable		no	same	usable		393933
+L5132c8a42fc058c8	labelled usable	2.7.1.165:km:a2	2.7.1.165:km:r14	B2 C		yes	same	usable		yes	same	usable		759053
+L47fe1a0169a9c27a	labelled usable	6.3.1.21:km:a5	6.3.1.21:km:r3	B1 B2 C		yes	same	usable	partial reaction with ADP	yes	same	usable		760556
+Lccd210bbf54f2d3a	decides a score	2.1.1.35:kcat:u	2.1.1.35:kcat:r3	B1		no	same	usable		no	same	usable		441365
+L00b94d298f63df5c	decides a score	3.5.4.2:ki:u	3.5.4.2:ki:r1	B1		no	same	usable		no	same	usable		718893
+L7aa6d959f9a2b832	decides a score	2.7.4.14:km:a4	2.7.4.14:km:r1	B1		no	different	usable	2'-azido deoxy analogue of CMP	no	different	usable	azido-deoxy analogue of CMP	694479
+L7a5dfb5efadc8ce1	decides a score	3.2.1.131:kcat:u	3.2.1.131:kcat:r5	B1		no	same	usable		no	same	usable		646737
+L6c590f06e1ecad83	labelled usable	3.1.26.3:km:a3	3.1.26.3:km:r10			yes	same	usable	Mn2+ as divalent metal cofactor instead of Mg2+	yes	same	usable	Mn2+ replaces Mg2+ as metal cofactor	
+Lfe9bcee80966ce46	labelled usable	3.1.3.26:km:a4	3.1.3.26:km:r102	B2 C		yes	same	usable		yes	same	usable		650907
+L766d792d69d556c7	decides a score	7.1.2.1:km:a2	7.1.2.1:km:r0	B1		no	same	usable	membrane vesicles; growth pH noted	no	same	usable	membrane vesicles are the native preparation	719873
+L399f9604e332f865	decides a score	1.3.1.124:km:u	1.3.1.124:km:r1	B1		no	same	usable		no	same	usable		390723
+L3e89d465d76cbcd1	decides a score	2.7.1.82:km:u	2.7.1.82:km:r12	B1		no	same	usable		no	same	usable		642039
+L8261956314b44982	labelled usable	1.1.1.45:kcat:a2	1.1.1.45:kcat:r1	B1 B2 C		yes	same	usable		yes	same	usable		286910
+La739e22d7797b690	decides a score	1.14.12.18:km:a2	1.14.12.18:km:r0	B1		no	different	variant		no	different	variant		766045
+L3df8db6e322a7e7e	labelled usable	3.2.1.54:km:a5	3.2.1.54:km:r64	B2 C		yes	same	usable		yes	same	usable		136609
+Lbba5a2c23dd9cbb0	labelled usable	3.1.3.26:km:a5	3.1.3.26:km:r34	B1 B2 C		yes	same	usable		yes	same	usable		94780
+Le33c73e92d1a7deb	decides a score	7.1.2.1:km:a3	7.1.2.1:km:r68	B1 B2		yes	same	variant		yes	same	variant		687530
+L31b754fa2e0baaed	decides a score	3.2.1.54:km:u	3.2.1.54:km:r77	B1		no	same	isozyme		no	same	isozyme	isoenzyme ag1B* named	682670
+L72401b129ba8e2a4	decides a score	3.1.26.3:kcat:a5	3.1.26.3:kcat:r0	B1		no	different	usable	specific 16S micro-hairpin RNA substrate, not generic RNA	no	different	usable	specific 16S micro-hairpin substrate vs generic RNA	716385
+Le128c40a3ea14fe6	decides a score	2.8.2.15:kcat:u	2.8.2.15:kcat:r0	B1		no	same	usable		no	same	usable		662232
+L205b668213e304a6	decides a score	2.7.1.165:kcat:a4	2.7.1.165:kcat:r2	B1		no	same	usable		no	same	usable		5083
+Ld4c95cd9c279be0e	decides a score	2.7.4.14:ki:a1	2.7.4.14:ki:r4	B1 B2 C		yes	same	tagged	GST fusion tag	yes	same	tagged	GST fusion tag	645162
+L27421d241c6240e9	labelled usable	1.1.1.200:ki:a4	1.1.1.200:ki:r1	B1 B2 C		yes	same	usable		yes	same	usable		762130
+L5096301712315aef	labelled usable	3.2.1.131:kcat:a5	3.2.1.131:kcat:r6	B1 B2 C		yes	same	usable		yes	same	usable		646737
+Lfe6e6d8f52d29548	labelled usable	3.5.4.2:kcat:a3	3.5.4.2:kcat:r48	C		yes	same	usable		yes	same	usable		755347
+Lb3c28ab44e912522	annotator A audit	2.7.1.130:kcat:a1	2.7.1.130:kcat:r19			yes	same	variant		yes	same	variant		
+L6588da0ec933fb1a	decides a score	7.1.2.1:kcat:a2	7.1.2.1:kcat:r0	B1		no	same	usable		no	same	usable		685157
+La1ce4bec5da92964	decides a score	2.7.8.2:km:a4	2.7.8.2:km:r22	B1		no	same	usable	alkylacetylglycerol is the cosubstrate here	no	same	usable	alkylacetylglycerol is the lipid cosubstrate	693986
+L251a94f4c6677421	decides a score	1.1.1.122:km:a3	1.1.1.122:km:r4	B1		no	different	usable	6-deoxy-L-galactose is L-fucose; sheep vs pig	no	different	usable	6-deoxy-L-galactose is L-fucose	285804
+Ld51c964e6ab86f38	decides a score	1.1.3.17:kcat:a4	1.1.3.17:kcat:r13	B1 B2		yes	same	variant		yes	same	variant		724282
+L7050e399cec554bf	labelled usable	3.5.1.3:km:a5	3.5.1.3:km:r14			yes	same	usable	comment on open-chain fraction of substrate only	yes	same	usable	comment concerns substrate ring/open-chain equilibrium only	
+L925d0a8a58ea1786	annotator A audit	2.7.1.130:kcat:a1	2.7.1.130:kcat:r18			yes	same	variant		yes	same	variant		
+L43e831b3a95cd3be	decides a score	7.2.2.13:km:a1	7.2.2.13:km:r10	B1		no	same	usable	tissue/fibre source only, no isoform named	no	same	usable	tissue/fiber source only	695495
+Lf1016d095a1e4380	decides a score	2.8.2.15:ki:u	2.8.2.15:ki:r8	B1		no	same	usable		no	same	usable		738099
+L36aceaadf64d1449	labelled usable	7.2.2.13:km:a4	7.2.2.13:km:r6			yes	same	usable	low-affinity site (Km2) of biphasic kinetics	yes	same	usable	low-affinity site (Km2)	
+Le72578046b29e6b5	decides a score	2.7.1.165:km:u	2.7.1.165:km:r0	B1		no	same	usable		no	same	usable		685823
+Lf00fe8c648666263	decides a score	6.3.2.17:km:a2	6.3.2.17:km:r94	B1 B2 C		yes	unsure	usable	commentary names Glu5 although compound field says Glu3	yes	unsure	usable	names match but commentary says Glu5, not Glu3	1061
+Lc4dc80d95a3edbd7	labelled usable	3.1.3.26:km:a4	3.1.3.26:km:r112			yes	same	usable		yes	same	usable		
+La16de70a78242e23	decides a score	1.21.99.4:km:a4	1.21.99.4:km:r29	B1 B2 C		yes	same	isozyme	type I-like activity; kidney microsomes	yes	same	isozyme	type I-like activity, kidney microsomes	658810
+L687826c3a9b20b77	decides a score	3.4.24.25:km:u	3.4.24.25:km:r9	B1		no	same	usable		no	same	usable		31110
+Ld36606b2dd6074e5	decides a score	3.5.4.38:km:a2	3.5.4.38:km:r0	B1 B2		yes	same	variant		yes	same	variant		769182
+Lb3ba5a8d16c8b0c4	labelled usable	1.1.1.286:kcat:a1	1.1.1.286:kcat:r0	B1 B2 C		yes	same	usable		yes	same	usable		660918
+Ld28b3fb99707c119	decides a score	7.1.2.1:ki:a1	7.1.2.1:ki:r0	B1		no	same	variant		no	same	variant		733367
+L2833482a41e46752	decides a score	1.3.1.3:kcat:a1	1.3.1.3:kcat:r27	B2		yes	same	isozyme		yes	same	isozyme		762900
+Lae09672841ea16d1	decides a score	1.1.99.29:km:u	1.1.99.29:km:r5	B1		no	different	usable	2-deoxy derivative, not glucose	no	different	usable	2-deoxy derivative of glucose	686372
+Le82794c1be60ba15	decides a score	3.5.4.2:km:u	3.5.4.2:km:r14	B1		no	same	usable		no	same	usable		720058
+Lc543197fa23c8a7f	decides a score	1.3.1.124:kcat:u	1.3.1.124:kcat:r0	B1		no	same	usable		no	same	usable		390722
+Lfa83f1160a107c93	decides a score	6.3.2.17:ki:u	6.3.2.17:ki:r10	B1		no	same	usable		no	same	usable		653856
+L8e9b5ea61495e912	decides a score	2.7.7.5:ki:u	2.7.7.5:ki:r1	B1		no	same	usable		no	same	usable		643455
+L02f5c51a06deb74b	decides a score	1.21.99.4:km:a5	1.21.99.4:km:r33	B1		no	same	variant	mutant of type 2 isozyme	no	same	variant	mutant; also names type 2 isozyme	714839
+L4d4b8022cc022108	decides a score	2.7.4.14:kcat:a2	2.7.4.14:kcat:r3	B1 B2 C		yes	same	tagged	GST fusion on otherwise unmodified enzyme	yes	same	tagged	GST fusion tag on otherwise wild-type enzyme	645162
+Lc08822966bb3c78e	labelled usable	3.4.24.25:kcat:a2	3.4.24.25:kcat:r5	B1 B2 C		yes	same	usable		yes	same	usable		31111
+L5d72ed70e33296f6	labelled usable	1.1.1.286:ki:a3	1.1.1.286:ki:r3	B1 B2 C		yes	same	usable		yes	same	usable		696220
+L456cdf8e866f28b7	decides a score	3.2.1.54:kcat:a4	3.2.1.54:kcat:r3	B1		no	same	usable		no	same	usable		769915
+L190321281aed9724	decides a score	7.2.2.13:km:a4	7.2.2.13:km:r0	B1 B2		yes	same	isozyme	enzyme with gamma subunit; subunit form named	yes	same	isozyme	complex with gamma subunit specified	687113
+L9222122d9d8fc20e	decides a score	2.3.1.274:kcat:a4	2.3.1.274:kcat:r15	B2		yes	same	variant		yes	same	variant		756464
+L37257487f14dbcf1	decides a score	2.3.1.274:kcat:a3	2.3.1.274:kcat:r2	B1 B2		yes	same	variant		yes	same	variant		756464
+L53b01c54167fcd84	decides a score	2.7.1.130:kcat:a1	2.7.1.130:kcat:r15	B1 B2		yes	same	variant		yes	same	variant		737675
+Lc642741fe0bf7ba7	decides a score	3.5.4.2:km:a5	3.5.4.2:km:r3	B1		no	same	usable		no	same	usable		718906
+Le3a5916fea22c38b	decides a score	3.5.1.3:kcat:a1	3.5.1.3:kcat:r5	B1		yes	different	usable	2-oxosuccinamate is the 2-oxo derivative	yes	different	usable	2-oxosuccinamate is the 2-oxo acid, not succinamate	711316
+L6773d40098d12be6	decides a score	7.2.2.13:kcat:u	7.2.2.13:kcat:r2	B1		no	same	usable		no	same	usable		720122
+L155ebd648e2f3c9c	annotator A audit	2.3.1.274:km:a5	2.3.1.274:km:r22			yes	same	variant		yes	same	variant		
+L24197015bc5e37d0	annotator A audit	1.3.1.3:kcat:a4	1.3.1.3:kcat:r0	B1 B2 C		yes	same	usable		yes	same	usable		726492
+Lff6d17c197defcd0	labelled usable	1.14.12.18:kcat:a4	1.14.12.18:kcat:r16	B1 B2 C		yes	same	usable	commentary gives old strain name only	yes	same	usable	strain named under older synonym	672667
+L5ea4ccb65eae2cf3	decides a score	3.1.26.3:km:a4	3.1.26.3:km:r3	C		yes	same	altered	partner protein R2D2 present, modulates Dicer-2 kinetics	yes	same	altered	measured with partner protein R2D2 present	716223
+Le8106ede360b4766	annotator A audit	3.5.1.3:km:a1	3.5.1.3:km:r7	B1 B2 C		yes	same	usable		yes	same	usable		288888
+Lfcff962075be66d7	decides a score	3.1.26.3:km:a5	3.1.26.3:km:r1	B1 B2		yes	same	variant		yes	same	variant		650060
+Lab14deb407947858	decides a score	3.5.4.38:km:a1	3.5.4.38:km:r5	B1 B2		yes	same	variant		yes	same	variant		769182
+L9958889afdf7fe4e	decides a score	1.1.99.29:kcat:a2	1.1.99.29:kcat:r124	B1		no	same	usable	same genus, different species	no	same	usable	same genus, different species	740138
+Ld1338a9ca64d7d52	decides a score	1.1.1.286:kcat:a3	1.1.1.286:kcat:r3	C		yes	same	tagged		yes	same	tagged		740021
+Lf37fbffc255f1198	decides a score	6.1.1.16:km:u	6.1.1.16:km:r40	B1		no	same	usable		no	same	usable		192
+Lcd710f01f5fd56b3	decides a score	3.1.3.26:ki:a4	3.1.3.26:ki:r6	B1		no	same	usable	A. ficuum is not A. fumigatus	no	same	usable	A. ficuum is not A. fumigatus	649584
+Lc2b831901336a019	labelled usable	1.1.3.17:ki:a2	1.1.3.17:ki:r12	B1 B2 C		yes	same	usable		yes	same	usable		654371
+Le2e8287c3f0b84bd	annotator A audit	1.1.3.17:km:a3	1.1.3.17:km:r54			yes	same	usable		yes	same	usable		
+L5bd97785d2fd6129	labelled usable	3.5.4.2:km:a2	3.5.4.2:km:r10	B2 C		yes	same	usable		yes	same	usable		172174
+Lda9b5a690d4998fd	decides a score	1.1.1.200:km:u	1.1.1.200:km:r0	B1		no	same	usable		no	same	usable		762130
+L63968ede03726523	decides a score	6.3.2.17:km:a5	6.3.2.17:km:r23	B1		no	different	usable	diglutamate form of methotrexate	no	different	usable	diglutamate form of methotrexate	1057
+L2a0919ab2a984921	decides a score	1.2.1.103:kcat:a3	1.2.1.103:kcat:r2	B1 B2		yes	same	variant		yes	same	variant		757173
+Lc1c6695888dbfa2f	decides a score	2.7.4.14:km:u	2.7.4.14:km:r7	B1		no	same	usable		no	same	usable		676227
+L4ba1abce4693643f	decides a score	1.1.99.29:kcat:a3	1.1.99.29:kcat:r44	B1		yes	different	usable	galactose is a monosaccharide, lactose a disaccharide	yes	different	usable		740138
+La757e60f465fcb79	decides a score	2.7.4.14:ki:u	2.7.4.14:ki:r4	B1		no	same	tagged	GST fusion tag on otherwise unmodified enzyme	no	same	tagged	GST fusion tag on otherwise unaltered enzyme	645162
+L87f137ea47e20cb7	labelled usable	6.1.1.16:kcat:a1	6.1.1.16:kcat:r37			yes	same	usable	Zn2+ form of wild-type enzyme	yes	same	usable	Zn2+-containing wild type; exchange assay	
+Lb6d550d58ab5df88	decides a score	3.1.26.3:km:a3	3.1.26.3:km:r5	B1 B2		yes	same	variant		yes	same	variant		664016
+L7c453b9d826a2e62	labelled usable	3.1.3.26:kcat:a4	3.1.3.26:kcat:r11	B1 B2 C		yes	same	usable		yes	same	usable		94780
+L4427eb334183e561	decides a score	1.2.1.103:km:u	1.2.1.103:km:r0	B1		no	same	usable		no	same	usable		757173
+L2fb102230a04818f	decides a score	3.5.4.2:km:a3	3.5.4.2:km:r14	B1		no	same	usable		no	same	usable		720058
+L0d59c9d6bfe13748	decides a score	6.3.2.17:km:u	6.3.2.17:km:r16	B1		no	same	usable		no	same	usable		1060
+L4aa1f6beeaf14fb3	labelled usable	3.1.3.26:kcat:a2	3.1.3.26:kcat:r49			yes	same	usable		yes	same	usable		
+La56a288503d92f7b	decides a score	2.7.1.82:kcat:u	2.7.1.82:kcat:r0	B1		no	same	usable		no	same	usable		642040
+L1a76e7d91a6b15c6	decides a score	6.3.2.17:kcat:a3	6.3.2.17:kcat:r16	B1 B2		yes	same	isozyme	L1210 is a leukemia cell line; commentary calls it an isoform	yes	same	isozyme	L1210 is a cell line; commentary calls it an isoform	650131
+L3e48b330c4b304f0	decides a score	3.2.1.54:kcat:a3	3.2.1.54:kcat:r32	B1		no	same	usable		no	same	usable		769915
+L5768ec29b54e6198	decides a score	1.2.1.103:km:a2	1.2.1.103:km:r2	B1 B2		yes	same	variant		yes	same	variant		757173
+L97d6768fe1508905	decides a score	2.7.1.82:km:a3	2.7.1.82:km:r1	B1		no	same	usable		no	same	usable		685011
+Lc13508ab24e6929f	labelled usable	1.3.1.124:km:a2	1.3.1.124:km:r10	B2 C		yes	same	usable		yes	same	usable		390723
+L3c03084ecdd2aa89	decides a score	3.1.3.26:km:u	3.1.3.26:km:r69	B1		no	same	usable		no	same	usable		692418
+La98377f0d1b40041	labelled usable	1.1.1.122:km:a3	1.1.1.122:km:r21	B2 C		yes	same	usable		yes	same	usable		285806
+Lbde075588ecb7192	annotator A audit	2.8.2.15:ki:a4	2.8.2.15:ki:r1	B1 B2 C		yes	same	usable		yes	same	usable		645729
+Le401e53cbe327a23	labelled usable	2.7.4.14:km:a5	2.7.4.14:km:r32	B2 C		yes	same	usable		yes	same	usable		645140
+Lfdc2c16c822092fc	decides a score	1.1.1.200:ki:u	1.1.1.200:ki:r0	B1		no	different	usable		no	different	usable		762130
+Lc380ca78e32216cc	decides a score	2.1.1.35:km:u	2.1.1.35:km:r12	B1		no	same	usable		no	same	usable		441365
+Lbd2af847a2229128	decides a score	3.1.3.26:ki:u	3.1.3.26:ki:r3	B1		no	same	usable		no	same	usable		679549
+Lbe9d34b19f405605	decides a score	3.6.1.12:ki:u	3.6.1.12:ki:r1	B1		no	same	usable		no	same	usable		719287
+L60ee04f810f0d182	decides a score	2.7.1.165:kcat:u	2.7.1.165:kcat:r0	B1		no	same	usable		no	same	usable		5083
+Lfefa3692bda1715e	decides a score	1.1.99.29:km:a1	1.1.99.29:km:r5	B1		no	different	usable	2-deoxy derivative, not glucose	no	different	usable	2-deoxy derivative of glucose	686372
+L95799e273b6ba3ba	labelled usable	2.3.1.274:km:a1	2.3.1.274:km:r2	B1 B2 C		yes	same	usable		yes	same	usable		756464
+Lac0da8d3cb106e24	decides a score	3.5.1.3:kcat:u	3.5.1.3:kcat:r5	B1		no	different	usable	2-oxosuccinamate is the 2-oxo derivative	no	different	usable	2-oxosuccinamate is the 2-oxo acid, not succinamate	711316
+Ld38cb4af8c36e988	labelled usable	1.21.99.4:km:a2	1.21.99.4:km:r55	B2		yes	same	usable		yes	same	usable		659156
+L5baa4b10d41277ba	decides a score	3.2.1.54:km:a2	3.2.1.54:km:r8	B1		no	same	usable		no	same	usable		680513
+Lfabd5a56f617f1dd	decides a score	1.3.1.3:kcat:u	1.3.1.3:kcat:r25	B1		no	same	usable		no	same	usable		390591
+Lc0d0700a66a25652	decides a score	2.1.1.35:ki:u	2.1.1.35:ki:r1	B1		no	same	usable		no	same	usable		441374
+L1ae3cfb6b5305d46	annotator A audit	2.3.1.274:km:a5	2.3.1.274:km:r27			yes	same	variant		yes	same	variant		
+L888d9b4c9d29d700	decides a score	1.14.12.18:kcat:a3	1.14.12.18:kcat:r2	B1 B2		yes	same	variant		yes	same	variant		766045
+Ld1e1a07c17cd0655	labelled usable	3.6.1.12:kcat:a1	3.6.1.12:kcat:r13	B2 C		yes	same	usable		yes	same	usable		722230
+L1280042d7f006d18	decides a score	3.5.1.3:km:a5	3.5.1.3:km:r4	B1		no	different	usable	row is the gamma-monomethyl derivative	no	different	usable	methyl ester derivative of the query compound	711316
+L17aec861e413fd2a	decides a score	3.1.26.3:kcat:a3	3.1.26.3:kcat:r1	B1 B2		yes	same	isozyme	wild-type, but names Dicer-2, one of two Drosophila Dicer paralogs	yes	same	isozyme	Dicer-2 is a named paralog; wild-type, arguably usable	716223
+L727cfaa01622c27f	decides a score	3.1.26.3:km:a1	3.1.26.3:km:r0	B1		no	different	usable	specific 16S micro-hairpin RNA, not generic RNA	no	different	usable	specific 16S micro-hairpin RNA versus generic RNA	716385
+L4e5fd1d898705abf	decides a score	3.5.4.38:kcat:a1	3.5.4.38:kcat:r4	B1 B2		yes	same	variant		yes	same	variant		769182
+Ld79c58e432c30897	decides a score	3.1.26.5:kcat:a1	3.1.26.5:kcat:r1	B1		yes	different	usable	pre-tRNA(AU) is a specific engineered substrate, not generic pre-tRNA	yes	different	usable	pre-tRNA(AU) is a specific engineered substrate, query is generic	774620

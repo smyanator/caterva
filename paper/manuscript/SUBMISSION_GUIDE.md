@@ -29,9 +29,22 @@ The work is already scoped for you:
 
 | What | Where | Size |
 |---|---|---|
-| The rows that decide a score in sample 3 | `paper/heldout3/for_adjudication.md` | 149 of 963 labelled rows |
+| **The packet, for all three samples** | `paper/adjudication/` (start at its `README.md`) | 1,077 rows |
+| — the rows that decide a score | `packet/<sample>/worksheet.tsv`, tier 1 | 627 |
+| — rows every annotator called **usable**, the controls | tier 2 | 300 |
+| — an audit of annotator A, drawn by the seed alone | tier 3 | 150 |
 | The labelling guide the adjudicator should start from | `paper/heldout/labels/GUIDE.md` | — |
-| A stratified check of rows labelled **usable** | not yet drawn | see below |
+| The earlier, sample-only lists this supersedes | `paper/heldout3/for_adjudication.md`, `paper/results/heldout_for_adjudication.md` | 149, 60 |
+
+The packet is blinded: the worksheet carries the row, the query, the commentary
+and the paper, and no label, no arm and no tier. `key.tsv` beside it holds those
+three, for afterwards. Each row gives its citation and, for about nine in ten, a
+PubMed link, read from the stored page's own References table
+(`paper/adjudication/references.py`); for 189 rows BRENDA served no References
+table and the row says so rather than guessing. `score_adjudicated.py` reads a
+filled worksheet back and reports agreement with each annotator (with Cohen's
+kappa on the error verdict), what the human labels do to each arm on the
+adjudicated rows, and the undeclared-error bound the controls earn.
 
 Two things the list does not yet cover, and both matter:
 
@@ -44,8 +57,11 @@ Two things the list does not yet cover, and both matter:
 2. **Annotator A.** After sample 2 was scored, a review of the twenty rows the
    two annotators disagreed on found nine labels of annotator B that
    contradicted the row's own words. Annotator A carries every primary result
-   and was checked on exactly those nine rows. A file-level audit of A, on at
-   least a sample, belongs in the same pass.
+   and was checked on exactly those nine rows. Tier 3 of the packet draws 150
+   rows for that audit.
+
+Both gaps are now scoped rather than merely named, which is the only part of
+this step that could be done without a biochemist. The reading itself cannot.
 
 Minimum defensible version: two people with enzymology training, blind to which
 arm returned which row, each labelling the same stratified subset; disagreements
@@ -200,7 +216,8 @@ cd paper/manuscript && latexmk -pdf main.tex && grep -c Overfull main.log
 make guards
 ```
 
-- [ ] 1.1 adjudication done, and the Limitations bullet rewritten to match
+- [ ] 1.1 adjudication done (`paper/adjudication/`), and the Limitations
+      bullet rewritten to match
 - [ ] 1.2 annotator provenance recorded in all three `run_meta.json`
 - [ ] 1.3 Zenodo DOI minted and cited in Availability
 - [ ] 1.4 related work read in full and Section 2 rewritten

@@ -226,6 +226,10 @@ Each value was read from the file and found in main.tex.
 | Third sample | B2 differs on 53 of 382, higher in 48 and equal in 5, 4.35-fold in geometric mean | `paper/heldout3/summary.json` | heldout_median_baselines.json/value_shift/B2 |
 | Third sample | Under B5's words the error count rises from 4 of 364 to 7 (1.1% to 1.9%); under B3's, from 16 of 376 to 20 (4.3% to 5.3%) | `paper/heldout3/summary.json` | heldout_median_baselines.json/annotators/A |
 | Third sample | Errors over queries emph{asked} & 174/382 & 43/382 & 16/382 & 4/382 & 17/382 | `paper/heldout3/summary.json` | heldout_median_baselines.json/errors_over_queries_asked |
+| Third sample | in src{paper/adjudication/}: 1077 of them | `paper/heldout3/summary.json` | packet.json/total_rows |
+| Third sample | 627 decide a score | `paper/heldout3/summary.json` | packet.json/tiers/decides a score |
+| Third sample | 300 are rows every annotator called plainly usable | `paper/heldout3/summary.json` | packet.json/tiers/labelled usable |
+| Third sample | The remaining 150 audit annotator A | `paper/heldout3/summary.json` | packet.json/tiers/annotator A audit |
 | Third sample | the same error verdict on 963 of 963 rows and the same three labels on 960 | `paper/heldout3/summary.json` | agreement |
 | S3, guard removal, edits recorded | 232 | `paper/results/ablation.json` | rows |
 | S3, guard removal, verdicts | 218: 209 were caught, 8 were not and 1 gave no verdict | `paper/results/ablation.json` | rows |

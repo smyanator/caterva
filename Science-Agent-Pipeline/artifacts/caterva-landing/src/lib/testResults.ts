@@ -355,7 +355,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "115 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "117 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -589,10 +589,17 @@ export const TEST_SUITES: TestSuite[] = [
         // query's matching rows in ascending order, that taking the median
         // survivor instead costs about a point of attribution error, and that
         // neither finding is dressed up as a registered one.
-        passed: 2237,
+        //
+        // And once more, with the adjudication packet: 2267 tests, 2267 passed,
+        // 0 skipped, 0 failed, 122 s. The thirty more hold the packet's
+        // blinding (a worksheet that leaked the AI's label would look like
+        // independent evidence and would not be) and the editable prose copy
+        // of the manuscript (its first version wrote every table caption and
+        // no table rows).
+        passed: 2267,
         skipped: 0,
         failed: 0,
-        collected: 2237,
+        collected: 2267,
       },
     ],
   },

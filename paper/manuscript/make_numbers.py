@@ -221,6 +221,16 @@ def third() -> None:
     check("Errors over queries \\emph{asked} & "
           + " & ".join(f"{mA[a]['errors']}/{mA[a]['asked']}" for a in ("B1", "B2", "B3", "B5", "C")),
           "heldout_median_baselines.json/errors_over_queries_asked")
+    # Limitations: the adjudication packet's own counts.
+    pk = json.loads((HERE.parent / "adjudication" / "packet" / "packet.json").read_text(encoding="utf-8"))
+    tiers = {t: sum(b["tiers"].get(t, 0) for b in pk["samples"]) for t in
+             ("decides a score", "labelled usable", "annotator A audit")}
+    check(f"in \\src{{paper/adjudication/}}: {pk['total_rows']} of them", "packet.json/total_rows")
+    check(f"{tiers['decides a score']} decide a score", "packet.json/tiers/decides a score")
+    check(f"{tiers['labelled usable']} are rows every annotator called plainly usable",
+          "packet.json/tiers/labelled usable")
+    check(f"The remaining {tiers['annotator A audit']} audit annotator A",
+          "packet.json/tiers/annotator A audit")
     g = s["agreement"]
     check(f"the same error verdict on {g['same_error_verdict']} of {g['rows']} rows and the same three labels on {g['same_three_labels']}",
           "agreement")
