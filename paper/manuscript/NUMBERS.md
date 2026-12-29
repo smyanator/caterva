@@ -64,8 +64,7 @@ Each value was read from the file and found in main.tex.
 | Table 4, C minus B2, only B2 in error | 23 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B2/only_B2_in_error |
 | Table 4, C minus B3, only C in error | 3 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/only_C_in_error |
 | Table 4, C minus B3, only B3 in error | 2 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/only_B3_in_error |
-| Abstract | 367 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/both_answered |
-| Abstract | 0.3 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/error_difference/points |
+| Table 4 | 367 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/both_answered |
 | Conclusion | 0.3 | `paper/results/heldout_followup.json` | annotators/A/answerable/paired/C minus B3/error_difference/points |
 | 5.2, several rows | 1.0 | `paper/results/heldout_followup.json` | annotators/A/several_rows/paired/C minus B3/error_difference/points |
 | 5.2, several rows | $-2.2$ to 4.2 | `paper/results/heldout_followup.json` | annotators/A/several_rows/paired/C minus B3/error_difference/cluster_bootstrap_95 |
@@ -168,8 +167,6 @@ Each value was read from the file and found in main.tex.
 | Second sample | were 19 altered assays or preparations, 17 variants and 4 tagged | `paper/heldout2/summary.json` | error_classes_annotator_A/C |
 | Second sample | B3's 30 were 17, 9 and 4 | `paper/heldout2/summary.json` | error_classes_annotator_A/B3 |
 | Second sample | On the 191 unanswerable queries no policy | `paper/heldout2/summary.json` | unanswerable |
-| Second sample | +1.25 | `paper/heldout2/summary.json` | analyses/primary: annotator A/C_minus_B3/wrong_per_query (abstract) |
-| Second sample | -0.51 to 4.15 | `paper/heldout2/summary.json` | analyses/primary: annotator A/C_minus_B3/wrong_per_query_95 (abstract) |
 | Second sample | +2.62 | `paper/heldout2/summary.json` | analyses/primary: annotator A/C_minus_B5/wrong_per_query (abstract) |
 | Second sample | 0.51 to 5.70 | `paper/heldout2/summary.json` | analyses/primary: annotator A/C_minus_B5/wrong_per_query_95 (abstract) |
 | Second sample | the counts were 40 and 34 (+0.75, -0.37 to 2.32) | `paper/heldout2/summary.json` | analyses/annotator B |
@@ -215,14 +212,20 @@ Each value was read from the file and found in main.tex.
 | Third sample | B2 was wrong on 13.15% of queries and on 36.0% of the 261 with several matching rows | `paper/heldout3/summary.json` | analyses/A, queries with several matching rows |
 | Third sample | C++, which also admits laboratory mutants, was wrong on 32 queries, 2.15 points more than C (-3.58 to -0.99 for C minus it) | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_C++ |
 | Third sample | Every arm refused all 179 unanswerable queries | `paper/heldout3/summary.json` | unanswerable |
-| Third sample | Wrong only under C, both answered & 4 & 4 & 4 & --- & 0 & 0  | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/only_C_wrong |
-| Third sample | Wrong only under this arm & 93 & 12 & 5 & --- & 4 & 17  | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/only_this_wrong |
-| Third sample | C alone is wrong on 4 and B5 alone on 5, C alone on 4 and B3 alone on 12, and against B2, C alone on 4 and B2 alone on 93 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/only_C_wrong, only_this_wrong |
+| Third sample | Wrong only under C, both answered & 4 & 4 & 4 & --- & 0 & 0  | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/only_C_wrong_both_answered |
+| Third sample | Wrong only under this arm, both answered & 77 & 8 & 5 & --- & 0 & 0  | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/only_this_wrong_both_answered |
+| Third sample | Wrong only under this arm, all queries & 93 & 12 & 5 & --- & 4 & 17  | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/only_this_wrong |
+| Third sample | C alone is wrong on 4 and B5 alone on 5; against B3, 4 and 8; against B2, 4 and 77 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/only_*_wrong_both_answered |
+| Third sample | the rivals' counts are larger -- 5, 12 and 93 -- | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/only_this_wrong |
 | Third sample | the organism clause fires on none of the 963 labelled rows and the compound clause on one | `paper/heldout3/summary.json` | error_predicate |
 | Third sample | C is wrong on 2 queries of 791 (0.25%), B5 on 4, B3 on 9 and B2 on 91 | `paper/heldout3/summary.json` | analyses/A, altered assays counted as usable (post hoc) |
 | Third sample | different rows on 90 of the 764 queries both answered, and on the 87 of those where both values parse the resolver's is the higher in 67, the lower in 8 and the same number from a different row in 12 -- 2.07-fold higher in geometric mean (median 1.62; the extremes are 0.0085-fold and 1867-fold) | `paper/heldout3/summary.json` | value_spread.json/B3 |
 | Third sample | the differing queries are 87, of which 84 parse: 64 higher, 8 lower, 12 equal, geometric mean 2.07 | `paper/heldout3/summary.json` | value_spread.json/B5 |
 | Third sample | against B5 there are 32 of them, the resolver's value higher in 23 and lower in 3, 2.32-fold in geometric mean | `paper/heldout3/summary.json` | value_spread.json/B5/by_quantity/kcat |
+| Third sample | Under B5's words the two variants return different rows on 29 of 364 answered queries, and on all 29 both values parse: the median is higher in 25 and equal in 4, never lower, 3.08-fold higher in geometric mean (median 2.17-fold | `paper/heldout3/summary.json` | heldout_median_baselines.json/value_shift/B5 |
+| Third sample | B2 differs on 53 of 382, higher in 48 and equal in 5, 4.35-fold in geometric mean | `paper/heldout3/summary.json` | heldout_median_baselines.json/value_shift/B2 |
+| Third sample | Under B5's words the error count rises from 4 of 364 to 7 (1.1% to 1.9%); under B3's, from 16 of 376 to 20 (4.3% to 5.3%) | `paper/heldout3/summary.json` | heldout_median_baselines.json/annotators/A |
+| Third sample | Errors over queries emph{asked} & 174/382 & 43/382 & 16/382 & 4/382 & 17/382 | `paper/heldout3/summary.json` | heldout_median_baselines.json/errors_over_queries_asked |
 | Third sample | the same error verdict on 963 of 963 rows and the same three labels on 960 | `paper/heldout3/summary.json` | agreement |
 | S3, guard removal, edits recorded | 232 | `paper/results/ablation.json` | rows |
 | S3, guard removal, verdicts | 218: 209 were caught, 8 were not and 1 gave no verdict | `paper/results/ablation.json` | rows |

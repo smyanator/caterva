@@ -72,6 +72,7 @@ Name resolution, isoform requests, cross-species refusals with reasons and the p
 | `benchmark/` | development-set benchmark (circular labels) |
 | `heldout/` | protocol, deviations, audit, saved pages, labels, runners, scorer |
 | `heldout/keyword_baselines.py` | the keyword filters B3, B4 and B5 (post hoc) |
+| `heldout/median_baselines.py` | the same filters taking the median survivor instead of the first, and the first sample's rates per query asked (post hoc) |
 | `heldout/followup_analyses.py` | all policies side by side: paired differences, cluster intervals, sensitivity lines, fates, refusals (post hoc) |
 | `heldout2/` | the second sample: protocol, pages, saved web answers, every policy's answers, labels, `summary.md`, `posthoc.py`, `DEVIATIONS.md` |
 | `heldout3/` | the third sample: protocol, pages, saved web answers, six arms' answers, two annotators' labels and reports, `summary.md`, `DEVIATIONS.md`, `for_adjudication.md` |
@@ -90,6 +91,7 @@ Run from the repository root after `make setup`. "Checked" says what was done wh
 | Supplementary queries, offline | `.venv/bin/python paper/heldout/run_supplement.py --offline --out replay` | re-run, identical except run times and request counters |
 | Scores and intervals | `.venv/bin/python paper/heldout/score_heldout.py` | re-run, output identical |
 | Keyword filters | `.venv/bin/python paper/heldout/keyword_baselines.py` | re-run, output identical |
+| First survivor against median survivor | `.venv/bin/python paper/heldout/median_baselines.py` | run; post hoc, writes `results/heldout_median_baselines.{json,md}` |
 | Follow-up analyses (every cluster interval in the manuscript) | `.venv/bin/python paper/heldout/followup_analyses.py` | re-run, output identical |
 | Second sample, answers, offline | at commit `70b0011`, with a copy of `heldout2/` as DIR: `.venv/bin/python paper/heldout2/benchmark.py run --offline --data DIR` | re-run, `queries.csv` and tasks identical |
 | Second sample, scores | `.venv/bin/python paper/heldout2/benchmark.py score`, then `.venv/bin/python paper/heldout2/posthoc.py` | run |

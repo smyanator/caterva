@@ -1,0 +1,226 @@
+# Submitting this paper
+
+Written 2026-12-29, after the fourth referee pass. It is a checklist, not an
+endorsement: the first section is what still has to happen before a submission
+is honest, and nothing below should be read as saying the paper is ready. By
+its own protocol it is not, and the manuscript says so.
+
+Everything here is checkable from the repository. Where a step needs a person
+rather than a command, it says so and says who.
+
+---
+
+## 1. What must be done first, in order
+
+These are blocking. Four independent referee passes put the first one first
+every time, and so does the paper's own protocol
+(`paper/heldout/PROTOCOL.md`, Labels).
+
+### 1.1 Expert adjudication of the labels — blocking
+
+Every rate in the paper is a rate of **commentary-labelled** attribution error.
+An AI annotator read each row's BRENDA commentary and judged whether it
+describes the natural, untagged enzyme in an ordinary assay. No biochemist has
+checked a single label against the paper the row came from. Until one has, the
+paper cannot say how often a lookup returns a biologically wrong constant; it
+can only say how often it returns a row that this labelling scheme calls wrong.
+
+The work is already scoped for you:
+
+| What | Where | Size |
+|---|---|---|
+| The rows that decide a score in sample 3 | `paper/heldout3/for_adjudication.md` | 149 of 963 labelled rows |
+| The labelling guide the adjudicator should start from | `paper/heldout/labels/GUIDE.md` | — |
+| A stratified check of rows labelled **usable** | not yet drawn | see below |
+
+Two things the list does not yet cover, and both matter:
+
+1. **Rows labelled usable.** Checking only the rows an arm got wrong measures
+   the annotator's false positives and nothing else. Draw a stratified random
+   sample of rows labelled `usable` — oversampling the 89 first-sample answers
+   whose commentary is empty — and check those too. Without it the undeclared
+   error rate, which is the rate that actually harms a user, stays unmeasured,
+   and the paper says so in Limitations.
+2. **Annotator A.** After sample 2 was scored, a review of the twenty rows the
+   two annotators disagreed on found nine labels of annotator B that
+   contradicted the row's own words. Annotator A carries every primary result
+   and was checked on exactly those nine rows. A file-level audit of A, on at
+   least a sample, belongs in the same pass.
+
+Minimum defensible version: two people with enzymology training, blind to which
+arm returned which row, each labelling the same stratified subset; disagreements
+to a third; agreement reported per class with a chance-corrected statistic, not
+as raw agreement. Report the result under both the strict and the
+tag-as-usable conventions, because the third sample's primary result changes
+sign between them.
+
+### 1.2 Record what produced the labels — blocking, and cheap
+
+No file in this repository records which model the annotators ran on, at which
+version, or with what decoding settings: not the manuscript, not the three
+protocols, not any `run_meta.json`. The guide, every task input and every label
+are saved, so a reader can re-score the labels exactly and cannot re-derive
+them. The author knows what it was. Write it into each sample's
+`run_meta.json` and into Methods, then delete the Limitations bullet that says
+it is missing.
+
+### 1.3 Archive a citable snapshot — blocking for most journals
+
+Reproducing the results currently means checking out four historical commits
+and copying directories between them (`paper/README.md`). Deposit a release on
+Zenodo, get the DOI, and cite it in Availability. Tag the release so the
+commits in `paper/README.md` resolve inside it.
+
+### 1.4 Read the related work — blocking for a journal, not for a preprint
+
+Section 2 says in its own first sentence that it rests on the abstracts of the
+cited papers, with one exception. No editor will accept that. Read the 27 cited
+papers in full and rewrite the section; the claim most at risk is the novelty
+claim, which rests on a few searches the manuscript itself calls weak evidence.
+
+---
+
+## 2. Where to send it
+
+The paper is a negative, methodological result about retrieval from a
+biological database, with an unusual amount of protocol and deviation
+reporting. That shape fits some venues much better than others.
+
+| Venue | Fit | What it needs from you |
+|---|---|---|
+| **Bioinformatics** (OUP), Applications Note or Original Paper | Good: a tool plus a benchmark, methods-first readership | Abstract to 250 words; the software must be installable and documented (it is); Original Paper if the benchmark leads, Applications Note if the tool does |
+| **BMC Bioinformatics** | Good: no novelty requirement, tolerant of negative results and long methods | Structured abstract; the length here is not a problem |
+| **PLOS ONE** | Good: explicitly publishes negative and null results, judges soundness not importance | Data availability statement pointing at the Zenodo DOI |
+| **Database** (OUP) | Strong on topic: it exists for biological database quality | Frame as a database-quality audit; they will want adjudication done |
+| **GigaScience** / **Scientific Data** | Good if the benchmark is the contribution | Needs the labels released as a documented dataset with a schema |
+| **Nucleic Acids Research** | Poor: the Database issue is for resources, not audits of them | — |
+| **Nature Catalysis / Nature Methods** | Poor: not a methodological advance of that size, and the result is null | — |
+| **bioRxiv** first | Recommended regardless | Nothing; do this once 1.1–1.3 are done |
+
+Recommendation: **bioRxiv immediately after adjudication, then Bioinformatics
+as an Original Paper, with BMC Bioinformatics as the fallback.** Do not try a
+Nature-family journal; the paper's value is its honesty and its benchmark, and
+neither is what those venues select for.
+
+A note on authorship you should settle before submitting: a single-author
+manuscript whose software, analysis code, draft and labels were all produced by
+an AI assistant under your direction will draw questions, and the `Use of AI
+tools` section invites them openly. That is the right call. Be ready to say, in
+a cover letter, exactly which numbers a human verified by hand and how. Right
+now the honest answer is: the protocol decisions, the sampling rules and the
+reading of the primary outcome; not the labels.
+
+---
+
+## 3. Journal-ready abstract, 268 words
+
+The manuscript's own abstract runs long on purpose — it carries the estimand
+caveat and the convention reversal, which referees asked to see there. Where a
+journal caps it, use this:
+
+> **Background.** Programs that fill kinetic models from BRENDA can return a
+> constant measured on a mutant, a tagged construct or an altered preparation
+> as if it described the unmodified enzyme. How often a lookup returns such a
+> row is not well documented.
+>
+> **Methods.** Three samples of enzymes, each drawn by a rule fixed before any
+> page was fetched (382 answerable queries on 39 enzymes, then 800 and 791 on
+> 80 each, the last two registered in advance), were put to an exact
+> organism-and-compound filter, to keyword filters on the row commentary, and
+> to a rule-based resolver that reads the commentary and either returns a row
+> or refuses. The outcome is whether a returned row was labelled as describing
+> something other than the natural, untagged enzyme in an ordinary assay. AI
+> annotators made those labels from the same commentary the filters read, and
+> no expert has checked them against the source papers.
+>
+> **Results.** The exact filter returned such a row in 43 of 382 first-sample
+> answers (11.3%; enzyme-cluster bootstrap 95% interval 6.9–16.3) and in a
+> third of queries where several rows matched. A four-word commentary filter
+> left 16 of 376 (4.3%), against the resolver's 17 of 368 (4.6%). The resolver
+> showed no advantage over that filter in any of the three samples, and on the
+> second it was wrong more often than a longer one. Because BRENDA lists a
+> query's matching rows in ascending order, a filter returns the smallest
+> surviving value.
+>
+> **Conclusions.** Reading the commentary accounts for the whole measured gain.
+> These are rates of commentary-labelled attribution error; adjudication
+> against the source papers is the next step.
+
+---
+
+## 4. Cover letter, with the weaknesses stated
+
+Do not hide the three things a referee will find anyway. Say them first.
+
+> Dear Editor,
+>
+> I submit "Commentary-labelled attribution errors in BRENDA lookups of enzyme
+> kinetic constants" for consideration as an Original Paper.
+>
+> The paper reports a base rate and a negative result. An exact
+> organism-and-compound lookup of BRENDA returned a row describing a mutant, a
+> tagged construct or an altered preparation in about one answer in nine, and in
+> about a third of queries where several rows matched, reproduced across three
+> independent samples of enzymes. Filtering the row commentary on four words
+> removes most of those rows. A rule-based resolver I wrote, with fourteen
+> ranked rules, showed no measurable advantage over that filter in any of the
+> three samples, and in one sample it was worse. I report that result because
+> it is the result.
+>
+> Three limitations are central rather than peripheral, and the manuscript
+> treats them that way. First, the labels are AI-made and no biochemist has
+> checked them against the source papers, so the rates are rates of
+> commentary-labelled error; the rows that decide each score are listed in the
+> repository for adjudication. Second, the labels and the filters read the same
+> commentary, which favours any policy that reads it and leaves undeclared
+> misattribution unmeasured. Third, the outcome judges what a returned row
+> describes, not whether its number is right; Section 7 shows that the filters'
+> good score depends partly on BRENDA's ascending row order rather than on
+> their words.
+>
+> All data, code, protocols, labels and a full list of protocol deviations are
+> in the repository cited in Availability. Every number printed in the paper is
+> checked against its source file by a script included there.
+
+---
+
+## 5. Pre-submission checklist
+
+Commands assume the repository root and `.venv/bin` first on `PATH`.
+
+```bash
+python paper/manuscript/make_numbers.py --check
+```
+
+```bash
+cd paper/manuscript && latexmk -pdf main.tex && grep -c Overfull main.log
+```
+
+```bash
+make guards
+```
+
+- [ ] 1.1 adjudication done, and the Limitations bullet rewritten to match
+- [ ] 1.2 annotator provenance recorded in all three `run_meta.json`
+- [ ] 1.3 Zenodo DOI minted and cited in Availability
+- [ ] 1.4 related work read in full and Section 2 rewritten
+- [ ] abstract cut to the venue's limit (Section 3 above)
+- [ ] `make_numbers.py` reports 0 not-found entries
+- [ ] `main.log` reports 0 Overfull boxes — one of these clipped a whole table
+      column, undetected, through three referee passes
+- [ ] ORCID registered and added to the title block
+- [ ] every figure legible at print size, and Figures 1–3 captioned with the
+      sample and the resolver version they depict
+- [ ] cover letter names the three central limitations
+- [ ] `paper/manuscript/RESPONSE_TO_REFEREES.md` brought forward as the basis
+      of the response letter
+
+## 6. What to expect
+
+A fair referee will ask for adjudication and will be right to. Expect major
+revision at the venues in the good-fit rows, and expect the first round to
+focus almost entirely on the ground truth rather than on the statistics, which
+four passes have now worked over. The statistics most likely to draw a comment
+are the enzyme-cluster bootstrap's point mass at zero (Section 5.7, with the
+arithmetic) and the absence of a pre-specified equivalence margin, which the
+paper acknowledges and does not paper over.

@@ -145,3 +145,80 @@ The round's own best result is a refutation, and it is worth stating because it 
 
 Refuted this round, and so not acted on: that the clustering argument is arithmetically or inferentially wrong (checked three ways -- `(1-k/n)^n` at fixed k rises toward `e^{-k}` and never crosses 2.5% for k = 3, the bootstrap really does resample n enzymes of n with replacement, and the Monte-Carlo share 5.13% matches the closed form 4.7%); that 5.13% and 4.7% are the same number presented as two; that the one-flag decomposition is approximate (it is exact, and the discordant sets are disjoint: 4 + 13 = 17); that the paper hides how its eligibility rule selects data-rich pages (Methods gives the rule and the keep rate for all three samples); that the third guide's `allele` class fixed a sample-2 problem (the manuscript already says it fired on no row); and that the first sample's evidence is given disproportionate display. The reasoning behind each is in the session transcript, not the repository.
 
+---
+
+# Fourth round (2026-12-29): five external reports
+
+This round is different in kind. The first three were run inside the project,
+with agents given a lens and a defender told to refute them. The five reports
+answered here came from outside it, written against the built PDF, and they
+converge on one thing the three internal rounds circled without stating: the
+paper measures which rows an arm admits and not which number it hands back, and
+its own practical advice turns on the half it does not measure.
+
+Thirty-seven claims were checked against the files before anything was
+changed -- every number recomputed from the raw labels rather than read off a
+summary. Fifteen were true, twenty partly true, and two false. The two false
+ones are recorded below with the evidence, because a referee's arithmetic
+deserves the same treatment as the paper's.
+
+## The round's own finding, which no referee reported
+
+One referee's arithmetic on Table 6 was right, and it exposed an error this
+manuscript introduced in the *third* round. Section 5.7 said that "of the
+queries both arms answered, C alone is wrong on 4 and B5 alone on 5, C alone on
+4 and B3 alone on 12, and against B2, C alone on 4 and B2 alone on 93." The
+counts 93 and 12 are not the both-answered discordance: the scorer sums them
+over every query asked, so a query the resolver refused counts for the rival.
+Restricted to the queries both arms answered they are **77 and 8**, which the
+referee derived correctly from the table's own $-9.54$ and $-0.52$ point
+differences. The worse part: the script that checks the paper's numbers built
+that sentence from the same wrong keys, so it *confirmed* the error on every
+run. The scorer now computes both pairs, Table 6 prints both, the sentence
+gives the both-answered pair first, and the checker reads the right keys.
+B5's 5 is the same under either denominator, which is why the one comparison
+the discussion leans on was not affected.
+
+## What changed
+
+| # | Objection | Verdict | Action |
+|---|---|---|---|
+| 1 | The benchmark cannot see value selection: the filters return the first surviving row, BRENDA lists a query's matching rows in ascending order, so they return the smallest surviving constant, while the resolver takes a median. Raised independently by three of the five. | True of the score; false of the manuscript, which already quantified it -- but buried at the end of a long paragraph where three readers missed it. | **New Section 7**, and a new experiment. Each filter was run twice on the first sample, once returning the first survivor and once the median, holding the words fixed. Both variants answer the same queries, so only the pick differs. Under B5's words they differ on 29 of 364, the median is higher in 25 and equal in 4, never lower, 3.08-fold in geometric mean; and it *costs* on the score, 4 errors to 7, every added one an altered row. So part of the filters' good attribution score is the page order rather than the words. `paper/heldout/median_baselines.py`, 18 new tests. |
+| 2 | Pages are in ascending order. | False as stated -- only 9 of 173 whole kinetic tables are sorted -- and true of the narrower thing the paper actually claims, a query's matching rows: all 111 first-sample matching sets with more than one parsed value are ascending, none otherwise. | The wording was already the correct narrow one and was kept; the mechanical check is now in Section 7 and in a test. A referee-suggested rewrite to "pages are in ascending order" was declined. |
+| 3 | The first sample divides errors by queries *answered* and the later two by queries *asked*, with no flag. | True. | Said where the rate is defined, and Table S2 gained the first sample's rates per query asked so the three samples sit on one scale (B1 174/382, B2 43/382, B3 16/382, B5 4/382, C 17/382). |
+| 4 | Nothing records which model, version or settings produced the labels. | True, and not fixable from the data. | A Limitations bullet states it plainly: the guide, the task inputs and every label are saved, so the labels can be re-scored exactly and cannot be re-derived. It is listed in the submission guide as blocking. |
+| 5 | Annotator B was audited row by row and annotator A, who carries every primary result, was not. | True. | Stated, with what the audit found (nine labels of B contradicting the row's own words, moving B's counts from 40 and 34 to 36 and 30, difference unchanged) and what it did not cover. |
+| 6 | DLKcat is cited as a 2021 bioRxiv preprint although it was published in 2022. | True. | Promoted to the journal version, verified from bioRxiv's own record of the published DOI, with volume and pages left out because no database record returned them. |
+| 7 | GECKO 3.0 is missing. | True; the referee's attribution was not checkable here. | Added from the PubMed record (Chen et al., *Nature Protocols* 19(3):629--667, 2024) and cited where the second version is, with the fact that matters: it builds the same models from *predicted* turnover numbers. |
+| 8 | Table S3 is never cited and floats after Table S4. | True of one of them. | Table S4 is now cited where its content belongs. |
+| 9 | Figure 1 shows the resolver as it was for the first sample, and a PubMed step that was switched off. | True. | The caption names the commit, the two steps that changed afterwards, and says the PubMed search was off in all three runs. |
+| 10 | Figure 3's class mix is the first sample's and misleads for the later two. | True of the scope. | The caption says "first" and gives the later mixes: altered assays were 19 of 40 on the second sample and 13 of 15 on the third. |
+| 11 | The eligibility rule restricts the study to data-rich enzymes and the paper never says to what population its rates apply. | True. | The Methods now name the population, both keep rates (19.5% and 25.4%), which classes are under-represented, and that the ineligible pages were not kept, so the eligible set cannot be re-derived. |
+| 12 | The abstract is far too long. | True, and longer than any of them said: 535 words, not 450--520. | Cut, with the estimand caveat and the convention reversal kept because earlier rounds put them there. A 268-word version for journals with a hard cap is in `SUBMISSION_GUIDE.md`. |
+| 13 | The title and abstract say "attribution error" for a label an AI annotator assigned from row commentary. | True. | The title now reads "Commentary-labelled attribution errors", and the abstract says in the Methods block that these are not rates of established biological error. |
+| 14 | Section S3 concludes it is near-uninformative only after 253 words of it. | True of the structure; the claim that it says it should be cut is the referee's inference. | It now warns the reader at its head instead of its tail, and is kept, because it is the only audit of the 232 guard-removal edits. |
+| 15 | Line 271 (9 false refusals) contradicts line 275 (6 isozyme-only refusals). | Not a contradiction; both numbers are right and the ninth was never accounted for. | The decomposition is given: 6 isozyme-only, 2 false under the strict definition, and one where the row held back by the \kcat{} bound is itself an isozyme row. |
+| 16 | In Table 6, C has two more usable answers than C++ although the two are wrong on the same queries. | True, and not a contradiction: a row labelled isozyme-specific or unsure is neither wrong nor usable. | Said in the caption, with the cause. |
+| 17 | The scorer was modified after the run, contradicting the audit trail. | **False.** The quoted line is miscited: the sentence at that position is a reproduction instruction, and the paper's own disclosure two sections earlier already says the protocol and the scorer precede the data but cannot show that labelling preceded scoring. | None. |
+| 18 | A sample of about 97 enzymes would have let the pre-registered test fire. | **False**, and refuted in the third round: averaged over the carrier count a fresh sample would draw, the crossing is near 153 enzymes. | None; the figure is in the paper. |
+| 19 | PubChem's outage is disclosed for the first sample only. | True. | The limitation now says the host refused this address for all three samples and the PubMed search was off in all three, so no sample tested the resolver with its outside lookups working. |
+| 20 | The second sample's matching-row total is missing where the third's is given. | True. | Both are given: 961 of 1677, and 963 of 1699. |
+| 21 | The Discussion opens on "these 39 pages" as if the later samples had not run. | True. | It opens on all three. |
+
+## What is not fixed, and will not be by another round of this
+
+Every report put expert adjudication first, and they are right. No biochemist
+has checked a label against the paper the row came from; until one has, the
+paper reports rates of commentary-labelled attribution error and says so in its
+title, its abstract, its limitations and its conclusion. The 149 rows that
+decide a score in the third sample are listed for adjudication, and that list
+does not yet include a stratified check of rows labelled *usable*, which is
+where an undeclared misattribution would hide. `SUBMISSION_GUIDE.md` scopes
+that work.
+
+Also not fixed: the related-work section still rests on abstracts and says so;
+no existing retrieval pipeline was run against the benchmark; no downstream
+model was built from either arm's answers; and the median variant of each
+filter could not be scored on the two later samples, which labelled only the
+rows an arm returned.
+

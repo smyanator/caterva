@@ -386,9 +386,17 @@ def summary(lines: list[dict], judge_error, judge_usable, enzymes: list[str], dr
         out["policies"][p] = block
     for p in RIVALS:
         both = [i for i in ids if row.get((i, "C")) and row.get((i, p))]
+        # The only_* counts run over every query asked, so a query one arm
+        # refused counts for the other. The _both_answered pair restricts to
+        # the queries both arms answered, which is what the wrong_both_answered
+        # contrast below is computed on: the two differ (B2: 93 against 77),
+        # and a reader who takes the first pair for the second reads the
+        # contrast wrongly. Added 2026-12-29 after a referee did exactly that.
         block = {"both_answered": len(both),
                  "only_C_wrong": sum(wrong["C"][i] > wrong[p][i] for i in ids),
                  "only_this_wrong": sum(wrong["C"][i] < wrong[p][i] for i in ids),
+                 "only_C_wrong_both_answered": sum(wrong["C"][i] > wrong[p][i] for i in both),
+                 "only_this_wrong_both_answered": sum(wrong["C"][i] < wrong[p][i] for i in both),
                  "only_C_usable": sum(good["C"][i] > good[p][i] for i in ids),
                  "only_this_usable": sum(good["C"][i] < good[p][i] for i in ids)}
         for name, flags, over in (("wrong_per_query", wrong, ids), ("usable_per_query", good, ids),

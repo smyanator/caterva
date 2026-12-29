@@ -153,15 +153,24 @@ def third() -> None:
           key + "C_minus_C++")
     check(f"Every arm refused all {s['unanswerable']['C']['queries']} unanswerable queries", "unanswerable")
     check("Wrong only under C, both answered & "
-          + " & ".join(str(d[p]["only_C_wrong"]) if p in d else "---" for p in six) + r" \\",
-          key + "C_minus_*/only_C_wrong")
-    check("Wrong only under this arm & "
+          + " & ".join(str(d[p]["only_C_wrong_both_answered"]) if p in d else "---" for p in six) + r" \\",
+          key + "C_minus_*/only_C_wrong_both_answered")
+    check("Wrong only under this arm, both answered & "
+          + " & ".join(str(d[p]["only_this_wrong_both_answered"]) if p in d else "---" for p in six) + r" \\",
+          key + "C_minus_*/only_this_wrong_both_answered")
+    check("Wrong only under this arm, all queries & "
           + " & ".join(str(d[p]["only_this_wrong"]) if p in d else "---" for p in six) + r" \\",
           key + "C_minus_*/only_this_wrong")
-    check(f"C alone is wrong on {d['B5']['only_C_wrong']} and B5 alone on {d['B5']['only_this_wrong']}, "
-          f"C alone on {d['B3']['only_C_wrong']} and B3 alone on {d['B3']['only_this_wrong']}, and against B2, "
-          f"C alone on {d['B2']['only_C_wrong']} and B2 alone on {d['B2']['only_this_wrong']}",
-          key + "C_minus_*/only_C_wrong, only_this_wrong")
+    # The prose must use the both-answered pair. An earlier version of this
+    # check built the sentence from only_this_wrong, so it confirmed a sentence
+    # that read the all-queries counts as the both-answered ones.
+    check(f"C alone is wrong on {d['B5']['only_C_wrong_both_answered']} and B5 alone on "
+          f"{d['B5']['only_this_wrong_both_answered']}; against B3, {d['B3']['only_C_wrong_both_answered']} and "
+          f"{d['B3']['only_this_wrong_both_answered']}; against B2, {d['B2']['only_C_wrong_both_answered']} and "
+          f"{d['B2']['only_this_wrong_both_answered']}",
+          key + "C_minus_*/only_*_wrong_both_answered")
+    check(f"the rivals' counts are larger -- {d['B5']['only_this_wrong']}, {d['B3']['only_this_wrong']} and "
+          f"{d['B2']['only_this_wrong']} --", key + "C_minus_*/only_this_wrong")
     e = s["error_predicate"]
     check(f"the organism clause fires on none of the {e['rows_labelled']} labelled rows and the compound clause on one"
           if e["organism_no"] == 0 and e["compound_different"] == 1 else "THE ERROR PREDICATE HAS CHANGED",
@@ -187,6 +196,31 @@ def third() -> None:
     check(f"against B5 there are {k['pairs']} of them, the resolver's value higher in {k['resolver_higher']} and lower in "
           f"{k['resolver_lower']}, {k['geometric_mean_C_over_rival']:.2f}-fold in geometric mean",
           "value_spread.json/B5/by_quantity/kcat")
+    # Section 7: the median variant of each keyword filter (post hoc).
+    mb = json.loads((RESULTS / "heldout_median_baselines.json").read_text(encoding="utf-8"))
+    sh5, sh2 = mb["value_shift"]["B5"], mb["value_shift"]["B2"]
+    mA = mb["errors_over_queries_asked"]["annotator_A"]
+    check(f"Under B5's words the two variants return different rows on {sh5['different_row']} of "
+          f"{sh5['answered']} answered queries, and on all {sh5['both_values_parse']} both values parse: the median "
+          f"is higher in {sh5['median_is_higher']} and equal in {sh5['same_value']}, never lower, "
+          f"{sh5['geometric_mean_ratio']:.2f}-fold higher in geometric mean (median {sh5['median_ratio']:.2f}-fold",
+          "heldout_median_baselines.json/value_shift/B5")
+    check(f"B2 differs on {sh2['different_row']} of {sh2['answered']}, higher in {sh2['median_is_higher']} and equal "
+          f"in {sh2['same_value']}, {sh2['geometric_mean_ratio']:.2f}-fold in geometric mean",
+          "heldout_median_baselines.json/value_shift/B2")
+    a5, m5 = mb["annotators"]["A"]["B5-first"], mb["annotators"]["A"]["B5-median"]
+    a3, m3 = mb["annotators"]["A"]["B3-first"], mb["annotators"]["A"]["B3-median"]
+    check(f"Under B5's words the error count rises from {a5['errors']} of {a5['answered']} to {m5['errors']} "
+          f"({a5['error_percent']:.1f}\\% to {m5['error_percent']:.1f}\\%); under B3's, from {a3['errors']} of "
+          f"{a3['answered']} to {m3['errors']} ({a3['error_percent']:.1f}\\% to {m3['error_percent']:.1f}\\%)",
+          "heldout_median_baselines.json/annotators/A")
+    assert m5["error_classes"]["altered"] - a5["error_classes"]["altered"] == m5["errors"] - a5["errors"], \
+        "the added B5-median errors are no longer all altered rows"
+    assert m3["error_classes"]["altered"] - a3["error_classes"]["altered"] == m3["errors"] - a3["errors"], \
+        "the added B3-median errors are no longer all altered rows"
+    check("Errors over queries \\emph{asked} & "
+          + " & ".join(f"{mA[a]['errors']}/{mA[a]['asked']}" for a in ("B1", "B2", "B3", "B5", "C")),
+          "heldout_median_baselines.json/errors_over_queries_asked")
     g = s["agreement"]
     check(f"the same error verdict on {g['same_error_verdict']} of {g['rows']} rows and the same three labels on {g['same_three_labels']}",
           "agreement")
@@ -227,7 +261,8 @@ def second() -> None:
     check("were {altered} altered assays or preparations, {variant} variants and {tagged} tagged".format(**kinds["C"]), "error_classes_annotator_A/C")
     check("B3's 30 were {altered}, {variant} and {tagged}".format(**kinds["B3"]), "error_classes_annotator_A/B3")
     check(f"On the {s['unanswerable']['C']['queries']} unanswerable queries no policy", "unanswerable")
-    for x, where in ((d[1], "B3"), (d[2], "B5")):
+    # B3's difference left the abstract when it was shortened; B5's stayed.
+    for x, where in ((d[2], "B5"),):
         check(f"{math(x['wrong_per_query'])}", key + f"C_minus_{where}/wrong_per_query (abstract)")
         check(words(x["wrong_per_query_95"]), key + f"C_minus_{where}/wrong_per_query_95 (abstract)")
     check(f"the counts were {b['policies']['C']['wrong']} and {b['policies']['B3']['wrong']} "
@@ -299,8 +334,9 @@ def main() -> None:
 
     f, s = lambda w, k, fo=str, t="{}": add(w, FOLLOW, k, fo, t), lambda w, k, fo=str, t="{}": add(w, SUMMARY, k, fo, t)
     c3 = ans + "paired/C minus B3/"
-    f("Abstract", c3 + "both_answered", str, "On the {} queries both answered")
-    f("Abstract", c3 + "error_difference/points", one, "keyword filter was $+{}$ points ($-0.6$ to 1.3)")
+    # The abstract was shortened in the fourth referee pass and no longer
+    # carries these two; Table 4 and the Conclusion still do, and are checked.
+    f("Table 4", c3 + "both_answered", str, "& {} " + chr(92) * 2)
     f("Conclusion", c3 + "error_difference/points", one, "difference {} points, $-0.6$ to 1.3")
     f("5.2, several rows", many + "paired/C minus B3/error_difference/points", one, "the difference was {} point")
     f("5.2, several rows", many + "paired/C minus B3/error_difference/cluster_bootstrap_95", lambda r: f"$-{abs(r[0]):.1f}$ to {r[1]:.1f}", "({})")

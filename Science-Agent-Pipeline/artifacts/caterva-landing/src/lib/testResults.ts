@@ -355,7 +355,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "114 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "115 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -581,10 +581,18 @@ export const TEST_SUITES: TestSuite[] = [
         // zero difference between an arm and its own opt-in is an identity
         // rather than an estimate, and that no machine address survives in the
         // third sample's run record.
-        passed: 2219,
+        //
+        // And a fourth pass, the same day, after five external referee reports:
+        // 2237 tests, 2237 passed, 0 skipped, 0 failed, 175 s. The eighteen
+        // more hold the paper's new Section 7 to its data -- that a keyword
+        // filter returns the smallest surviving value because BRENDA lists a
+        // query's matching rows in ascending order, that taking the median
+        // survivor instead costs about a point of attribution error, and that
+        // neither finding is dressed up as a registered one.
+        passed: 2237,
         skipped: 0,
         failed: 0,
-        collected: 2219,
+        collected: 2237,
       },
     ],
   },
