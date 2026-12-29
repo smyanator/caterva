@@ -81,3 +81,60 @@ def test_no_document_claims_the_rule_removed_errors(path):
 def test_every_document_that_quotes_the_outcome_gives_the_reading(path):
     text = " ".join((ROOT / path).read_text(encoding="utf-8", errors="ignore").split())
     assert "no difference shown" in text, f"{path} quotes the third sample without its reading"
+
+
+# -- What put 0 at the end of the interval ------------------------------------
+#
+# A referee pass (2026-12-29) found the manuscript blaming that bound on the
+# sample's size. It is the clustering: with the difference confined to k of n
+# enzymes, a resample draws none of the carriers with probability (1 - k/n)^n,
+# and while that is above 0.025 the 97.5th percentile is 0 whatever the effect
+# size. The scorer computes it; these tests hold the scorer to the arithmetic
+# and the manuscript to the scorer.
+
+CLUSTERING = READING["clustering"]
+
+
+def test_the_scorer_counts_the_enzymes_the_difference_falls_in():
+    assert CLUSTERING["enzymes_the_difference_falls_in"] == 3
+    assert CLUSTERING["of_enzymes"] == SUMMARY["enzymes"] == 80
+    assert CLUSTERING["which_enzymes"] == ["2.5.1.34", "3.4.24.15", "3.5.1.25"]
+
+
+def test_the_chance_of_drawing_no_carrier_is_the_binomial_one():
+    k, n = CLUSTERING["enzymes_the_difference_falls_in"], CLUSTERING["of_enzymes"]
+    assert CLUSTERING["chance_a_resample_draws_none_of_them"] == round((1 - k / n) ** n, 4)
+    # And it is what the 10,000 resamples actually did, within sampling noise.
+    assert abs(READING["resamples_exactly_zero"]
+               - CLUSTERING["chance_a_resample_draws_none_of_them"]) < 0.01
+
+
+def test_the_interval_could_not_have_excluded_zero():
+    """The point the manuscript now makes: the pre-registered test was
+    unsatisfiable at this clustering, so its null says nothing about size."""
+    assert CLUSTERING["interval_could_exclude_zero"] is False
+    assert CLUSTERING["chance_a_resample_draws_none_of_them"] > 0.025
+    assert READING["interval_excludes_zero"] is False
+    # One carrier further apart and the test would have been free to fire.
+    n = CLUSTERING["of_enzymes"]
+    assert (1 - 4 / n) ** n < 0.025
+
+
+def test_the_manuscript_blames_the_clustering_and_not_the_sample_size():
+    tex = " ".join((ROOT / "paper/manuscript/main.tex").read_text(encoding="utf-8").split())
+    assert "too small to show a benefit of this size" not in tex, (
+        "the manuscript is back to blaming the sample's size for a bound the clustering fixes")
+    assert "neither the sample's size nor the effect's" in tex
+    assert "4.7\\% for 3 of 80" in tex
+
+
+def test_the_one_flag_contrast_is_reported_and_is_not_the_joint_one():
+    """C++ differs from C in two opt-ins, so C minus C++ cannot be read as the
+    variant rule's own effect; C+ minus C++ moves one flag."""
+    A = SUMMARY["analyses"]["primary: annotator A"]
+    joint, one_flag = A["C_minus_C++"]["wrong_per_query"], A["C+_minus_C++"]["wrong_per_query"]
+    primary = A["C_minus_C+"]["wrong_per_query"]
+    assert abs(joint - (primary + one_flag)) < 0.02, (joint, primary, one_flag)
+    tex = " ".join((ROOT / "paper/manuscript/main.tex").read_text(encoding="utf-8").split())
+    assert "C+ minus C++ is $-$1.64 points" in tex
+    assert "that is their joint effect" in tex

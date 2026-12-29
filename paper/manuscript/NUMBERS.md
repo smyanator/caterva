@@ -178,7 +178,7 @@ Each value was read from the file and found in main.tex.
 | Second sample | the counts are 36 and 30 | `paper/heldout2/posthoc.json` | annotator_B_nine_slips_corrected |
 | Second sample | in the second from 43, 17 and 16, and 11 under B5 | `paper/heldout2/posthoc.json` | enzymes_with_an_error |
 | Second sample | on 36.3% of the 267 with several | `paper/heldout2/summary.json` | analyses/A, queries with several matching rows |
-| Second sample | Of Caterva's 40 errors, B5 refused on 19, was wrong too on 17, and gave a row that was not wrong on 4 | `paper/heldout2/posthoc.json` | C_errors |
+| Second sample | of Caterva's 40 errors B5 refused on 19, was wrong too on 17, and gave a row that was not wrong on 4 | `paper/heldout2/posthoc.json` | C_errors |
 | Second sample | in 15 of the 40 | `paper/heldout2/posthoc.json` | C_errors/with_a_disclosing_note |
 | Second sample | 30 of 788 each; difference 0.00, -0.72 to 0.70 | `paper/heldout2/posthoc.json` | without_that_enzyme/C_minus_B3 |
 | Second sample | (1.40, 0.35 to 2.62) | `paper/heldout2/posthoc.json` | without_that_enzyme/C_minus_B5 |
@@ -187,6 +187,7 @@ Each value was read from the file and found in main.tex.
 | Third sample | quad percent & 13.15 & 2.91 & 2.02 & 1.90 & 2.40 & 4.05  | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/*/wrong_per_query |
 | Third sample | quad cluster 95% & 9.46--17.15 & 1.11--5.20 & 0.38--4.23 & 0.28--4.48 & 0.62--5.03 & 1.96--6.85  | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/*/wrong_per_query_95 |
 | Third sample | Usable, percent & 84.45 & 92.79 & 93.17 & 93.55 & 93.55 & 93.30  | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/*/usable_per_query |
+| Third sample | Enzymes with an error, of 80 & 41 & 11 & 6 & 6 & 8 & 16  | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/*/enzymes_with_an_error |
 | Third sample | -11.25 & -1.01 & -0.13 & & textbf{-0.51} & -2.15 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/wrong_per_query |
 | Third sample | -14.99 to -7.77 & -2.25 to 0.25 & -1.28 to 1.02 & & textbf{-1.19 to 0.00} & -3.58 to -0.99 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/wrong_per_query_95 |
 | Third sample | 9.10 & 0.76 & 0.38 & & 0.00 & 0.25 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_*/usable_per_query |
@@ -201,12 +202,20 @@ Each value was read from the file and found in main.tex.
 | Third sample | Of C's 15 remaining errors, 13 are rows the annotator calls altered, 1 a variant and 1 a wrong compound | `paper/heldout3/summary.json` | error_classes_annotator_A/C |
 | Third sample | in 5.13% of the 10,000 resamples no enzyme carrying one of the four is drawn | `paper/heldout3/summary.json` | primary_reading/resamples_exactly_zero |
 | Third sample | the result is ``no difference shown'' | `paper/heldout3/summary.json` | primary_reading/reading |
-| Third sample | the rule withheld 4 answers that were wrong, cost no coverage at all | `paper/heldout3/summary.json` | altered_withheld |
+| Third sample | The four queries lie in 3 of the 80 enzymes (EC 2.5.1.34, 3.4.24.15 and 3.5.1.25) | `paper/heldout3/summary.json` | primary_reading/clustering/which_enzymes |
+| Third sample | 4.7% for 3 of 80 | `paper/heldout3/summary.json` | primary_reading/clustering |
+| Third sample | C+ minus C++ is -1.64 points (-2.96 to -0.61) | `paper/heldout3/summary.json` | analyses/primary: annotator A/C+_minus_C++/wrong_per_query |
+| Third sample | on the 765 queries C and C++ both answered they are wrong on 15 each, 0.00 points (0.00 to 0.00), undisclosed errors are 15 either way, and all 17 queries where they differ are C refusals | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_C++/wrong_both_answered |
+| Third sample | from 41, 11 and 6, and 6 under B5, with 8 of Caterva's 15 errors on one EC number, 1.14.15.6 | `paper/heldout3/summary.json` | analyses/primary: annotator A/policies/C/errors_on_the_worst_enzyme |
+| Third sample | the rule withheld 4 answers that were wrong and cost no coverage at all | `paper/heldout3/summary.json` | altered_withheld |
 | Third sample | here the difference is -0.13 points (-1.28 to 1.02), and -1.01 (-2.25 to 0.25) against B3 | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_B3, C_minus_B5 |
 | Third sample | B2 was wrong on 13.15% of queries and on 36.0% of the 261 with several matching rows | `paper/heldout3/summary.json` | analyses/A, queries with several matching rows |
 | Third sample | C++, which also admits laboratory mutants, was wrong on 32 queries, 2.15 points more than C (-3.58 to -0.99 for C minus it) | `paper/heldout3/summary.json` | analyses/primary: annotator A/C_minus_C++ |
 | Third sample | Every arm refused all 179 unanswerable queries | `paper/heldout3/summary.json` | unanswerable |
 | Third sample | the same error verdict on 963 of 963 rows and the same three labels on 960 | `paper/heldout3/summary.json` | agreement |
+| S3, guard removal, edits recorded | 232 | `paper/results/ablation.json` | rows |
+| S3, guard removal, verdicts | 218: 209 were caught, 8 were not and 1 gave no verdict | `paper/results/ablation.json` | rows |
+| S3, guard removal, stale edits | 14 | `paper/results/ablation.json` | rows |
 
 ## Read by eye
 
@@ -236,7 +245,7 @@ Each value was read from the file and found in main.tex.
 | 5.7, the detector on C's 15 error rows | no reason for any | `Tests/row_form.py altered_enzyme` | each commentary passed through it; the chimera is named FXIa/PKA4 |
 | 2, Davidi et al. | r2 0.62; 3.5-fold | `paper/related_work_notes.md` | abstract, PMID 26951675 |
 | 3 and Table S1, bounds | kcat 1e-3 to 1e8 1/s; Km 1e-7 to 1e4 mM | `Tests/fallback_logic.py` | PLAUSIBLE_FOR_SELECTION |
-| S3, guard removal | 225; 211; 203; 7; 1; 14; 75 of 203 | `paper/results/ablation_summary.md` | Totals; By error class |
+| S3, guard removal, upkeep share | 75 of 209 | `paper/results/ablation_summary.md` | By error class, repo_integrity |
 | S3, development set | 12 pages; 5 enzymes; 413 queries | `paper/results/devset_summary.md` | page table; overall |
 | Table S4, row 1; row 2 | 82; 196 of 200 | `paper/heldout/DEVIATIONS.md` | entries 1 and 2 |
 | Table S4, row 5, answered | 44 of 45 | `paper/heldout/DEVIATIONS.md` | entry 5 |

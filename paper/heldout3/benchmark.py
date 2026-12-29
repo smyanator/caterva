@@ -396,6 +396,32 @@ def summary(lines: list[dict], judge_error, judge_usable, enzymes: list[str], dr
             diff = {i: flags["C"][i] - flags[p][i] for i in over}
             block[name], block[name + "_95"] = interval(diff, dict.fromkeys(over, 1))
         out["C_minus_" + p] = block
+
+    # ONE FLAG AT A TIME (added 2026-12-29, post hoc, descriptive). C++ differs
+    # from C in two opt-ins, so C minus C++ is their joint effect and cannot be
+    # read as the variant rule's own: the altered-enzyme rule's own difference,
+    # C minus C+, is part of it. C+ minus C++ holds `allow_altered` fixed and
+    # moves only `allow_variants`, so it is the variant rule alone. The
+    # protocol registers neither this contrast nor the enzyme counts below.
+    both = [i for i in ids if row.get((i, "C+")) and row.get((i, "C++"))]
+    block = {"both_answered": len(both),
+             "only_C+_wrong": sum(wrong["C+"][i] > wrong["C++"][i] for i in ids),
+             "only_C++_wrong": sum(wrong["C+"][i] < wrong["C++"][i] for i in ids)}
+    for name, flags, over in (("wrong_per_query", wrong, ids), ("usable_per_query", good, ids),
+                              ("wrong_both_answered", wrong, both)):
+        diff = {i: flags["C+"][i] - flags["C++"][i] for i in over}
+        block[name], block[name + "_95"] = interval(diff, dict.fromkeys(over, 1))
+    out["C+_minus_C++"] = block
+
+    # How few enzymes carry the errors, as Table 3 reports for the first
+    # sample: every interval above resamples enzymes, so a rate resting on six
+    # of them is a different thing from the same rate spread over sixty.
+    for p in POLICIES:
+        carriers = {ec[i] for i in ids if wrong[p][i]}
+        worst = max((sum(1 for i in ids if wrong[p][i] and ec[i] == e), e)
+                    for e in carriers) if carriers else (0, None)
+        out["policies"][p]["enzymes_with_an_error"] = len(carriers)
+        out["policies"][p]["errors_on_the_worst_enzyme"] = {"ec": worst[1], "errors": worst[0]}
     return out
 
 
@@ -476,6 +502,29 @@ def score(data: Path) -> int:
             "reading": ("refusing lowers the error rate"
                         if high < 0 else "refusing raises the error rate"
                         if low > 0 else "no difference shown"),
+        }
+        # WHAT PUT 0 AT THE END OF THE INTERVAL (added 2026-12-29, after a
+        # referee pass). Not the sample's size and not the effect's size: the
+        # number of ENZYMES the discordant queries fall in. A resample that
+        # draws none of the k carriers among n enzymes gives exactly 0, and it
+        # does so with probability (1 - k/n)^n however large the effect inside
+        # those enzymes is. For k = 3 of n = 80 that is 4.7%, above the 2.5%
+        # the 97.5th percentile needs, so the pre-registered rule could not
+        # have fired at ANY effect size; from k = 4 it is 1.7% and can. This
+        # is printed so the paper cannot mis-diagnose its own null again.
+        carriers = sorted({ec_of[i] for i in sorted(ec_of)
+                           if int(bool(row_of.get((i, "C"))) and is_error(a[i, row_of[i, "C"]]))
+                           != int(bool(row_of.get((i, p))) and is_error(a[i, row_of[i, p]]))})
+        none_drawn = (1 - len(carriers) / len(enzymes)) ** len(enzymes)
+        primary_wrong["clustering"] = {
+            "enzymes_the_difference_falls_in": len(carriers),
+            "of_enzymes": len(enzymes),
+            "which_enzymes": carriers,
+            "chance_a_resample_draws_none_of_them": round(float(none_drawn), 4),
+            "interval_could_exclude_zero": bool(none_drawn < 0.025),
+            "why": ("With this many carriers the 97.5th percentile is 0 whatever the effect size"
+                    if none_drawn >= 0.025 else
+                    "Enough carriers that the interval is free to exclude 0"),
         }
     out["primary_reading"] = primary_wrong
     many = [x for x in lines if int(x["matching_rows"]) > 1]

@@ -9,6 +9,7 @@ one does not. Numbers read by a person from a text file are listed apart.
 """
 from __future__ import annotations
 
+import collections
 import csv
 import json
 import re
@@ -19,7 +20,8 @@ RESULTS = HERE.parent / "results"
 TEX = " ".join((HERE / "main.tex").read_text(encoding="utf-8").split())
 FOLLOW, SUMMARY = "heldout_followup.json", "heldout_summary.json"
 DATA = {n: json.loads((RESULTS / n).read_text(encoding="utf-8")) for n in
-        (FOLLOW, SUMMARY, "heldout_page_enumeration.json", "heldout_run_meta.json", "devset_summary.json", "heldout_keyword_baselines.json")}
+        (FOLLOW, SUMMARY, "heldout_page_enumeration.json", "heldout_run_meta.json", "devset_summary.json",
+         "heldout_keyword_baselines.json", "ablation.json")}
 POLICIES = ("B1", "B2", "B3", "B5", "C")
 LINES: list[str] = []
 MISSING: list[str] = []
@@ -80,6 +82,8 @@ def third() -> None:
     check(r"\quad cluster 95\% & " + " & ".join("{:.2f}--{:.2f}".format(*P[p]["wrong_per_query_95"]) for p in six) + r" \\",
           key + "policies/*/wrong_per_query_95")
     check("Usable, percent & " + " & ".join(two(P[p]["usable_per_query"]) for p in six) + r" \\", key + "policies/*/usable_per_query")
+    check("Enzymes with an error, of 80 & " + " & ".join(str(P[p]["enzymes_with_an_error"]) for p in six) + r" \\",
+          key + "policies/*/enzymes_with_an_error")
     d = {p: A["C_minus_" + p] for p in ("B2", "B3", "B5", "C+", "C++")}
     check(f"{two(d['B2']['wrong_per_query'])} & {two(d['B3']['wrong_per_query'])} & {two(d['B5']['wrong_per_query'])} & & "
           f"\\textbf{{{two(d['C+']['wrong_per_query'])}}} & {two(d['C++']['wrong_per_query'])}", key + "C_minus_*/wrong_per_query")
@@ -114,7 +118,24 @@ def third() -> None:
     check(f"in {pr['resamples_exactly_zero'] * 100:.2f}\\% of the {s['draws']:,} resamples no enzyme carrying one of "
           f"the four is drawn", "primary_reading/resamples_exactly_zero")
     check(f"the result is ``{pr['reading']}''", "primary_reading/reading")
-    check(f"the rule withheld {w['queries']} answers that were wrong, cost no coverage at all", "altered_withheld")
+    cl = pr["clustering"]
+    check(f"The four queries lie in {cl['enzymes_the_difference_falls_in']} of the {cl['of_enzymes']} enzymes "
+          f"(EC {', '.join(cl['which_enzymes'][:-1])} and {cl['which_enzymes'][-1]})",
+          "primary_reading/clustering/which_enzymes")
+    check(f"{cl['chance_a_resample_draws_none_of_them'] * 100:.1f}\\% for "
+          f"{cl['enzymes_the_difference_falls_in']} of {cl['of_enzymes']}", "primary_reading/clustering")
+    one_flag = A["C+_minus_C++"]
+    check(f"C+ minus C++ is {two(one_flag['wrong_per_query'])} points ({ends(one_flag['wrong_per_query_95'])})",
+          key + "C+_minus_C++/wrong_per_query")
+    check(f"on the {d['C++']['both_answered']} queries C and C++ both answered they are wrong on "
+          f"{P['C']['wrong']} each, {two(d['C++']['wrong_both_answered'])} points "
+          f"({ends(d['C++']['wrong_both_answered_95'])}), undisclosed errors are {u['C++']['undisclosed']} either way, "
+          f"and all {d['C++']['only_this_wrong']} queries where they differ are C refusals",
+          key + "C_minus_C++/wrong_both_answered")
+    check(f"from 41, 11 and 6, and 6 under B5, with {P['C']['errors_on_the_worst_enzyme']['errors']} of Caterva's "
+          f"{P['C']['wrong']} errors on one EC number, {P['C']['errors_on_the_worst_enzyme']['ec']}",
+          key + "policies/C/errors_on_the_worst_enzyme")
+    check(f"the rule withheld {w['queries']} answers that were wrong and cost no coverage at all", "altered_withheld")
     check(f"here the difference is {two(d['B5']['wrong_per_query'])} points ({words(d['B5']['wrong_per_query_95'])}), and "
           f"{two(d['B3']['wrong_per_query'])} ({words(d['B3']['wrong_per_query_95'])}) against B3", key + "C_minus_B3, C_minus_B5")
     many = s["analyses"]["A, queries with several matching rows"]
@@ -181,7 +202,7 @@ def second() -> None:
     many = s["analyses"]["A, queries with several matching rows"]
     check(f"on {many['policies']['B2']['wrong_per_query']:.1f}\\% of the {many['queries']} with several", "analyses/A, queries with several matching rows")
     e = post["C_errors"]
-    check(f"Of Caterva's {e['all']} errors, B5 refused on {e['B5_refused']}, was wrong too on {e['B5_wrong_too']}, and gave a row "
+    check(f"of Caterva's {e['all']} errors B5 refused on {e['B5_refused']}, was wrong too on {e['B5_wrong_too']}, and gave a row "
           f"that was not wrong on {e['B5_gave_a_row_that_is_not_wrong']}", "C_errors", "posthoc.json")
     check(f"in {e['with_a_disclosing_note']} of the {e['all']}", "C_errors/with_a_disclosing_note", "posthoc.json")
     w = post["without_that_enzyme"]
@@ -333,6 +354,21 @@ def main() -> None:
 
     second()
     third()
+
+    # S3, guard removal: counted from the experiment's own rows, so that
+    # re-running it cannot leave the paragraph behind (it did once).
+    verdicts = collections.Counter(r.get("verdict") for r in DATA["ablation.json"]["rows"].values())
+    applied = sum(n for v, n in verdicts.items() if v != "patch_did_not_apply")
+    add("S3, guard removal, edits recorded", "ablation.json", "rows",
+        lambda rows: str(len(rows)), "The project records {} source edits")
+    add("S3, guard removal, verdicts", "ablation.json", "rows",
+        lambda _: f"{applied}: {verdicts['caught']} were caught, {verdicts['not_caught']} were not "
+                  f"and {verdicts['error']} gave no verdict",
+        "The edit still applied for {}.")
+    add("S3, guard removal, stale edits", "ablation.json", "rows",
+        lambda _: str(verdicts["patch_did_not_apply"]),
+        "is among the {} that no longer applied")
+
     if MISSING:
         raise SystemExit("not found in main.tex:\n" + "\n".join(MISSING))
     by_hand = [
@@ -360,7 +396,7 @@ def main() -> None:
         ("5.7, the detector on C's 15 error rows", "no reason for any", "Tests/row_form.py altered_enzyme", "each commentary passed through it; the chimera is named FXIa/PKA4"),
         ("2, Davidi et al.", "r2 0.62; 3.5-fold", "paper/related_work_notes.md", "abstract, PMID 26951675"),
         ("3 and Table S1, bounds", "kcat 1e-3 to 1e8 1/s; Km 1e-7 to 1e4 mM", "Tests/fallback_logic.py", "PLAUSIBLE_FOR_SELECTION"),
-        ("S3, guard removal", "225; 211; 203; 7; 1; 14; 75 of 203", "paper/results/ablation_summary.md", "Totals; By error class"),
+        ("S3, guard removal, upkeep share", "75 of 209", "paper/results/ablation_summary.md", "By error class, repo_integrity"),
         ("S3, development set", "12 pages; 5 enzymes; 413 queries", "paper/results/devset_summary.md", "page table; overall"),
         ("Table S4, row 1; row 2", "82; 196 of 200", "paper/heldout/DEVIATIONS.md", "entries 1 and 2"),
         ("Table S4, row 5, answered", "44 of 45", "paper/heldout/DEVIATIONS.md", "entry 5"),

@@ -563,10 +563,19 @@ export const TEST_SUITES: TestSuite[] = [
         // test_heldout_followup.py's assertion that the effector reader
         // itself never counts a tag as a compound the assay added -- the
         // guard the ablation found no test was holding.
-        passed: 2205,
+        //
+        // Measured again on 2026-12-29, same form: 2210 tests, 2210 passed, 0
+        // skipped, 0 failed, 104 s. The five more hold the third sample's
+        // primary interval to the reason its upper end is zero -- the
+        // difference falls in 3 of 80 enzymes, so the pre-registered test
+        // could not have fired at any effect size -- and the one-flag
+        // contrast that separates the variant rule from the altered-enzyme
+        // rule, after a second referee pass found the manuscript blaming the
+        // sample's size instead.
+        passed: 2210,
         skipped: 0,
         failed: 0,
-        collected: 2205,
+        collected: 2210,
       },
     ],
   },
