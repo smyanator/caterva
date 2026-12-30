@@ -20,6 +20,7 @@ Read by `Tests/brenda_client.py` `fetch_brenda_html` when
 | file | source | fetched | sha256 of the uncompressed page |
 |---|---|---|---|
 | brenda_2.7.1.1.html.gz | https://www.brenda-enzymes.org/enzyme.php?ecno=2.7.1.1 | 2026-09-28 | 3a69b492abcd7253b301d7a002f60d52a971ba9352a3a2559ec5f12f5060ef91 |
+| brenda_2.7.11.24.html.gz | https://www.brenda-enzymes.org/enzyme.php?ecno=2.7.11.24 | 2026-12-27 | 825b769b7b95e13abd5dcc70cf69852e23a2df2ee2ff26510fc42605f0662425 |
 | brenda_reference_2.7.1.1_641068.html.gz | https://www.brenda-enzymes.org/literature.php?e=2.7.1.1&r=641068 | 2026-10-17 | 71fac47bc48e1ce9454639cc75ff871c2893f7dda1c0ce4ef75d9932b62215fe |
 | brenda_reference_2.7.1.1_739603.html.gz | https://www.brenda-enzymes.org/literature.php?e=2.7.1.1&r=739603 | 2026-10-17 | 0857c7d6843a94a6f9c6ea2955efe84b8db432a97eb1e6e31219507ee6c4b2bf |
 | brenda_reference_2.7.1.1_640237.html.gz | https://www.brenda-enzymes.org/literature.php?e=2.7.1.1&r=640237 | 2026-10-17 | a5bc9b1f76b3ca069dea1a828b0aa2e738f516d8ba6070ae651f3d4f4447f932 |
@@ -42,9 +43,32 @@ data are licensed CC BY 4.0; cite BRENDA (Chang et al. 2021, Nucleic Acids
 Res. 49:D498, doi:10.1093/nar/gkaa1025) with any value taken from them.
 To refresh: fetch the URL again, gzip it here, update the hash and date.
 
-Every API-test payload is hexokinase, EC 2.7.1.1, or has no EC number at
-all, so this one page is the only BRENDA page the API tests read. The
-recorder below refuses to finish if a payload fetched any BRENDA page live.
+Nearly every API-test payload is hexokinase, EC 2.7.1.1, or has no EC
+number at all. One is not: `gapClassification.test.ts` sends "michaelis
+menten kinetics for a MAP kinase cascade", which the reader resolves to EC
+2.7.11.24, and that page is 4.58 MB. It was fetched live until 2026-12-27,
+and when BRENDA slowed down it took longer than the suite's 60 s hang guard
+and failed the job three times in a row, on three heads whose diffs touched
+nothing the API server runs. It is recorded here now, for the same reason
+the hexokinase page is. The recorder below refuses to finish if a payload
+fetched any BRENDA page live.
+
+Recording that page left one live request behind it. With the page in hand,
+the runner resolves EC 2.7.11.24 and then asks UniProt for the reviewed
+human accession of that EC -- a request the earlier recording never saw,
+because the live BRENDA fetch it followed was what the tests used to do. It
+was recorded on 2026-12-27 as an EC-only payload, the one the API server
+sends once the EC is known.
+
+Running the whole suite that day with `CATERVA_HTTP_RECORD` pointed at an
+empty directory -- the test that settles the question, because it writes a
+file for every request that goes live -- then showed two more payloads the
+November recording had missed, both from `frontDoorCoverage.test.ts`:
+hexokinase with an EC and no substrate, and `map kinase` with the substrate
+`negative feedback`. The second is the only payload in the suite that
+reaches PubMed: with no EC resolved and no BRENDA row to match, the runner
+falls back to a literature search (two esearches and an esummary). Both are
+recorded, and the same empty-directory run now writes nothing at all.
 
 ## Everything else the runner asks (`CATERVA_HTTP_RECORDED`, `http/`)
 
@@ -108,7 +132,7 @@ one (not gzip, truncated, not JSON, no status or body) is treated as
 absent: the request goes live and a `RuntimeWarning` names the file. Re-run
 the recorder to replace it.
 
-**Which requests, and why.** `MANIFEST.json` lists the 13 runner payloads
+**Which requests, and why.** `MANIFEST.json` lists the 16 runner payloads
 the API tests send, the test files that send each one, the recordings each
 one needs and the answer the live run gave (value, citation, taxon id).
 They were found by running every API test file with `CATERVA_PYTHON` pointed

@@ -10,21 +10,21 @@ Each row of the experiment takes one guard, removes it from the source with a re
 
 | quantity | n |
 |---|---:|
-| set files (`docs/mutations/adr-*.json`) | 55 |
-| set files with at least one mutation | 54 |
-| set files whose baseline was run | 55 |
-| sets with mutations whose unmodified test command was green on unmutated source | 52 |
+| set files (`docs/mutations/adr-*.json`) | 56 |
+| set files with at least one mutation | 55 |
+| set files whose baseline was run | 56 |
+| sets with mutations whose unmodified test command was green on unmutated source | 53 |
 | sets with at least one mutation judged with an adapted command or environment (see below) | 3 |
 | mutations judged with an adapted command or environment | 18 |
-| mutations recorded in the set files | 225 |
-| mutations with a result row | 225 |
-| patch applied (source changed and the test command was run) | 211 |
-| caught | 203 |
-| not caught | 7 |
+| mutations recorded in the set files | 232 |
+| mutations with a result row | 232 |
+| patch applied (source changed and the test command was run) | 218 |
+| caught | 209 |
+| not caught | 8 |
 | patch did not apply (stale set file; nothing mutated) | 14 |
 | error / no verdict (baseline not green, suite did not run, crash, timeout) | 1 |
-| caught, as a share of mutations with a verdict (caught + not caught = 210) | 96.7% |
-| caught, as a share of all recorded mutations (225) | 90.2% |
+| caught, as a share of mutations with a verdict (caught + not caught = 217) | 96.3% |
+| caught, as a share of all recorded mutations (232) | 90.1% |
 | mutations whose test run itself modified tracked files (reverted with `git checkout`, see below) | 2 |
 | mutations after which the tree could not be restored | 0 |
 
@@ -46,9 +46,10 @@ The class of each mutation was assigned by hand, one row at a time, in `paper/ex
 | unit / plumbing (`unit_or_plumbing`) | 21 | 19 | 19 | 0 | 2 | 0 | 19/19 |
 | other: model analysis numerics (sensitivity, steady state), not literature (`model_analysis`) | 21 | 19 | 19 | 0 | 2 | 0 | 19/19 |
 | other: repository integrity (licences, attribution, public claims, doc counts, CI, guards of guards) (`repo_integrity`) | 84 | 81 | 75 | 6 | 3 | 0 | 75/81 |
-| **all** | **225** | **211** | **203** | **7** | **14** | **1** | **203/210** |
+| UNCLASSIFIED (`UNCLASSIFIED`) | 7 | 7 | 6 | 1 | 0 | 0 | 6/7 |
+| **all** | **232** | **218** | **209** | **8** | **14** | **1** | **209/217** |
 
-## Not caught (7)
+## Not caught (8)
 
 The patch applied, the suite ran, and every test passed with the guard removed.
 
@@ -61,6 +62,7 @@ The patch applied, the suite ran, and every test passed with the guard removed.
 | adr-0099-plain-asserts-quoted-cites.json | T2 | repo_integrity | `docs/REMOVE_CONFIDENTIAL_FROM_HISTORY.md` | one of the two quoted claims is removed (the exemption stays justified) | not caught, correctly | all 8 tests passed with the mutation applied. Either the behaviour is untested, or the branch cannot fail. |
 | adr-0119-confirm-the-system.json | Y4 | wrong_enzyme | `src/cli/suggestResolveCommand.ts` | the parser stops refusing a question that names nothing | (none recorded) | all 17 tests passed with the mutation applied. Either the behaviour is untested, or the branch cannot fail. |
 | adr-0151-the-front-page-the-guard-never-looked-at.json | F2 | repo_integrity | `Tests/pytest.ini` | Tests/pytest.ini loses `pythonpath = . ..` | caught (from Tests/ only) | all 31 tests passed with the mutation applied. Either the behaviour is untested, or the branch cannot fail. |
+| adr-0183-what-the-resolver-reads-in-a-row.json | D1 | UNCLASSIFIED | `Tests/compound_names.py` | fault 5: the hyphen after a stereo letter is folded away again, so D-CMP is dCMP | caught by TestDCmpIsNotDcmp | all 47 tests passed with the mutation applied. Either the behaviour is untested, or the branch cannot fail. |
 
 ## Patch did not apply (14)
 
@@ -171,18 +173,19 @@ The test command of each set on unmutated source. A set whose baseline is not gr
 | adr-0174-the-empty-organism-lookup-reported-a-cross-species-minimum.json | 0174 | test_count | yes | 0 | 2 | 0 | 2.93 | 2 |  |
 | adr-0175-a-threshold-finer-than-the-method.json | 0175 | test_count | yes | 0 | 181 | 0 | 129.86 | 21 |  |
 | adr-0176-the-frontier-carries-a-buffer-axis.json | 0176 | test_count | yes | 0 | 66 | 0 | 4.5 | 7 |  |
+| adr-0183-what-the-resolver-reads-in-a-row.json | 0183 | test_count | yes | 0 | 47 | 0 | 1.31 | 7 |  |
 
 ## Environment
 
-- git_head: `bb8893dacf26797ec28b2697dd7296bb0ef18ac3`
+- git_head: `80ecf8c6b1f6a4f059c677318ec974d5235613f9`
 - jest: `29.7.0`
 - node: `v22.24.0`
-- platform: `Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39`
+- platform: `Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39`
 - pytest: `pytest 9.1.1`
 - python: `Python 3.13.18`
 - vitest: `vitest/4.1.11 linux-x64 node-v22.24.0`
 - per-command timeout: 900 s
 - network: denied: HTTP(S)_PROXY points every test command at a local proxy that answers 403 to all requests
-- outbound requests the test commands attempted and were refused locally, by host (summed over completed invocations of this script): eutils.ncbi.nlm.nih.gov (3386), pubchem.ncbi.nlm.nih.gov (158), www.brenda-enzymes.org (102)
+- outbound requests the test commands attempted and were refused locally, by host (summed over completed invocations of this script): eutils.ncbi.nlm.nih.gov (3386), pubchem.ncbi.nlm.nih.gov (268), www.brenda-enzymes.org (102)
 - `import caterva` resolved to: `<repo>/caterva/__init__.py`
-- summed runtime of all recorded test-command invocations: 4327 s
+- summed runtime of all recorded test-command invocations: 4338 s

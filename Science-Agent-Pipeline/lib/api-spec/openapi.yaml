@@ -198,6 +198,16 @@ components:
             USABLE and uncertified. BRENDA does not require curators to write
             "wild-type", so an unlabelled mutant still passes regardless of
             this flag.
+        allowAltered:
+          type: boolean
+          default: false
+          description: >
+            Permit a measured parameter from a row that says it measured an
+            ALTERED enzyme -- tagged, fused, truncated, chimeric, chemically
+            modified, or a named variant -- when no other row is left. Off by
+            default (ADR 0184): the refusal lists those rows, their values and
+            what each measured. The result then describes that altered enzyme,
+            not the enzyme as found. A mutant needs allowVariants.
         physiologicalReference:
           type: object
           description: >

@@ -71,6 +71,8 @@ import re
 
 from pydantic import BaseModel
 
+from row_form import _NEGATED, _TAKEN_OFF, TAG_IS_GONE
+
 #: Immobilisation. `immobiized` is BRENDA's own typo, present in the LDH
 #: turnover fixture; it is matched because the corpus contains it, not to be
 #: charitable about spelling.
@@ -93,12 +95,14 @@ _IMMOBILISED_RE = re.compile(
 #: tagged construct's constant was served with no sentence anywhere saying
 #: so. `(?<!un)` keeps "untagged" -- an explicit NATIVE marker below -- out.
 _TAGGED_RE = re.compile(
-    r"\bhis[- ]?tag(?:ged)?\b|\b(?:6x|hexa)[- ]?his\b|\bgst[- ]?(?:tag|fusion)"
+    r"\b(?:poly-?|hexa-?|6x-?)?(?:his|histidine)\d*[- ]?tag+(?:g*ed)?\b" + TAG_IS_GONE +
+    r"|\b(?:6x|hexa)[- ]?his\b(?![- ]?tag)"
+    r"|\bgst[- ]?(?:tag|fusion)|\b[nc]-?term(?:inal(?:ly)?)?\.?\s+tag(?:g*ed)?\b" + TAG_IS_GONE +
     r"|\bmbp[- ]?fusion\b|\bstrep[- ]?tag\b|\bflag[- ]?tag\b"
     r"|\bfusion\s+protein\b"
     r"|\b(?:poly)?histidine[- ]?tag(?:ged)?\b|\bpoly[- ]?his[- ]?tag(?:ged)?\b"
-    r"|\b(?:n|c)-?term(?:inal|inus|inally)?\s+(?:\w+[- ]?)?(?<!un)tag(?:ged)?\b"
-    r"|(?<!un)\btag(?:ged)?\s+at\s+(?:the\s+)?(?:n|c)-?term\w*"
+    r"|\b(?:n|c)-?term(?:inal|inus|inally)?\s+(?:\w+[- ]?)?(?<!un)tag(?:ged)?\b" + TAG_IS_GONE +
+    r"|(?<!un)\btag(?:ged)?\s+at\s+(?:the\s+)?(?:n|c)-?term\w*" + TAG_IS_GONE +
     r"|\b(?:sumo|trx|thioredoxin|nusa|cbd)[- ]?fusion\b",
     re.IGNORECASE,
 )
@@ -222,6 +226,12 @@ def classify(commentary: str | None) -> PreparationVerdict:
         ("native", _NATIVE_RE),
     ):
         match = pattern.search(commentary)
+        if match and status == "tagged":
+            # "after cleavage of the GST-tag", "without His-tag" (as
+            # row_form.construct_of reads them).
+            before = commentary[max(0, match.start() - 40):match.start()]
+            if _NEGATED.search(before) or _TAKEN_OFF.search(before):
+                continue
         if match:
             return PreparationVerdict(
                 status=status,

@@ -89,6 +89,12 @@ NOT_FOUND_REASONS = {
         "every row BRENDA holds for this constant measured a protein variant, "
         "and variants are withheld (ADR 0029)"
     ),
+    "altered_withheld": (
+        "every row left for this constant measured an altered enzyme (tagged, "
+        "fused, truncated, chemically modified or a named variant), not the "
+        "enzyme as found, and an alteration can change the constant, so none "
+        "is used (ADR 0184)"
+    ),
     "mutant_not_found": (
         "the mutant asked for has no row of its own for this constant, and "
         "the wild-type enzyme's rows are not a mutant's constant, so none is used"
@@ -107,6 +113,7 @@ _WITHHELD_LISTS = {
     "mode_withheld": ("modes_available", "the rows state", "; "),
     "variant_withheld": ("variant_candidates_available", "the variants", ", "),
     "implausible_withheld": ("implausible_values", "the values", "; "),
+    "altered_withheld": ("altered_values_available", "the rows", "; "),
     "mutant_not_found": ("variant_candidates_available", "the mutant", ", "),
     # A not_found that found rows and dropped every one as a computation
     # names them; a not_found that found nothing leaves the list empty and
@@ -116,9 +123,9 @@ _WITHHELD_LISTS = {
 
 FOUND_SOURCES = frozenset({"brenda_exact", "brenda_cross_species"})
 #: Outcomes in which the resolver found rows for the model's isoform or
-#: mode question and refused every one: `caterva compose` reports these as
+#: mode question, or of an altered enzyme only, and refused every one: `caterva compose` reports these as
 #: values returned and not used, not as values that do not exist.
-WITHHELD_SOURCES = frozenset({"isoform_withheld", "mode_withheld"})
+WITHHELD_SOURCES = frozenset({"isoform_withheld", "mode_withheld", "altered_withheld"})
 
 
 def citation_text(citation: Any) -> Optional[str]:
@@ -170,6 +177,8 @@ def citation_text(citation: Any) -> Optional[str]:
 
 #: How many compound names a not-found reason lists before "and N more".
 NAMES_LISTED = 12
+#: How many withheld rows, each with what it measured, before "and N more".
+ROWS_LISTED = 6
 
 
 def _table_of(quantity: str, table: Optional[str]) -> Optional[str]:
@@ -237,6 +246,9 @@ def to_parameter_source(
             reason = ("every row BRENDA holds for this constant names an isozyme, a wild-type protein "
                       "in its own right, and a named isozyme's row is taken only when --isoform names it")
             what = "the isozymes"
+        if source == "altered_withheld" and len(withheld) > ROWS_LISTED:
+            # Each names a value, what it measured and a reference: long.
+            withheld = [*withheld[:ROWS_LISTED], f"and {len(withheld) - ROWS_LISTED} more"]
         if source == "not_found" and withheld:
             # Rows were found; every one states a COMPUTED value. "Nothing
             # found" would report that as an unmeasured enzyme, which is a
@@ -331,6 +343,7 @@ def mode_default_of(result: Any) -> Optional[dict]:
         "model_substrate": getattr(default, "model_substrate", None),
         "row": dict(row) if row else None,
         "modes_available": tuple(getattr(default, "modes_available", ()) or ()),
+        "altered_values": tuple(getattr(default, "altered_values", ()) or ()),
     }
 
 

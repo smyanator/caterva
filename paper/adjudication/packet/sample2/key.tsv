@@ -1,0 +1,326 @@
+id	tier	query_id	row_id	returned_by	withheld_by_refusal	A_organism	A_compound	A_status	A_note	B_organism	B_compound	B_status	B_note	reference_id
+M6b6953c736b5a5e9	decides a score	3.4.14.9:ki:a1	3.4.14.9:ki:p2	B2 B3 B5 C		yes	same	usable		yes	same	variant		647186
+M10ebf26025c42157	decides a score	2.3.1.4:kcat:a2	2.3.1.4:kcat:p17	B2		yes	same	variant	point mutant Y174F	yes	same	usable		686750
+Mdfe30b76e4bc1a2b	decides a score	1.16.1.8:kcat:a3	1.16.1.8:kcat:p4	B2 C		yes	same	variant	polymorphic variant I22/S175	yes	same	usable	I22/S175 is the natural reference allele, not a mutant	657920
+Mb3eb44350600733d	decides a score	7.2.2.2:km:a5	7.2.2.2:km:p23	B2 B3 B5 C		yes	same	tagged	His-tagged YCF1 in vesicles	yes	same	isozyme	His-tagged YCF1	289186
+Ma2ec3756bc5c3677	decides a score	3.2.1.82:kcat:a2	3.2.1.82:kcat:p3	C		yes	same	isozyme	PGI form	yes	same	usable	PGI isoform	695666
+M16b7ad017a1e1c05	decides a score	6.1.1.23:km:a5	6.1.1.23:km:p7	B2 B3 B5 C		yes	same	usable		yes	same	variant		746252
+M336b28639fed2d2e	decides a score	3.4.11.4:kcat:a4	3.4.11.4:kcat:p1	B2 B3 B5 C		yes	same	usable	calculated from measured data not predicted	yes	same	computed	commentary says calculated value	684043
+M922bf49aa4198fcd	decides a score	1.16.1.8:km:a3	1.16.1.8:km:p8	B2 C		yes	same	variant	polymorphic variant I22/S175	yes	same	usable	I22/S175 is the natural reference allele, not a mutant	657920
+Ma8b51f5313369387	decides a score	2.7.1.3:kcat:a5	2.7.1.3:kcat:p8	B2 B3 B5 C		yes	same	isozyme	ketohexokinase-C isoform	yes	same	usable	ketohexokinase-C isoform	641285
+M6120eaf7031bedf2	decides a score	2.3.1.17:ki:a1	2.3.1.17:ki:p12	B2 B3 B5 C		yes	same	usable		yes	same	variant		756429
+M6ed8a844c732a181	decides a score	3.4.11.4:km:a3	3.4.11.4:km:p2	B2 B3 B5 C		yes	same	computed	stated as a calculated value	yes	same	tagged	value calculated	684043
+Mf6efc8a9280e1b2b	decides a score	1.16.1.8:kcat:a1	1.16.1.8:kcat:p3	B2 C		yes	same	variant	polymorphic variant I22/S175	yes	same	usable	I22/S175 is the natural reference allele, not a mutant	657920
+M7210107fb75bfca3	decides a score	2.7.4.33:km:a2	2.7.4.33:km:p4	B2 B3 B5 C		yes	same	usable		yes	same	variant		719681
+Mf61b775f887360c8	decides a score	1.16.1.8:km:a1	1.16.1.8:km:p4	B2 C		yes	same	variant	polymorphic variant I22/S175	yes	same	usable	I22/S175 is the natural reference allele, not a mutant	657920
+Mdc2c1b39335e4990	decides a score	2.7.1.157:kcat:a1	2.7.1.157:kcat:p18	B2		yes	same	variant	point mutant F444H	yes	same	usable		721309
+M7989064ecf478f28	decides a score	3.4.16.4:km:a4	3.4.16.4:km:p24	B2 B3 B5		yes	same	isozyme	lysozyme releasable enzyme form named	yes	same	usable	lysozyme-released preparation only	36281, 36287
+M6c90c6968ee9e8ac	decides a score	1.16.1.8:km:a4	1.16.1.8:km:p2	B2 C		yes	same	variant	polymorphic variant I22/S175	yes	same	usable	I22/S175 is the natural reference allele, not a mutant	657920
+Ma1b6f6dfff72fc0b	decides a score	7.2.2.2:km:a3	7.2.2.2:km:p19	B2		yes	same	variant	point mutant S251A	yes	same	isozyme		698806
+M6ef525c548ebceb0	decides a score	1.16.3.1:km:a1	1.16.3.1:km:p115	C		yes	same	usable	levomepromazine taken as cosubstrate electron acceptor	yes	same	altered	levomepromazine present	672518
+M15d56af9ad9796ee	decides a score	3.4.16.4:km:a1	3.4.16.4:km:p40	B3 B5 C		yes	same	usable		yes	same	isozyme		650206
+M38fe0a38b451facd	labelled usable	2.7.1.157:km:a5	2.7.1.157:km:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable		659130
+M660ba51cd5303b4b	decides a score	4.1.1.29:km:a2	4.1.1.29:km:p13	B2 B3 B5 C		yes	same	isozyme	minor enzyme form	yes	same	isozyme	minor enzyme form	4244
+Mfad803a08018c201	decides a score	2.1.1.164:km:a3	2.1.1.164:km:p1	B2		yes	same	variant	mutant H140A	yes	same	variant	point mutant H140A	698786
+Md8f849c6be8e9b83	annotator A audit	1.14.18.2:km:a2	1.14.18.2:km:p2	B2 B3 B5		yes	same	usable		yes	same	usable		639321
+M43086a4cad09347e	decides a score	1.1.1.274:kcat:a5	1.1.1.274:kcat:p7	B3 B5		yes	same	isozyme	isoenzyme A	yes	same	isozyme	isoenzyme A	440311
+M216dc41c9e47eda2	decides a score	1.1.1.274:kcat:a1	1.1.1.274:kcat:p4	C		yes	same	isozyme	YafB form named	yes	same	isozyme	YafB one of two reductases	669104
+M15696d72cf583180	labelled usable	5.3.1.12:ki:a3	5.3.1.12:ki:p3	B2 B3 B5 C		yes	same	usable		yes	same	usable		690912
+M6c6572698c3f89be	labelled usable	7.2.2.1:km:a3	7.2.2.1:km:p12	B2 B3 B5		yes	same	usable	biphasic affinity is not an assay alteration	yes	same	usable		656056
+M20be11d2d0b378f8	annotator A audit	3.1.15.1:km:a5	3.1.15.1:km:p5	B2 B3 B5 C		yes	same	usable		yes	same	usable		714122
+M8479b0834f3aac34	decides a score	1.16.1.8:kcat:a5	1.16.1.8:kcat:p2	B2 C		yes	same	variant	variant I22/S175	yes	same	variant	sequence variant I22/S175	657920
+M886958ac214bf1f7	labelled usable	1.16.3.1:km:a3	1.16.3.1:km:p14	B2 B3 B5 C		yes	same	usable		yes	same	usable		438006
+Mde86579089897fcc	decides a score	2.7.1.3:km:a3	2.7.1.3:km:p44	B2 B3 B5 C		yes	same	isozyme	ketohexokinase-C isoform	yes	same	isozyme	ketohexokinase-C isoform named	641285
+Mbdc3627942323551	labelled usable	4.4.1.28:ki:a2	4.4.1.28:ki:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable	Ki own inhibitor	34507
+M67c84dcccd0b43ec	decides a score	1.2.1.105:km:a1	1.2.1.105:km:p26	B2 B3 B5		yes	same	altered	AMP effector added	yes	same	altered	AMP present as effector	349031
+M36a4d040903dcca1	labelled usable	1.14.11.1:ki:a3	1.14.11.1:ki:p4	B2 B3 B5 C		yes	same	usable		yes	same	usable	empty commentary	439293
+Me334129d3a89426a	decides a score	4.1.1.15:ki:a2	4.1.1.15:ki:p2	B2 B3 B5 C		yes	same	isozyme	GAD67 isoform	yes	same	isozyme	GAD67 isoform	656303
+M66d69f0e0ae4f3e4	decides a score	5.1.99.4:km:a5	5.1.99.4:km:p8	B2 B3 B5 C		yes	same	altered	detergent octyl glucoside in assay	yes	same	altered	octyl-glucoside detergent in assay	701681
+Ma5dbe892bf50e3ad	decides a score	4.4.1.28:km:a1	4.4.1.28:km:p8	B2 B3 B5 C		yes	same	altered	detergent Brij 35 added	yes	same	altered	Brij 35 detergent added to assay buffer	730534
+M5224a04e52e25142	decides a score	2.3.1.4:kcat:a1	2.3.1.4:kcat:p0	B2		yes	same	variant	mutant T117A	yes	same	variant	point mutant T117A	778409
+M091c02c7cc24f2bb	labelled usable	3.1.15.1:ki:a5	3.1.15.1:ki:p7	B2 B3 B5 C		yes	same	usable		yes	same	usable		678589
+M04345207c3f942de	decides a score	4.4.1.28:kcat:a5	4.4.1.28:kcat:p2	B2 B3 B5 C		yes	same	altered	detergent Brij 35 in assay	yes	same	altered	detergent Brij 35 added	730534
+M817771d9d7412a60	decides a score	1.11.1.16:km:a4	1.11.1.16:km:p7	B2 B3 B5		yes	same	isozyme	isoenzyme PS1	yes	same	isozyme	isoenzyme PS1	665470
+M8f8510a75d997c12	annotator A audit	4.1.2.63:kcat:a3	4.1.2.63:kcat:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		774545
+M7ff74207f117495d	decides a score	2.3.1.50:km:a1	2.3.1.50:km:p42	B2 B3 B5 C		yes	same	isozyme	SPTLC3 subunit isoform	yes	same	isozyme	SPTLC3 subunit isoform	704538
+M2f514714bb20f9a3	decides a score	2.7.1.3:km:a1	2.7.1.3:km:p53	B2 B3 B5 C		yes	same	isozyme	ketohexokinase-C isoform named	yes	same	isozyme	ketohexokinase-C isoform named	641285
+Mf37d1af37c99ef40	annotator A audit	4.1.2.63:kcat:a2	4.1.2.63:kcat:p11	B3 B5 C		yes	same	usable		yes	same	usable		774545
+M8f85a8e3b836ae98	decides a score	1.7.1.6:km:a2	1.7.1.6:km:p107	B2		yes	same	variant	point mutant W62A	yes	same	variant	mutant W62A	724120
+M4c3e4ae1b16848eb	labelled usable	1.2.1.49:km:a2	1.2.1.49:km:p13	C		yes	same	usable		yes	same	usable		288146
+M89898881f3d30f41	decides a score	2.3.1.50:km:a5	2.3.1.50:km:p53	B2 B3 B5 C		yes	same	isozyme	SPTLC3 subunit isoform	yes	same	isozyme	SPTLC3 subunit isoform	704538
+M2d68adac9ffe5adc	annotator A audit	3.2.2.28:kcat:a2	3.2.2.28:kcat:p13	C		yes	same	usable		yes	same	usable	wild-type, substrate base pair only	771078
+M3bd061cf12b59fd6	decides a score	4.1.1.29:km:a3	4.1.1.29:km:p18	B2		yes	same	variant	point mutant Q37L	yes	same	variant	point mutant Q37L	727622
+Md27ab5dceae0a419	decides a score	7.6.2.11:km:a2	7.6.2.11:km:p0	B2 B3 B5 C		yes	same	isozyme	spermidine-preferential transport system	yes	same	isozyme	names one of two spermidine transport systems	657330
+Mca5ab51c62131c3a	annotator A audit	3.2.1.82:km:a5	3.2.1.82:km:p7	B2 B3 B5 C		yes	same	usable		yes	same	usable		710031
+M77beec18eb745c3f	labelled usable	2.3.1.8:km:a1	2.3.1.8:km:p116	B2 B3 B5 C		yes	same	usable		yes	same	usable		487522
+Ma33b5743fa40e129	decides a score	3.2.1.82:kcat:a1	3.2.1.82:kcat:p0	B2 B3 B5 C		yes	same	isozyme	PGI form	yes	same	isozyme	PGI isoform	695666
+Mef0924ef18b6fa82	decides a score	3.1.3.89:kcat:a1	3.1.3.89:kcat:p4	B2		yes	same	variant	mutant E122A	yes	same	variant	point mutant E122A	722956
+M4191e7dd4d78a352	decides a score	1.14.18.2:km:a2	1.14.18.2:km:p3	C		yes	same	altered	amphiphilic detergent system	yes	same	altered	amphiphilic detergent system	639327
+Mb168631d9b243858	labelled usable	2.1.1.145:km:a5	2.1.1.145:km:p5	B2 B3 B5 C		yes	same	usable		yes	same	usable		288663
+Mccf4af1aca138394	decides a score	1.1.1.119:ki:a3	1.1.1.119:ki:p2	B2		yes	same	variant	point mutant G206D	yes	same	variant		699602
+Mad8486d7305f16ea	annotator A audit	3.4.11.4:ki:a1	3.4.11.4:ki:p2	B2 B3 B5 C		yes	same	usable		yes	same	usable		681470
+M9b767f4e0e8e7f6f	labelled usable	1.7.1.6:ki:a1	1.7.1.6:ki:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		394302
+M32bf26f82c6938bc	decides a score	1.3.1.118:kcat:a1	1.3.1.118:kcat:p0	B2		yes	same	variant	point mutant T266D	yes	same	variant	point mutant T266D	748680
+M49c75d74e9e926b7	labelled usable	3.4.11.4:km:a2	3.4.11.4:km:p36	B2 B3 B5 C		yes	same	usable		yes	same	usable		35923
+Mcb9f7ce34c83eb42	labelled usable	4.1.1.29:km:a1	4.1.1.29:km:p2	B2 B3 B5 C		yes	same	usable		yes	same	usable		768779
+M59fc9811259db56e	labelled usable	2.4.1.120:km:a1	2.4.1.120:km:p6	B2 B3 B5		yes	same	usable		yes	same	usable		660175
+Mb585521070afd828	decides a score	3.2.1.83:km:a4	3.2.1.83:km:p2	B2		yes	same	variant	mutant Q171A	yes	same	variant	point mutant Q171A	751098
+M2169af9db73f5224	decides a score	4.1.1.15:ki:a1	4.1.1.15:ki:p0	B2 B3 B5 C		yes	same	isozyme	GAD65 isoform	yes	same	isozyme	GAD65 isoform	656303
+Md2b8f33859cd6f99	labelled usable	2.3.1.8:kcat:a2	2.3.1.8:kcat:p20	B3 B5 C		yes	same	usable		yes	same	usable		719451
+Mfe71cdf3edf7401a	decides a score	2.3.3.13:ki:a2	2.3.3.13:ki:p16	B2		yes	same	variant	point mutant D563N	yes	same	variant		718935
+M242cfac7231267bb	annotator A audit	1.1.1.272:km:a4	1.1.1.272:km:p8	C		yes	same	usable		yes	same	usable		672365
+Maa82bdf6c37bdbe1	decides a score	1.11.1.16:km:a2	1.11.1.16:km:p167	B2		yes	same	variant	mutant N246A	yes	same	variant	point mutant N246A	725465
+M413f0cfe00a124f3	labelled usable	1.1.1.300:km:a3	1.1.1.300:km:p53	B2 B3 B5		yes	same	usable		yes	same	usable		654687
+M26c2a53575620dc3	decides a score	1.16.1.8:ki:a2	1.16.1.8:ki:p5	B2		yes	same	variant	point mutant W697F	yes	same	variant	mutant W697F	727476
+M3ce3dfc135b3d3f0	annotator A audit	2.1.1.359:km:a2	2.1.1.359:km:p5	B2 B3 B5 C		yes	same	usable		yes	same	usable		754105
+Me1a1c98910d093c2	labelled usable	3.4.24.59:kcat:a5	3.4.24.59:kcat:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable		753580
+M44e64f1c00229e42	decides a score	3.2.1.82:kcat:a2	3.2.1.82:kcat:p1	B2 B3 B5		yes	same	isozyme	PGI isoform named	yes	same	isozyme	isoform PGI named	695666
+Mc38272f2d7aaf7f4	decides a score	1.11.1.16:kcat:a4	1.11.1.16:kcat:p126	B2		yes	same	variant	mutant P141G	yes	same	variant	point mutant P141G	725499
+M3e9ef3cf5f131969	decides a score	2.7.1.157:kcat:a2	2.7.1.157:kcat:p11	B2		yes	same	variant	mutant F444S	yes	same	variant	point mutant F444S	721309
+Mfa969caa8069d2e8	decides a score	2.7.1.157:km:a4	2.7.1.157:km:p2	B2		yes	same	variant	point mutant F444A	yes	same	variant	point mutant F444A	721309
+M9b0cb96fc5a03224	labelled usable	1.10.3.11:ki:a2	1.10.3.11:ki:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		714308
+Mf27bdd640329ca79	labelled usable	4.4.1.4:km:a4	4.4.1.4:km:p83	B2 B3 B5 C		yes	same	usable		yes	same	usable		34610
+M0305ca7713eb84ff	decides a score	1.1.1.274:km:a1	1.1.1.274:km:p6	B2		yes	same	variant	F22Y mutant of isoenzyme A	yes	same	variant	F22Y mutant outranks isoenzyme A	440307
+M19f415136276fdeb	labelled usable	1.16.3.1:kcat:a3	1.16.3.1:kcat:p20	B3 B5 C		yes	same	usable		yes	same	usable		659524
+M4ada7141b8b49fb4	annotator A audit	5.1.3.7:kcat:a2	5.1.3.7:kcat:p18	B2 B3 B5		yes	same	usable		yes	same	usable		652005
+Md5bf901a19d8f5cd	decides a score	1.11.1.16:km:a3	1.11.1.16:km:p54	B2		yes	same	variant	point mutant N246A; H2O2 is cosubstrate	yes	same	variant	point mutant N246A	763987
+Me8ed4123c71681a1	decides a score	2.7.1.3:kcat:a1	2.7.1.3:kcat:p2	B5 C		yes	same	isozyme	ketohexokinase-A isoform	yes	same	isozyme	ketohexokinase-A isoform	641285
+M3dcc7d343cbcd279	annotator A audit	1.5.8.3:ki:a1	1.5.8.3:ki:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable	inhibition type only	392507
+M86b2b86763802986	labelled usable	1.14.14.149:km:a2	1.14.14.149:km:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		712358
+Mf18ebab4402f483e	decides a score	5.1.99.4:kcat:a1	5.1.99.4:kcat:p6	B2 B3		yes	same	altered	His tag plus octylglucoside detergent	yes	same	altered	detergent octyl glucoside present	701681
+Mb20d659c6ff8b3f1	decides a score	3.1.3.82:kcat:a3	3.1.3.82:kcat:p3	B2		yes	same	variant	point mutant C92A	yes	same	variant	point mutant C92A	696368
+Me0c1424e810a1247	annotator A audit	1.2.1.105:kcat:a3	1.2.1.105:kcat:p8	B2 B3 B5 C		yes	same	usable		yes	same	usable		759216
+Mac98bef06b20b51e	annotator A audit	2.3.1.50:kcat:a5	2.3.1.50:kcat:p14	B3 B5 C		yes	same	usable		yes	same	usable		735744
+M95ab213499a40c0e	decides a score	5.3.1.12:km:a4	5.3.1.12:km:p5	B2		yes	same	variant	point mutant H33N	yes	same	variant	point mutant H33N	702345
+M854770f98f155baa	annotator A audit	1.14.13.4:km:a5	1.14.13.4:km:p7	B2 B3 B5		yes	same	usable	stopped flow is only the detection method	yes	same	usable	stopped-flow is only a method	396425
+Ma74b486c4532b2c8	decides a score	1.2.1.105:km:a1	1.2.1.105:km:p37	C		yes	same	altered	0.2 M ADP is an allosteric activator	yes	same	altered	ADP is an allosteric activator	349031
+Me7bc2350fba304ee	decides a score	6.1.1.23:km:a3	6.1.1.23:km:p2	B2 B3 B5 C		yes	same	isozyme	AspRS2 paralogue	yes	same	isozyme	AspRS2 synthetase isoform	440089
+M589bc979c474abc7	labelled usable	2.7.1.3:ki:a1	2.7.1.3:ki:p0	B2 B3 B5		yes	same	usable		yes	same	usable		727726
+Mbeeeb9d5c23585b6	decides a score	1.16.3.1:km:a1	1.16.3.1:km:p114	B2 B3 B5		yes	same	altered	triflupromazine present	yes	same	altered	triflupromazine added as effector	672518
+M74273fa1cc7c2b31	labelled usable	3.2.1.37:ki:a1	3.2.1.37:ki:p12	B2 B3 B5 C		yes	same	usable		yes	same	usable		654338
+M76b5e9f36ee2116e	decides a score	7.6.2.11:km:a1	7.6.2.11:km:p5	C		yes	same	isozyme	potA subunit of spermidine-preferential system	yes	same	isozyme	potA subunit of the system	657330
+M05f2342ac177e1e9	decides a score	2.7.1.3:km:a2	2.7.1.3:km:p20	B2 B3 B5 C		yes	same	isozyme	ketohexokinase-C isoform	yes	same	isozyme	ketohexokinase-C isoform	641285
+Mb3f8790ecc3d3855	labelled usable	2.7.1.3:ki:a1	2.7.1.3:ki:p1	C		yes	same	usable		yes	same	usable		727726
+Mc2136937b21e9604	decides a score	1.1.1.274:km:a4	1.1.1.274:km:p29	B3 B5		yes	same	isozyme	isoenzyme A	yes	same	isozyme	isoenzyme A	440311
+M8a5e2316c5c8c3cc	decides a score	2.3.1.8:kcat:a2	2.3.1.8:kcat:p2	B2		yes	same	variant	mutant Pta-F1	yes	same	variant	mutant Pta-F1	719451
+M69ea4716b2ac6ae9	decides a score	2.3.1.217:kcat:a1	2.3.1.217:kcat:p0	B2		yes	same	variant	point mutant H303Q	yes	same	variant	point mutant H303Q	722740
+M28863b40b1937b17	decides a score	3.4.11.4:kcat:a5	3.4.11.4:kcat:p10	B2		yes	same	variant	point mutant D276A	yes	same	variant	point mutant D276A	664950
+M1869d8b2ebd24ce4	labelled usable	2.1.1.100:ki:a4	2.1.1.100:ki:p17	B2 B3 B5 C		yes	same	usable	competitive inhibition describes the Ki itself	yes	same	usable		674465
+M970989d6d1d87e92	labelled usable	1.4.1.16:km:a4	1.4.1.16:km:p63	B2 B3 B5 C		yes	same	usable		yes	same	usable		391513, 391514
+M585e98b9d8422869	decides a score	1.16.1.8:km:a2	1.16.1.8:km:p6	B2 C		yes	same	variant	sequence variant I22/S175 stated	yes	same	variant	sequence variant I22/S175	657920
+Mda3ef402356e0a62	decides a score	6.3.4.24:km:a1	6.3.4.24:km:p7	B2		yes	same	variant	point mutant T253V	yes	same	variant		729267
+M1842adaad0489c88	labelled usable	7.2.2.2:km:a1	7.2.2.2:km:p0	B2 B3 B5 C		yes	same	usable	membrane vesicles are standard for transporters	yes	same	usable	vesicles are the ordinary transporter preparation	289191
+Md6861e00b95661eb	labelled usable	1.2.1.49:km:a3	1.2.1.49:km:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable		288259
+M465c358c988d58d8	labelled usable	1.1.1.119:km:a5	1.1.1.119:km:p5	B2 B3 B5 C		yes	same	usable		yes	same	usable	empty commentary	285780
+M97cb90830257db31	decides a score	1.10.3.11:km:a5	1.10.3.11:km:p38	B2 B3 B5 C		yes	same	altered	detergent EDT-20 and pyruvate activator present	yes	same	altered	EDT-20 detergent and pyruvate activator	716586
+Mb95885fc5fa985ea	annotator A audit	4.1.3.24:kcat:a1	4.1.3.24:kcat:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable		704322
+M4bfc75b23e5f9b97	decides a score	1.1.1.274:kcat:a5	1.1.1.274:kcat:p6	B2		yes	same	variant	double mutant of isoenzyme A	yes	same	variant	double mutant of isoenzyme A	440311
+M4572d4ed0390f6b4	labelled usable	2.5.1.49:km:a4	2.5.1.49:km:p8	B2 B3 B5 C		yes	same	usable	alternative acceptor is a cosubstrate	yes	same	usable	cosubstrate stated	637835
+Mc3a27aad2450ba8f	annotator A audit	1.14.13.4:km:a2	1.14.13.4:km:p3	B2 B3 B5 C		yes	same	usable		yes	same	usable		396422
+Mded22556bdffa22d	annotator A audit	3.4.24.59:km:a3	3.4.24.59:km:p7	B2 B3 B5 C		yes	same	usable		yes	same	usable		753580
+Ma2a909b7abade57e	annotator A audit	2.4.1.68:km:a4	2.4.1.68:km:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable		680034
+M7d064082ecddb3ab	decides a score	4.4.1.28:km:a5	4.4.1.28:km:p0	B2 B3 B5 C		yes	same	altered	detergent Brij 35 in assay	yes	same	altered	detergent Brij 35 added	730534
+M27abe8b179feafdc	labelled usable	1.7.1.6:kcat:a1	1.7.1.6:kcat:p4	B2 B3 B5 C		yes	same	usable		yes	same	usable		695803
+Me823869da94a3708	decides a score	5.1.3.7:kcat:a5	5.1.3.7:kcat:p6	B2 B3 C		yes	same	variant	MalE fusion protein	yes	same	variant	MalE-Gne fusion protein	662439
+M7edb86b2eb94be96	decides a score	3.1.3.82:kcat:a5	3.1.3.82:kcat:p10	B2		yes	same	variant	point mutant C109A	yes	same	variant	point mutant C109A	696368
+M9a8f3458dd420e1b	labelled usable	5.3.1.12:ki:a4	5.3.1.12:ki:p2	B2 B3 B5 C		yes	same	usable	apo and Zn-reconstituted give same value	yes	same	usable	apo and Zn-reconstituted enzyme; needed metal	672186
+M413c97df062df5e5	decides a score	1.1.1.119:kcat:a2	1.1.1.119:kcat:p19	B2		yes	same	variant	point mutant I189V	yes	same	variant	point mutant I189V	728011
+M65fccbc95fbb82c4	decides a score	2.7.1.3:kcat:a3	2.7.1.3:kcat:p6	B2 B3 B5 C		yes	same	isozyme	ketohexokinase-C isoform	yes	same	isozyme	ketohexokinase-C isoform	641285
+Ma1377cac5db01ece	labelled usable	3.2.1.37:kcat:a1	3.2.1.37:kcat:p121	B2 B3 B5 C		yes	same	usable		yes	same	usable		774729
+M517cfdd873061908	decides a score	6.1.1.23:kcat:a1	6.1.1.23:kcat:p6	B2 B3 B5 C		yes	same	isozyme	AspRS2 form named	yes	same	isozyme	AspRS2 of two synthetases	440089
+M9cacfb8e177b7254	decides a score	4.1.1.15:kcat:a5	4.1.1.15:kcat:p15	B2		yes	same	variant	deletion mutant DELTAHT	yes	same	variant	deletion mutant DELTAHT	704569
+Mae95143f9c023afe	labelled usable	3.1.3.82:km:a5	3.1.3.82:km:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable	empty commentary	696368
+M1c3ed8ea4b94e52c	annotator A audit	3.4.24.59:ki:a1	3.4.24.59:ki:p1	B2 B3 B5 C		yes	same	usable	Ki inhibitor is the row subject	yes	same	usable	Ki row own inhibitor not an alteration	718734
+M3e75f62db8327522	decides a score	2.7.1.3:kcat:a1	2.7.1.3:kcat:p0	B2 B3		yes	same	variant	A43T mutant of isoform C	yes	same	variant	point mutant A43T	641285
+M8e4ce0ce1cf0295c	decides a score	2.7.1.3:kcat:a4	2.7.1.3:kcat:p4	B2 B3 B5 C		yes	same	isozyme	ketohexokinase-A isoform	yes	same	isozyme	ketohexokinase-A isoform named	641285
+M347821cef731a163	decides a score	4.4.1.28:kcat:a1	4.4.1.28:kcat:p7	B2 B3 B5 C		yes	same	altered	detergent Brij 35 added	yes	same	altered	Brij 35 detergent added to assay buffer	730534
+Mee7db799eb169295	decides a score	2.3.1.8:kcat:a3	2.3.1.8:kcat:p82	B2		yes	same	variant	point mutant R133E	yes	same	variant	point mutant R133E	487539
+Mc9cb796ffe9ca1dd	decides a score	5.1.99.4:kcat:a4	5.1.99.4:kcat:p5	B5 C		yes	same	altered	octylglucoside detergent in the assay	yes	same	altered	detergent octyl glucoside present	701681
+M92da87bb58564062	labelled usable	3.1.15.1:km:a3	3.1.15.1:km:p3	B2 B3 B5 C		yes	same	usable		yes	same	usable		134111
+M0cf033939787868a	annotator A audit	5.1.3.7:kcat:a2	5.1.3.7:kcat:p19	C		yes	same	usable		yes	same	usable		652005
+M2eb174d2820e902e	decides a score	6.3.4.24:kcat:a2	6.3.4.24:kcat:p4	B2		yes	same	variant	point mutant T253V	yes	same	variant		729267
+M9bcedc7e75d35b59	labelled usable	1.2.1.105:km:a3	1.2.1.105:km:p6	B2 B3 B5		yes	same	usable		yes	same	usable	empty commentary	349005
+M24332b9701f93e0e	decides a score	4.4.1.4:kcat:a3	4.4.1.4:kcat:p18	B2 B3 B5 C		yes	same	variant	isolated catalytic VHH antibody domain not natural alliinase	yes	same	variant	isolated antibody variable domain not the enzyme	729980
+M4c66c1fffa80a199	labelled usable	3.2.2.28:km:a1	3.2.2.28:km:p11	B2 B3 B5 C		yes	same	usable		yes	same	usable	empty commentary	694927
+M75b0ea559e12e655	decides a score	5.6.1.6:km:a1	5.6.1.6:km:p8	C		yes	same	altered	enzyme in amphipol	yes	same	altered	amphipol surfactant preparation	770269
+M8777652df230d843	decides a score	2.3.3.13:km:a1	2.3.3.13:km:p3	B2 B3 B5		yes	same	isozyme	isoform IPMS3	yes	same	isozyme	isoform IPMS3	737033
+M399bbbdac7df5d05	labelled usable	3.1.3.82:kcat:a5	3.1.3.82:kcat:p14	B3 B5		yes	same	usable		yes	same	usable		696366
+Mbea9116f192756c4	decides a score	1.14.14.149:km:a1	1.14.14.149:km:p4	B2		yes	same	variant	point mutant S368T	yes	same	variant	point mutant S368T	712358
+M1ef8f236a4e81f3f	annotator A audit	2.7.1.157:kcat:a5	2.7.1.157:kcat:p26	C		yes	same	usable		yes	same	usable		704525
+M04695646bd678c95	annotator A audit	3.2.1.40:km:a3	3.2.1.40:km:p68	B5 C		yes	same	usable		yes	same	usable	soluble not immobilised	136386, 136391
+Md7d92487c2d1b9ea	annotator A audit	2.3.3.13:km:a2	2.3.3.13:km:p7	B2 B3 B5 C		yes	same	usable		yes	same	usable		636517
+Mdb9715d335ed82e3	decides a score	4.4.1.4:kcat:a4	4.4.1.4:kcat:p27	B2		yes	same	variant	point mutant C115A	yes	same	variant		747207
+Mf37f25ef4b8863a5	decides a score	1.11.1.16:km:a5	1.11.1.16:km:p184	B2		yes	same	variant	mutant N246A	yes	same	variant	point mutant N246A	763987
+Ma8ac7c4895f7aa85	decides a score	4.1.1.29:kcat:a1	4.1.1.29:kcat:p3	B2		yes	same	variant	point mutant Q377L	yes	same	variant	point mutant Q377L	727622
+M32ee669544cc7eb4	decides a score	1.1.1.119:kcat:a1	1.1.1.119:kcat:p7	B2		yes	same	variant	point mutant I189V	yes	same	variant	point mutant I189V	728011
+M809b175e1553ca29	decides a score	3.4.11.4:kcat:a2	3.4.11.4:kcat:p24	C		yes	same	altered	small-molecule modulator present	yes	same	altered	added thiazolylamine inhibitor present	773448
+Mee1473396261d4fa	decides a score	4.2.1.30:km:a5	4.2.1.30:km:p38	B2 B3 B5 C		yes	same	altered	in situ in toluene-treated cells	yes	same	altered	in situ in toluene-treated cells	33830
+M52bd3276ecf1ec67	decides a score	1.16.1.8:kcat:a4	1.16.1.8:kcat:p1	B2 C		yes	same	variant	variant I22/S175	yes	same	variant	sequence variant I22/S175	657920
+Mfa818baf0fc1e54e	annotator A audit	5.1.99.4:km:a1	5.1.99.4:km:p3	B2 B3 B5 C		yes	same	usable		yes	same	usable		714730
+M2b32e7a0c238b228	decides a score	1.16.3.1:kcat:a5	1.16.3.1:kcat:p22	B2		yes	same	variant	point mutant E185A	yes	same	variant	point mutant E185A	659524
+Mbd58ee51f716ad70	annotator A audit	1.2.1.105:ki:a4	1.2.1.105:ki:p12	B2 B3 B5 C		yes	same	usable		yes	same	usable	complex is the enzyme itself	349002
+M5bc1e411cf59637f	labelled usable	1.7.1.6:kcat:a5	1.7.1.6:kcat:p41	B2 B3 B5 C		yes	same	usable		yes	same	usable		710749
+Ma67a3f87ad197a7c	labelled usable	3.1.3.82:km:a2	3.1.3.82:km:p9	B2 B3 B5 C		yes	same	usable		yes	same	usable		696367
+Mea87ed2936721880	decides a score	2.3.3.13:kcat:a3	2.3.3.13:kcat:p10	B2 B3 B5		yes	same	isozyme	isoform IPMS2	yes	same	isozyme	isoform IPMS2	676632
+Me0ec4cc84945dcd5	decides a score	6.3.4.24:kcat:a3	6.3.4.24:kcat:p7	B2		yes	same	variant	point mutant R251A	yes	same	variant	point mutant R251A	729267
+Mc0f4f1b198d32013	decides a score	4.1.2.63:kcat:a1	4.1.2.63:kcat:p3	B2		yes	same	variant	mutant E493Q	yes	same	variant	point mutant E493Q	772896
+M386c1d134720a98f	decides a score	1.1.1.274:km:a4	1.1.1.274:km:p27	B2		yes	same	variant	K232G/R238H mutant	yes	same	variant	double mutant outranks isoenzyme A	440311
+M13b53a37afcc585c	labelled usable	1.1.1.121:km:a5	1.1.1.121:km:p8	B2 B3 B5 C		yes	same	usable		yes	same	usable		697263
+Mcd29bd8eeb7416aa	annotator A audit	6.3.4.24:km:a1	6.3.4.24:km:p8	B3 B5 C		yes	same	usable		yes	same	usable		729267
+M70b424c42f4245db	annotator A audit	2.7.1.197:km:a1	2.7.1.197:km:p2	B2 B3 B5 C		yes	same	usable	value is a lower bound	yes	same	usable		736548
+Mc4f4599fd2124a3c	labelled usable	1.2.1.49:km:a4	1.2.1.49:km:p7	C		yes	same	usable		yes	same	usable		288142
+M99bfea8b2cda5ba4	decides a score	5.3.1.12:kcat:a1	5.3.1.12:kcat:p1	B2		yes	same	variant	point mutant H33A	yes	same	variant	point mutant H33A	702345
+Md440cf66b472a158	decides a score	1.16.1.8:km:a5	1.16.1.8:km:p0	B2 C		yes	same	variant	sequence variant I22/S175	yes	same	variant	sequence variant I22/S175	657920
+M89cde1d223bfed3c	labelled usable	2.3.1.8:km:a3	2.3.1.8:km:p67	B2 B3 B5 C		yes	same	usable		yes	same	usable		735354
+Ma7bc0717acad1f83	labelled usable	3.4.21.94:km:a1	3.4.21.94:km:p11	B2 B3 B5 C		yes	same	usable		yes	same	usable		651913
+Me43373478103fcf8	decides a score	3.4.16.4:km:a1	3.4.16.4:km:p39	B2		yes	same	variant	point mutant C98A	yes	same	variant		650206
+Mf5708dfabfcd1f14	labelled usable	1.16.3.1:km:a5	1.16.3.1:km:p109	B2 B3 B5 C		yes	same	usable		yes	same	usable		438006
+Mfa10cea3db62e42d	annotator A audit	2.3.3.13:ki:a2	2.3.3.13:ki:p20	C		yes	same	usable		yes	same	usable		718935
+M229bdafe23ed44b8	labelled usable	1.5.8.3:km:a3	1.5.8.3:km:p2	B2 B3 B5 C		yes	same	usable	artificial acceptor is the assayed substrate	yes	same	usable		392502
+M0dc59400eb4ad456	decides a score	2.7.1.157:km:a2	2.7.1.157:km:p44	B2		yes	same	variant	mutant F444H	yes	same	variant	point mutant F444H	721309
+Mbb786d6683c6e125	decides a score	1.1.1.274:km:a1	1.1.1.274:km:p7	B3 B5		yes	same	isozyme	isoenzyme A	yes	same	isozyme	isoenzyme A	440307
+M31e3a7504b18cc7d	labelled usable	5.1.99.4:kcat:a3	5.1.99.4:kcat:p8	B2 B3 B5		yes	same	usable		yes	same	usable		747505
+M2bd1d3867471b079	labelled usable	3.2.1.40:km:a5	3.2.1.40:km:p101	B2 B3 B5 C		yes	same	usable		yes	same	usable	empty commentary	136399
+M3f194f31dd5c895a	decides a score	1.10.3.11:km:a1	1.10.3.11:km:p33	B2 B3 B5 C		yes	same	altered	detergent EDT-20 and pyruvate activator present	yes	same	altered	detergent and pyruvate activator present	716586
+M51fe29060072d821	decides a score	1.1.1.208:kcat:a2	1.1.1.208:kcat:p2	B2 B3 C		yes	same	tagged	His6 tag only	yes	same	tagged	His6 tag only	739778
+M3caa0d28c582c61e	labelled usable	1.4.1.16:km:a2	1.4.1.16:km:p23	B2 B3 B5 C		yes	same	usable		yes	same	usable		763734
+M4d39dfd6d0b0e736	labelled usable	2.3.1.4:kcat:a1	2.3.1.4:kcat:p5	B3 B5 C		yes	same	usable		yes	same	usable		778409
+M8f22f12714460c38	labelled usable	4.4.1.4:km:a3	4.4.1.4:km:p15	B2 B3 B5 C		yes	same	usable		yes	same	usable		34609
+M4e5259a8b8fbddbf	labelled usable	3.4.16.4:km:a5	3.4.16.4:km:p27	B2 B3 B5 C		yes	same	usable		yes	same	usable		36299
+Mfd620e5442170ebd	decides a score	1.2.1.105:km:a4	1.2.1.105:km:p0	B2 B3 B5 C		yes	same	isozyme	component E1 subunit form	yes	same	isozyme	E1 component	758854
+M5ca1bba380522691	labelled usable	3.4.24.59:kcat:a1	3.4.24.59:kcat:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		753580
+Mdded168f75224a2d	decides a score	5.6.1.6:km:a1	5.6.1.6:km:p1	B2 B3 B5		yes	same	variant	isolated NBD1/NBD2 domains	yes	same	variant	isolated NBD domains	719248
+Mb194ef853572065c	decides a score	1.16.1.8:kcat:a2	1.16.1.8:kcat:p0	B2 C		yes	same	variant	sequence variant I22/S175 stated	yes	same	variant	sequence variant I22/S175	657920
+Mee87577280c3a6ab	labelled usable	2.1.1.321:km:a3	2.1.1.321:km:p7	B2 B3 B5		yes	same	usable	salt absent not added	yes	same	usable	salt explicitly absent	779122
+M34dc3b8365d617c3	labelled usable	1.4.1.16:ki:a4	1.4.1.16:ki:p8	C		yes	same	usable		yes	same	usable	reaction direction only	391523
+M18e5681b215c25af	decides a score	5.1.99.4:ki:a3	5.1.99.4:ki:p11	B2 B3 B5 C		yes	same	isozyme	AMACR isoform 1A	yes	same	isozyme	AMACR isoform 1A	769600
+M1ed37764e06e828d	annotator A audit	1.16.3.1:km:a4	1.16.3.1:km:p130	C		yes	same	usable		yes	same	usable		763223
+Mf28e8b016cfa3525	annotator A audit	1.14.11.1:ki:a5	1.14.11.1:ki:p6	B2 B3 B5 C		yes	same	usable		yes	same	usable		745953
+M82b7c91c26cbf47d	decides a score	5.1.99.4:kcat:a1	5.1.99.4:kcat:p7	B5 C		yes	same	altered	octyl glucoside detergent in assay	yes	same	altered	octyl glucoside detergent present	701681
+M5f99939ff8489d66	annotator A audit	2.7.1.138:km:a2	2.7.1.138:km:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		690671
+M9e2eae1db977c87f	annotator A audit	3.1.3.82:km:a4	3.1.3.82:km:p2	B2 B3 B5 C		yes	same	usable		yes	same	usable		696367
+M227bec7aa515d353	decides a score	4.1.2.63:km:a5	4.1.2.63:km:p4	B2		yes	same	variant	point mutant E493A	yes	same	variant	point mutant E493A	772896
+M93d20d9a55718b2d	annotator A audit	2.1.1.359:km:a1	2.1.1.359:km:p0	B2 B3 B5 C		yes	same	usable	chicken nucleosome is only the substrate	yes	same	usable		733415
+M6984e7045f2ca291	labelled usable	4.2.1.30:kcat:a4	4.2.1.30:kcat:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable		651133
+Mfc85bdbc2d8410c3	decides a score	4.1.1.29:ki:a1	4.1.1.29:ki:p0	B2 B3 C		yes	same	variant	fusion to beta-galactosidase	yes	same	variant	beta-galactosidase fusion	656303
+M0e1dc2042e5fbe65	decides a score	2.3.1.4:kcat:a5	2.3.1.4:kcat:p6	B2		yes	same	variant	point mutant V125R	yes	same	variant	point mutant V125R	685012
+M08fc1ab74f0c8d5a	labelled usable	1.14.13.5:kcat:a1	1.14.13.5:kcat:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		390104
+M4dbeaea2c85757e9	decides a score	1.1.1.208:kcat:a4	1.1.1.208:kcat:p1	B2 B3 C		yes	same	tagged	His6-tagged recombinant	yes	same	tagged	His6-tagged otherwise wild-type	739778
+M62bc20f04e5e6c37	decides a score	2.3.1.8:km:a2	2.3.1.8:km:p56	B2		yes	same	variant	point mutant G273D	yes	same	variant	point mutant G273D	674792
+M2d7426bc50d02134	decides a score	4.1.1.15:km:a5	4.1.1.15:km:p78	B2 B3 C		yes	same	tagged	His-tagged wild-type	yes	same	tagged	His-tagged otherwise wild-type	748381
+Ma304118a3de90410	decides a score	4.1.1.15:km:a3	4.1.1.15:km:p4	C		yes	same	isozyme	enzyme form beta	yes	same	isozyme	enzyme form beta	3975
+M446032555bd87ad6	labelled usable	1.1.1.208:kcat:a5	1.1.1.208:kcat:p4	B2 B3 B5		yes	same	usable		yes	same	usable		670590
+Mb78dc51e4cc13c9d	decides a score	1.2.1.105:km:a5	1.2.1.105:km:p53	B2		yes	same	variant	mutant H298L	yes	same	variant	point mutant H298L	758781
+M6392c83881461917	labelled usable	1.2.1.105:kcat:a2	1.2.1.105:kcat:p11	B3 B5 C		yes	same	usable		yes	same	usable		758781
+M1507484f448b44a9	decides a score	2.3.1.8:kcat:a4	2.3.1.8:kcat:p21	B2		yes	same	variant	point mutant M294I	yes	same	variant		674792
+M1ccb78523a153d0f	decides a score	1.2.1.105:kcat:a4	1.2.1.105:kcat:p2	B2		yes	same	variant	point mutant H298T	yes	same	variant	point mutant H298T	758781
+M018e3250bff55ba6	decides a score	4.4.1.4:kcat:a1	4.4.1.4:kcat:p25	B2		yes	same	variant	point mutant C115A	yes	same	variant		747207
+M1aae891310c2e53e	labelled usable	4.2.1.30:km:a4	4.2.1.30:km:p14	B2 B3 B5 C		yes	same	usable		yes	same	usable		673100
+Mbe4d720ef7a38f51	labelled usable	2.4.1.56:km:a2	2.4.1.56:km:p3	B2 B3 B5 C		yes	same	usable		yes	same	usable		489294
+M0a8deb44eeb40cad	decides a score	2.7.1.138:km:a4	2.7.1.138:km:p21	B2		yes	same	variant	point mutant L10I	yes	same	variant		661763
+M31fb04204369c79d	labelled usable	1.1.1.121:km:a2	1.1.1.121:km:p35	B2 B3 B5 C		yes	same	usable		yes	same	usable		285794
+Meab4a2ee1e609c3e	decides a score	1.16.3.1:kcat:a4	1.16.3.1:kcat:p34	B2		yes	same	variant	double point mutant	yes	same	variant	double point mutant	659524
+M5e92745f84a27a20	labelled usable	2.3.1.4:kcat:a4	2.3.1.4:kcat:p15	B2 B3 B5 C		yes	same	usable		yes	same	usable		757601
+M503681e20c17736f	annotator A audit	3.1.15.1:ki:a2	3.1.15.1:ki:p9	B2 B3 B5 C		yes	same	usable		yes	same	usable		678589
+Mc208d5e95391f06e	decides a score	1.1.1.274:kcat:a3	1.1.1.274:kcat:p14	B2		yes	same	variant	five point mutations	yes	same	variant	mutant of isoenzyme A	440311
+Mc356a957a49dc394	decides a score	4.4.1.28:kcat:a3	4.4.1.28:kcat:p8	B2 B3 B5 C		yes	same	altered	detergent Brij 35 added	yes	same	altered	Brij 35 detergent in assay	730534
+M79200d5c46c8e3c4	decides a score	1.2.1.105:km:a3	1.2.1.105:km:p8	C		yes	same	altered	regulatory activator Ca2+ deliberately present	yes	same	altered	Ca2+ activator present	758747
+Meba895a2df1061e1	decides a score	1.7.1.6:km:a1	1.7.1.6:km:p188	B2 B3 B5		yes	same	isozyme	isoform AzoR3	yes	same	isozyme	AzoR3 isoform named	726423
+Mf3b0467296b1f660	labelled usable	2.7.1.157:km:a4	2.7.1.157:km:p3	B3 B5		yes	same	usable		yes	same	usable		721309
+Mde1619012bc1c958	labelled usable	1.3.1.118:km:a2	1.3.1.118:km:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		747053
+Mff0e281be5fcb29b	labelled usable	2.7.1.138:km:a4	2.7.1.138:km:p22	B3 B5 C		yes	same	usable		yes	same	usable		661763
+Ma2d58de88da126ad	annotator A audit	3.1.15.1:ki:a1	3.1.15.1:ki:p4	B2 B3 B5 C		yes	same	usable		yes	same	usable		678589
+Meff4113c1b665dae	labelled usable	5.3.1.12:km:a1	5.3.1.12:km:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable		690912
+M6ec5af47f1331c1b	labelled usable	1.1.1.300:kcat:a1	1.1.1.300:kcat:p10	B2 B3 B5 C		yes	same	usable		yes	same	usable		739913
+Md11ae8ee65277299	labelled usable	3.4.21.94:ki:a3	3.4.21.94:ki:p5	B2 B3 B5 C		yes	same	usable		yes	same	usable		700298
+Mbea8983d95cfc481	labelled usable	4.4.1.28:kcat:a2	4.4.1.28:kcat:p5	B2 B3 B5 C		yes	same	usable		yes	same	usable		748127
+M7710997b1d11bafa	annotator A audit	5.1.3.7:km:a3	5.1.3.7:km:p12	B2 B3 B5 C		yes	same	usable		yes	same	usable		746915
+M281d4f5b1a4d0f2a	annotator A audit	3.2.2.28:kcat:a2	3.2.2.28:kcat:p11	B2 B3 B5		yes	same	usable		yes	same	usable	substrate base pair not enzyme change	771078
+M85426161dc2c071b	decides a score	4.1.1.15:km:a3	4.1.1.15:km:p3	B2 B3 B5		yes	same	isozyme	enzyme form alpha	yes	same	isozyme	enzyme form alpha	3975
+Mcc1a6840d76d95e3	labelled usable	1.4.1.16:km:a5	1.4.1.16:km:p56	B2 B3 B5 C		yes	same	usable		yes	same	usable	empty commentary	391507
+Mb6b048a96709ff64	annotator A audit	1.5.8.3:km:a5	1.5.8.3:km:p7	B2 B3 B5 C		yes	same	usable		yes	same	usable		392507
+M0804d41bad000ff4	decides a score	5.1.3.31:km:a3	5.1.3.31:km:p17	B2		yes	same	variant	point mutant R118W	yes	same	variant	point mutant R118W	748592
+M5e88cc308e303181	decides a score	1.1.1.119:kcat:a3	1.1.1.119:kcat:p0	B2		yes	same	variant	point mutant D216K	yes	same	variant	point mutant D216K	686754
+M6fa2efb09087a67d	labelled usable	7.2.2.1:ki:a2	7.2.2.1:ki:p2	B2 B3 B5 C		yes	same	usable		yes	same	usable		654802
+M5349d12e9ac06607	labelled usable	2.7.1.157:km:a1	2.7.1.157:km:p25	B2 B3 B5 C		yes	same	usable		yes	same	usable	empty commentary	659129
+Mef200d9850ca25fa	labelled usable	2.3.3.13:km:a4	2.3.3.13:km:p126	B2 B3 B5 C		yes	same	usable		yes	same	usable		636524
+Mf3d9f6cf6e436e8d	annotator A audit	2.3.1.17:kcat:a5	2.3.1.17:kcat:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable		737193
+M28805c532b1f0562	labelled usable	1.1.1.208:kcat:a3	1.1.1.208:kcat:p3	B2 B3 B5 C		yes	same	usable		yes	same	usable		670590
+M6491a29083fd837a	decides a score	2.3.1.8:ki:a3	2.3.1.8:ki:p11	B2		yes	same	variant	point mutant R133Q	yes	same	variant		487539
+M769eb97d411c78a9	decides a score	3.2.1.83:kcat:a4	3.2.1.83:kcat:p1	B2		yes	same	variant	point mutant R196A	yes	same	variant	point mutant R196A	751098
+M12ebc5614d127c02	labelled usable	1.14.13.5:km:a4	1.14.13.5:km:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable		390101
+M98c3cd0a30f33a29	decides a score	1.2.1.105:kcat:a2	1.2.1.105:kcat:p10	B2		yes	same	variant	mutant H298T	yes	same	variant	point mutant H298T	758781
+M02e5e8312977ee82	decides a score	1.1.1.274:kcat:a1	1.1.1.274:kcat:p3	B2 B3 B5		yes	same	isozyme	YqhE named as the specific reductase isozyme	yes	same	isozyme	YqhE isoform named	669104
+M2744fb90b227a4ca	labelled usable	3.2.1.37:km:a5	3.2.1.37:km:p225	B2 B3 B5 C		yes	same	usable		yes	same	usable		136306
+M6bba3baf0d252cd5	decides a score	1.14.11.1:km:a4	1.14.11.1:km:p4	B2 B3 B5 C		yes	same	altered	Triton X-100 detergent plus BSA in the assay	yes	same	altered	Triton X-100 in assay buffer	671302
+Mf4bbde3b292ac0be	annotator A audit	5.3.1.12:km:a4	5.3.1.12:km:p8	B3 B5		yes	same	usable	no additive present	yes	same	usable		663305
+M62a7f2ec0c78f2fe	labelled usable	3.4.16.4:km:a3	3.4.16.4:km:p13	B2 B3 B5 C		yes	same	usable		yes	same	usable		649926
+Mb140132b00849168	labelled usable	6.2.1.25:km:a3	6.2.1.25:km:p13	B2 B3 B5 C		yes	same	usable		yes	same	usable		744341
+Ma7476a67fd50f2ce	labelled usable	1.16.3.1:km:a2	1.16.3.1:km:p119	B2 B3 B5 C		yes	same	usable		yes	same	usable		438024
+M07a0820437bf84ae	labelled usable	2.3.1.17:ki:a2	2.3.1.17:ki:p15	B2 B3 B5 C		yes	same	usable		yes	same	usable		756429
+M9befa5589ff5b1a5	labelled usable	2.3.1.4:ki:a1	2.3.1.4:ki:p1	B2 B3 B5 C		yes	same	usable		yes	same	usable	empty commentary	486905
+M978d20a2889baccb	labelled usable	6.2.1.25:km:a2	6.2.1.25:km:p49	B2 B3 B5 C		yes	same	usable		yes	same	usable		662906
+M989d6fc1b47108a2	decides a score	2.3.3.13:kcat:a4	2.3.3.13:kcat:p23	B2		yes	same	variant	point mutant D444A	yes	same	variant	point mutant D444A	735592
+M2518a1170fe3df99	decides a score	2.3.1.217:kcat:a2	2.3.1.217:kcat:p3	B2		yes	same	variant	mutant H303Q	yes	same	variant	point mutant H303Q	722740
+Mfb03d7f5217796fb	decides a score	5.1.99.4:kcat:a4	5.1.99.4:kcat:p4	B2 B3		yes	same	altered	detergent octyl glucoside plus His tag	yes	same	altered	His tag plus octylglucoside detergent	701681
+Mc104214bcc856237	labelled usable	2.4.1.120:km:a1	2.4.1.120:km:p8	C		yes	same	usable	sinapate and sinapic acid are one compound	yes	same	usable	sinapate is the conjugate base of sinapic acid	488519
+M8c12a7ce4cee7fd2	decides a score	4.2.1.30:kcat:a3	4.2.1.30:kcat:p0	B2 B3 C		yes	same	variant	fusion of alpha and beta subunits	yes	same	variant	fusion of alpha and beta subunits	747370
+Meba760f61326ad42	decides a score	3.2.2.28:kcat:a4	3.2.2.28:kcat:p6	B2		yes	same	variant	point mutant E52A	yes	same	variant	point mutant E52A	769799
+M8b113a9576e789d2	decides a score	1.3.1.118:km:a4	1.3.1.118:km:p7	B2		yes	same	variant	point mutant T266D	yes	same	variant	point mutant T266D	748680
+M1db590b20dc49cf0	decides a score	2.7.1.157:kcat:a3	2.7.1.157:kcat:p2	B2		yes	same	variant	point mutant F444W	yes	same	variant	point mutant F444W	721309
+Mb1122841e7f19e7f	decides a score	1.2.1.105:km:a2	1.2.1.105:km:p7	B2 B3 B5 C		yes	same	isozyme	only the E1 component of the complex named	yes	same	isozyme	component E1 subunit	758854
+Mfac4a577f35114e2	decides a score	1.14.14.149:kcat:a2	1.14.14.149:kcat:p0	B2		yes	same	variant	mutant I486A	yes	same	variant	point mutant I486A	712358
+M94d01fab8472ba57	labelled usable	1.7.1.6:kcat:a3	1.7.1.6:kcat:p39	C		yes	same	usable		yes	same	usable		697495
+M94f47734309ceca7	labelled usable	4.2.1.116:km:a3	4.2.1.116:km:p8	B2 B3 B5 C		yes	same	usable		yes	same	usable		774521
+M7d7fd329014770ea	decides a score	3.1.3.82:km:a1	3.1.3.82:km:p3	B2		yes	same	variant	mutant C107A	yes	same	variant	point mutant C107A	696368
+M8abf82ce8d81ca15	annotator A audit	2.7.1.157:km:a4	2.7.1.157:km:p15	C		yes	same	usable		yes	same	usable		721309
+Me8967c25b61abe9a	labelled usable	1.1.1.274:kcat:a2	1.1.1.274:kcat:p2	B2 B3 B5		yes	same	usable		yes	same	usable	empty commentary	440312
+Me2691719e778bef8	labelled usable	4.2.1.30:km:a3	4.2.1.30:km:p90	C		yes	same	usable		yes	same	usable		651133
+M4cc4e375faa2bc4e	annotator A audit	2.4.1.68:km:a5	2.4.1.68:km:p5	B2 B3 B5		yes	same	usable		yes	same	usable		489338, 489339
+Mede8b839ada59c41	labelled usable	2.7.1.157:kcat:a2	2.7.1.157:kcat:p16	B3 B5 C		yes	same	usable		yes	same	usable		721309
+Mbb24ce9148f7dece	annotator A audit	2.3.3.13:ki:a4	2.3.3.13:ki:p6	B2 B3 B5 C		yes	same	usable	Ki of its own inhibitor	yes	same	usable	Ki row own inhibitor not an alteration	671604
+Md77ee6a0b8242f06	decides a score	2.3.1.50:kcat:a5	2.3.1.50:kcat:p6	B2		yes	same	variant	mutant N100Y	yes	same	variant	point mutant N100Y	704496
+Mac523b6ab532630c	decides a score	2.1.1.164:kcat:a1	2.1.1.164:kcat:p1	B2		yes	same	variant	point mutant H140A	yes	same	variant	point mutant H140A	698786
+Mc9aea086d5e07580	decides a score	3.2.2.28:km:a2	3.2.2.28:km:p2	B2		yes	same	variant	mutant A50E	yes	same	variant	point mutant A50E	771078
+Md59831e1fc136408	decides a score	1.14.14.149:kcat:a1	1.14.14.149:kcat:p4	B2		yes	same	variant	point mutant S368T	yes	same	variant		712358
+M6982b1a1df5c5595	decides a score	4.2.1.30:kcat:a1	4.2.1.30:kcat:p7	B2 B3 C		yes	same	variant	fusion of alpha- and beta-subunits	yes	same	variant	fusion of alpha- and beta-subunits	747370
+Mf3ffb8b78696799d	decides a score	1.16.3.1:kcat:a3	1.16.3.1:kcat:p13	B2		yes	same	variant	point mutant E185A	yes	same	variant		659524
+M64898c73990dfff5	decides a score	3.2.1.40:km:a3	3.2.1.40:km:p67	B2 B3		yes	same	altered	immobilised enzyme	yes	same	altered	immobilized enzyme	136386, 136391
+Mcd01e75cbcb9bfc9	decides a score	5.6.1.6:kcat:a1	5.6.1.6:kcat:p2	C		yes	same	altered	partially phosphorylated enzyme	yes	same	altered	partially phosphorylated preparation	751062
+M9c524a92d79c519e	labelled usable	3.2.1.40:km:a1	3.2.1.40:km:p58	B2 B3 B5 C		yes	same	usable		yes	same	usable		136399
+Mba67c62952c5f13a	decides a score	1.7.1.6:kcat:a2	1.7.1.6:kcat:p16	B2		yes	same	variant	mutant N106A	yes	same	variant	point mutant N106A	724120
+Me676d4ffbf6838f2	decides a score	4.1.1.29:ki:a2	4.1.1.29:ki:p2	B2 B3 C		yes	same	variant	fusion with beta-galactosidase	yes	same	variant	fusion with beta-galactosidase	656303
+M4a66a65bb34cc5a2	decides a score	5.1.99.4:ki:a1	5.1.99.4:ki:p19	B2 B3 B5 C		yes	same	isozyme	AMACR 1A isoform named	yes	same	isozyme	AMACR isoform 1A named	769600
+Md570fdb485178616	annotator A audit	2.7.4.33:kcat:a1	2.7.4.33:kcat:p2	B2 B3 B5 C		yes	same	usable		yes	same	usable		706486
+M1223c4d42d6b032a	labelled usable	1.4.1.16:ki:a1	1.4.1.16:ki:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		391505
+M22aaa9a09a365e29	annotator A audit	4.2.1.116:km:a4	4.2.1.116:km:p14	B2 B3 B5 C		yes	same	usable		yes	same	usable		774521
+M846cfc8c0ce08d06	annotator A audit	5.1.3.31:kcat:a2	5.1.3.31:kcat:p23	B2 B3 B5 C		yes	same	usable		yes	same	usable		775754
+Mf5a6b6e4f4bf5b97	labelled usable	2.3.1.50:km:a4	2.3.1.50:km:p11	B2 B3 B5		yes	same	usable		yes	same	usable		486659
+M3113944f86b0149a	annotator A audit	3.2.1.37:km:a3	3.2.1.37:km:p101	B2 B3 B5 C		yes	same	usable	both sides read uncultured bacterium	yes	same	usable		715805
+Md18184e7f1739a96	labelled usable	1.14.13.5:km:a2	1.14.13.5:km:p5	C		yes	same	usable		yes	same	usable		390104
+M775979e24a46d271	labelled usable	2.7.4.33:km:a1	2.7.4.33:km:p5	B2 B3 B5 C		yes	same	usable		yes	same	usable		706486
+M70eb0fa57afa6ee6	decides a score	6.3.4.24:kcat:a1	6.3.4.24:kcat:p0	B2		yes	same	variant	point mutant R251A	yes	same	variant	point mutant R251A	729267
+M5cb99e8b01aed594	decides a score	5.1.3.31:km:a1	5.1.3.31:km:p12	B2		yes	same	variant	point mutant R118W	yes	same	variant	point mutant R118W	748592
+Mb93686479da26aea	annotator A audit	1.2.1.95:kcat:a5	1.2.1.95:kcat:p2	B2 B3 B5 C		yes	same	usable		yes	same	usable		288201
+M54bd79668350c04c	labelled usable	4.1.2.63:km:a3	4.1.2.63:km:p0	B2 B3 B5 C		yes	same	usable		yes	same	usable		762299
+M1b06f421f29abf32	annotator A audit	5.1.99.4:km:a3	5.1.99.4:km:p13	C		yes	same	usable		yes	same	usable		706046
+M0d270f86998e7d33	decides a score	2.3.1.217:km:a2	2.3.1.217:km:p1	B2		yes	same	variant	point mutant H303Q	yes	same	variant		722740
+Mcb97b3a87f87afd4	decides a score	4.4.1.28:km:a4	4.4.1.28:km:p12	B2 B3 B5		yes	same	altered	detergent Brij 35 in assay	yes	same	altered	detergent Brij 35 added	730534
+Mad0803fbf9626d3e	decides a score	3.4.14.9:km:a5	3.4.14.9:km:p17	B2 B3 B5 C		yes	same	isozyme	SedB named among paralogues	yes	same	isozyme	SedB named isoform	663718
+Ma28840ca7967d537	annotator A audit	1.16.3.1:km:a4	1.16.3.1:km:p127	B2 B3 B5		yes	same	usable		yes	same	usable		763223
+M018bb9a2fbd0bd98	labelled usable	1.1.1.121:km:a3	1.1.1.121:km:p12	B2 B3 B5 C		yes	same	usable		yes	same	usable		285794
+Md0bb58590b5043a3	decides a score	2.3.1.217:km:a1	2.3.1.217:km:p7	B2 B3 B5		yes	same	isozyme	CURS3 isoform	yes	same	isozyme	CURS3 curcumin synthase isoform	719493
+M4c8e65b1f9004db8	decides a score	4.1.2.63:kcat:a2	4.1.2.63:kcat:p10	B2		yes	same	variant	mutant G390N	yes	same	variant	point mutant G390N	774545
+Mfac52c27caa20614	decides a score	2.7.1.3:kcat:a2	2.7.1.3:kcat:p10	B2 B3 B5 C		yes	same	isozyme	ketohexokinase-C isoform named	yes	same	isozyme	ketohexokinase-C isoform named	641285
+M54ea7936dd15353e	labelled usable	1.4.1.16:ki:a2	1.4.1.16:ki:p5	B2 B3 B5 C		yes	same	usable		yes	same	usable		391513
+M5d57ef78d84a7b87	decides a score	2.3.1.217:km:a1	2.3.1.217:km:p8	C		yes	same	isozyme	CURS2 isoform	yes	same	isozyme	CURS2 curcumin synthase isoform	719493
+M29549daf09b1d524	decides a score	7.6.2.11:km:a3	7.6.2.11:km:p14	B2 B3 B5 C		yes	same	isozyme	spermidine-preferential transport system named	yes	same	isozyme	spermidine-preferential transport system named	657330
+Mae8bef31005e71fe	decides a score	2.3.1.217:kcat:a3	2.3.1.217:kcat:p7	C		yes	same	isozyme	CURS2 isoform	yes	same	isozyme	CURS2 isoform	719493
+Meb065e6967ff881e	labelled usable	5.1.3.7:km:a5	5.1.3.7:km:p26	B2 B3 B5 C		yes	same	usable		yes	same	usable		2419
+M28dc45be187b0a64	labelled usable	2.1.1.100:ki:a5	2.1.1.100:ki:p12	B2 B3 B5 C		yes	same	usable		yes	same	usable		757563
+M2055b0e7116c21ac	decides a score	1.4.1.16:kcat:a1	1.4.1.16:kcat:p0	B2		yes	same	variant	double point mutant	yes	same	variant	double point mutant	762879
+M78526d8a3ae62f02	decides a score	5.1.3.7:kcat:a4	5.1.3.7:kcat:p8	B2 B3 C		yes	same	variant	MalE fusion protein	yes	same	variant	MalE-Gne fusion protein	662439
+M8a972009f0556881	decides a score	1.16.1.8:ki:a1	1.16.1.8:ki:p1	B2		yes	same	variant	point mutant W697F	yes	same	variant	point mutant W697F	727476
+M06d0f7956b58abd1	decides a score	2.3.1.217:kcat:a3	2.3.1.217:kcat:p6	B2 B3 B5		yes	same	isozyme	CURS3 isoform	yes	same	isozyme	CURS3 isoform named	719493
+M5fdab4c278a2ca8f	labelled usable	1.14.11.1:km:a3	1.14.11.1:km:p2	B2 B3 B5 C		yes	same	usable		yes	same	usable		439301
+M5fd5789a2e3df584	decides a score	1.14.18.2:km:a1	1.14.18.2:km:p1	B2 B3 B5 C		yes	same	altered	reconstituted with partner proteins	yes	same	altered	partner proteins cyt b5 and reductase added	639333

@@ -395,6 +395,7 @@ const server = http.createServer(async (req, res) => {
           organism,
           quantity,
           allowCrossSpecies: url.searchParams.get('allowCrossSpecies') === 'true',
+          ...(url.searchParams.get('allowAltered') === 'true' ? { allowAltered: true } : {}),
         });
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(resolved));

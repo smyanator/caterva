@@ -1,0 +1,38 @@
+{
+ "commit": "70b001153637f36aeae723090216bd31dfa0ff19",
+ "enzymes": 80,
+ "queries": 991,
+ "label_tasks": 961,
+ "c_status": {
+  "answered": 786,
+  "refused": 205
+ },
+ "c_row_match": {
+  "exact": 786,
+  "": 205
+ },
+ "network": {
+  "live": 83,
+  "cached": 623,
+  "uncacheable": 0,
+  "failed": 0,
+  "offline_miss": 0,
+  "transport_retries": 0,
+  "http_not_definitive": 2,
+  "not_sent_host_refuses_this_address": 520
+ },
+ "failures": [
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Wenyingzhuangia aestuarii[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Desulfomicrobium sp.[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  }
+ ]
+}

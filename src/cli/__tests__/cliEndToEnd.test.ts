@@ -1015,3 +1015,58 @@ describe('the literature score is not printed as a probability', () => {
     expect(plain).not.toMatch(/confidence: [0-9.]+%/i);
   });
 });
+
+/** ADR 0184: refused by default, listed, and carried only with the flag. */
+describe('--allow-altered', () => {
+  function alteredStub(): string {
+    const file = path.join(stubDir, `altered_${Math.random().toString(36).slice(2)}.py`);
+    fs.writeFileSync(
+      file,
+      [
+        'import sys, json',
+        'p = json.loads(sys.stdin.read())',
+        'q = p.get("quantity", "km")',
+        'row = "%s: a tagged construct (BRENDA ref 7)" % ("0.14 mM" if q == "km" else "250 1/s")',
+        'if p.get("allowAltered") is not True:',
+        '    out = {"ok": True, "found": False, "source": "altered_withheld",',
+        '           "alteredValuesAvailable": [row], "logs": []}',
+        'else:',
+        '    out = {"ok": True, "found": True, "organism": "Homo sapiens", "source": "brenda_exact",',
+        '           "citation": {"source": "BRENDA", "reference_id": "7"}, "logs": []}',
+        '    out.update({"km": 0.14, "unit": "mM"} if q == "km" else {"kcat": 250.0, "unit": "1/s", "vmax": 0.25})',
+        'sys.stdout.write(json.dumps(out))',
+        '',
+      ].join('\n'),
+      'utf-8',
+    );
+    return file;
+  }
+  const SYSTEM = ['--enzyme', 'LDH', '--ec', '1.1.1.27', '--substrate', 'pyruvate', '--organism', 'Homo sapiens'];
+  const run = (...args: string[]) => {
+    const r = runCli(args, { CATERVA_LITERATURE_RUNNER: alteredStub() });
+    return { ...r, said: r.stdout + r.stderr };
+  };
+
+  it('resolve lists what is withheld, and uses it when told to', () => {
+    const refused = run('resolve', ...SYSTEM);
+    expect(refused.said).toContain('0.14 mM: a tagged construct (BRENDA ref 7)');
+    expect(refused.said).toContain('--allow-altered');
+    const taken = run('resolve', ...SYSTEM, '--allow-altered');
+    expect(taken.said).toContain('0.14');
+    expect(taken.said).not.toContain('--allow-altered');
+  });
+
+  it('simulate --resolve sends it with every lookup', () => {
+    const args = ['simulate', 'mm', '--resolve', ...SYSTEM, '--s0', '10mM', '--enzyme-conc', '0.001mM'];
+    expect(run(...args).code).not.toBe(0);
+    const taken = run(...args, '--allow-altered');
+    if (taken.code !== 0) throw new Error(taken.said);
+    expect(taken.said).toContain('0.25 mM/s'); // kcat x [E]0, from the second lookup
+  });
+
+  it('is refused with a value rather than silently not applied', () => {
+    const r = run('resolve', '--allow-altered', 'pyruvate', ...SYSTEM);
+    expect(r.code).not.toBe(0);
+    expect(r.said).toContain('--allow-altered takes no value');
+  });
+});

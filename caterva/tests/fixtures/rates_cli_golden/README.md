@@ -20,3 +20,9 @@ comparison on its own, before the resolver is asked: Puromycin's substrate is in
 ppm, which has no molar conversion.
 
 Nothing in these files was edited by hand.
+
+A third thing is masked since 2026-12-26: argparse's usage block, which it
+re-wraps whenever the command gains a flag (`--allow-altered`, ADR 0184, moved
+`--isoform` onto the next line). The block is argparse's rendering of the flag
+list, not output this command composes. The error message under it, the exit
+code and stdout are compared byte for byte as before.

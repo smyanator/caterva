@@ -410,13 +410,19 @@ function crossSpeciesCouldFill(result: {
   source?: string | null;
   crossSpeciesOrganismsAvailable?: string[];
   crossSpeciesVariantOnly?: string[];
-}): boolean | undefined {
+  crossSpeciesAlteredOnly?: string[];
+}, allowAltered = false): boolean | undefined {
   if (result.found) return false;
   if (!result.source) return undefined;
   if (result.source !== 'cross_species_withheld') return false;
   // Every other organism's rows measured a variant: the opt-in would be
   // refused again (fifth round's review, V7-04).
-  const variantOnly = new Set(result.crossSpeciesVariantOnly ?? []);
+  // So would one whose rows all measured an altered enzyme (ADR 0184), unless
+  // the run allows those.
+  const variantOnly = new Set([
+    ...(result.crossSpeciesVariantOnly ?? []),
+    ...(allowAltered ? [] : (result.crossSpeciesAlteredOnly ?? [])),
+  ]);
   const others = result.crossSpeciesOrganismsAvailable ?? [];
   return others.length === 0 || others.some((o) => !variantOnly.has(o));
 }
@@ -544,6 +550,7 @@ function renderNextStep(
         ]
       : []),
     ...(options.allowCrossSpecies === true ? ['  --allow-cross-species'] : []),
+    ...(options.allowAltered === true ? ['  --allow-altered'] : []),
     ...blockers.map((b) => `  ${b.suggestion ?? `--${b.parameter} <value>`}`),
   ];
   // A placeholder is not an example value, and the heading must not call it
@@ -641,6 +648,12 @@ export interface SimulateResolvedOptions {
    * `resolve` has passed it since ADR 0024; this is the other front door.
    */
   allowCrossSpecies?: boolean;
+  /**
+   * `--allow-altered`: accept a value from a row that says it measured an
+   * altered enzyme (tagged, truncated, ...) when no other row is left (ADR
+   * 0184), for every lookup this command makes.
+   */
+  allowAltered?: boolean;
   /**
    * `--cite km="Smith 2019"` — sources for values the user supplied.
    *
@@ -1158,6 +1171,7 @@ export async function commandSimulateResolved(
           quantity: 'km',
           ...(options.isoform ? { isoform: options.isoform } : {}),
           allowCrossSpecies: options.allowCrossSpecies === true,
+          ...(options.allowAltered === true ? { allowAltered: true } : {}),
           physiologicalReference: options.physiologicalReference,
         });
         if (!result.found) {
@@ -1172,7 +1186,7 @@ export async function commandSimulateResolved(
             kind: 'literature',
             suggestion: `--km "${MEASURED_PLACEHOLDER.km}"`,
             why: because ? because.why : 'BRENDA and PubMed returned no Km for this system.',
-            crossSpecies: crossSpeciesCouldFill(result),
+            crossSpecies: crossSpeciesCouldFill(result, options.allowAltered === true),
           });
           continue;
         }
@@ -1227,6 +1241,7 @@ export async function commandSimulateResolved(
           enzymeConc: enzymeConcMM,
           ...(options.isoform ? { isoform: options.isoform } : {}),
           allowCrossSpecies: options.allowCrossSpecies === true,
+          ...(options.allowAltered === true ? { allowAltered: true } : {}),
           physiologicalReference: options.physiologicalReference,
         });
         if (!result.found || result.bridgedVmax === undefined) {
@@ -1244,7 +1259,7 @@ export async function commandSimulateResolved(
               ? because.why
               : 'No kcat was found for this system, so there is nothing to ' +
                 'multiply by [E]0 to obtain Vmax.',
-            crossSpecies: crossSpeciesCouldFill(result),
+            crossSpecies: crossSpeciesCouldFill(result, options.allowAltered === true),
           });
           continue;
         }
@@ -1357,6 +1372,7 @@ export async function commandSimulateResolved(
         modelSubstrate: options.substrate,
         ...(options.isoform ? { isoform: options.isoform } : {}),
         allowCrossSpecies: options.allowCrossSpecies === true,
+        ...(options.allowAltered === true ? { allowAltered: true } : {}),
       });
       if (result.found) {
         userValues['ki'] = { value: result.value, unit: result.unit };
@@ -1396,7 +1412,7 @@ export async function commandSimulateResolved(
           why: because
             ? because.why
             : `No inhibition constant for ${inhibitor} in the literature for this system.`,
-          crossSpecies: crossSpeciesCouldFill(result),
+          crossSpecies: crossSpeciesCouldFill(result, options.allowAltered === true),
         });
       }
     } catch (err) {

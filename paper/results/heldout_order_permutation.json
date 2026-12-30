@@ -1,0 +1,408 @@
+{
+  "post_hoc": true,
+  "seed": 20261230,
+  "draws": 10000,
+  "queries": 382,
+  "enzymes": 39,
+  "method": "under a uniformly random page order a first-survivor filter returns a uniformly random survivor, so the expected error rate is exact; the Monte Carlo column permutes the same pages and is a check on that arithmetic",
+  "annotators": {
+    "A": {
+      "arms": {
+        "B2": {
+          "answered": 382,
+          "several_survivors": 112,
+          "error_first_percent": 11.26,
+          "error_random_percent": 10.87,
+          "error_first_interval": [
+            6.88,
+            16.46
+          ],
+          "error_random_interval": [
+            6.63,
+            15.86
+          ],
+          "usable_first_percent": 85.08,
+          "usable_random_percent": 85.16,
+          "usable_first_interval": [
+            79.79,
+            89.81
+          ],
+          "usable_random_interval": [
+            80.11,
+            89.66
+          ],
+          "order_effect_points": -0.39,
+          "order_effect_interval": [
+            -1.56,
+            0.85
+          ]
+        },
+        "B3": {
+          "answered": 376,
+          "several_survivors": 93,
+          "error_first_percent": 4.26,
+          "error_random_percent": 4.65,
+          "error_first_interval": [
+            1.97,
+            6.91
+          ],
+          "error_random_interval": [
+            2.21,
+            7.51
+          ],
+          "usable_first_percent": 92.02,
+          "usable_random_percent": 91.25,
+          "usable_first_interval": [
+            88.69,
+            95.11
+          ],
+          "usable_random_interval": [
+            87.67,
+            94.55
+          ],
+          "order_effect_points": 0.39,
+          "order_effect_interval": [
+            -0.18,
+            1.17
+          ]
+        },
+        "B4": {
+          "answered": 376,
+          "several_survivors": 93,
+          "error_first_percent": 4.26,
+          "error_random_percent": 4.65,
+          "error_first_interval": [
+            1.97,
+            6.91
+          ],
+          "error_random_interval": [
+            2.21,
+            7.51
+          ],
+          "usable_first_percent": 92.02,
+          "usable_random_percent": 91.25,
+          "usable_first_interval": [
+            88.69,
+            95.11
+          ],
+          "usable_random_interval": [
+            87.67,
+            94.55
+          ],
+          "order_effect_points": 0.39,
+          "order_effect_interval": [
+            -0.18,
+            1.17
+          ]
+        },
+        "B5": {
+          "answered": 364,
+          "several_survivors": 85,
+          "error_first_percent": 1.1,
+          "error_random_percent": 1.56,
+          "error_first_interval": [
+            0.26,
+            2.28
+          ],
+          "error_random_interval": [
+            0.31,
+            3.33
+          ],
+          "usable_first_percent": 95.05,
+          "usable_random_percent": 94.2,
+          "usable_first_interval": [
+            92.13,
+            97.62
+          ],
+          "usable_random_interval": [
+            90.77,
+            97.16
+          ],
+          "order_effect_points": 0.47,
+          "order_effect_interval": [
+            -0.15,
+            1.34
+          ]
+        }
+      },
+      "monte_carlo": {
+        "B2": {
+          "permutations": 200,
+          "mean_error_percent": 10.91,
+          "range": [
+            9.16,
+            13.09
+          ]
+        },
+        "B3": {
+          "permutations": 200,
+          "mean_error_percent": 4.62,
+          "range": [
+            3.72,
+            6.12
+          ]
+        },
+        "B4": {
+          "permutations": 200,
+          "mean_error_percent": 4.63,
+          "range": [
+            3.46,
+            5.59
+          ]
+        },
+        "B5": {
+          "permutations": 200,
+          "mean_error_percent": 1.59,
+          "range": [
+            0.82,
+            2.75
+          ]
+        }
+      },
+      "contrasts": {
+        "B2 first - B5 first": {
+          "points": 10.16,
+          "means": [
+            11.26,
+            1.1
+          ],
+          "reading": "what the words add, on the real page order"
+        },
+        "B5 random - B5 first": {
+          "points": 0.46,
+          "means": [
+            1.56,
+            1.1
+          ],
+          "reading": "what the real order adds, words held fixed"
+        },
+        "B2 random - B5 random": {
+          "points": 9.31,
+          "means": [
+            10.87,
+            1.56
+          ],
+          "reading": "what the words add, order destroyed"
+        },
+        "B2 random - B2 first": {
+          "points": -0.39,
+          "means": [
+            10.87,
+            11.26
+          ],
+          "reading": "what the real order adds, with no words"
+        },
+        "B3 random - B3 first": {
+          "points": 0.39,
+          "means": [
+            4.65,
+            4.26
+          ],
+          "reading": "what the real order adds, under B3's words"
+        }
+      }
+    },
+    "B": {
+      "arms": {
+        "B2": {
+          "answered": 382,
+          "several_survivors": 112,
+          "error_first_percent": 11.26,
+          "error_random_percent": 10.87,
+          "error_first_interval": [
+            6.88,
+            16.46
+          ],
+          "error_random_interval": [
+            6.63,
+            15.86
+          ],
+          "usable_first_percent": 85.08,
+          "usable_random_percent": 84.99,
+          "usable_first_interval": [
+            79.79,
+            89.81
+          ],
+          "usable_random_interval": [
+            79.88,
+            89.51
+          ],
+          "order_effect_points": -0.39,
+          "order_effect_interval": [
+            -1.56,
+            0.85
+          ]
+        },
+        "B3": {
+          "answered": 376,
+          "several_survivors": 93,
+          "error_first_percent": 4.26,
+          "error_random_percent": 4.65,
+          "error_first_interval": [
+            1.97,
+            6.91
+          ],
+          "error_random_interval": [
+            2.21,
+            7.51
+          ],
+          "usable_first_percent": 92.02,
+          "usable_random_percent": 91.1,
+          "usable_first_interval": [
+            88.69,
+            95.11
+          ],
+          "usable_random_interval": [
+            87.49,
+            94.45
+          ],
+          "order_effect_points": 0.39,
+          "order_effect_interval": [
+            -0.18,
+            1.17
+          ]
+        },
+        "B4": {
+          "answered": 376,
+          "several_survivors": 93,
+          "error_first_percent": 4.26,
+          "error_random_percent": 4.65,
+          "error_first_interval": [
+            1.97,
+            6.91
+          ],
+          "error_random_interval": [
+            2.21,
+            7.51
+          ],
+          "usable_first_percent": 92.02,
+          "usable_random_percent": 91.1,
+          "usable_first_interval": [
+            88.69,
+            95.11
+          ],
+          "usable_random_interval": [
+            87.49,
+            94.45
+          ],
+          "order_effect_points": 0.39,
+          "order_effect_interval": [
+            -0.18,
+            1.17
+          ]
+        },
+        "B5": {
+          "answered": 364,
+          "several_survivors": 85,
+          "error_first_percent": 1.1,
+          "error_random_percent": 1.56,
+          "error_first_interval": [
+            0.26,
+            2.28
+          ],
+          "error_random_interval": [
+            0.31,
+            3.33
+          ],
+          "usable_first_percent": 95.05,
+          "usable_random_percent": 94.04,
+          "usable_first_interval": [
+            92.13,
+            97.62
+          ],
+          "usable_random_interval": [
+            90.58,
+            97.04
+          ],
+          "order_effect_points": 0.47,
+          "order_effect_interval": [
+            -0.15,
+            1.34
+          ]
+        }
+      },
+      "monte_carlo": {
+        "B2": {
+          "permutations": 200,
+          "mean_error_percent": 10.82,
+          "range": [
+            8.9,
+            12.57
+          ]
+        },
+        "B3": {
+          "permutations": 200,
+          "mean_error_percent": 4.64,
+          "range": [
+            3.46,
+            6.12
+          ]
+        },
+        "B4": {
+          "permutations": 200,
+          "mean_error_percent": 4.59,
+          "range": [
+            3.46,
+            5.85
+          ]
+        },
+        "B5": {
+          "permutations": 200,
+          "mean_error_percent": 1.51,
+          "range": [
+            0.55,
+            2.75
+          ]
+        }
+      },
+      "contrasts": {
+        "B2 first - B5 first": {
+          "points": 10.16,
+          "means": [
+            11.26,
+            1.1
+          ],
+          "reading": "what the words add, on the real page order"
+        },
+        "B5 random - B5 first": {
+          "points": 0.46,
+          "means": [
+            1.56,
+            1.1
+          ],
+          "reading": "what the real order adds, words held fixed"
+        },
+        "B2 random - B5 random": {
+          "points": 9.31,
+          "means": [
+            10.87,
+            1.56
+          ],
+          "reading": "what the words add, order destroyed"
+        },
+        "B2 random - B2 first": {
+          "points": -0.39,
+          "means": [
+            10.87,
+            11.26
+          ],
+          "reading": "what the real order adds, with no words"
+        },
+        "B3 random - B3 first": {
+          "points": 0.39,
+          "means": [
+            4.65,
+            4.26
+          ],
+          "reading": "what the real order adds, under B3's words"
+        }
+      }
+    }
+  },
+  "annotator_agreement": {
+    "rows": 1044,
+    "rows_labelled_differently": 3,
+    "rows_whose_error_verdict_differs": 0,
+    "note": "identical error columns below follow from this, not from a copied column"
+  }
+}

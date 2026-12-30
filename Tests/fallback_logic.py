@@ -192,6 +192,9 @@ class ModeDefault(BaseModel):
     #: What the rows state when that call refuses (source "mode_withheld"),
     #: as its `modes_available` would name them.
     modes_available: list[str] = []
+    #: The rows that call refuses for measuring an altered enzyme (source
+    #: "altered_withheld"), as its `altered_values_available` names them.
+    altered_values: list[str] = []
 
 
 class KineticResult(BaseModel):
@@ -201,7 +204,8 @@ class KineticResult(BaseModel):
     organism: str | None = None
     source: str  # "brenda_exact" | "brenda_cross_species" | "cross_species_withheld"
                  # | "cross_species_too_distant" | "variant_withheld" | "isoform_withheld"
-                 # | "mode_withheld" | "literature_candidates" | "not_found"
+                 # | "mode_withheld" | "altered_withheld" | "implausible_withheld"
+                 # | "literature_candidates" | "not_found"
     citation: Citation | None = None
     cross_species_flag: bool = False
 
@@ -237,6 +241,11 @@ class KineticResult(BaseModel):
     #: them variants (Vibrio tyrosinaticus's tyrosinase, sixth round,
     #: XS5R2-03).
     cross_species_isozyme_only: list[str] = []
+
+    #: Those of `cross_species_organisms_available` whose every row not
+    #: measuring a variant measured an altered enzyme (`altered_values_available`),
+    #: which opting into another organism would still withhold (ADR 0184).
+    cross_species_altered_only: list[str] = []
 
     #: Every cross-species row WITH its value, when the requested organism
     #: had none.
@@ -300,6 +309,12 @@ class KineticResult(BaseModel):
     #: ("isoenzyme A"): wild-type proteins, taken when the isoform is asked
     #: for, and said as isozymes, not variants (sixth round, XS5R2-03).
     variant_isozymes_only: bool = False
+
+    #: The rows that were found and not carried because each says it measured
+    #: an altered enzyme, as "0.0331 mM: a tagged construct ('His-tagged')
+    #: (BRENDA ref 123)". Populated only for source="altered_withheld"
+    #: (ADR 0184); `allow_altered` takes one of them.
+    altered_values_available: list[str] = []
 
     #: The isoforms BRENDA's rows measured, when an isoform was asked for
     #: and no row measured it or named none. Populated only for
@@ -1248,6 +1263,7 @@ PLAUSIBLE_FOR_SELECTION = {
     "km": (1e-7, 1e4, "mM"),
 }
 
+
 #: A kcat below this (one turnover every quarter of an hour) is passed over
 #: for faster rows of the same pool (`_best_evidenced`), and otherwise
 #: carried and said to be unusually slow, in `_row_notes`: in BRENDA such a value is
@@ -1290,9 +1306,10 @@ def _predicted_only(predicted_rows: list[str], log: list[str]) -> list[str]:
 
 
 def _implausible_withheld(best, rows, quantity, log, tier):
-    """A not-found result when the row chosen is outside the plausible range,
-    which `_best_evidenced` allows only when EVERY row is (it sets
-    implausible rows aside whenever a plausible one exists); None otherwise.
+    """A not-found result when the row chosen is outside the range a constant
+    can have, which `_best_evidenced` allows only when
+    EVERY row is outside the plausible one (it sets implausible rows aside
+    whenever a plausible one exists); None otherwise.
 
     The carbonic anhydrase kcat of 1e-06 1/s was carried as GROUNDED while
     its rows had plausible company; with none, the choice would still be a
@@ -1306,7 +1323,7 @@ def _implausible_withheld(best, rows, quantity, log, tier):
         return None
     values = [f"{e.km_value:g} {getattr(e, 'unit', None) or unit} (BRENDA ref {_ref(e)})" for e in rows]
     log.append(f"{tier}: every candidate {q} row is outside the physically plausible range "
-               f"({low:g} to {high:g} {unit}): {'; '.join(values)}; none is reported as a "
+               f"({low:.2g} to {high:g} {unit}): {'; '.join(values)}; none is reported as a "
                f"measurement (a unit slip or a misfiled row is far likelier)")
     return KineticResult(
         found=False,
@@ -1609,9 +1626,12 @@ def _row_notes(entry, quantity) -> list:
         # row exists; either way the reader is told it is a mutant's.
         notes.append(f"the row measured a mutant enzyme ({_variant_words(entry)!r}), not the "
                      "wild type")
-    construct = row_form.construct_of(text)
+    construct = row_form.construct_sentence(text)
     if construct:
-        notes.append(f"the row measured {construct}, not the native enzyme")
+        notes.append(construct)
+    phospho = row_form.phosphorylation_state(text)
+    if phospho:
+        notes.append(f"the row measured the {phospho} form of the enzyme; the other form's constant can differ")
     product = row_form.one_product_formed(text)
     if product:
         notes.append(f"the row measured the formation of one product ({product}), which is not "
@@ -1623,6 +1643,9 @@ def _row_notes(entry, quantity) -> list:
         # without a word (sixth round's polish, V6R1-05).
         notes.append(f"the row measured allozyme {allozyme.group(1)}, one named genetic variant of "
                      "the enzyme; other allozymes can differ")
+    named = row_form.named_variant_sentence(text)
+    if named and not _is_mutant(entry):
+        notes.append(named)
     reaction = _REACTION_NAMED.search(text or "")
     if reaction:
         # "CYP3A4, desulfuration ... to fenthion-oxon" (ref 706823) beside the
@@ -1958,7 +1981,7 @@ def _median_row(rows):
 
 def _best_evidenced(
     entries, log, tier, requested_organism=None, relatedness_by_organism=None,
-    quantity=None, prefer_reference=None, detail=None, prefer_row=None,
+    quantity=None, prefer_reference=None, detail=None, prefer_row=None, variants=False,
 ):
     """Choose the row a model carries, and say why in plain English.
 
@@ -2026,14 +2049,14 @@ def _best_evidenced(
             for e in implausible:
                 side = "below" if e.km_value < low else "above"
                 reason = (f"{e.km_value:g} {unit} is {side} the physically plausible range "
-                          f"for a {q} ({low:g} to {high:g} {unit})")
+                          f"for a {q} ({low:.2g} to {high:g} {unit})")
                 set_aside.append({"value": float(e.km_value), "unit": getattr(e, "unit", unit),
                                   "reference_id": getattr(e, "reference_id", None),
                                   "reason": reason})
             listed = "; ".join(f"{s['value']:g} {unit} (BRENDA ref {s['reference_id'] or '?'})"
                                for s in set_aside)
             passed_over.append(f"{len(implausible)} physically implausible row(s) set aside "
-                               f"(outside {low:g} to {high:g} {unit}): {listed}")
+                               f"(outside {low:.2g} to {high:g} {unit}): {listed}")
             log.append(f"{tier}: set aside {len(implausible)} of {len(entries)} row(s) as "
                        f"physically implausible for a {q}: {listed}")
 
@@ -2162,21 +2185,45 @@ def _best_evidenced(
                            + ") passed over for the same paper's row of the reaction as a whole"),
            "of the reaction as a whole where the same paper also measured one product's formation")
 
+    # Not when variants were asked for or allowed: setting the admitted
+    # variant row aside left a tagged row that ADR 0184 then refuses, so
+    # allowing variants turned a carried value into a refusal (the
+    # adversarial review of ADR 0184, 2026-12-26).
+    prefer(lambda e: variants or not row_form.named_variant(getattr(e, "conditions", None)),
+           lambda n, out: (f"{n} row(s) of a named variant ("
+                           + ", ".join(sorted({row_form.named_variant(e.conditions) for e in out}))
+                           + ") passed over for rows naming none"),
+           "naming no variant of the enzyme")
+
     # Constructs (an isolated domain, a chimera, a modified or immobilised
-    # enzyme, a cosolvent, another subtype) after native rows.
-    prefer(lambda e: not row_form.construct_of(getattr(e, "conditions", None)),
+    # enzyme, another subtype) after native rows; then, of what is left, an
+    # assay with a cosolvent or detergent after a plain one. Two steps: a
+    # detergent in every row must not hide which of them is tagged.
+    prefer(lambda e: not row_form.altered_protein(getattr(e, "conditions", None)),
            lambda n, out: (f"{n} row(s) measuring a construct or altered preparation ("
-                           + "; ".join(sorted({row_form.construct_of(e.conditions) for e in out}))
+                           + "; ".join(sorted({row_form.altered_protein(e.conditions) for e in out}))
                            # A sulfated row beside its nonsulfated one: neither
                            # is called native (human trypsin is secreted
                            # sulfated; sixth round's polish, R6A1-02).
                            + (") passed over for rows without that alteration or modification "
                               "(which of the sulfated and nonsulfated forms is the native one is "
                               "not judged here)"
-                              if any((row_form.construct_of(e.conditions) or "").startswith(
+                              if any((row_form.altered_protein(e.conditions) or "").startswith(
                                   row_form.SULFATED_FORM) for e in out)
                               else ") passed over for rows of the native enzyme")),
-           "of the native enzyme (no construct, modification or cosolvent named)")
+           "of the native enzyme (no construct or modification named)")
+    # With no plain row left, one that may be the enzyme itself (sulfated,
+    # refolded) before one that is not (tagged, truncated): ADR 0184.
+    prefer(lambda e: not _altered(e, q),
+           lambda n, out: (f"{n} row(s) of an altered enzyme ("
+                           + "; ".join(sorted({_altered(e, q) for e in out}))
+                           + ") passed over for rows whose protein may be the native one"),
+           "whose protein may be the native one")
+    prefer(lambda e: not row_form.altered_assay(getattr(e, "conditions", None)),
+           lambda n, out: (f"{n} row(s) measuring "
+                           + "; ".join(sorted({row_form.altered_assay(e.conditions) for e in out}))
+                           + " passed over for rows naming no such addition or treatment"),
+           "of a plain assay (no cosolvent, detergent or other addition named)")
 
     if q == "km":
         prefer(lambda e: not row_form.half_saturation(getattr(e, "conditions", None)),
@@ -2641,7 +2688,7 @@ def _score_frontier(
 
 
 def _evidence_only(pool, allow_variants, tier, organism, quantity,
-                   relatedness_by_organism=None) -> list:
+                   relatedness_by_organism=None, allow_altered=False) -> list:
     """`KineticResult.evidence_only`: the frontier the call without `isoform`
     and `inhibition_mode` would choose from, its choice first.
 
@@ -2656,7 +2703,9 @@ def _evidence_only(pool, allow_variants, tier, organism, quantity,
     if not rows:
         return []
     best, _, frontier = _best_evidenced(rows, [], tier, organism, relatedness_by_organism,
-                                        quantity=quantity)
+                                        quantity=quantity, variants=allow_variants)
+    if not allow_altered and _altered(best, quantity, allow_variants):
+        return []  # that call refuses (ADR 0184)
     return _score_frontier([best] + [e for e in frontier if e is not best], organism)
 
 
@@ -2686,11 +2735,8 @@ def _report_preparation(entry, log, tier, quantity=None) -> None:
     citation carried `notes=None`, and no flag mentioned the tag. A tagged
     construct's inhibition constant was served as the human enzyme's.
 
-    Reporting only. Whether to EXCLUDE these by default, as ADR 0029 does
-    for variants, is a policy question with a real cost on both sides and is
-    left open in ADR 0090 rather than decided here -- silently narrowing
-    what a student can resolve is the kind of change that should be argued
-    for, not slipped in beside a logging fix.
+    Reporting only. Whether such a row is refused is `_altered_withheld`'s
+    (ADR 0184, which supersedes ADR 0092's decision not to).
     """
     verdict = _preparation_of(entry)
     sentence = enzyme_preparation.describe(verdict, quantity)
@@ -3208,7 +3254,8 @@ def _rank_by_mode(entries, pool, isoform_matched, allow_variants, mode, substrat
 
 
 def _mode_default(entries, pool, isoform_matched, allow_variants, mode, substrate, isoform,
-                  where, tier, organism, quantity, relatedness_by_organism=None):
+                  where, tier, organism, quantity, relatedness_by_organism=None,
+                  allow_altered=False):
     """`KineticResult.mode_default`: what this call, asked for `mode`, would
     return from the same rows. It takes the steps that call takes after the
     variant step, which is the only place the two calls part: the mode step
@@ -3220,8 +3267,12 @@ def _mode_default(entries, pool, isoform_matched, allow_variants, mode, substrat
                                     substrate, isoform, [], where)
     if not kept:
         return ModeDefault(mode=mode, model_substrate=substrate, modes_available=stated)
+    detail = {}
     best, _, _ = _best_evidenced(kept, [], tier, organism, relatedness_by_organism,
-                                 quantity=quantity)
+                                 quantity=quantity, detail=detail, variants=allow_variants)
+    if not allow_altered and _altered(best, quantity, allow_variants):
+        return ModeDefault(mode=mode, model_substrate=substrate,
+                           altered_values=_altered_values(detail["pairable"], quantity, allow_variants))
     return ModeDefault(mode=mode, model_substrate=substrate,
                        row=_score_frontier([best], organism)[0])
 
@@ -3440,6 +3491,63 @@ def _variant_withheld_result(withheld, log):
     )
 
 
+#: What label `row_form.altered_enzyme` gives the preparation
+#: `enzyme_preparation.classify` found, so that a "does not alter the Km
+#: value" clause excuses that alteration and no other.
+_SAME_ALTERATION = {"modified": "chemically modified", "immobilised": "immobilised",
+                    "tagged": "tagged construct"}
+
+
+def _altered(entry, quantity, variants=False):
+    """`row_form.altered_enzyme` of a row, a BRENDA entry or a `pairable` dict.
+    `variants`: mutants were asked for or allowed, so a named variant is no
+    reason to refuse. Nor is a modification the row itself says left this
+    quantity unchanged (human AChE, "attachment of polyethylene glycol side
+    chains to lysine residues does not alter the Km value"; ADR 0092)."""
+    said = entry.get("conditions") if isinstance(entry, dict) else getattr(entry, "conditions", None)
+    label = row_form.altered_enzyme(said, variants=bool(variants))
+    if label is None:
+        return None
+    prepared = enzyme_preparation.classify(said)
+    if (prepared.differs_from_the_free_enzyme and not prepared.differs_for(quantity)
+            and _SAME_ALTERATION.get(prepared.status, "") in label):
+        # Only the alteration the clause is about. "truncated enzyme,
+        # PEGylation does not alter the Km value" says nothing about the
+        # truncation, and was carried whole (review of ADR 0184).
+        return None
+    return label
+
+
+def _altered_values(rows, quantity, variants=False, name_organism=False) -> list:
+    """The `pairable` rows that measured an altered enzyme, lowest value
+    first, each with what it measured and its reference."""
+    out = []
+    for r in sorted((r for r in rows if _altered(r, quantity, variants)), key=lambda r: r["value"]):
+        where = f"{r['organism']}, " if name_organism and r.get("organism") else ""
+        said = (f"{r['value']:g} {r.get('unit') or ''}".rstrip()
+                + f": {_altered(r, quantity, variants)} ({where}BRENDA ref {r.get('reference_id') or '?'})")
+        if said not in out:
+            out.append(said)
+    return out
+
+
+def _altered_withheld(best, rows, quantity, variants, log, tier):
+    """A not-found result when the row chosen says it measured an altered
+    enzyme, which `_best_evidenced` allows only when no other row is left;
+    None otherwise (ADR 0184).
+
+    `rows` are the ones it chose from (`KineticResult.pairable`). Rows an
+    earlier check passed over (an inhibitor present, a mutant) are not taken
+    instead: they were passed over for not being the enzyme's constant."""
+    if not _altered(best, quantity, variants):
+        return None
+    values = _altered_values(rows, quantity, variants, name_organism=tier == "cross-species")
+    log.append(f"{tier}: every row left after the other checks measured an altered enzyme "
+               f"({'; '.join(values)}); withheld: allow_altered=False")
+    return KineticResult(found=False, source="altered_withheld", altered_values_available=values,
+                         search_log=log)
+
+
 def resolve_kinetic_value(
     enzyme_ec: str,
     organism: str,
@@ -3461,6 +3569,7 @@ def resolve_kinetic_value(
     prefer_row: dict | None = None,
     mutation: str | None = None,
     exclude_references: "tuple | frozenset | None" = None,
+    allow_altered: bool = False,
 ) -> KineticResult:
     """Resolve a kinetic value for (enzyme, organism, substrate) by trying
     BRENDA exact match, then BRENDA cross-species, then PubMed literature
@@ -3502,7 +3611,15 @@ def resolve_kinetic_value(
     ``exclude_references`` are papers whose rows are not candidates:
     `resolve_kinetic_pair` sends a paper one of whose rows of the paired
     constant is a probable error (`probable_error_papers`).
+
+    ``allow_altered`` carries a row that says it measured an altered enzyme
+    (tagged, fused, truncated, chimeric, chemically modified, a named variant:
+    `row_form.altered_enzyme`) when no other row is left. By default such a
+    row is refused, source "altered_withheld", with the rows and what each
+    measured in `altered_values_available` (ADR 0184). A mutant is still
+    ``allow_variants``' to allow.
     """
+    variants = bool(allow_variants or mutation)
     table_label = QUANTITY_TABLE_LABELS.get(quantity, KM_TABLE_LABEL)
     quantity_upper = {"ki": "Ki", "kcat": "kcat"}.get(quantity, "Km")
     log = []
@@ -3576,7 +3693,7 @@ def resolve_kinetic_value(
         # mode would have given, from these same rows (`ModeDefault`).
         mode_default = (_mode_default(exact, pool, isoform_matched, allow_variants, compare,
                                       model_substrate, isoform, "exact-match", "exact match",
-                                      organism, quantity)
+                                      organism, quantity, allow_altered=allow_altered)
                         if compare else None)
         # Detect designed contrasts BEFORE reporting a winner. A value
         # returned while the other arm of its own experiment sits unmentioned
@@ -3619,10 +3736,15 @@ def resolve_kinetic_value(
         best, tie, frontier = _best_evidenced(
             exact, log, "exact match", organism, quantity=quantity,
             prefer_reference=prefer_reference, detail=chosen, prefer_row=prefer_row,
+            variants=variants,
         )
         withheld_as_implausible = _implausible_withheld(best, exact, quantity, log, "exact match")
         if withheld_as_implausible is not None:
             return withheld_as_implausible
+        if not allow_altered:
+            refused = _altered_withheld(best, chosen["pairable"], quantity, variants, log, "exact match")
+            if refused is not None:
+                return refused
         _state_the_form(chosen, best, substrate, log, "exact match")
         # After the choice, because whether a row contradicts the model
         # depends on what the row returned states (ki_mode.evidence_against).
@@ -3634,7 +3756,8 @@ def resolve_kinetic_value(
             unit=best.unit,
             organism=best.organism,
             source="brenda_exact",
-            evidence_only=(_evidence_only(pool, allow_variants, "exact match", organism, quantity)
+            evidence_only=(_evidence_only(pool, allow_variants, "exact match", organism, quantity,
+                                          allow_altered=allow_altered)
                            if isoform or mode else []),
             mode_default=mode_default,
             mechanism_evidence=evidence,
@@ -3706,6 +3829,8 @@ def resolve_kinetic_value(
         organisms = sorted({e.organism for e in broad if e.organism})
         variant_only: list[str] = []
         isozyme_only: list[str] = []
+        altered_only: list[str] = []
+        kept = broad
         if not allow_variants and not mutation:
             kept, withheld_rows = _partition_variants(broad)
             with_usable = {e.organism for e in kept if e.organism}
@@ -3713,6 +3838,9 @@ def resolve_kinetic_value(
             isozyme_only = [o for o in variant_only
                             if all(getattr(getattr(e, "variant", None), "kind", None) == "isozyme"
                                    for e in withheld_rows if e.organism == o)]
+        if not allow_altered:
+            own = {e.organism for e in kept if not _altered(e, quantity, variants)}
+            altered_only = sorted({e.organism for e in kept if e.organism} - own)
         log.append(
             f"Cross-species value(s) found in {', '.join(organisms) or 'unnamed organism(s)'} "
             f"but withheld: allow_cross_species=False"
@@ -3720,9 +3848,11 @@ def resolve_kinetic_value(
         return KineticResult(
             found=False,
             source="cross_species_withheld",
+            predicted_values=_predicted_only(predicted_rows, log),
             cross_species_organisms_available=organisms,
             cross_species_variant_only=variant_only,
             cross_species_isozyme_only=isozyme_only,
+            cross_species_altered_only=altered_only,
             # The numbers, not only the names. Every one is a real
             # measurement with a reference; none of them is a measurement
             # of the organism that was asked about, and nothing here says
@@ -3801,6 +3931,7 @@ def resolve_kinetic_value(
             return KineticResult(
                 found=False,
                 source="cross_species_too_distant",
+                predicted_values=_predicted_only(predicted_rows, log),
                 cross_species_organisms_available=sorted(
                     {e.organism for e in broad if e.organism}
                 ),
@@ -3840,7 +3971,8 @@ def resolve_kinetic_value(
         relatedness_by_organism = {v.candidate_organism: v for v in verdicts}
         mode_default = (_mode_default(acceptable, pool, isoform_matched, allow_variants, compare,
                                       model_substrate, isoform, "cross-species", "cross-species",
-                                      organism, quantity, relatedness_by_organism)
+                                      organism, quantity, relatedness_by_organism,
+                                      allow_altered=allow_altered)
                         if compare else None)
 
         # Detect designed contrasts BEFORE reporting a winner. A value
@@ -3893,12 +4025,17 @@ def resolve_kinetic_value(
             relatedness_by_organism,
             quantity=quantity,
             prefer_reference=prefer_reference,
+            variants=variants,
             detail=chosen,
             prefer_row=prefer_row,
         )
         withheld_as_implausible = _implausible_withheld(best, acceptable, quantity, log, "cross-species")
         if withheld_as_implausible is not None:
             return withheld_as_implausible
+        if not allow_altered:
+            refused = _altered_withheld(best, chosen["pairable"], quantity, variants, log, "cross-species")
+            if refused is not None:
+                return refused
         _state_the_form(chosen, best, substrate, log, "cross-species")
         evidence = (_mechanism_evidence(ranked, best, mode, model_substrate, isoform, log)
                     if mode else None)
@@ -3909,7 +4046,7 @@ def resolve_kinetic_value(
             organism=best.organism,
             source="brenda_cross_species",
             evidence_only=(_evidence_only(pool, allow_variants, "cross-species", organism, quantity,
-                                          relatedness_by_organism)
+                                          relatedness_by_organism, allow_altered=allow_altered)
                            if isoform or mode else []),
             mode_default=mode_default,
             mechanism_evidence=evidence,
@@ -4011,6 +4148,7 @@ def resolve_kinetic_value(
             literature_candidates=candidates,
             substrates_available=_nothing_matched(
                 enzyme_ec, substrate, html_provider, table_label, []),
+            predicted_values=_predicted_only(predicted_rows, log),
             search_log=log,
         )
 

@@ -126,6 +126,10 @@ class ParameterRequest:
     #: then takes the constant only from rows measuring it
     #: (`resolve_kinetic_value`'s `mutation`), never from the wild type's.
     mutation: Optional[str] = None
+    #: Carry a row that says it measured an altered enzyme (tagged,
+    #: truncated, ...) when no other row is left (`resolve_kinetic_value`'s
+    #: `allow_altered`, ADR 0184). Off: the constant is refused instead.
+    allow_altered: bool = False
 
 
 @dataclass(frozen=True)

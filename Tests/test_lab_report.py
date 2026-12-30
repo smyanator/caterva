@@ -204,6 +204,7 @@ def test_a_preparation_caveat_reaches_the_report():
         taxon_id_provider=fake_taxon_id_provider,
         search_literature=False, allow_cross_species=False,
         quantity="ki", lineage_provider=fixture_lineage_provider,
+            allow_altered=True,
     )
     assert ki.found and ki.preparation and ki.preparation.differs_from_the_free_enzyme
 

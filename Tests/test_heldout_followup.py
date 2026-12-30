@@ -106,7 +106,12 @@ class TestACommentaryThatSaysTaggedIsReadAsTagged:
             row(0.222, "D-glucitol-6-phosphate", "Malus domestica",
                 "N-term tagged enzyme", "696497"),
         ]})
-        result = resolve(html, "D-glucitol-6-phosphate", "kcat", organism="Malus domestica")
+        # Both rows are tagged, so ADR 0184 refuses them unless asked; with
+        # the opt-in, the note this test is about must still be there.
+        assert not resolve(html, "D-glucitol-6-phosphate", "kcat",
+                           organism="Malus domestica").found
+        result = resolve(html, "D-glucitol-6-phosphate", "kcat",
+                         organism="Malus domestica", allow_altered=True)
         assert result.found
         assert any("tagged construct" in note for note in result.row_notes), result.row_notes
 
@@ -124,11 +129,41 @@ class TestACommentaryThatSaysTaggedIsReadAsTagged:
                 "pH 7.0, 22°C, wild-type enzyme, recombinant enzyme construct with a His "
                 "tag at the C-terminus", "729205"),
         ]})
-        result = resolve(html, compound, "km", organism="Streptomyces nogalater")
+        # Both rows are tagged: refused by default since ADR 0184, so the
+        # sentence this test reads is the one the opt-in produces.
+        assert not resolve(html, compound, "km",
+                           organism="Streptomyces nogalater").found
+        result = resolve(html, compound, "km", organism="Streptomyces nogalater",
+                         allow_altered=True)
         assert result.found
         because = result.chosen_because or ""
         assert "control without it" not in because, because
         assert "tagged construct" in because, because
+
+    def test_the_effector_reader_itself_never_counts_a_tag_as_added(self):
+        """The test above reads the resolver's sentence, and the two real
+        commentaries of ref 729205 yield no effectors at all, so it holds
+        whatever `_added_compounds` does with a tag. A phrasing the effector
+        reader DOES read -- "with GST fusion", against the same paper's
+        "without GST fusion" -- pins the clause itself: with it removed, the
+        guard ablation's T2 mutation, the list below comes back as
+        ['GST fusion'] and nothing in the 2,204 literature tests notices.
+        """
+        import fallback_logic
+        from types import SimpleNamespace
+
+        from effector import extract_effectors
+
+        def entry(commentary):
+            return SimpleNamespace(conditions=commentary, reference_id="729205",
+                                   effectors=extract_effectors(commentary))
+
+        tagged = entry("pH 7.5, 30°C, with GST fusion")
+        control = entry("pH 7.5, 30°C, without GST fusion")
+        # The reader does see the tag as an effector; what it must not do is
+        # call it a compound the assay added.
+        assert [x.compound_text for x in tagged.effectors] == ["GST fusion"]
+        assert fallback_logic._added_compounds(tagged, [tagged, control]) == []
 
 
 # -- 2. A slow turnover is returned with a warning -----------------------------

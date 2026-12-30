@@ -63,7 +63,11 @@ NONCOMPETITIVE_VS_PYRUVATE = ("pH 7.5, 37°C, recombinant His-tagged enzyme, pyr
 
 
 def ki(ec, inhibitor, organism="Homo sapiens", **kw):
+    """`allow_altered`, because both quinoline rows are a His-tagged enzyme's
+    and this module is about which of them a mode chooses. That they are
+    refused without it is `test_altered_withheld.py`'s."""
     kw.setdefault("quantity", "ki")
+    kw.setdefault("allow_altered", True)
     return resolve_kinetic_value(
         ec, organism, inhibitor,
         html_provider=PAGES.__getitem__,

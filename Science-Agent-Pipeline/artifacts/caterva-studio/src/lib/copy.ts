@@ -97,6 +97,7 @@ const FLAG_FIELD: Record<string, string> = {
   ph: "pH",
   "ionic-strength": "ionic strength",
   "no-cache": "the cache setting",
+  "allow-altered": "Allow altered enzymes",
   chimerax: "the ChimeraX file",
   robustness: "Robustness",
   validate: "Cross-checks",
@@ -167,6 +168,14 @@ const SENTENCE_PATTERNS: [RegExp, Rewrite][] = [
     /(?<![\w-])--([a-z][a-z0-9-]*) (?:NAME|EC|N|VALUE)\b/g,
     (_m, flag: string) => `the ${FLAG_FIELD[flag] ?? flag.replace(/-/g, " ")} field`,
   ],
+  // "Pass --allow-altered to use one": the Compose screen's checkbox, not a
+  // flag. The screen has no cross-species control, so that one is named as
+  // the request it is.
+  [/[Pp]ass --allow-cross-species with --allow-altered/g,
+    "Tick Allow altered enzymes, and ask for another organism"],
+  [/[Pp]ass --allow-altered with --allow-cross-species/g,
+    "Tick Allow altered enzymes, and ask for another organism"],
+  [/[Pp]ass --allow-altered/g, "Tick Allow altered enzymes"],
   // "not run -- pass --validate (or `validation=`) for the cross-module consistency check"
   [/pass --validate \(or `validation=`\)/g, "tick Cross-checks"],
   [/pass --robustness \(or `robustness=`\)/g, "tick Robustness to the placeholders"],
@@ -328,6 +337,8 @@ const SOURCE_WORDS: Record<string, string> = {
   cross_species_withheld: "exists in another organism, which you did not allow",
   cross_species_too_distant: "exists, but in an organism too distant to offer",
   literature_candidates: "no database value; papers that may hold one",
+  altered_withheld:
+    "found, but every row left measured an altered enzyme (tagged, truncated or the like), which you did not allow",
   not_found: "nothing found anywhere that was searched",
 };
 

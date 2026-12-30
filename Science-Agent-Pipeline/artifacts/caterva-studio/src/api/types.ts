@@ -721,6 +721,8 @@ export interface ComposeRequest {
   product?: string;
   isoform?: string;
   any_mode?: boolean;
+  /** Carry a row of an altered enzyme when no other is left (ADR 0184). */
+  allow_altered?: boolean;
   compounds?: Record<string, string>;
   rank_against?: string;
   sweep?: SweepRequest;
@@ -959,6 +961,9 @@ export interface ConstantRow {
   isoforms_available: string[];
   modes_available: string[];
   variants_available: string[];
+  /** Rows withheld for measuring an altered enzyme, each with its value. A
+   * run stored before ADR 0184 has none, so every reader guards it. */
+  altered_available: string[];
   raw: Record<string, unknown>;
 }
 

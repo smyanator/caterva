@@ -151,7 +151,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "203 test files -- kinetics & Michaelis-Menten correctness, " +
+          "205 test files -- kinetics & Michaelis-Menten correctness, " +
           "stochastic simulation (Gillespie SSA), PDB structure lookup, " +
           "preparation audit and trajectory analysis, binding free-energy targets from cited Ki and the FEP setup held to them, complexes posed from the crystal, native MBAR/BAR/TI free-energy estimators, a native .xtc reader, " +
           "GROMACS setup, SBML export & provenance, compositional model " +
@@ -306,10 +306,46 @@ export const TEST_SUITES: TestSuite[] = [
         // caterva/tests with pytest-xdist (-n 8): 7939 tests, 7938 passed,
         // 1 skipped (Sparkle not unpacked; npx was on PATH, so the codegen
         // selftest ran), 0 failed, 1357 s.
-        passed: 7938,
+        //
+        // Measured 2026-12-26 (ADR 0184, refusing a value measured only on an
+        // altered enzyme) on claude/intelligent-ramanujan-pz2xyi,
+        // caterva/tests with pytest-xdist (-n 3): 7942 tests. In TWO parts,
+        // because this machine's checkout is owned by root and the suite has
+        // tests that need each:
+        //   * as root: 7940 passed, 1 skipped (Sparkle not unpacked), 1
+        //     failed -- test_studio_workspace's "a data folder that cannot be
+        //     written is refused with the reason", which cannot fail for
+        //     root, since chmod does not stop root writing.
+        //   * that file as an unprivileged user: 27 of 27 passed, the
+        //     failing test among them.
+        // The whole suite as that user instead fails 7 guard tests that write
+        // a probe file into the root-owned checkout, so neither user alone
+        // runs all 7942. The pass count below is the two parts together.
+        //
+        // Measured again 2026-12-26 after merging main into that branch,
+        // same form (-n 3, junit report): 7942 tests, 1 skipped, the same
+        // one root-only failure, and that file 27 of 27 as the unprivileged
+        // user. The merge changed no engine count.
+        //
+        // Measured again 2026-12-27 on the same branch, same form (-n 3,
+        // junit report): 7948 tests, 1 skipped, the same one root-only
+        // failure, and test_studio_workspace.py 27 of 27 as the
+        // unprivileged user. The six new tests are
+        // caterva/tests/test_pins_guard_asks_again.py, which pins that
+        // scripts/check_pins_resolve.py asks PyPI again after a dropped
+        // connection and still refuses to call an unanswered package a pass.
+        //
+        // Measured again later on 2026-12-27, same form: 7954 tests, 1
+        // skipped, the same one root-only failure (27 of 27 as the
+        // unprivileged user). The six further tests are
+        // caterva/tests/test_parse_memo_knows_its_client.py, which pins that
+        // the parse memo tells whose rows an entry holds, after CPython's
+        // reuse of a freed client's address let one client read another's
+        // parse and failed the engine suite in CI.
+        passed: 7953,
         skipped: 1,
         failed: 0,
-        collected: 7939,
+        collected: 7954,
       },
     ],
   },
@@ -319,7 +355,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "110 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "119 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -494,10 +530,76 @@ export const TEST_SUITES: TestSuite[] = [
         // failed, 0 skipped, 1780 s wall. 2041 is main's 2009 plus the 32
         // above. The clone-URL failure is gone because main now documents
         // the repository this checkout was cloned from.
-        passed: 2041,
+        // Measured 2026-12-26 (ADR 0183, the held-out benchmark's faults) on
+        // the same branch, Tests/ with pytest-xdist (-n 4): 2115 tests, 2115
+        // passed, 0 skipped, 0 failed, 109 s, in one run.
+        //
+        // Measured 2026-12-26 (ADR 0184, refusing a value measured only on an
+        // altered enzyme) on claude/intelligent-ramanujan-pz2xyi, Tests/ with
+        // pytest-xdist (-n 4): 2157 tests, 2157 passed, 0 skipped, 0 failed,
+        // 369 s, in one run. The 42 more are that change's own tests.
+        //
+        // Measured 2026-12-26 again, on the same branch after merging main
+        // (which had landed the other branch's ADR 0183), Tests/ with
+        // pytest-xdist (-n 4): 2188 tests, 2188 passed, 0 skipped, 0 failed,
+        // 195 s, in one run. The 31 more are the merged branch's
+        // test_heldout_followup.py and test_literature_quality.py tests,
+        // less the two this branch retired with its own ADR 0185.
+        //
+        // Measured again on 2026-12-27, same branch, same form (-n 4, junit
+        // report): 2191 tests, 2191 passed, 0 skipped, 0 failed, 107 s. The
+        // three more are test_http_replay.py's, for the three runner
+        // payloads recorded that day -- the last requests the API tests
+        // still made live.
+        //
+        // Measured again later on 2026-12-27, same form: 2204 tests, 2204
+        // passed, 0 skipped, 0 failed, 101 s. The 13 more are
+        // test_third_heldout_reading.py's, which hold the third sample's
+        // primary outcome to the reading its protocol fixed in advance, and
+        // every document that quotes it to that reading.
+        //
+        // Measured again later still on 2026-12-27, same form: 2205 tests,
+        // 2205 passed, 0 skipped, 0 failed, 102 s. The one more is
+        // test_heldout_followup.py's assertion that the effector reader
+        // itself never counts a tag as a compound the assay added -- the
+        // guard the ablation found no test was holding.
+        //
+        // Measured again on 2026-12-29, same form: 2210 tests, 2210 passed, 0
+        // skipped, 0 failed, 104 s. The five more hold the third sample's
+        // primary interval to the reason its upper end is zero -- the
+        // difference falls in 3 of 80 enzymes, so the pre-registered test
+        // could not have fired at any effect size -- and the one-flag
+        // contrast that separates the variant rule from the altered-enzyme
+        // rule, after a second referee pass found the manuscript blaming the
+        // sample's size instead.
+        //
+        // And again on 2026-12-29 after a third referee pass: 2219 tests, 2219
+        // passed, 0 skipped, 0 failed, 132 s. The nine more hold the paper to
+        // what the code and the labels actually say -- that the resolver's
+        // preference order does claim about the class its refusal rule
+        // disclaims, that four queries had a usable row it passed over, that a
+        // zero difference between an arm and its own opt-in is an identity
+        // rather than an estimate, and that no machine address survives in the
+        // third sample's run record.
+        //
+        // And a fourth pass, the same day, after five external referee reports:
+        // 2237 tests, 2237 passed, 0 skipped, 0 failed, 175 s. The eighteen
+        // more hold the paper's new Section 7 to its data -- that a keyword
+        // filter returns the smallest surviving value because BRENDA lists a
+        // query's matching rows in ascending order, that taking the median
+        // survivor instead costs about a point of attribution error, and that
+        // neither finding is dressed up as a registered one.
+        //
+        // And once more, with the adjudication packet: 2267 tests, 2267 passed,
+        // 0 skipped, 0 failed, 122 s. The thirty more hold the packet's
+        // blinding (a worksheet that leaked the AI's label would look like
+        // independent evidence and would not be) and the editable prose copy
+        // of the manuscript (its first version wrote every table caption and
+        // no table rows).
+        passed: 2303,
         skipped: 0,
         failed: 0,
-        collected: 2041,
+        collected: 2303,
       },
     ],
   },
@@ -507,7 +609,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "91 test files -- query resolution, parameter provenance, " +
+          "93 test files -- query resolution, parameter provenance, " +
           "literature verification, model grounding for caller-supplied " +
           "models, gap classification, front-door coverage, rate limiting, " +
           "SSE job routes, parameterize bridge, route-level front-door " +
@@ -620,7 +722,20 @@ export const TEST_SUITES: TestSuite[] = [
         // exported as well, which that case does not expect. The file
         // passed 7 of 7 run again with only PATH set. So 963 is 962
         // observed in one run plus that case observed in another.
-        passed: 963,
+        // Measured 2026-12-26 on claude/intelligent-ramanujan-pz2xyi, the
+        // same form: 91 files, 961 tests, 961 passed, 138 s, in one run.
+        //
+        // Measured 2026-12-26 again on that branch, after ADR 0184: 92 files,
+        // 972 tests, 972 passed, 0 skipped, 0 failed, in one run, with
+        // .venv/bin first on PATH. Without it, python.test.ts's two
+        // interpreter-selection tests fail for want of a python3.1x that has
+        // the requirements, and they say so rather than skipping.
+        //
+        // Measured 2026-12-26 again on that branch, after merging main: 93
+        // files, 976 tests, 976 passed, 0 skipped, 0 failed, 257 s, in one
+        // run, .venv/bin first on PATH. The new file is the merged branch's
+        // aPredictionIsNotAMeasurement.test.ts.
+        passed: 976,
         skipped: 0,
         failed: 0,
       },
@@ -668,7 +783,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "83 test files -- the `scientific` CLI end to end and its " +
+          "84 test files -- the `scientific` CLI end to end and its " +
           "refusals, the literature resolver, the Python engine bridge, " +
           "inhibition models, exports, request validation, result storage " +
           "and reproducibility checks",
@@ -705,7 +820,28 @@ export const TEST_SUITES: TestSuite[] = [
         //
         // Measured 2026-11-14 (ADR 0182, the sixth round's polish):
         // jest, 83 suites, 1039 tests, 1039 passed.
-        passed: 1039,
+        //
+        // Measured 2026-12-26 on claude/intelligent-ramanujan-pz2xyi, with
+        // .venv/bin first on PATH: jest, 83 suites, 1041 tests, 1041 passed.
+        //
+        // Measured 2026-12-26 again on that branch, after ADR 0184: jest, 84
+        // suites, 1049 tests, 1049 passed, 0 skipped, 0 failed.
+        //
+        // Measured 2026-12-26 again on that branch, after merging main:
+        // jest, 84 suites, 1050 tests, 1050 passed, 0 skipped, 0 failed,
+        // 391 s, with .venv/bin first on PATH. The one more is the test
+        // this merge added to sixthRoundSurfaces.test.ts for a refusal that
+        // names both another organism and the rows that were predicted.
+        //
+        // An earlier run that day reported 1048 passed / 1 failed:
+        // documentedExamplesRun ran `scientific catalog 1.1.1.27` among the
+        // examples it calls offline, and that command reads BRENDA's own
+        // 3.5 MB page, which BRENDA served too slowly for the client's 15 s
+        // limit that day ("The read operation timed out"; HTTP 503 and
+        // "Connection reset by peer" earlier in the same session). The
+        // example is now listed as needing the network, with that reason and
+        // what is covered offline instead -- not silenced.
+        passed: 1050,
         skipped: 0,
         failed: 0,
       },

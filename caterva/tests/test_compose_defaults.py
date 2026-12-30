@@ -101,11 +101,14 @@ def _args(**fields):
 def test_the_substrate_is_the_best_measured_with_the_cosubstrate_set_aside(recorded):
     choice = defaults.choose_substrate("2.7.1.1", "Homo sapiens")
     assert recorded == []
-    assert choice.chosen == "D-glucose" and choice.rows == {"km": 13, "kcat": 13}
+    # 12 and 10, not 13 and 13: rows of an altered enzyme are not counted
+    # since ADR 0184, because the search refuses them.
+    assert choice.chosen == "D-glucose" and choice.rows == {"km": 12, "kcat": 10}
     assert "the cosubstrate ATP set aside" in choice.why
     # Counted as the search counts: 12 of the 25 Km rows and 48 of the 61
     # kcat rows measured a mutant or an isozyme, which it withholds.
     assert "not counted, because the search cannot use them: 60 rows of a variant" in choice.why
+    assert "4 rows of an altered enzyme (tagged, fused or truncated), which --allow-altered takes" in choice.why
     # 2-deoxy-D-glucose is a synthetic analogue of D-glucose: since the sixth
     # round (NEW-12) it ranks after the natural sugars, its kcat row or not.
     assert [o.name for o in choice.alternatives][:2] == ["D-mannose", "D-fructose"]
@@ -114,7 +117,7 @@ def test_the_substrate_is_the_best_measured_with_the_cosubstrate_set_aside(recor
 
 def test_a_model_without_a_kcat_ranks_by_km_alone(recorded):
     choice = defaults.choose_substrate("2.7.1.1", "Homo sapiens", needs_kcat=False)
-    assert choice.chosen == "D-glucose" and choice.rows == {"km": 13}
+    assert choice.chosen == "D-glucose" and choice.rows == {"km": 12}
     assert choice.alternatives[0].name == "D-mannose"
 
 
@@ -127,9 +130,15 @@ def test_the_inhibitor_puts_a_product_of_the_reaction_last(recorded, monkeypatch
     # Since the fourth round every Substrates/Products cell is read (the
     # span-wrapped ones were missed): 1,5-anhydro-D-glucitol 6-phosphate is
     # also a product of the enzyme's, and ranks last with D-glucose 6-phosphate.
-    assert choice.chosen == "D-glucose 1,6-diphosphate" and choice.rows == {"ki": 2}
-    assert {o.name for o in choice.alternatives[-2:]} == {
-        "D-glucose 6-phosphate", "1,5-Anhydro-D-glucitol 6-phosphate"}
+    # 1, not 2: the other Ki row is one value for three forms of HK I, among
+    # them a truncate and the 50 kDa C-terminal half (ADR 0184).
+    assert choice.chosen == "D-glucose 1,6-diphosphate" and choice.rows == {"ki": 1}
+    # The two products are last of those with a usable row; plain "phosphate",
+    # whose one Ki row measured hexokinase III's carboxyl-domain, now has none
+    # at all (ADR 0184) and sorts behind them.
+    names = [o.name for o in choice.alternatives]
+    assert names[-3:] == ["D-glucose 6-phosphate", "1,5-Anhydro-D-glucitol 6-phosphate", "phosphate"]
+    assert choice.alternatives[-1].rows == {"ki": 0}
 
 
 def test_no_organism_prefers_human_when_it_covers_every_constant(recorded):
@@ -145,7 +154,7 @@ def test_the_command_line_prints_the_contract_shape_and_exits_3_on_nothing(recor
     assert set(printed) == {"choice", "note"}
     assert set(printed["choice"]) == {"role", "chosen", "why", "alternatives", "considered", "rows",
                                       "instead"}
-    assert printed["choice"]["rows"] == {"km": 13, "kcat": 13} and printed["choice"]["instead"] is None
+    assert printed["choice"]["rows"] == {"km": 12, "kcat": 10} and printed["choice"]["instead"] is None
     assert printed["choice"]["chosen"] == "D-glucose"
     assert printed["note"].startswith("No substrate was named, so Caterva used D-glucose:")
     assert defaults.main(["--ec", "2.7.1.1", "--organism", "zebrafish", "--json"]) == 3
@@ -448,7 +457,7 @@ def test_the_studio_result_carries_each_choice_in_order(tmp_path):
     # A synthetic analogue (2-deoxy-D-glucose) ranks after the natural
     # sugars since the sixth round (NEW-12).
     assert choice["alternatives"][0] == {"name": "D-mannose", "rows": {"km": 4, "kcat": 0}}
-    assert choice["rows"] == {"km": 13, "kcat": 13} and choice["instead"] is None
+    assert choice["rows"] == {"km": 12, "kcat": 10} and choice["instead"] is None
     assert search["substrate"] == "D-glucose" and search["measured"] == 2
     assert any(n.startswith("No substrate was named, so Caterva used D-glucose:")
                for n in outcome.result["notes"])
@@ -785,6 +794,7 @@ def test_an_organism_tie_broken_by_name_is_said_to_be_one(monkeypatch):
 #: virus H1N1 (ref 752324) and, for contrast, a human row the parser labels.
 _NEURAMINIDASE_KI = """
 <a href="javascript:showTable('tab49')">Ki Values</a>
+<div id="tab49">
 <div id="tab49r60" class="row"><div id="tab49r60c0" class="cell"><span>0.00000032 - 0.000063
 </span></div><div id="tab49r60c1" class="cell"><span>oseltamivir</span></div>
 <div id="tab49r60c2" class="cell"><span>3 entries</span></div></div>
@@ -812,22 +822,21 @@ _NEURAMINIDASE_KI = """
 </span></div><div id="tab49r60sr2c4" class="cell"><span>NEU2
 </span></div><div id="tab49r60sr2c5" class="cell"><span>700001
 </span></div></div>
+</div>
 """
 
 
-def test_rows_of_an_organism_that_is_no_binomial_are_read_under_their_own_cell():
+def test_rows_of_an_organism_that_is_no_binomial_are_read_under_their_own_cell(monkeypatch):
     """'neuraminidase inhibited by oseltamivir' (F03): the every-organism
-    parse drops a row whose organism cell is not a binomial, so the
+    parse dropped a row whose organism cell is not a binomial, so the
     organism chooser never saw the influenza rows and chose Homo sapiens."""
-    from types import SimpleNamespace
-
-    import re as _re
-
-    client = SimpleNamespace(GENERIC_ORGANISM_PATTERN=_re.compile(r"[A-Z][a-z]{2,}(?:\s[a-z]{2,}){1,2}"))
-    rows = defaults._unlabelled_rows(_NEURAMINIDASE_KI, "3.2.1.18", "ki", client)
+    monkeypatch.setattr(defaults, "_page", lambda ec: _NEURAMINIDASE_KI)
+    monkeypatch.setattr(defaults, "_PARSED", {})
+    rows = defaults.table_rows("3.2.1.18", "ki", None)
     assert [(r.compound, r.organism, r.value, r.reference_id, r.uniprot) for r in rows] == [
         ("oseltamivir", "unidentified influenza virus", 3.2e-07, "700385", None),
-        ("oseltamivir", "influenza A virus H1N1", 2.4e-05, "752324", "C3W6G3")]
+        ("oseltamivir", "influenza A virus H1N1", 2.4e-05, "752324", "C3W6G3"),
+        ("oseltamivir", "Homo sapiens", 0.5, "700001", None)]
 
 
 def test_an_organism_that_is_no_binomial_is_chosen_for_the_inhibitor_named(monkeypatch):
@@ -842,20 +851,16 @@ def test_an_organism_that_is_no_binomial_is_chosen_for_the_inhibitor_named(monke
     assert choice.chosen == flu and choice.rows == {"km": 1, "kcat": 1, "ki": 1}
 
 
-def test_table_rows_for_every_organism_include_the_unlabelled_ones(monkeypatch):
-    from types import SimpleNamespace
-
-    import re as _re
-
-    stub = SimpleNamespace(
-        GENERIC_ORGANISM_PATTERN=_re.compile(r"[A-Z][a-z]{2,}(?:\s[a-z]{2,}){1,2}"),
-        parse_brenda_km_html=lambda *a, **k: [], parse_brenda_turnover_html=lambda *a, **k: [],
-        parse_brenda_ki_html=lambda *a, **k: [],
-        fetch_brenda_html=lambda ec: _NEURAMINIDASE_KI)
-    monkeypatch.setattr(defaults, "_client", lambda: stub)
-    monkeypatch.setattr(defaults, "_PARSED", {})
-    assert {r.organism for r in defaults.table_rows("3.2.1.18", "ki", None)} == {
-        "unidentified influenza virus", "influenza A virus H1N1"}
+def test_a_strain_counts_for_its_species_whichever_parse_came_first(monkeypatch):
+    """The rows of one organism are filtered from the every-organism parse
+    when that is already made; an exact comparison there left out "Homo
+    sapiens subsp. x" rows that the organism's own parse takes."""
+    html = _NEURAMINIDASE_KI.replace("Homo sapiens</a>", "Escherichia coli K-12</a>")
+    monkeypatch.setattr(defaults, "_page", lambda ec: html)
+    for first in (None, "Escherichia coli"):
+        monkeypatch.setattr(defaults, "_PARSED", {})
+        defaults.table_rows("3.2.1.18", "ki", first)
+        assert [r.value for r in defaults.table_rows("3.2.1.18", "ki", "Escherichia coli")] == [0.5]
 
 
 def test_a_malformed_ec_number_is_not_fetched_and_exits_3(monkeypatch, capsys):
@@ -972,22 +977,17 @@ def test_a_commentary_cell_read_as_a_compound_is_not_a_candidate():
     assert defaults._is_compound("pHMB", "")
 
 
-def test_a_row_read_cell_by_cell_is_flagged_as_the_parser_would_flag_it():
-    """The zanamivir Ki of "influenza A virus" (6e-08 mM, below the parser's
-    floor) was counted for that organism, and the search then had no usable
-    row (2026-11-12)."""
-    from types import SimpleNamespace
-
-    client = SimpleNamespace(KM_PLAUSIBLE_MIN_MM=1e-7, KM_PLAUSIBLE_MAX_MM=1e4, KI_PLAUSIBLE_MIN_MM=1e-12,
-                             KCAT_PLAUSIBLE_MIN_PER_S=1e-6, KCAT_PLAUSIBLE_MAX_PER_S=1e7)
-    # A Ki is held to the parser's Ki floor, not the Km's: the influenza A
-    # zanamivir Ki (6e-08 mM) is a row the search uses (fifth round, R5V1-07).
-    assert not defaults._implausible(client, "ki", 6e-08, "")
-    assert defaults._implausible(client, "ki", 1e-13, "")
-    assert defaults._implausible(client, "km", 6e-08, "")
-    assert defaults._implausible(client, "kcat", 1e8, "")
-    assert defaults._implausible(client, "km", 0.5, "kcat 5 s-1, pH 7")
-    assert not defaults._implausible(client, "kcat", 0.5, "kcat 5 s-1, pH 7")
+def test_an_implausible_row_is_flagged_whatever_its_organism_is_called(monkeypatch):
+    """The zanamivir Ki of "influenza A virus" (6e-08 mM) is a row the search
+    uses, and one below the Ki floor is not: the chooser must count as the
+    search does (2026-11-12; fifth round, R5V1-07)."""
+    for value, flagged in (("0.00000006", False), ("0.0000000000001", True)):
+        html = _NEURAMINIDASE_KI.replace("0.000024", value)
+        monkeypatch.setattr(defaults, "_page", lambda ec, html=html: html)
+        monkeypatch.setattr(defaults, "_PARSED", {})
+        row, = [r for r in defaults.table_rows("3.2.1.18", "ki", None)
+                if r.organism == "influenza A virus H1N1"]
+        assert row.flagged is flagged
 
 
 def test_an_inhibitor_tie_goes_to_the_compound_measured_more_widely(monkeypatch):
@@ -1062,5 +1062,8 @@ def test_a_compound_whose_every_km_row_is_altered_ranks_after_one_with_the_enzym
     _given(monkeypatch, {"km": altered + native, "kcat": []})
     choice = defaults.choose_substrate("3.4.15.1", "Homo sapiens", needs_kcat=False)
     assert choice.chosen == "Y-substrate"
-    assert "Z-substrate has more rows, but each measured a construct" in choice.why
+    # Since ADR 0184 such a row is not counted at all (the search refuses it),
+    # so the reason says the rows exist and why none is used.
+    assert "Z-substrate has 4 rows, but each measured an altered enzyme" in choice.why
+    assert "--allow-altered" in choice.why
     assert choice.alternatives[0].name == "Z-substrate"

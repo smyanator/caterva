@@ -472,6 +472,11 @@ def _emitted_keys() -> set[str] | None:
                 variant_candidates_available=["Y124C"],
                 search_log=["x"],
             ),
+            KineticResult(
+                found=False, source="altered_withheld",
+                altered_values_available=["0.5 mM: a tagged construct ('His-tagged') (BRENDA ref 1)"],
+                search_log=["x"],
+            ),
         ]
 
         # THE NESTED FINDINGS, POPULATED.

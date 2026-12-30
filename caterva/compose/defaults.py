@@ -72,7 +72,7 @@ granzyme B substrate "with the most rows" of which two were mutants'.
   the model needs; otherwise the organism covering the most of them, then
   the most rows, then the name. Never one with no row for the substrate
   named or chosen. An organism BRENDA writes as no binomial ("influenza A
-  virus H1N1") is counted under its own cell (`_unlabelled_rows`).
+  virus H1N1") is counted under its own cell.
 
 ONE COMPOUND, SEVERAL SPELLINGS (`_group_key`): case, whitespace and a
 counter-ion aside (as the resolver compares names), a hyphen before a stereo
@@ -92,6 +92,7 @@ import hashlib
 import json
 import re
 import sys
+import weakref
 from collections import Counter
 from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
@@ -146,9 +147,8 @@ _QUINONE_CARRIER = re.compile(
     r"^(?:(?:decyl)?ubiquin(?:one|ol)|menaquin(?:one|ol)|plastoquin(?:one|ol)|caldariellaquinone"
     r"|coenzyme ?q)(?:[- ]?\d+)?$")
 _PREFIX = re.compile(r"^(?:alpha|beta|α|β)-", re.IGNORECASE)
-#: The every-organism parse's own test of an organism cell
-#: (brenda_client.GENERIC_ORGANISM_PATTERN), restated so this module reads it
-#: without importing the literature layer.
+#: A plain binomial (brenda_client.GENERIC_ORGANISM_PATTERN), restated so this
+#: module reads it without importing the literature layer.
 _BINOMIAL = re.compile(r"[A-Z][a-z]{2,}(?:\s[a-z]{2,}){1,2}")
 
 #: An EC number as BRENDA files one: four fields, the last possibly
@@ -162,6 +162,10 @@ _MODE = re.compile(r"\b(non-?competitive|un-?competitive|mixed(?:-type)?|competi
 
 #: An option whose rows the search cannot use, in a note.
 USABLE_NONE = "no usable row"
+
+#: Why rows of a tagged, fused, truncated, modified or immobilised enzyme are
+#: not counted: the search refuses them (ADR 0184).
+_ALTERED_ASIDE = "an altered enzyme (tagged, fused or truncated), which --allow-altered takes"
 
 
 @dataclass(frozen=True)
@@ -274,12 +278,47 @@ class _Row:
     named_form: Optional[str] = None
 
 
-#: (client, page digest, ec, table, organism) -> rows. A page fetched again
-#: (a new process, or the memo cleared) is a new digest, so a stale parse is
-#: never served for a page that changed; the client is in the key so a test
-#: that serves a page through another client never reads this one's parse.
-_PARSED: Dict[Tuple[int, str, str, str, Optional[str]], Tuple[_Row, ...]] = {}
+#: (client, page digest, ec, table, organism) -> (what still holds that
+#: client, rows). A page fetched again (a new process, or the memo cleared)
+#: is a new digest, so a stale parse is never served for a page that changed;
+#: the client is in the key so a page served through another client never
+#: reads this one's parse.
+#:
+#: id() alone cannot say that, because CPython gives a new object the address
+#: of one it has freed. Two clients that serve the same page for the same EC
+#: then share a key, and the second reads the first's rows -- which is how
+#: `pytest caterva/tests/test_compose_literature.py` failed in CI on
+#: 2026-12-27: "substrate-09" came back as "Boc-Ala-Ala-Asp-SBzl", the
+#: substrate of the stand-in client two tests earlier, whose address the
+#: later one had been given. So each entry also carries a way to ask for its
+#: own client, and an entry whose client is not this one is not read.
+_PARSED: Dict[Tuple[int, str, str, str, Optional[str]], Tuple[Any, Tuple[_Row, ...]]] = {}
 _PARSED_MAX = 64
+
+
+def _keeper(client: Any) -> Any:
+    """A callable giving `client` back while it lives, and None once it does
+    not. A weak reference where the object takes one -- the real client is a
+    module, which does; so does a class instance. Where it does not, among
+    them types.SimpleNamespace, the fallback is a closure, which keeps that
+    client alive for as long as its at most `_PARSED_MAX` entries. Either way
+    the memo can tell whose rows an entry holds, which is the point."""
+    try:
+        return weakref.ref(client)
+    except TypeError:  # no __weakref__: a slotted object, some C extensions
+        return lambda: client
+
+
+def _memo(key: Tuple[int, str, str, str, Optional[str]], client: Any) -> Optional[Tuple[_Row, ...]]:
+    """The rows cached under `key` for this very `client`, or None. An entry
+    left by a freed client that shared its address is dropped, not read."""
+    entry = _PARSED.get(key)
+    if entry is None:
+        return None
+    if entry[0]() is client:
+        return entry[1]
+    del _PARSED[key]
+    return None
 
 
 def _client():
@@ -320,24 +359,24 @@ def table_rows(ec: str, table: str, organism: Optional[str]) -> Tuple[_Row, ...]
 
     Every organism (None) includes the rows whose organism cell is not a
     binomial ("influenza A virus H1N1"), labelled with that cell
-    (`_unlabelled_rows`): the parser's every-organism mode drops them, and
-    "neuraminidase inhibited by oseltamivir" was then modelled in Homo
-    sapiens, with no oseltamivir Ki, while BRENDA holds influenza rows for
-    Km, kcat and the oseltamivir Ki (2026-11-11).
+    (brenda_client._organism_of_row). The parser's every-organism mode used
+    to drop them, and "neuraminidase inhibited by oseltamivir" was then
+    modelled in Homo sapiens, with no oseltamivir Ki, while BRENDA holds
+    influenza rows for Km, kcat and the oseltamivir Ki (2026-11-11).
     """
     client = _client()
     html = _page(ec)
     key = (id(client), _digest(html), ec, table, organism)
-    if key in _PARSED:
-        return _PARSED[key]
+    cached = _memo(key, client)
+    if cached is not None:
+        return cached
     # An organism's rows are the every-organism parse filtered, when that
     # parse is already made: one parse per table instead of two. Only for a
-    # plain binomial: the every-organism parse labels a row only when its
-    # organism cell is one ("Human immunodeficiency virus 1" is not), while
-    # the organism's own parse matches the name anywhere in the row.
+    # plain binomial: any other name is matched exactly, below.
     every = (id(client), _digest(html), ec, table, None)
-    if organism and every in _PARSED and _BINOMIAL.fullmatch(organism):
-        out = tuple(r for r in _PARSED[every] if r.organism == organism)
+    every_rows = _memo(every, client) if organism else None
+    if every_rows is not None and _BINOMIAL.fullmatch(organism or ""):
+        out = _of_organism(every_rows, organism, client)
     else:
         parse = {"km": client.parse_brenda_km_html,
                  "kcat": getattr(client, "parse_brenda_turnover_html", None),
@@ -360,15 +399,16 @@ def table_rows(ec: str, table: str, organism: Optional[str]) -> Tuple[_Row, ...]
             if getattr(r, "table_scoped", True) and getattr(r, "substrate", None)
             and str(r.substrate) != "unknown compound"
         )
-        if organism is None:
-            out = out + _unlabelled_rows(html, ec, table, client)
-        elif not _BINOMIAL.fullmatch(organism):
-            # A name that is no binomial is matched anywhere in the row, so
-            # "influenza A virus" also took the rows of "influenza A virus
+        if organism and not _BINOMIAL.fullmatch(organism):
+            # A name that is no binomial matches a longer one that starts with
+            # it, so "influenza A virus" also took the rows of "influenza A virus
             # H1N1", another organism to the search: oseltamivir was chosen
             # for influenza A virus on an H1N1 row, and the search, finding
             # its Ki in two organisms, settled on none (2026-11-12).
-            out = tuple(r for r in out if r.organism == organism)
+            # BRENDA's homonym note is not part of the name: "Bacillus sp." is
+            # its "Bacillus sp. (in: firmicutes)", to the search as well.
+            same = getattr(client, "same_organism_name", None) or (lambda a, b: a == b)
+            out = tuple(r for r in out if same(r.organism, organism))
         out = tuple(r for r in out if _is_compound(r.compound, r.conditions)
                     and not _predicted(r.conditions))
         out = tuple(_other_enzyme_is_no_isozyme(ec, _sole_protein_is_no_isozyme(ec, r))
@@ -385,7 +425,7 @@ def table_rows(ec: str, table: str, organism: Optional[str]) -> Tuple[_Row, ...]
             del _PARSED[stale]
         if len(_PARSED) >= _PARSED_MAX:
             _PARSED.clear()
-    _PARSED[key] = out
+    _PARSED[key] = (_keeper(client), out)
     return out
 
 
@@ -528,7 +568,7 @@ def _mutant_twins_are_variants(rows: Tuple[_Row, ...], client: object) -> Tuple[
         from caterva.checkout import literature_module
 
         def described(r: _Row) -> dict:
-            status = "variant" if r.variant else getattr(classify(r.conditions), "status", "unstated")
+            status = "variant" if r.variant else getattr(classify(r.conditions, r.compound), "status", "unstated")
             return {"reference": r.reference_id, "compound": r.compound, "organism": r.organism,
                     "value": r.value, "status": status,
                     "kind": ("isozyme" if r.isozyme else "mutant") if r.variant else None}
@@ -600,60 +640,16 @@ def _text(cell: str) -> str:
     return " ".join(re.sub(r"<[^>]+>", " ", cell).split())
 
 
-def _unlabelled_rows(html: str, ec: str, table: str, client: object) -> Tuple[_Row, ...]:
-    """The rows of `table` whose organism cell the every-organism parse
-    cannot label (no cell of the row is a binomial), labelled with the
-    organism cell as BRENDA writes it.
-
-    Read cell by cell (`id="tab<N>r<row>[sr<sub>]c<cell>"`: value, compound,
-    organism, UniProt, commentary, reference) by a regular expression, the
-    way `_organisms_on_page` reads the organism cells: a parse of a
-    four-megabyte page per virus would cost seconds each, and the
-    neuraminidase page has ten such organisms. These rows rank organisms;
-    once one is chosen its rows are parsed by name like any other's.
-    """
-    match = re.search(r"showTable\('(tab\d+)'\)\">" + re.escape(_TABLE_LABELS[table]) + "<", html)
-    if not match:
-        return ()
-    pattern = getattr(client, "GENERIC_ORGANISM_PATTERN", _BINOMIAL)
-    classify = getattr(client, "classify_variant", None)
-    cells: Dict[str, Dict[int, str]] = {}
-    for row_id, index, cell in re.findall(
-            r'<div id="(' + match.group(1) + r'r\d+(?:sr\d+)?)c(\d+)"[^>]*>(.*?)</div>', html, flags=re.S):
-        cells.setdefault(row_id, {})[int(index)] = _text(cell)
-    out = []
-    for row in cells.values():
-        texts = [row.get(i, "") for i in range(max(row) + 1)]
-        ranged = re.fullmatch(r"(\d+\.?\d*)\s*-\s*(\d+\.?\d*)", texts[0]) if texts else None
-        if len(texts) < 3 or not (re.fullmatch(r"\d+\.?\d*", texts[0]) or ranged):
-            continue
-        if any(pattern.fullmatch(t) for t in texts):
-            continue  # the parser labelled this row itself
-        compound, organism = texts[1], texts[2]
-        if not compound or compound == "-" or not organism or organism == "-" \
-                or re.fullmatch(r"\d+ entries", organism):
-            continue
-        conditions = texts[4] if len(texts) > 4 and texts[4] != "-" else ""
-        reference = re.match(r"\d+", texts[5]) if len(texts) > 5 else None
-        uniprot = texts[3] if len(texts) > 3 and texts[3] not in ("", "-") else None
-        verdict = classify(conditions) if callable(classify) else None
-        # A range is one paper's ("0.038 - 0.04"), carried by its lower
-        # bound as the parser carries it (brenda_client._RANGE_VALUE).
-        value = float(ranged.group(1)) if ranged else float(texts[0])
-        out.append((bool(ranged), _Row(compound, organism, conditions, value,
-                        reference.group(0) if reference else None, uniprot, *_variant_of(verdict),
-                        _implausible(client, table, value, conditions), _own(table, conditions))))
-    # A range only where the compound has no single value in that organism,
-    # as the parser keeps them (brenda_client._ranges_only_where_alone).
-    stereo = getattr(client, "_STEREO_PREFIX", None)
-
-    def key(row: _Row) -> Tuple[str, Optional[str]]:
-        name = _search_key(row.compound)
-        prefix = stereo.match(name) if stereo is not None else None
-        return (name[prefix.end():] if prefix else name, row.organism)
-
-    single = {key(r) for ranged, r in out if not ranged}
-    return tuple(r for ranged, r in out if not ranged or key(r) not in single)
+def _of_organism(rows: Tuple[_Row, ...], organism: str, client: object) -> Tuple[_Row, ...]:
+    """The rows of `rows` in `organism`, matched as the organism's own parse
+    matches them (brenda_client.organism_matches), so "Escherichia coli K-12"
+    counts for Escherichia coli whether or not the every-organism parse was
+    made first. An exact comparison left the strain's rows out in one order
+    and not the other."""
+    matches = getattr(client, "organism_matches", None)
+    if not callable(matches):
+        return tuple(r for r in rows if r.organism == organism)
+    return tuple(r for r in rows if r.organism and matches(r.organism, organism))
 
 
 def ranges_of_paper(ec: str, table: str, organism: Optional[str],
@@ -691,30 +687,6 @@ def ranges_of_paper(ec: str, table: str, organism: Optional[str],
             continue
         out.append((texts[0], texts[1], texts[4] if texts[4] != "-" else ""))
     return tuple(out)
-
-
-#: The parser's plausibility bounds per table (brenda_client), by name.
-_BOUNDS = {"km": ("KM_PLAUSIBLE_MIN_MM", "KM_PLAUSIBLE_MAX_MM"),
-           # A Ki has no Michaelis floor (brenda_client.KI_PLAUSIBLE_MIN_MM):
-           # zanamivir's influenza A Ki of 6e-08 mM was flagged here while the
-           # search, reading the same row, uses it (fifth round, R5V1-07).
-           "ki": ("KI_PLAUSIBLE_MIN_MM", "KM_PLAUSIBLE_MAX_MM"),
-           "kcat": ("KCAT_PLAUSIBLE_MIN_PER_S", "KCAT_PLAUSIBLE_MAX_PER_S")}
-
-
-def _implausible(client: object, table: str, value: float, conditions: str) -> bool:
-    """Whether the parser would flag this row (brenda_client's checks: a
-    value outside its plausible range, a Km whose commentary names kcat),
-    so a row read cell by cell is withheld as the search withholds it. The
-    zanamivir Ki of "influenza A virus" (6e-08 mM, below the parser's floor)
-    was counted, that organism chosen for it, and the search then found no
-    usable row and left the Ki a placeholder (2026-11-12)."""
-    low, high = (getattr(client, name, None) for name in _BOUNDS.get(table, ("", "")))
-    if isinstance(low, (int, float)) and value < low:
-        return True
-    if isinstance(high, (int, float)) and value > high:
-        return True
-    return table == "km" and bool(re.search(r"\bkcat\b", conditions or "", re.IGNORECASE))
 
 
 #: A compound cell that is commentary: the parser, finding a row's compound
@@ -1163,6 +1135,18 @@ def _usable(rows: Sequence[_Row], isoform: Optional[str] = None, mode: Optional[
                 matched = False if moded else matched
             out.set_aside["another inhibition mode"] += max(0, len(usable) - len(moded))
             usable = moded
+    # Rows the resolver now refuses (ADR 0184): a tagged, fused, truncated,
+    # chemically modified or immobilised enzyme. Counting them chose a
+    # substrate on rows the search then withheld, and said so in the reason
+    # ("2 Km, 1 kcat"). `variants=True`: a named variant is counted as a
+    # variant above, by `wild`, and must not be counted twice here.
+    from caterva.checkout import literature_module
+
+    altered_enzyme = literature_module("row_form").altered_enzyme
+    plain = [r for r in usable if not altered_enzyme(r.conditions, variants=True)]
+    out.set_aside[_ALTERED_ASIDE] += (
+        len(usable) - len(plain))
+    usable = plain
     out.rows = usable
     if isoform and usable:
         out.names_isoform = matched or any(_accession_says(r.uniprot, isoform) for r in usable)
@@ -1810,6 +1794,17 @@ def _choose_substrate(ec: str, organism: Optional[str], needs_kcat: bool,
     altered = [counts.name(k) for k in candidates if rows(k)["km"] and counts.own(k, "km") == 0
                and total(k) > total(best) and has_both(k) == has_both(best)
                and not is_cofactor(counts.name(k)) and not neighbours[k]]
+    # Rows of an altered enzyme are not counted at all since ADR 0184 (the
+    # search refuses them), so a compound whose every row is one has no
+    # usable row and would otherwise be passed over with no reason given.
+    withheld = [(counts.name(k), counts.set_aside(k, tables)[_ALTERED_ASIDE])
+                for k in candidates if k != best and total(k) == 0
+                and counts.set_aside(k, tables)[_ALTERED_ASIDE]
+                and sum(counts.raw(k, tables).values()) > total(best)]
+    if withheld:
+        how += ("; " + ", ".join(f"{n} has {_plural(c, 'row')}" for n, c in withheld[:3])
+                + ", but each measured an altered enzyme (tagged, fused, truncated or the like), "
+                  "which the search refuses unless --allow-altered asks for one")
     if altered and r["km"]:
         how += ("; " + ", ".join(altered[:3]) + (" has" if len(altered) == 1 else " have")
                 + " more rows, but each measured a construct or altered preparation, an apparent "

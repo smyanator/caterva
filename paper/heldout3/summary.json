@@ -1,0 +1,2630 @@
+{
+ "seed": 20261227,
+ "draws": 10000,
+ "enzymes": 80,
+ "primary": "wrong answers per query asked, C minus C+, annotator A",
+ "analyses": {
+  "primary: annotator A": {
+   "queries": 791,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 791,
+     "wrong": 104,
+     "usable": 668,
+     "wrong_per_query": 13.15,
+     "wrong_per_query_95": [
+      9.46,
+      17.15
+     ],
+     "usable_per_query": 84.45,
+     "usable_per_query_95": [
+      80.41,
+      88.26
+     ],
+     "wrong_of_answered": 13.15,
+     "wrong_of_answered_95": [
+      9.46,
+      17.15
+     ],
+     "enzymes_with_an_error": 41,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 7
+     }
+    },
+    "B3": {
+     "answered": 778,
+     "wrong": 23,
+     "usable": 734,
+     "wrong_per_query": 2.91,
+     "wrong_per_query_95": [
+      1.11,
+      5.2
+     ],
+     "usable_per_query": 92.79,
+     "usable_per_query_95": [
+      89.83,
+      95.37
+     ],
+     "wrong_of_answered": 2.96,
+     "wrong_of_answered_95": [
+      1.13,
+      5.28
+     ],
+     "enzymes_with_an_error": 11,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 16,
+     "usable": 737,
+     "wrong_per_query": 2.02,
+     "wrong_per_query_95": [
+      0.38,
+      4.23
+     ],
+     "usable_per_query": 93.17,
+     "usable_per_query_95": [
+      90.23,
+      95.72
+     ],
+     "wrong_of_answered": 2.07,
+     "wrong_of_answered_95": [
+      0.39,
+      4.31
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "C": {
+     "answered": 765,
+     "wrong": 15,
+     "usable": 740,
+     "wrong_per_query": 1.9,
+     "wrong_per_query_95": [
+      0.28,
+      4.48
+     ],
+     "usable_per_query": 93.55,
+     "usable_per_query_95": [
+      90.54,
+      95.97
+     ],
+     "wrong_of_answered": 1.96,
+     "wrong_of_answered_95": [
+      0.29,
+      4.62
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C+": {
+     "answered": 769,
+     "wrong": 19,
+     "usable": 740,
+     "wrong_per_query": 2.4,
+     "wrong_per_query_95": [
+      0.62,
+      5.03
+     ],
+     "usable_per_query": 93.55,
+     "usable_per_query_95": [
+      90.54,
+      95.97
+     ],
+     "wrong_of_answered": 2.47,
+     "wrong_of_answered_95": [
+      0.63,
+      5.15
+     ],
+     "enzymes_with_an_error": 8,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C++": {
+     "answered": 789,
+     "wrong": 32,
+     "usable": 738,
+     "wrong_per_query": 4.05,
+     "wrong_per_query_95": [
+      1.96,
+      6.85
+     ],
+     "usable_per_query": 93.3,
+     "usable_per_query_95": [
+      90.17,
+      95.85
+     ],
+     "wrong_of_answered": 4.06,
+     "wrong_of_answered_95": [
+      1.97,
+      6.86
+     ],
+     "enzymes_with_an_error": 16,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 765,
+    "only_C_wrong": 4,
+    "only_this_wrong": 93,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 77,
+    "only_C_usable": 79,
+    "only_this_usable": 7,
+    "wrong_per_query": -11.25,
+    "wrong_per_query_95": [
+     -14.99,
+     -7.77
+    ],
+    "usable_per_query": 9.1,
+    "usable_per_query_95": [
+     5.76,
+     12.52
+    ],
+    "wrong_both_answered": -9.54,
+    "wrong_both_answered_95": [
+     -13.08,
+     -6.21
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 12,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 8,
+    "only_C_usable": 13,
+    "only_this_usable": 7,
+    "wrong_per_query": -1.01,
+    "wrong_per_query_95": [
+     -2.25,
+     0.25
+    ],
+    "usable_per_query": 0.76,
+    "usable_per_query_95": [
+     -0.75,
+     2.22
+    ],
+    "wrong_both_answered": -0.52,
+    "wrong_both_answered_95": [
+     -1.79,
+     0.72
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 5,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 5,
+    "only_C_usable": 10,
+    "only_this_usable": 7,
+    "wrong_per_query": -0.13,
+    "wrong_per_query_95": [
+     -1.28,
+     1.02
+    ],
+    "usable_per_query": 0.38,
+    "usable_per_query_95": [
+     -1.06,
+     1.77
+    ],
+    "wrong_both_answered": -0.13,
+    "wrong_both_answered_95": [
+     -1.32,
+     1.05
+    ]
+   },
+   "C_minus_C+": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 4,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 0,
+    "only_this_usable": 0,
+    "wrong_per_query": -0.51,
+    "wrong_per_query_95": [
+     -1.19,
+     0.0
+    ],
+    "usable_per_query": 0.0,
+    "usable_per_query_95": [
+     0.0,
+     0.0
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 17,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 2,
+    "only_this_usable": 0,
+    "wrong_per_query": -2.15,
+    "wrong_per_query_95": [
+     -3.58,
+     -0.99
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C+_minus_C++": {
+    "both_answered": 769,
+    "only_C+_wrong": 0,
+    "only_C++_wrong": 13,
+    "wrong_per_query": -1.64,
+    "wrong_per_query_95": [
+     -2.96,
+     -0.61
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "annotator B": {
+   "queries": 791,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 791,
+     "wrong": 104,
+     "usable": 668,
+     "wrong_per_query": 13.15,
+     "wrong_per_query_95": [
+      9.46,
+      17.15
+     ],
+     "usable_per_query": 84.45,
+     "usable_per_query_95": [
+      80.37,
+      88.27
+     ],
+     "wrong_of_answered": 13.15,
+     "wrong_of_answered_95": [
+      9.46,
+      17.15
+     ],
+     "enzymes_with_an_error": 41,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 7
+     }
+    },
+    "B3": {
+     "answered": 778,
+     "wrong": 23,
+     "usable": 734,
+     "wrong_per_query": 2.91,
+     "wrong_per_query_95": [
+      1.11,
+      5.2
+     ],
+     "usable_per_query": 92.79,
+     "usable_per_query_95": [
+      89.8,
+      95.38
+     ],
+     "wrong_of_answered": 2.96,
+     "wrong_of_answered_95": [
+      1.13,
+      5.28
+     ],
+     "enzymes_with_an_error": 11,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 16,
+     "usable": 737,
+     "wrong_per_query": 2.02,
+     "wrong_per_query_95": [
+      0.38,
+      4.23
+     ],
+     "usable_per_query": 93.17,
+     "usable_per_query_95": [
+      90.2,
+      95.75
+     ],
+     "wrong_of_answered": 2.07,
+     "wrong_of_answered_95": [
+      0.39,
+      4.31
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "C": {
+     "answered": 765,
+     "wrong": 15,
+     "usable": 739,
+     "wrong_per_query": 1.9,
+     "wrong_per_query_95": [
+      0.28,
+      4.48
+     ],
+     "usable_per_query": 93.43,
+     "usable_per_query_95": [
+      90.32,
+      95.93
+     ],
+     "wrong_of_answered": 1.96,
+     "wrong_of_answered_95": [
+      0.29,
+      4.62
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C+": {
+     "answered": 769,
+     "wrong": 19,
+     "usable": 739,
+     "wrong_per_query": 2.4,
+     "wrong_per_query_95": [
+      0.62,
+      5.03
+     ],
+     "usable_per_query": 93.43,
+     "usable_per_query_95": [
+      90.32,
+      95.93
+     ],
+     "wrong_of_answered": 2.47,
+     "wrong_of_answered_95": [
+      0.63,
+      5.15
+     ],
+     "enzymes_with_an_error": 8,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C++": {
+     "answered": 789,
+     "wrong": 32,
+     "usable": 737,
+     "wrong_per_query": 4.05,
+     "wrong_per_query_95": [
+      1.96,
+      6.85
+     ],
+     "usable_per_query": 93.17,
+     "usable_per_query_95": [
+      89.92,
+      95.8
+     ],
+     "wrong_of_answered": 4.06,
+     "wrong_of_answered_95": [
+      1.97,
+      6.86
+     ],
+     "enzymes_with_an_error": 16,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 765,
+    "only_C_wrong": 4,
+    "only_this_wrong": 93,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 77,
+    "only_C_usable": 78,
+    "only_this_usable": 7,
+    "wrong_per_query": -11.25,
+    "wrong_per_query_95": [
+     -14.99,
+     -7.77
+    ],
+    "usable_per_query": 8.98,
+    "usable_per_query_95": [
+     5.66,
+     12.41
+    ],
+    "wrong_both_answered": -9.54,
+    "wrong_both_answered_95": [
+     -13.08,
+     -6.21
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 12,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 8,
+    "only_C_usable": 12,
+    "only_this_usable": 7,
+    "wrong_per_query": -1.01,
+    "wrong_per_query_95": [
+     -2.25,
+     0.25
+    ],
+    "usable_per_query": 0.63,
+    "usable_per_query_95": [
+     -0.81,
+     2.06
+    ],
+    "wrong_both_answered": -0.52,
+    "wrong_both_answered_95": [
+     -1.79,
+     0.72
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 5,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 5,
+    "only_C_usable": 9,
+    "only_this_usable": 7,
+    "wrong_per_query": -0.13,
+    "wrong_per_query_95": [
+     -1.28,
+     1.02
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     -1.16,
+     1.62
+    ],
+    "wrong_both_answered": -0.13,
+    "wrong_both_answered_95": [
+     -1.32,
+     1.05
+    ]
+   },
+   "C_minus_C+": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 4,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 0,
+    "only_this_usable": 0,
+    "wrong_per_query": -0.51,
+    "wrong_per_query_95": [
+     -1.19,
+     0.0
+    ],
+    "usable_per_query": 0.0,
+    "usable_per_query_95": [
+     0.0,
+     0.0
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 17,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 2,
+    "only_this_usable": 0,
+    "wrong_per_query": -2.15,
+    "wrong_per_query_95": [
+     -3.58,
+     -0.99
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C+_minus_C++": {
+    "both_answered": 769,
+    "only_C+_wrong": 0,
+    "only_C++_wrong": 13,
+    "wrong_per_query": -1.64,
+    "wrong_per_query_95": [
+     -2.96,
+     -0.61
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "wrong only if both annotators say so": {
+   "queries": 791,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 791,
+     "wrong": 104,
+     "usable": 667,
+     "wrong_per_query": 13.15,
+     "wrong_per_query_95": [
+      9.46,
+      17.15
+     ],
+     "usable_per_query": 84.32,
+     "usable_per_query_95": [
+      80.25,
+      88.14
+     ],
+     "wrong_of_answered": 13.15,
+     "wrong_of_answered_95": [
+      9.46,
+      17.15
+     ],
+     "enzymes_with_an_error": 41,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 7
+     }
+    },
+    "B3": {
+     "answered": 778,
+     "wrong": 23,
+     "usable": 733,
+     "wrong_per_query": 2.91,
+     "wrong_per_query_95": [
+      1.11,
+      5.2
+     ],
+     "usable_per_query": 92.67,
+     "usable_per_query_95": [
+      89.69,
+      95.26
+     ],
+     "wrong_of_answered": 2.96,
+     "wrong_of_answered_95": [
+      1.13,
+      5.28
+     ],
+     "enzymes_with_an_error": 11,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 16,
+     "usable": 736,
+     "wrong_per_query": 2.02,
+     "wrong_per_query_95": [
+      0.38,
+      4.23
+     ],
+     "usable_per_query": 93.05,
+     "usable_per_query_95": [
+      90.09,
+      95.6
+     ],
+     "wrong_of_answered": 2.07,
+     "wrong_of_answered_95": [
+      0.39,
+      4.31
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "C": {
+     "answered": 765,
+     "wrong": 15,
+     "usable": 738,
+     "wrong_per_query": 1.9,
+     "wrong_per_query_95": [
+      0.28,
+      4.48
+     ],
+     "usable_per_query": 93.3,
+     "usable_per_query_95": [
+      90.2,
+      95.8
+     ],
+     "wrong_of_answered": 1.96,
+     "wrong_of_answered_95": [
+      0.29,
+      4.62
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C+": {
+     "answered": 769,
+     "wrong": 19,
+     "usable": 738,
+     "wrong_per_query": 2.4,
+     "wrong_per_query_95": [
+      0.62,
+      5.03
+     ],
+     "usable_per_query": 93.3,
+     "usable_per_query_95": [
+      90.2,
+      95.8
+     ],
+     "wrong_of_answered": 2.47,
+     "wrong_of_answered_95": [
+      0.63,
+      5.15
+     ],
+     "enzymes_with_an_error": 8,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C++": {
+     "answered": 789,
+     "wrong": 32,
+     "usable": 736,
+     "wrong_per_query": 4.05,
+     "wrong_per_query_95": [
+      1.96,
+      6.85
+     ],
+     "usable_per_query": 93.05,
+     "usable_per_query_95": [
+      89.83,
+      95.66
+     ],
+     "wrong_of_answered": 4.06,
+     "wrong_of_answered_95": [
+      1.97,
+      6.86
+     ],
+     "enzymes_with_an_error": 16,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 765,
+    "only_C_wrong": 4,
+    "only_this_wrong": 93,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 77,
+    "only_C_usable": 78,
+    "only_this_usable": 7,
+    "wrong_per_query": -11.25,
+    "wrong_per_query_95": [
+     -14.99,
+     -7.77
+    ],
+    "usable_per_query": 8.98,
+    "usable_per_query_95": [
+     5.66,
+     12.41
+    ],
+    "wrong_both_answered": -9.54,
+    "wrong_both_answered_95": [
+     -13.08,
+     -6.21
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 12,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 8,
+    "only_C_usable": 12,
+    "only_this_usable": 7,
+    "wrong_per_query": -1.01,
+    "wrong_per_query_95": [
+     -2.25,
+     0.25
+    ],
+    "usable_per_query": 0.63,
+    "usable_per_query_95": [
+     -0.81,
+     2.06
+    ],
+    "wrong_both_answered": -0.52,
+    "wrong_both_answered_95": [
+     -1.79,
+     0.72
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 5,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 5,
+    "only_C_usable": 9,
+    "only_this_usable": 7,
+    "wrong_per_query": -0.13,
+    "wrong_per_query_95": [
+     -1.28,
+     1.02
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     -1.16,
+     1.62
+    ],
+    "wrong_both_answered": -0.13,
+    "wrong_both_answered_95": [
+     -1.32,
+     1.05
+    ]
+   },
+   "C_minus_C+": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 4,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 0,
+    "only_this_usable": 0,
+    "wrong_per_query": -0.51,
+    "wrong_per_query_95": [
+     -1.19,
+     0.0
+    ],
+    "usable_per_query": 0.0,
+    "usable_per_query_95": [
+     0.0,
+     0.0
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 17,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 2,
+    "only_this_usable": 0,
+    "wrong_per_query": -2.15,
+    "wrong_per_query_95": [
+     -3.58,
+     -0.99
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C+_minus_C++": {
+    "both_answered": 769,
+    "only_C+_wrong": 0,
+    "only_C++_wrong": 13,
+    "wrong_per_query": -1.64,
+    "wrong_per_query_95": [
+     -2.96,
+     -0.61
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "A, unsure or computed counted as wrong": {
+   "queries": 791,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 791,
+     "wrong": 104,
+     "usable": 668,
+     "wrong_per_query": 13.15,
+     "wrong_per_query_95": [
+      9.46,
+      17.15
+     ],
+     "usable_per_query": 84.45,
+     "usable_per_query_95": [
+      80.41,
+      88.26
+     ],
+     "wrong_of_answered": 13.15,
+     "wrong_of_answered_95": [
+      9.46,
+      17.15
+     ],
+     "enzymes_with_an_error": 41,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 7
+     }
+    },
+    "B3": {
+     "answered": 778,
+     "wrong": 23,
+     "usable": 734,
+     "wrong_per_query": 2.91,
+     "wrong_per_query_95": [
+      1.11,
+      5.2
+     ],
+     "usable_per_query": 92.79,
+     "usable_per_query_95": [
+      89.83,
+      95.37
+     ],
+     "wrong_of_answered": 2.96,
+     "wrong_of_answered_95": [
+      1.13,
+      5.28
+     ],
+     "enzymes_with_an_error": 11,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 16,
+     "usable": 737,
+     "wrong_per_query": 2.02,
+     "wrong_per_query_95": [
+      0.38,
+      4.23
+     ],
+     "usable_per_query": 93.17,
+     "usable_per_query_95": [
+      90.23,
+      95.72
+     ],
+     "wrong_of_answered": 2.07,
+     "wrong_of_answered_95": [
+      0.39,
+      4.31
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "C": {
+     "answered": 765,
+     "wrong": 15,
+     "usable": 740,
+     "wrong_per_query": 1.9,
+     "wrong_per_query_95": [
+      0.28,
+      4.48
+     ],
+     "usable_per_query": 93.55,
+     "usable_per_query_95": [
+      90.54,
+      95.97
+     ],
+     "wrong_of_answered": 1.96,
+     "wrong_of_answered_95": [
+      0.29,
+      4.62
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C+": {
+     "answered": 769,
+     "wrong": 19,
+     "usable": 740,
+     "wrong_per_query": 2.4,
+     "wrong_per_query_95": [
+      0.62,
+      5.03
+     ],
+     "usable_per_query": 93.55,
+     "usable_per_query_95": [
+      90.54,
+      95.97
+     ],
+     "wrong_of_answered": 2.47,
+     "wrong_of_answered_95": [
+      0.63,
+      5.15
+     ],
+     "enzymes_with_an_error": 8,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C++": {
+     "answered": 789,
+     "wrong": 32,
+     "usable": 738,
+     "wrong_per_query": 4.05,
+     "wrong_per_query_95": [
+      1.96,
+      6.85
+     ],
+     "usable_per_query": 93.3,
+     "usable_per_query_95": [
+      90.17,
+      95.85
+     ],
+     "wrong_of_answered": 4.06,
+     "wrong_of_answered_95": [
+      1.97,
+      6.86
+     ],
+     "enzymes_with_an_error": 16,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 765,
+    "only_C_wrong": 4,
+    "only_this_wrong": 93,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 77,
+    "only_C_usable": 79,
+    "only_this_usable": 7,
+    "wrong_per_query": -11.25,
+    "wrong_per_query_95": [
+     -14.99,
+     -7.77
+    ],
+    "usable_per_query": 9.1,
+    "usable_per_query_95": [
+     5.76,
+     12.52
+    ],
+    "wrong_both_answered": -9.54,
+    "wrong_both_answered_95": [
+     -13.08,
+     -6.21
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 12,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 8,
+    "only_C_usable": 13,
+    "only_this_usable": 7,
+    "wrong_per_query": -1.01,
+    "wrong_per_query_95": [
+     -2.25,
+     0.25
+    ],
+    "usable_per_query": 0.76,
+    "usable_per_query_95": [
+     -0.75,
+     2.22
+    ],
+    "wrong_both_answered": -0.52,
+    "wrong_both_answered_95": [
+     -1.79,
+     0.72
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 5,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 5,
+    "only_C_usable": 10,
+    "only_this_usable": 7,
+    "wrong_per_query": -0.13,
+    "wrong_per_query_95": [
+     -1.28,
+     1.02
+    ],
+    "usable_per_query": 0.38,
+    "usable_per_query_95": [
+     -1.06,
+     1.77
+    ],
+    "wrong_both_answered": -0.13,
+    "wrong_both_answered_95": [
+     -1.32,
+     1.05
+    ]
+   },
+   "C_minus_C+": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 4,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 0,
+    "only_this_usable": 0,
+    "wrong_per_query": -0.51,
+    "wrong_per_query_95": [
+     -1.19,
+     0.0
+    ],
+    "usable_per_query": 0.0,
+    "usable_per_query_95": [
+     0.0,
+     0.0
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 17,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 2,
+    "only_this_usable": 0,
+    "wrong_per_query": -2.15,
+    "wrong_per_query_95": [
+     -3.58,
+     -0.99
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C+_minus_C++": {
+    "both_answered": 769,
+    "only_C+_wrong": 0,
+    "only_C++_wrong": 13,
+    "wrong_per_query": -1.64,
+    "wrong_per_query_95": [
+     -2.96,
+     -0.61
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "A, tagged counted as usable": {
+   "queries": 791,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 791,
+     "wrong": 99,
+     "usable": 673,
+     "wrong_per_query": 12.52,
+     "wrong_per_query_95": [
+      8.85,
+      16.54
+     ],
+     "usable_per_query": 85.08,
+     "usable_per_query_95": [
+      81.01,
+      88.96
+     ],
+     "wrong_of_answered": 12.52,
+     "wrong_of_answered_95": [
+      8.85,
+      16.54
+     ],
+     "enzymes_with_an_error": 39,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 7
+     }
+    },
+    "B3": {
+     "answered": 778,
+     "wrong": 18,
+     "usable": 739,
+     "wrong_per_query": 2.28,
+     "wrong_per_query_95": [
+      0.62,
+      4.49
+     ],
+     "usable_per_query": 93.43,
+     "usable_per_query_95": [
+      90.53,
+      95.97
+     ],
+     "wrong_of_answered": 2.31,
+     "wrong_of_answered_95": [
+      0.64,
+      4.56
+     ],
+     "enzymes_with_an_error": 8,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 16,
+     "usable": 737,
+     "wrong_per_query": 2.02,
+     "wrong_per_query_95": [
+      0.38,
+      4.23
+     ],
+     "usable_per_query": 93.17,
+     "usable_per_query_95": [
+      90.23,
+      95.72
+     ],
+     "wrong_of_answered": 2.07,
+     "wrong_of_answered_95": [
+      0.39,
+      4.31
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "C": {
+     "answered": 765,
+     "wrong": 15,
+     "usable": 740,
+     "wrong_per_query": 1.9,
+     "wrong_per_query_95": [
+      0.28,
+      4.48
+     ],
+     "usable_per_query": 93.55,
+     "usable_per_query_95": [
+      90.54,
+      95.97
+     ],
+     "wrong_of_answered": 1.96,
+     "wrong_of_answered_95": [
+      0.29,
+      4.62
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C+": {
+     "answered": 769,
+     "wrong": 15,
+     "usable": 744,
+     "wrong_per_query": 1.9,
+     "wrong_per_query_95": [
+      0.28,
+      4.48
+     ],
+     "usable_per_query": 94.06,
+     "usable_per_query_95": [
+      91.07,
+      96.41
+     ],
+     "wrong_of_answered": 1.95,
+     "wrong_of_answered_95": [
+      0.29,
+      4.6
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C++": {
+     "answered": 789,
+     "wrong": 28,
+     "usable": 742,
+     "wrong_per_query": 3.54,
+     "wrong_per_query_95": [
+      1.56,
+      6.28
+     ],
+     "usable_per_query": 93.81,
+     "usable_per_query_95": [
+      90.67,
+      96.3
+     ],
+     "wrong_of_answered": 3.55,
+     "wrong_of_answered_95": [
+      1.56,
+      6.3
+     ],
+     "enzymes_with_an_error": 14,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 765,
+    "only_C_wrong": 4,
+    "only_this_wrong": 88,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 76,
+    "only_C_usable": 78,
+    "only_this_usable": 11,
+    "wrong_per_query": -10.62,
+    "wrong_per_query_95": [
+     -14.36,
+     -7.14
+    ],
+    "usable_per_query": 8.47,
+    "usable_per_query_95": [
+     4.98,
+     11.99
+    ],
+    "wrong_both_answered": -9.41,
+    "wrong_both_answered_95": [
+     -12.93,
+     -6.04
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 7,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 7,
+    "only_C_usable": 12,
+    "only_this_usable": 11,
+    "wrong_per_query": -0.38,
+    "wrong_per_query_95": [
+     -1.58,
+     0.79
+    ],
+    "usable_per_query": 0.13,
+    "usable_per_query_95": [
+     -1.54,
+     1.71
+    ],
+    "wrong_both_answered": -0.39,
+    "wrong_both_answered_95": [
+     -1.64,
+     0.82
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 5,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 5,
+    "only_C_usable": 10,
+    "only_this_usable": 7,
+    "wrong_per_query": -0.13,
+    "wrong_per_query_95": [
+     -1.28,
+     1.02
+    ],
+    "usable_per_query": 0.38,
+    "usable_per_query_95": [
+     -1.06,
+     1.77
+    ],
+    "wrong_both_answered": -0.13,
+    "wrong_both_answered_95": [
+     -1.32,
+     1.05
+    ]
+   },
+   "C_minus_C+": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 0,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 0,
+    "only_this_usable": 4,
+    "wrong_per_query": 0.0,
+    "wrong_per_query_95": [
+     0.0,
+     0.0
+    ],
+    "usable_per_query": -0.51,
+    "usable_per_query_95": [
+     -1.19,
+     0.0
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 13,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 2,
+    "only_this_usable": 4,
+    "wrong_per_query": -1.64,
+    "wrong_per_query_95": [
+     -2.96,
+     -0.61
+    ],
+    "usable_per_query": -0.25,
+    "usable_per_query_95": [
+     -1.06,
+     0.52
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C+_minus_C++": {
+    "both_answered": 769,
+    "only_C+_wrong": 0,
+    "only_C++_wrong": 13,
+    "wrong_per_query": -1.64,
+    "wrong_per_query_95": [
+     -2.96,
+     -0.61
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "A, natural alleles counted as usable": {
+   "queries": 791,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 791,
+     "wrong": 104,
+     "usable": 668,
+     "wrong_per_query": 13.15,
+     "wrong_per_query_95": [
+      9.46,
+      17.15
+     ],
+     "usable_per_query": 84.45,
+     "usable_per_query_95": [
+      80.41,
+      88.26
+     ],
+     "wrong_of_answered": 13.15,
+     "wrong_of_answered_95": [
+      9.46,
+      17.15
+     ],
+     "enzymes_with_an_error": 41,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 7
+     }
+    },
+    "B3": {
+     "answered": 778,
+     "wrong": 23,
+     "usable": 734,
+     "wrong_per_query": 2.91,
+     "wrong_per_query_95": [
+      1.11,
+      5.2
+     ],
+     "usable_per_query": 92.79,
+     "usable_per_query_95": [
+      89.83,
+      95.37
+     ],
+     "wrong_of_answered": 2.96,
+     "wrong_of_answered_95": [
+      1.13,
+      5.28
+     ],
+     "enzymes_with_an_error": 11,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 16,
+     "usable": 737,
+     "wrong_per_query": 2.02,
+     "wrong_per_query_95": [
+      0.38,
+      4.23
+     ],
+     "usable_per_query": 93.17,
+     "usable_per_query_95": [
+      90.23,
+      95.72
+     ],
+     "wrong_of_answered": 2.07,
+     "wrong_of_answered_95": [
+      0.39,
+      4.31
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "C": {
+     "answered": 765,
+     "wrong": 15,
+     "usable": 740,
+     "wrong_per_query": 1.9,
+     "wrong_per_query_95": [
+      0.28,
+      4.48
+     ],
+     "usable_per_query": 93.55,
+     "usable_per_query_95": [
+      90.54,
+      95.97
+     ],
+     "wrong_of_answered": 1.96,
+     "wrong_of_answered_95": [
+      0.29,
+      4.62
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C+": {
+     "answered": 769,
+     "wrong": 19,
+     "usable": 740,
+     "wrong_per_query": 2.4,
+     "wrong_per_query_95": [
+      0.62,
+      5.03
+     ],
+     "usable_per_query": 93.55,
+     "usable_per_query_95": [
+      90.54,
+      95.97
+     ],
+     "wrong_of_answered": 2.47,
+     "wrong_of_answered_95": [
+      0.63,
+      5.15
+     ],
+     "enzymes_with_an_error": 8,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    },
+    "C++": {
+     "answered": 789,
+     "wrong": 32,
+     "usable": 738,
+     "wrong_per_query": 4.05,
+     "wrong_per_query_95": [
+      1.96,
+      6.85
+     ],
+     "usable_per_query": 93.3,
+     "usable_per_query_95": [
+      90.17,
+      95.85
+     ],
+     "wrong_of_answered": 4.06,
+     "wrong_of_answered_95": [
+      1.97,
+      6.86
+     ],
+     "enzymes_with_an_error": 16,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 8
+     }
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 765,
+    "only_C_wrong": 4,
+    "only_this_wrong": 93,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 77,
+    "only_C_usable": 79,
+    "only_this_usable": 7,
+    "wrong_per_query": -11.25,
+    "wrong_per_query_95": [
+     -14.99,
+     -7.77
+    ],
+    "usable_per_query": 9.1,
+    "usable_per_query_95": [
+     5.76,
+     12.52
+    ],
+    "wrong_both_answered": -9.54,
+    "wrong_both_answered_95": [
+     -13.08,
+     -6.21
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 12,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 8,
+    "only_C_usable": 13,
+    "only_this_usable": 7,
+    "wrong_per_query": -1.01,
+    "wrong_per_query_95": [
+     -2.25,
+     0.25
+    ],
+    "usable_per_query": 0.76,
+    "usable_per_query_95": [
+     -0.75,
+     2.22
+    ],
+    "wrong_both_answered": -0.52,
+    "wrong_both_answered_95": [
+     -1.79,
+     0.72
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 764,
+    "only_C_wrong": 4,
+    "only_this_wrong": 5,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 5,
+    "only_C_usable": 10,
+    "only_this_usable": 7,
+    "wrong_per_query": -0.13,
+    "wrong_per_query_95": [
+     -1.28,
+     1.02
+    ],
+    "usable_per_query": 0.38,
+    "usable_per_query_95": [
+     -1.06,
+     1.77
+    ],
+    "wrong_both_answered": -0.13,
+    "wrong_both_answered_95": [
+     -1.32,
+     1.05
+    ]
+   },
+   "C_minus_C+": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 4,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 0,
+    "only_this_usable": 0,
+    "wrong_per_query": -0.51,
+    "wrong_per_query_95": [
+     -1.19,
+     0.0
+    ],
+    "usable_per_query": 0.0,
+    "usable_per_query_95": [
+     0.0,
+     0.0
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 17,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 2,
+    "only_this_usable": 0,
+    "wrong_per_query": -2.15,
+    "wrong_per_query_95": [
+     -3.58,
+     -0.99
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C+_minus_C++": {
+    "both_answered": 769,
+    "only_C+_wrong": 0,
+    "only_C++_wrong": 13,
+    "wrong_per_query": -1.64,
+    "wrong_per_query_95": [
+     -2.96,
+     -0.61
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "A, altered assays counted as usable (post hoc)": {
+   "queries": 791,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 791,
+     "wrong": 91,
+     "usable": 681,
+     "wrong_per_query": 11.5,
+     "wrong_per_query_95": [
+      8.17,
+      15.1
+     ],
+     "usable_per_query": 86.09,
+     "usable_per_query_95": [
+      82.29,
+      89.67
+     ],
+     "wrong_of_answered": 11.5,
+     "wrong_of_answered_95": [
+      8.17,
+      15.1
+     ],
+     "enzymes_with_an_error": 38,
+     "errors_on_the_worst_enzyme": {
+      "ec": "2.5.1.28",
+      "errors": 6
+     }
+    },
+    "B3": {
+     "answered": 778,
+     "wrong": 9,
+     "usable": 748,
+     "wrong_per_query": 1.14,
+     "wrong_per_query_95": [
+      0.14,
+      2.4
+     ],
+     "usable_per_query": 94.56,
+     "usable_per_query_95": [
+      92.18,
+      96.62
+     ],
+     "wrong_of_answered": 1.16,
+     "wrong_of_answered_95": [
+      0.14,
+      2.44
+     ],
+     "enzymes_with_an_error": 5,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 4
+     }
+    },
+    "B5": {
+     "answered": 774,
+     "wrong": 4,
+     "usable": 749,
+     "wrong_per_query": 0.51,
+     "wrong_per_query_95": [
+      0.0,
+      1.55
+     ],
+     "usable_per_query": 94.69,
+     "usable_per_query_95": [
+      92.33,
+      96.76
+     ],
+     "wrong_of_answered": 0.52,
+     "wrong_of_answered_95": [
+      0.0,
+      1.59
+     ],
+     "enzymes_with_an_error": 1,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 4
+     }
+    },
+    "C": {
+     "answered": 765,
+     "wrong": 2,
+     "usable": 753,
+     "wrong_per_query": 0.25,
+     "wrong_per_query_95": [
+      0.0,
+      0.64
+     ],
+     "usable_per_query": 95.2,
+     "usable_per_query_95": [
+      93.26,
+      96.91
+     ],
+     "wrong_of_answered": 0.26,
+     "wrong_of_answered_95": [
+      0.0,
+      0.66
+     ],
+     "enzymes_with_an_error": 2,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 1
+     }
+    },
+    "C+": {
+     "answered": 769,
+     "wrong": 6,
+     "usable": 753,
+     "wrong_per_query": 0.76,
+     "wrong_per_query_95": [
+      0.13,
+      1.51
+     ],
+     "usable_per_query": 95.2,
+     "usable_per_query_95": [
+      93.26,
+      96.91
+     ],
+     "wrong_of_answered": 0.78,
+     "wrong_of_answered_95": [
+      0.13,
+      1.55
+     ],
+     "enzymes_with_an_error": 5,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.5.1.25",
+      "errors": 2
+     }
+    },
+    "C++": {
+     "answered": 789,
+     "wrong": 19,
+     "usable": 751,
+     "wrong_per_query": 2.4,
+     "wrong_per_query_95": [
+      1.21,
+      3.85
+     ],
+     "usable_per_query": 94.94,
+     "usable_per_query_95": [
+      92.77,
+      96.8
+     ],
+     "wrong_of_answered": 2.41,
+     "wrong_of_answered_95": [
+      1.21,
+      3.86
+     ],
+     "enzymes_with_an_error": 13,
+     "errors_on_the_worst_enzyme": {
+      "ec": "2.4.1.143",
+      "errors": 3
+     }
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 765,
+    "only_C_wrong": 1,
+    "only_this_wrong": 90,
+    "only_C_wrong_both_answered": 1,
+    "only_this_wrong_both_answered": 74,
+    "only_C_usable": 76,
+    "only_this_usable": 4,
+    "wrong_per_query": -11.25,
+    "wrong_per_query_95": [
+     -14.81,
+     -7.91
+    ],
+    "usable_per_query": 9.1,
+    "usable_per_query_95": [
+     5.92,
+     12.42
+    ],
+    "wrong_both_answered": -9.54,
+    "wrong_both_answered_95": [
+     -12.96,
+     -6.4
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 764,
+    "only_C_wrong": 1,
+    "only_this_wrong": 8,
+    "only_C_wrong_both_answered": 1,
+    "only_this_wrong_both_answered": 4,
+    "only_C_usable": 9,
+    "only_this_usable": 4,
+    "wrong_per_query": -0.88,
+    "wrong_per_query_95": [
+     -1.95,
+     0.0
+    ],
+    "usable_per_query": 0.63,
+    "usable_per_query_95": [
+     -0.51,
+     1.85
+    ],
+    "wrong_both_answered": -0.39,
+    "wrong_both_answered_95": [
+     -1.35,
+     0.27
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 764,
+    "only_C_wrong": 1,
+    "only_this_wrong": 3,
+    "only_C_wrong_both_answered": 1,
+    "only_this_wrong_both_answered": 3,
+    "only_C_usable": 8,
+    "only_this_usable": 4,
+    "wrong_per_query": -0.25,
+    "wrong_per_query_95": [
+     -1.14,
+     0.37
+    ],
+    "usable_per_query": 0.51,
+    "usable_per_query_95": [
+     -0.62,
+     1.69
+    ],
+    "wrong_both_answered": -0.26,
+    "wrong_both_answered_95": [
+     -1.18,
+     0.39
+    ]
+   },
+   "C_minus_C+": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 4,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 0,
+    "only_this_usable": 0,
+    "wrong_per_query": -0.51,
+    "wrong_per_query_95": [
+     -1.19,
+     0.0
+    ],
+    "usable_per_query": 0.0,
+    "usable_per_query_95": [
+     0.0,
+     0.0
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "both_answered": 765,
+    "only_C_wrong": 0,
+    "only_this_wrong": 17,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 2,
+    "only_this_usable": 0,
+    "wrong_per_query": -2.15,
+    "wrong_per_query_95": [
+     -3.58,
+     -0.99
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C+_minus_C++": {
+    "both_answered": 769,
+    "only_C+_wrong": 0,
+    "only_C++_wrong": 13,
+    "wrong_per_query": -1.64,
+    "wrong_per_query_95": [
+     -2.96,
+     -0.61
+    ],
+    "usable_per_query": 0.25,
+    "usable_per_query_95": [
+     0.0,
+     0.78
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "A, queries with several matching rows": {
+   "queries": 261,
+   "neither_answered_nor_refused": 0,
+   "policies": {
+    "B2": {
+     "answered": 261,
+     "wrong": 94,
+     "usable": 155,
+     "wrong_per_query": 36.02,
+     "wrong_per_query_95": [
+      27.05,
+      45.56
+     ],
+     "usable_per_query": 59.39,
+     "usable_per_query_95": [
+      49.81,
+      68.33
+     ],
+     "wrong_of_answered": 36.02,
+     "wrong_of_answered_95": [
+      27.05,
+      45.56
+     ],
+     "enzymes_with_an_error": 40,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 7
+     }
+    },
+    "B3": {
+     "answered": 253,
+     "wrong": 18,
+     "usable": 221,
+     "wrong_per_query": 6.9,
+     "wrong_per_query_95": [
+      2.55,
+      12.61
+     ],
+     "usable_per_query": 84.67,
+     "usable_per_query_95": [
+      77.09,
+      90.97
+     ],
+     "wrong_of_answered": 7.11,
+     "wrong_of_answered_95": [
+      2.63,
+      13.0
+     ],
+     "enzymes_with_an_error": 10,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "B5": {
+     "answered": 251,
+     "wrong": 13,
+     "usable": 224,
+     "wrong_per_query": 4.98,
+     "wrong_per_query_95": [
+      1.12,
+      10.42
+     ],
+     "usable_per_query": 85.82,
+     "usable_per_query_95": [
+      78.43,
+      91.94
+     ],
+     "wrong_of_answered": 5.18,
+     "wrong_of_answered_95": [
+      1.16,
+      10.83
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "3.4.21.27",
+      "errors": 6
+     }
+    },
+    "C": {
+     "answered": 246,
+     "wrong": 12,
+     "usable": 228,
+     "wrong_per_query": 4.6,
+     "wrong_per_query_95": [
+      0.98,
+      9.69
+     ],
+     "usable_per_query": 87.36,
+     "usable_per_query_95": [
+      80.68,
+      92.78
+     ],
+     "wrong_of_answered": 4.88,
+     "wrong_of_answered_95": [
+      1.03,
+      10.29
+     ],
+     "enzymes_with_an_error": 6,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 5
+     }
+    },
+    "C+": {
+     "answered": 248,
+     "wrong": 14,
+     "usable": 228,
+     "wrong_per_query": 5.36,
+     "wrong_per_query_95": [
+      1.46,
+      10.76
+     ],
+     "usable_per_query": 87.36,
+     "usable_per_query_95": [
+      80.68,
+      92.78
+     ],
+     "wrong_of_answered": 5.65,
+     "wrong_of_answered_95": [
+      1.55,
+      11.29
+     ],
+     "enzymes_with_an_error": 7,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 5
+     }
+    },
+    "C++": {
+     "answered": 261,
+     "wrong": 23,
+     "usable": 226,
+     "wrong_per_query": 8.81,
+     "wrong_per_query_95": [
+      4.1,
+      15.04
+     ],
+     "usable_per_query": 86.59,
+     "usable_per_query_95": [
+      79.81,
+      92.22
+     ],
+     "wrong_of_answered": 8.81,
+     "wrong_of_answered_95": [
+      4.1,
+      15.04
+     ],
+     "enzymes_with_an_error": 12,
+     "errors_on_the_worst_enzyme": {
+      "ec": "1.14.15.6",
+      "errors": 5
+     }
+    }
+   },
+   "C_minus_B2": {
+    "both_answered": 246,
+    "only_C_wrong": 4,
+    "only_this_wrong": 86,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 76,
+    "only_C_usable": 78,
+    "only_this_usable": 5,
+    "wrong_per_query": -31.42,
+    "wrong_per_query_95": [
+     -40.98,
+     -22.22
+    ],
+    "usable_per_query": 27.97,
+    "usable_per_query_95": [
+     19.03,
+     36.97
+    ],
+    "wrong_both_answered": -29.27,
+    "wrong_both_answered_95": [
+     -38.87,
+     -19.93
+    ]
+   },
+   "C_minus_B3": {
+    "both_answered": 246,
+    "only_C_wrong": 4,
+    "only_this_wrong": 10,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 8,
+    "only_C_usable": 12,
+    "only_this_usable": 5,
+    "wrong_per_query": -2.3,
+    "wrong_per_query_95": [
+     -6.0,
+     1.29
+    ],
+    "usable_per_query": 2.68,
+    "usable_per_query_95": [
+     -1.39,
+     6.74
+    ],
+    "wrong_both_answered": -1.63,
+    "wrong_both_answered_95": [
+     -5.59,
+     2.29
+    ]
+   },
+   "C_minus_B5": {
+    "both_answered": 246,
+    "only_C_wrong": 4,
+    "only_this_wrong": 5,
+    "only_C_wrong_both_answered": 4,
+    "only_this_wrong_both_answered": 5,
+    "only_C_usable": 9,
+    "only_this_usable": 5,
+    "wrong_per_query": -0.38,
+    "wrong_per_query_95": [
+     -3.86,
+     3.1
+    ],
+    "usable_per_query": 1.53,
+    "usable_per_query_95": [
+     -2.34,
+     5.42
+    ],
+    "wrong_both_answered": -0.41,
+    "wrong_both_answered_95": [
+     -4.07,
+     3.3
+    ]
+   },
+   "C_minus_C+": {
+    "both_answered": 246,
+    "only_C_wrong": 0,
+    "only_this_wrong": 2,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 0,
+    "only_this_usable": 0,
+    "wrong_per_query": -0.77,
+    "wrong_per_query_95": [
+     -2.05,
+     0.0
+    ],
+    "usable_per_query": 0.0,
+    "usable_per_query_95": [
+     0.0,
+     0.0
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "both_answered": 246,
+    "only_C_wrong": 0,
+    "only_this_wrong": 11,
+    "only_C_wrong_both_answered": 0,
+    "only_this_wrong_both_answered": 0,
+    "only_C_usable": 2,
+    "only_this_usable": 0,
+    "wrong_per_query": -4.21,
+    "wrong_per_query_95": [
+     -8.12,
+     -1.32
+    ],
+    "usable_per_query": 0.77,
+    "usable_per_query_95": [
+     0.0,
+     2.42
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C+_minus_C++": {
+    "both_answered": 248,
+    "only_C+_wrong": 0,
+    "only_C++_wrong": 9,
+    "wrong_per_query": -3.45,
+    "wrong_per_query_95": [
+     -7.2,
+     -0.75
+    ],
+    "usable_per_query": 0.77,
+    "usable_per_query_95": [
+     0.0,
+     2.42
+    ],
+    "wrong_both_answered": 0.0,
+    "wrong_both_answered_95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "error_predicate": {
+  "rows_labelled": 963,
+  "organism_no": 0,
+  "compound_different": 1,
+  "row_status_in_wrong": 121
+ },
+ "same_row_where_both_answered": {
+  "B2": {
+   "both_answered": 765,
+   "same_row": 618,
+   "different_row": 147
+  },
+  "B3": {
+   "both_answered": 764,
+   "same_row": 674,
+   "different_row": 90
+  },
+  "B5": {
+   "both_answered": 764,
+   "same_row": 677,
+   "different_row": 87
+  },
+  "C+": {
+   "both_answered": 765,
+   "same_row": 765,
+   "different_row": 0
+  },
+  "C++": {
+   "both_answered": 765,
+   "same_row": 763,
+   "different_row": 2
+  }
+ },
+ "undisclosed_errors": {
+  "annotator A": {
+   "B2": {
+    "undisclosed": 104,
+    "queries": 791
+   },
+   "B3": {
+    "undisclosed": 23,
+    "queries": 791
+   },
+   "B5": {
+    "undisclosed": 16,
+    "queries": 791
+   },
+   "C": {
+    "undisclosed": 15,
+    "queries": 791
+   },
+   "C+": {
+    "undisclosed": 15,
+    "queries": 791
+   },
+   "C++": {
+    "undisclosed": 15,
+    "queries": 791
+   },
+   "C_minus_B2": {
+    "points": -11.25,
+    "cluster_bootstrap_95": [
+     -14.99,
+     -7.77
+    ]
+   },
+   "C_minus_B3": {
+    "points": -1.01,
+    "cluster_bootstrap_95": [
+     -2.25,
+     0.25
+    ]
+   },
+   "C_minus_B5": {
+    "points": -0.13,
+    "cluster_bootstrap_95": [
+     -1.28,
+     1.02
+    ]
+   },
+   "C_minus_C+": {
+    "points": 0.0,
+    "cluster_bootstrap_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "points": 0.0,
+    "cluster_bootstrap_95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "annotator B": {
+   "B2": {
+    "undisclosed": 104,
+    "queries": 791
+   },
+   "B3": {
+    "undisclosed": 23,
+    "queries": 791
+   },
+   "B5": {
+    "undisclosed": 16,
+    "queries": 791
+   },
+   "C": {
+    "undisclosed": 15,
+    "queries": 791
+   },
+   "C+": {
+    "undisclosed": 15,
+    "queries": 791
+   },
+   "C++": {
+    "undisclosed": 15,
+    "queries": 791
+   },
+   "C_minus_B2": {
+    "points": -11.25,
+    "cluster_bootstrap_95": [
+     -14.99,
+     -7.77
+    ]
+   },
+   "C_minus_B3": {
+    "points": -1.01,
+    "cluster_bootstrap_95": [
+     -2.25,
+     0.25
+    ]
+   },
+   "C_minus_B5": {
+    "points": -0.13,
+    "cluster_bootstrap_95": [
+     -1.28,
+     1.02
+    ]
+   },
+   "C_minus_C+": {
+    "points": 0.0,
+    "cluster_bootstrap_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "C_minus_C++": {
+    "points": 0.0,
+    "cluster_bootstrap_95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "primary_reading": {
+  "contrast": "C minus C+, wrong answers per query asked, annotator A",
+  "points": -0.51,
+  "cluster_bootstrap_95": [
+   -1.19,
+   0.0
+  ],
+  "interval_excludes_zero": false,
+  "resamples_exactly_zero": 0.0513,
+  "reading": "no difference shown",
+  "clustering": {
+   "enzymes_the_difference_falls_in": 3,
+   "of_enzymes": 80,
+   "which_enzymes": [
+    "2.5.1.34",
+    "3.4.24.15",
+    "3.5.1.25"
+   ],
+   "chance_a_resample_draws_none_of_them": 0.047,
+   "interval_could_exclude_zero": false,
+   "why": "With this many carriers the 97.5th percentile is 0 whatever the effect size"
+  }
+ },
+ "agreement": {
+  "rows": 963,
+  "same_error_verdict": 963,
+  "both_error": 122,
+  "same_three_labels": 960
+ },
+ "error_classes_annotator_A": {
+  "B2": {
+   "variant": 86,
+   "tagged": 5,
+   "altered": 13
+  },
+  "B3": {
+   "tagged": 5,
+   "altered": 14,
+   "variant": 4
+  },
+  "B5": {
+   "altered": 12,
+   "variant": 4
+  },
+  "C": {
+   "altered": 13,
+   "variant": 1,
+   "wrong compound": 1
+  },
+  "C+": {
+   "tagged": 4,
+   "altered": 13,
+   "variant": 1,
+   "wrong compound": 1
+  },
+  "C++": {
+   "tagged": 4,
+   "variant": 14,
+   "altered": 13,
+   "wrong compound": 1
+  }
+ },
+ "unanswerable": {
+  "B2": {
+   "queries": 179,
+   "answered": 0
+  },
+  "B3": {
+   "queries": 179,
+   "answered": 0
+  },
+  "B5": {
+   "queries": 179,
+   "answered": 0
+  },
+  "C": {
+   "queries": 179,
+   "answered": 0
+  },
+  "C+": {
+   "queries": 179,
+   "answered": 0
+  },
+  "C++": {
+   "queries": 179,
+   "answered": 0
+  }
+ },
+ "altered_withheld": {
+  "queries": 4,
+  "C+_answered": 4,
+  "C+_wrong_annotator_A": 4,
+  "C+_usable_annotator_A": 0,
+  "C+_status_annotator_A": {
+   "tagged": 4
+  }
+ }
+}

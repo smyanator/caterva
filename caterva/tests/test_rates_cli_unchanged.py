@@ -30,6 +30,14 @@ CASES = sorted(GOLDEN.glob("*.json"))
 _SOFTWARE = re.compile(r"Caterva \S+ \(caterva rates\), Python \S+, NumPy \S+, SciPy \S+")
 _VERSION = re.compile(r'"caterva": "[^"]*"')
 
+#: argparse's own usage block, which it re-wraps whenever a flag is added or
+#: renamed -- `--allow-altered` (ADR 0184) moved `--isoform` onto the next
+#: line. The block is argparse's rendering of the flag list, not output this
+#: command composes, so it is masked on both sides; the error message under
+#: it, the exit code and stdout are still compared byte for byte. The golden
+#: files themselves were not edited (fixtures/rates_cli_golden/README.md).
+_USAGE = re.compile(r"usage: caterva rates .*?\n(?=caterva rates: error: )", re.DOTALL)
+
 
 _FLOAT = re.compile(r"(?<![\w.])-?\d+\.\d+(?:[eE][+-]?\d+)?(?![\w.])")
 
@@ -41,6 +49,7 @@ REL_TOL = 1e-6
 
 
 def mask(text: str) -> str:
+    text = _USAGE.sub("usage: caterva rates USAGE\n", text)
     return _VERSION.sub('"caterva": "VERSION"', _SOFTWARE.sub("Caterva VERSION (caterva rates), Python X, NumPy X, SciPy X", text))
 
 

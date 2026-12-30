@@ -519,7 +519,8 @@ def brenda_resolver(**resolver_kwargs: Any) -> Callable[..., Any]:
         # and says what the mode would have returned (compose --any-mode).
         asked = {
             name: getattr(request, name, None)
-            for name in ("isoform", "inhibition_mode", "model_substrate", "compare_mode", "mutation")
+            for name in ("isoform", "inhibition_mode", "model_substrate", "compare_mode", "mutation",
+                         "allow_altered")
             if getattr(request, name, None)
         }
         table = request.table or "km"
@@ -552,7 +553,7 @@ def brenda_resolver(**resolver_kwargs: Any) -> Callable[..., Any]:
             # while BRENDA holds CA II's acetazolamide Ki (1.2e-05 mM) from
             # that same paper (fourth round of the real-values review).
             pair_asked = {k: v for k, v in asked.items()
-                          if k in ("isoform", "mutation")}
+                          if k in ("isoform", "mutation", "allow_altered")}
             try:
                 km, kcat = pair_of(asked["model_substrate"], pair_asked)
             except Exception:  # noqa: BLE001 - the Ki is then chosen on its own

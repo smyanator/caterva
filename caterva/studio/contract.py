@@ -1076,6 +1076,8 @@ class ComposeRequest(_ComposeRequestRequired, total=False):
     product: str
     isoform: str
     any_mode: bool
+    #: Carry a row of an altered enzyme when no other is left (ADR 0184).
+    allow_altered: bool
     #: port -> compound name, the CLI's repeatable --compound PORT=NAME.
     compounds: Dict[str, str]
     rank_against: str
@@ -1364,6 +1366,8 @@ class ConstantRow(TypedDict):
     isoforms_available: List[str]
     modes_available: List[str]
     variants_available: List[str]
+    #: Rows withheld for measuring an altered enzyme, each with its value.
+    altered_available: List[str]
     #: KineticResult as the resolver returned it (model_dump), for fields
     #: the rows above do not lift out.
     raw: Dict[str, Any]

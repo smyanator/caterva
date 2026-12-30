@@ -26,8 +26,10 @@ const PREDICTED = [
 
 const predictedOnly = (rows: string[] | undefined) =>
   build(
+    // The 13th argument is `alteredOnly` since ADR 0184; `predictedValues`
+    // is the 14th.
     "kcat", "not_found", undefined, undefined, [], undefined, undefined,
-    undefined, undefined, undefined, undefined, undefined, rows,
+    undefined, undefined, undefined, undefined, undefined, undefined, rows,
   );
 
 describe("a refusal that found only predicted rows", () => {

@@ -1,0 +1,307 @@
+{
+ "what_this_is": "How the benchmark's row labels were produced, computed from the repository.",
+ "annotator_kind": "an AI assistant, run twice as two independent annotators (A and B)",
+ "annotator_model": "NOT RECORDED IN THIS REPOSITORY --- the author must supply this before submission",
+ "annotator_model_note": "No model identifier, version or date-stamp was recorded at labelling time, and this file does not guess one. Until the author fills it in, every rate resting on these labels is reproducible only in its procedure, not in its annotator.",
+ "what_the_annotator_was_shown": [
+  "the task id, EC number, enzyme name and quantity asked (Km, kcat or Ki)",
+  "the organism and compound asked for",
+  "the BRENDA row's own organism, compound, value and commentary text"
+ ],
+ "what_the_annotator_was_not_shown": [
+  "any policy's output, including the resolver's",
+  "Caterva's own row classifiers, which it was told not to call",
+  "the other annotator run's labels",
+  "which rows would later be drawn for adjudication"
+ ],
+ "samples": {
+  "sample1": {
+   "labels_directory": "paper/heldout/labels",
+   "instructed": "2026-12-24",
+   "supplement_instructed": "2026-12-26",
+   "guide_file": "paper/heldout/labels/GUIDE.md",
+   "guide_sha256": "2932a39c6fb09a9e7b9b4c1757027fcc9b2c68dda2382b6c79df19de5707111c",
+   "prompt_sha256": "7529fc984415a7bf41bb888ef9c932f3d69623a3ddc7798872c3978e21f2ec91",
+   "prompt_words": 465,
+   "prompt_recorded_as": "blockquote",
+   "annotator_runs": {
+    "annotator_A": {
+     "files": 8,
+     "labelled_rows": 1044
+    },
+    "annotator_B": {
+     "files": 8,
+     "labelled_rows": 1044
+    },
+    "supplement_annotator_A": {
+     "files": 1,
+     "labelled_rows": 55
+    },
+    "supplement_annotator_B": {
+     "files": 1,
+     "labelled_rows": 55
+    }
+   },
+   "labels_sha256": "6111d19962d83d418bfc0d732927d3513e1cdb365bb490f58d6f03ee5f2dfbfc",
+   "agreement_A_vs_B": {
+    "rows_in_both": 1044,
+    "rows_only_in_a": 0,
+    "rows_only_in_b": 0,
+    "differing_rows": [
+     {
+      "id": "L2609604cd6e0d6fb",
+      "field": "row_status",
+      "a": "unsure",
+      "b": "usable"
+     },
+     {
+      "id": "L7fb43f6ea73b4e45",
+      "field": "row_status",
+      "a": "usable",
+      "b": "isozyme"
+     },
+     {
+      "id": "L82d0d2f2ce591686",
+      "field": "row_status",
+      "a": "usable",
+      "b": "unsure"
+     }
+    ],
+    "by_field": {
+     "organism_match": {
+      "differ": 0,
+      "agreement": 1.0
+     },
+     "compound_match": {
+      "differ": 0,
+      "agreement": 1.0
+     },
+     "row_status": {
+      "differ": 3,
+      "agreement": 0.9971264367816092
+     }
+    }
+   }
+  },
+  "sample2": {
+   "labels_directory": "paper/heldout2/labels",
+   "instructed": "2026-12-26",
+   "guide_file": "paper/heldout2/labels/GUIDE.md",
+   "guide_sha256": "6c6cb8c9b79b4b9106431e6a00e1b1c51e3767670b0aa48b4c1eb08f6d097e8c",
+   "prompt_sha256": "2bd7012be08b94e06a977bff9fce0ba08209868c465a2e051192578e2bb61f5f",
+   "prompt_words": 350,
+   "prompt_recorded_as": "document body",
+   "annotator_runs": {
+    "annotator_A": {
+     "files": 4,
+     "labelled_rows": 961
+    },
+    "annotator_B": {
+     "files": 4,
+     "labelled_rows": 961
+    }
+   },
+   "labels_sha256": "452241bf5982d3535d89e751582179c5cc2075c640dc13e6180edbbd182b9a78",
+   "agreement_A_vs_B": {
+    "rows_in_both": 961,
+    "rows_only_in_a": 0,
+    "rows_only_in_b": 0,
+    "differing_rows": [
+     {
+      "id": "M10ebf26025c42157",
+      "field": "row_status",
+      "a": "variant",
+      "b": "usable"
+     },
+     {
+      "id": "M15d56af9ad9796ee",
+      "field": "row_status",
+      "a": "usable",
+      "b": "isozyme"
+     },
+     {
+      "id": "M16b7ad017a1e1c05",
+      "field": "row_status",
+      "a": "usable",
+      "b": "variant"
+     },
+     {
+      "id": "M336b28639fed2d2e",
+      "field": "row_status",
+      "a": "usable",
+      "b": "computed"
+     },
+     {
+      "id": "M6120eaf7031bedf2",
+      "field": "row_status",
+      "a": "usable",
+      "b": "variant"
+     },
+     {
+      "id": "M6b6953c736b5a5e9",
+      "field": "row_status",
+      "a": "usable",
+      "b": "variant"
+     },
+     {
+      "id": "M6c90c6968ee9e8ac",
+      "field": "row_status",
+      "a": "variant",
+      "b": "usable"
+     },
+     {
+      "id": "M6ed8a844c732a181",
+      "field": "row_status",
+      "a": "computed",
+      "b": "tagged"
+     },
+     {
+      "id": "M6ef525c548ebceb0",
+      "field": "row_status",
+      "a": "usable",
+      "b": "altered"
+     },
+     {
+      "id": "M7210107fb75bfca3",
+      "field": "row_status",
+      "a": "usable",
+      "b": "variant"
+     },
+     {
+      "id": "M7989064ecf478f28",
+      "field": "row_status",
+      "a": "isozyme",
+      "b": "usable"
+     },
+     {
+      "id": "M922bf49aa4198fcd",
+      "field": "row_status",
+      "a": "variant",
+      "b": "usable"
+     },
+     {
+      "id": "Ma1b6f6dfff72fc0b",
+      "field": "row_status",
+      "a": "variant",
+      "b": "isozyme"
+     },
+     {
+      "id": "Ma2ec3756bc5c3677",
+      "field": "row_status",
+      "a": "isozyme",
+      "b": "usable"
+     },
+     {
+      "id": "Ma8b51f5313369387",
+      "field": "row_status",
+      "a": "isozyme",
+      "b": "usable"
+     },
+     {
+      "id": "Mb3eb44350600733d",
+      "field": "row_status",
+      "a": "tagged",
+      "b": "isozyme"
+     },
+     {
+      "id": "Mdc2c1b39335e4990",
+      "field": "row_status",
+      "a": "variant",
+      "b": "usable"
+     },
+     {
+      "id": "Mdfe30b76e4bc1a2b",
+      "field": "row_status",
+      "a": "variant",
+      "b": "usable"
+     },
+     {
+      "id": "Mf61b775f887360c8",
+      "field": "row_status",
+      "a": "variant",
+      "b": "usable"
+     },
+     {
+      "id": "Mf6efc8a9280e1b2b",
+      "field": "row_status",
+      "a": "variant",
+      "b": "usable"
+     }
+    ],
+    "by_field": {
+     "organism_match": {
+      "differ": 0,
+      "agreement": 1.0
+     },
+     "compound_match": {
+      "differ": 0,
+      "agreement": 1.0
+     },
+     "row_status": {
+      "differ": 20,
+      "agreement": 0.9791883454734651
+     }
+    }
+   }
+  },
+  "sample3": {
+   "labels_directory": "paper/heldout3/labels",
+   "instructed": "2026-12-27",
+   "guide_file": "paper/heldout3/labels/GUIDE.md",
+   "guide_sha256": "9d2c132939c67610f321f4d6f1100827913d09633390a69745a6c4023e41a105",
+   "prompt_sha256": "5059d9980b8f604d33824925f5e7815fafebf8b3c4b3baccf3a3f5a8c7aeee4f",
+   "prompt_words": 452,
+   "prompt_recorded_as": "document body",
+   "annotator_runs": {
+    "annotator_A": {
+     "files": 4,
+     "labelled_rows": 963
+    },
+    "annotator_B": {
+     "files": 4,
+     "labelled_rows": 963
+    }
+   },
+   "labels_sha256": "f1f35f776002746705087d40cb705fb7ecde26c16710732c3af92ec1fced2d1f",
+   "agreement_A_vs_B": {
+    "rows_in_both": 963,
+    "rows_only_in_a": 0,
+    "rows_only_in_b": 0,
+    "differing_rows": [
+     {
+      "id": "M0264139ef24a696d",
+      "field": "row_status",
+      "a": "isozyme",
+      "b": "usable"
+     },
+     {
+      "id": "M5551b5969b3b6bd9",
+      "field": "row_status",
+      "a": "usable",
+      "b": "isozyme"
+     },
+     {
+      "id": "M59f1e068421b1cc8",
+      "field": "row_status",
+      "a": "usable",
+      "b": "unsure"
+     }
+    ],
+    "by_field": {
+     "organism_match": {
+      "differ": 0,
+      "agreement": 1.0
+     },
+     "compound_match": {
+      "differ": 0,
+      "agreement": 1.0
+     },
+     "row_status": {
+      "differ": 3,
+      "agreement": 0.9968847352024922
+     }
+    }
+   }
+  }
+ }
+}

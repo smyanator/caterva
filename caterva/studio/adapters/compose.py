@@ -123,7 +123,7 @@ BUNDLE_FILES = ("manifest.json", "claims.jsonl", "rows.jsonl", "snapshots.jsonl"
 BUNDLE_BLOBS = "snapshots"
 
 _STRINGS = ("subject", "organism", "substrate", "inhibitor", "product", "isoform", "rank_against")
-_FLAGS = ("any_mode", "no_analysis", "no_simulate", "no_ranking")
+_FLAGS = ("any_mode", "allow_altered", "no_analysis", "no_simulate", "no_ranking")
 _ANALYSIS_FLAGS = ("scale", "predictions", "crnt", "reduction", "identifiability",
                    "design", "validate", "screen")
 _REQUEST_KEYS = frozenset(("description", "compounds", "sweep", "analyses") + _STRINGS + _FLAGS)

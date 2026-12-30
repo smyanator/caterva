@@ -723,7 +723,10 @@ def select_mode(
                     kept_rows = ("every row it keeps once variants"
                                  + (" and rows naming another isoform" if isoform else "")
                                  + " are set aside")
-                    if best is not None:
+                    if best is None and default.get("altered_values"):
+                        instead += (f"; the resolver, asked for {asked}, is left with rows of an "
+                                    f"altered enzyme only ({'; '.join(default['altered_values'])})")
+                    elif best is not None:
                         instead += (f"; the resolver, asked for {asked}, ranks by the mode "
                                     f"{kept_rows}, before choosing on evidence, and returns it")
                     else:

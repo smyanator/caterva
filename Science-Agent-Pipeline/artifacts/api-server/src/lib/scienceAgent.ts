@@ -102,6 +102,13 @@ export interface ScienceAgentResult {
   crossSpeciesIsozymeOnly?: string[];
   /** For variant_withheld: every withheld row names an isozyme (XS5R2-03). */
   variantIsozymesOnly?: boolean;
+  /** Every row withheld for measuring an altered enzyme, "0.0331 mM: a tagged
+   *  construct ('His-tagged') (BRENDA ref 123)". Populated only when
+   *  `source === "altered_withheld"` (ADR 0184). */
+  alteredValuesAvailable?: string[];
+  /** Of `crossSpeciesOrganismsAvailable`, those whose every usable row
+   *  measured an altered enzyme, withheld after that opt-in too (ADR 0184). */
+  crossSpeciesAlteredOnly?: string[];
   /** For a compound with no row in the organism searched: what that
    *  organism holds, counted, in `caterva compose`'s words (V7-08). */
   availableInTheOrganism?: string | null;
@@ -546,6 +553,9 @@ export interface EntityExtraction {
   /** Opt in to a value measured on a sequence variant (ADR 0029). Absent
    * means false, for the same reason allowCrossSpecies reads that way. */
   allowVariants?: boolean;
+  /** Opt in to a row that says it measured an altered enzyme, when no other
+   * is left (ADR 0184). Absent means false. */
+  allowAltered?: boolean;
   /** The isoform asked for ("LDH-A"); the runner keeps rows measuring it. */
   isoform?: string;
   /**
@@ -764,6 +774,7 @@ export async function resolveKineticValue(
     enzymeConc: entities.enzymeConc,
     allowCrossSpecies: entities.allowCrossSpecies === true,
     allowVariants: entities.allowVariants === true,
+    ...(entities.allowAltered === true ? { allowAltered: true } : {}),
     ...(entities.isoform ? { isoform: entities.isoform } : {}),
     // Omitted when absent, so a Km or kcat payload is exactly the one sent
     // before modes existed, which is what scripts/record_http_fixtures.py

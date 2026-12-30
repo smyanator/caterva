@@ -627,6 +627,8 @@ def _paired_kcat_summary(kcat: Any) -> Optional[dict]:
         "variantIsozymesOnly": bool(getattr(kcat, "variant_isozymes_only", False)),
         "implausibleValues": getattr(kcat, "implausible_values", None),
         "isoformsAvailable": getattr(kcat, "isoforms_available", None),
+        "alteredValuesAvailable": list(getattr(kcat, "altered_values_available", []) or []),
+        "crossSpeciesAlteredOnly": list(getattr(kcat, "cross_species_altered_only", []) or []),
     })
     return out
 
@@ -687,6 +689,7 @@ def resolve_kinetic_value(
     inhibition_mode: Optional[str] = None,
     model_substrate: Optional[str] = None,
     paired: bool = False,
+    allow_altered: bool = False,
 ) -> KineticResult:
     """Thin wrapper around the real fallback logic in Tests/fallback_logic.py.
 
@@ -725,6 +728,7 @@ def resolve_kinetic_value(
             enzyme_name=enzyme_name,
             allow_cross_species=allow_cross_species,
             allow_variants=allow_variants,
+            allow_altered=allow_altered,
             isoform=isoform,
             inhibition_mode=inhibition_mode,
             model_substrate=model_substrate,
@@ -740,6 +744,7 @@ def resolve_kinetic_value(
         quantity=quantity,
         allow_cross_species=allow_cross_species,
         allow_variants=allow_variants,
+        allow_altered=allow_altered,
         isoform=isoform,
         inhibition_mode=inhibition_mode,
         model_substrate=model_substrate,
@@ -1175,6 +1180,9 @@ def main() -> None:
         #: reason allowCrossSpecies reads that way: the permissive reading of
         #: a missing flag is how the old behaviour returns silently.
         allow_variants = payload.get("allowVariants") is True
+        #: Opt in to a row that says it measured an altered enzyme (tagged,
+        #: truncated, ...) when no other is left (ADR 0184). Absent: False.
+        allow_altered = payload.get("allowAltered") is True
         #: The isoform the query is about ("LDH-A"), when it names one. Rows
         #: measuring it are used; a constant only measured on other isoforms
         #: is refused, source "isoform_withheld" (fallback_logic).
@@ -1348,6 +1356,7 @@ def main() -> None:
             quantity=quantity,
             allow_cross_species=allow_cross_species,
             allow_variants=allow_variants,
+            allow_altered=allow_altered,
             isoform=isoform,
             inhibition_mode=inhibition_mode,
             model_substrate=model_substrate,
@@ -1624,6 +1633,14 @@ def main() -> None:
                         "variantCandidatesAvailable": result.variant_candidates_available,
                         # Every withheld row names an isozyme (XS5R2-03).
                         "variantIsozymesOnly": bool(getattr(result, "variant_isozymes_only", False)),
+                        # The rows withheld for measuring an altered enzyme,
+                        # each with what it measured (source
+                        # "altered_withheld", ADR 0184), and the organisms
+                        # allowCrossSpecies alone would still withhold for it.
+                        "alteredValuesAvailable": list(
+                            getattr(result, "altered_values_available", []) or []),
+                        "crossSpeciesAlteredOnly": list(
+                            getattr(result, "cross_species_altered_only", []) or []),
                         # Every row's value, when each is outside the
                         # physically plausible range (source
                         # "implausible_withheld"): named, never used.

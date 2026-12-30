@@ -58,6 +58,7 @@ export interface ComposeForm {
   inhibitor: string;
   isoform: string;
   any_mode: boolean;
+  allow_altered: boolean;
   analyses: Partial<Record<string, boolean>>;
   robustness: boolean;
   samples: string;
@@ -85,6 +86,7 @@ export const EMPTY_COMPOSE: ComposeForm = {
   inhibitor: "",
   isoform: "",
   any_mode: false,
+  allow_altered: false,
   analyses: {},
   robustness: false,
   samples: "",
@@ -127,6 +129,7 @@ export function composeRequest(f: ComposeForm): ComposeRequest {
   const subject = isCompleteEc(f.subject) ? f.subject.trim() : f.subjectSeed.trim() || f.subject.trim();
   if (subject) request.subject = subject;
   if (f.any_mode) request.any_mode = true;
+  if (f.allow_altered) request.allow_altered = true;
   if (f.no_simulate) request.no_simulate = true;
   if (f.no_analysis) request.no_analysis = true;
   if (f.no_ranking) request.no_ranking = true;
@@ -191,6 +194,7 @@ export function composeForm(request: Record<string, unknown>): ComposeForm {
     inhibitor: text(r.inhibitor),
     isoform: text(r.isoform),
     any_mode: r.any_mode === true,
+    allow_altered: r.allow_altered === true,
     analyses: flags,
     robustness: a.robustness !== undefined,
     samples: text(a.robustness?.samples),
@@ -341,6 +345,12 @@ export default function ComposeScreen() {
           checked={form.any_mode}
           onChange={(v) => set("any_mode", v)}
           hint="Keep the resolver's Ki even when its row states another mode than the model's."
+        />
+        <Checkbox
+          label="Allow altered enzymes"
+          checked={form.allow_altered}
+          onChange={(v) => set("allow_altered", v)}
+          hint="When BRENDA only has values for a tagged, truncated or otherwise altered enzyme, use one and flag it. Off, the constant is refused and those values are listed."
         />
       </FieldGroup>
 

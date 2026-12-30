@@ -86,4 +86,15 @@ describe('withheldSentence: a not_found that found only predicted rows says so',
     expect(withheldSentence({ ...base, source: 'not_found', predictedValues: [] })).toBeNull();
     expect(withheldSentence({ ...base, source: 'not_found' })).toBeNull();
   });
+
+  it('says so after the reason another organism is withheld', () => {
+    // A cross-species refusal that also found predicted rows names both
+    // (ADR 0183; kept through ADR 0184's merge).
+    const s = withheldSentence({
+      ...base, source: 'cross_species_withheld', crossSpeciesOrganismsAvailable: ['Mus musculus'],
+      predictedValues: ['2 1/s (BRENDA ref 675720, "predicted")'],
+    });
+    expect(s).toContain('only for other organisms (Mus musculus)');
+    expect(s).toContain('predicted (computed) value');
+  });
 });

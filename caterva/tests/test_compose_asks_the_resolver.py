@@ -349,8 +349,11 @@ class TestAnyModeNamesTheRowTheDefaultCarries:
             mode_default=SimpleNamespace(mode="competitive", model_substrate="glucose",
                                          row=CRUZI_COMPETITIVE, modes_available=[]))
         source, _ = to_parameter_source("reaction_Ki", result)
+        # altered_values: what the mode default withheld for measuring an
+        # altered enzyme, empty here (ADR 0184).
         assert source.mode_default == {"mode": "competitive", "model_substrate": "glucose",
-                                       "row": CRUZI_COMPETITIVE, "modes_available": ()}
+                                       "row": CRUZI_COMPETITIVE, "modes_available": (),
+                                       "altered_values": ()}
         # A result that predates the field, or says nothing, gives None.
         assert mode_default_of(SimpleNamespace()) is None
         assert mode_default_of(SimpleNamespace(mode_default=None)) is None

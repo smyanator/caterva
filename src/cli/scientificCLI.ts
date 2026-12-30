@@ -1249,6 +1249,12 @@ ${colors.bright}Commands:${colors.reset}
                            relatedness check, so this permits a related
                            organism's value -- not any organism's. Whatever it
                            returns is still not a measurement of your organism.
+      --allow-altered      Accept a value from a row that says it measured an
+                           altered enzyme (tagged, fused, truncated, chemically
+                           modified, a named variant) when no other row is left
+                           after the organism, isoform and inhibition-mode
+                           checks. Off by default: the refusal lists those rows
+                           and what each measured.
       --isoform NAME       Use rows that measured this isoform, e.g. LDH-A. A
                            value BRENDA holds only for other isoforms is
                            refused and the isoforms it does hold are named.
@@ -1337,6 +1343,8 @@ ${colors.bright}Commands:${colors.reset}
       --allow-cross-species
                            as in \`resolve\`: permits a related organism's
                            value, still never any organism's
+      --allow-altered      as in \`resolve\`: permits a value measured on an
+                           altered enzyme when no other row is left
       --cite NAME="SOURCE" attach your own source to a value you supplied
       --yes                accept the system read out of the query without
                            being asked. Interactive runs confirm it first;
@@ -1768,7 +1776,7 @@ async function main() {
         const overrides: Record<string, string> = {};
         for (const [k, v] of Object.entries(flags)) {
           if (['substrate', 'organism', 'enzyme', 'ec', 'enzyme-conc', 'sensitivity', 'model',
-             'allow-cross-species', 'export-model', 'export-citations', 'cite',
+             'allow-cross-species', 'allow-altered', 'export-model', 'export-citations', 'cite',
              'physiological', 'physiological-basis', 'physiological-tolerance',
              'inhibitor', 'isoform',
             ].includes(k)) continue;
@@ -1796,6 +1804,14 @@ async function main() {
         if (flags['allow-cross-species'] !== undefined) {
           error(
             `--allow-cross-species takes no value (got '${flags['allow-cross-species']}'). ` +
+            'It was probably written before a positional argument. Move it to the ' +
+            'end, or after another flag, so it is not read as taking one.'
+          );
+          process.exit(1);
+        }
+        if (flags['allow-altered'] !== undefined) {
+          error(
+            `--allow-altered takes no value (got '${flags['allow-altered']}'). ` +
             'It was probably written before a positional argument. Move it to the ' +
             'end, or after another flag, so it is not read as taking one.'
           );
@@ -1885,6 +1901,7 @@ async function main() {
           userCitations: citationResult.citations,
           physiologicalReference: simPhysiological.reference,
           allowCrossSpecies: booleans.has('allow-cross-species'),
+          allowAltered: booleans.has('allow-altered'),
           ...(inhibitor !== undefined ? { inhibitor } : {}),
           ...(isoform !== undefined ? { isoform } : {}),
         });
@@ -2222,6 +2239,14 @@ async function main() {
         );
         process.exit(1);
       }
+      if (flags['allow-altered'] !== undefined) {
+        error(
+          `--allow-altered takes no value (got '${flags['allow-altered']}'). ` +
+          'It was probably written before a positional argument. Move it to the ' +
+          'end, or after another flag, so it is not read as taking one.'
+        );
+        process.exit(1);
+      }
 
       const physiological = parsePhysiological(
         flags['physiological'],
@@ -2243,6 +2268,7 @@ async function main() {
         json: booleans.has('json'),
         choices: resolveChoices,
         allowCrossSpecies: booleans.has('allow-cross-species'),
+        allowAltered: booleans.has('allow-altered'),
         ...(typeof flags['isoform'] === 'string'
           ? { isoform: flags['isoform'] }
           : impliedIsoform
@@ -2351,6 +2377,7 @@ async function main() {
             substrate: reportSubstrate,
             quantity: flagValue(rest, '--quantity') ?? 'km',
             allowCrossSpecies: rest.includes('--allow-cross-species'),
+            allowAltered: rest.includes('--allow-altered'),
           },
         ],
         // Read by the SAME parser every other command uses. `Number()` was

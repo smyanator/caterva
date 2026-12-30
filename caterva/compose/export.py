@@ -1130,8 +1130,9 @@ def mode_defaults_from_search(search: Any) -> Dict[str, Mapping[str, Any]]:
 
 def withheld_by_resolver(search: Any) -> Dict[str, str]:
     """Per quantity the resolver found rows for and refused every one of for
-    the model's isoform or inhibition mode, its word for it
-    ("isoform_withheld", "mode_withheld"). Those are values returned and not
+    the model's isoform or inhibition mode, or for measuring an altered
+    enzyme, its word for it ("isoform_withheld", "mode_withheld",
+    "altered_withheld"). Those are values returned and not
     used, a third fact beside found and not found, and the report must not
     call them either of the others (`adapters.WITHHELD_SOURCES`)."""
     try:

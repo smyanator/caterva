@@ -24,8 +24,9 @@
       "description": "fault 1: 'polyhistidine' is no longer a name for a tag",
       "_claimed": "caught by TestACommentaryThatSaysTaggedIsReadAsTagged",
       "file": "Tests/row_form.py",
-      "find": "hexahistidine|polyhistidine|poly[- ]?His|GST|MBP|FLAG\"\n                r\"|Strep|SUMO|Trx|thioredoxin|NusA)\\d*[- ]?(?:tag+(?:g*ed)?)\\b\"\n                r\"|\\b(?:N|C)-?term(?:inal|inus|inally)?\\s+(?:\\w+[- ]?)?(?<!un)tag+(?:g*ed)?\\b\"\n                r\"|(?<!un)\\btag+(?:g*ed)?\\s+at\\s+(?:the\\s+)?(?:N|C)-?term\\w*\", re.IGNORECASE),",
-      "replace": "hexahistidine|GST|MBP|FLAG\"\n                r\"|Strep|SUMO|Trx|thioredoxin|NusA)\\d*[- ]?(?:tag+(?:g*ed)?)\\b\", re.IGNORECASE),"
+      "find": "    (re.compile(r\"\\b(?:poly-?|hexa-?|deca-?|\\d+x?-?)?(?:His|histidine|GST|MBP|FLAG|Strep|SUMO)\"\n                r\"\\)?(?:x?\\d+)?[- ]?(?:tag+(?:g*ed)?)\\b\" + TAG_IS_GONE +\n                r\"|\\b(?!un|non|not|no|double|single|dual|without)[A-Za-z][\\w]{1,14}(?:-[A-Za-z]\\w*)?\"\n                r\"[- ]tag+(?:g*ed)?\\b\" + TAG_IS_GONE +\n                r\"|\\b(?:affinity|epitope|peptide|protein)[- ]tag+(?:g*ed)?\\b\" + TAG_IS_GONE +\n                # \"isoenzyme His-SULT2B1a\" (human SULT2B1, ref 645739): the\n                # tag, then the gene's name in capitals.\n                r\"|(?-i:\\bHis\\d{0,2}-[A-Z]{2,}\\w*)\" +\n                r\"|\\b[NC]-?term(?:inal(?:ly)?|inus)?\\.?[- ]+(?:[\\w()-]+[- ])?tag(?:s|g*ed)?\\b\" + TAG_IS_GONE +\n",
+      "replace": "    (re.compile(r\"\\b(?:poly-?|hexa-?|deca-?|\\d+x?-?)?(?:His|GST|MBP|FLAG|Strep|SUMO)\"\n                r\"\\)?(?:x?\\d+)?[- ]?(?:tag+(?:g*ed)?)\\b\" + TAG_IS_GONE +\n                r\"|\\b(?:affinity|epitope|peptide|protein)[- ]tag+(?:g*ed)?\\b\" + TAG_IS_GONE +\n                r\"|(?-i:\\bHis\\d{0,2}-[A-Z]{2,}\\w*)\" +\n",
+      "_refreshed": "2026-12-27: the pattern this row cut was rewritten by ADR 0183's own adversarial review (2026-12-26), so the old find/replace no longer matched and the row recorded patch_did_not_apply -- a guard the experiment was not testing. The cut is now the one that restores fault 1 against the pattern as it stands: 'histidine' as a name of its own, the generic '<word> tag(ged)' branch and the N/C-terminus branch all go, since each catches 'N-terminal polyhistidine tag' alone. Checked by hand before it was written here: with this patch applied, construct_of returns None for both 'N-terminal polyhistidine tag' and 'C-term tagged enzyme', and still reads 'GST fusion'."
     },
     {
       "id": "T2",
@@ -73,7 +74,8 @@
       "_claimed": "caught by TestDCmpIsNotDcmp",
       "file": "Tests/compound_names.py",
       "find": "    return _STEREO_LETTER.sub(r\"\\1_\", key).replace(\"-\", \"\")",
-      "replace": "    return key.replace(\"-\", \"\")"
+      "replace": "    return key.replace(\"-\", \"\")",
+      "_not_caught_because": "2026-12-27: this row is not_caught, and no test is missing. With the line removed, _squash_hyphens does fold 'd-cmp' to 'dcmp' -- but identity_key('D-CMP') is 'cmp' either way, by the alias path that drops a bare stereo descriptor, so same_compound('D-CMP', 'dCMP') stays False and nothing observable changes. The line is defensive, not load-bearing for fault 5 as the code now stands. Checked by applying the patch and reading identity_key and same_compound directly."
     }
   ]
 }

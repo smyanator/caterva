@@ -88,7 +88,7 @@ def test_every_request_key_becomes_the_flag_the_cli_reads():
     request = {
         "description": "Michaelis-Menten with a competitive inhibitor",
         "subject": "1.1.1.27", "organism": "human", "substrate": "pyruvate",
-        "inhibitor": "gossypol", "isoform": "LDH-A", "any_mode": True,
+        "inhibitor": "gossypol", "isoform": "LDH-A", "any_mode": True, "allow_altered": True,
         "compounds": {"@inhibitor": "gossypol"}, "rank_against": "P",
         "sweep": {"parameters": ["reaction_Km"], "low": 0.5, "high": 2.0, "steps": 5},
         "no_ranking": True,
@@ -104,7 +104,7 @@ def test_every_request_key_becomes_the_flag_the_cli_reads():
                  ["--stochastic-end", "10.0"], ["--stochastic-seed", "3"]):
         i = argv.index(pair[0])
         assert argv[i:i + 2] == pair
-    for flag in ("--any-mode", "--no-ranking", "--crnt", "--validate"):
+    for flag in ("--any-mode", "--no-ranking", "--allow-altered", "--crnt", "--validate"):
         assert flag in argv
     # --claims is never in the request's argv either: the studio sets the
     # bundle's directory itself (its run folder), and the recorded command
@@ -531,14 +531,18 @@ def test_a_line_of_equilibria_carries_the_engines_sentence_that_the_count_is_an_
 
 @pytest.fixture(scope="module")
 def ldh(tmp_path_factory):
-    """The four LDH runs, each by the command and by the adapter."""
+    """The LDH runs, each by the command and by the adapter."""
     tmp = tmp_path_factory.mktemp("ldh")
+    # Both quinoline rows measured a His-tagged enzyme, carried only when asked
+    # for (ADR 0184). "withheld" does not ask.
     requests = {
         "pyruvate": {"description": "Michaelis Menten", **LDH},
         "competitive": {"description": "Michaelis-Menten with a competitive inhibitor",
-                        "inhibitor": QUINOLINE, **LDH},
+                        "inhibitor": QUINOLINE, "allow_altered": True, **LDH},
         "noncompetitive": {"description": "Michaelis-Menten with a noncompetitive inhibitor",
-                           "inhibitor": QUINOLINE, **LDH},
+                           "inhibitor": QUINOLINE, "allow_altered": True, **LDH},
+        "withheld": {"description": "Michaelis-Menten with a competitive inhibitor",
+                     "inhibitor": QUINOLINE, **LDH},
         "gossypol": {"description": "Michaelis-Menten with a competitive inhibitor",
                      "inhibitor": "gossypol", **LDH},
     }
@@ -546,7 +550,7 @@ def ldh(tmp_path_factory):
         return {name: both(request, tmp) for name, request in requests.items()}
 
 
-@pytest.mark.parametrize("case", ["pyruvate", "competitive", "noncompetitive", "gossypol"])
+@pytest.mark.parametrize("case", ["pyruvate", "competitive", "noncompetitive", "withheld", "gossypol"])
 def test_ldh_matches_the_cli(ldh, case):
     code, out, err, outcome = ldh[case]
     assert_parity(code, out, err, outcome)
@@ -561,6 +565,12 @@ def test_the_readmes_pyruvate_km(ldh):
     assert prov["citation"]["url"] == "https://www.brenda-enzymes.org/enzyme.php?ecno=1.1.1.27"
     assert prov["spread"]["low"] == 0.03 and prov["spread"]["high"] == 0.398
     assert prov["spread"]["references"] == ["286442", "286469"]
+
+
+def test_a_ki_measured_on_a_tagged_enzyme_only_is_a_placeholder_that_names_it(ldh):
+    prov = parameter(ldh["withheld"][3].result, "reaction_Ki")["provenance"]
+    assert prov["kind"] == "placeholder"
+    assert "0.00059 mM" in prov["reason"] and "tagged" in prov["reason"] and "allow" in prov["reason"].lower()
 
 
 def test_a_competitive_model_carries_the_competitive_row(ldh):

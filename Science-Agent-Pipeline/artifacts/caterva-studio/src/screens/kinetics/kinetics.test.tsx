@@ -264,6 +264,7 @@ describe("Compose form", () => {
       subject: "1.1.1.27",
       substrate: "pyruvate",
       any_mode: true,
+      allow_altered: true,
       analyses: { crnt: true, validate: false },
       robustness: true,
       knockout: "E, S",
@@ -273,6 +274,7 @@ describe("Compose form", () => {
       subject: "1.1.1.27",
       substrate: "pyruvate",
       any_mode: true,
+      allow_altered: true,
       analyses: { crnt: true, robustness: { samples: null }, knockout: ["E", "S"] },
     });
   });

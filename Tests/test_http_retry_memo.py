@@ -68,3 +68,40 @@ def test_a_throttle_or_server_error_is_never_remembered(calls, status):
         except httpx.HTTPStatusError:
             pass
     assert len(log) == 2, "a transient failure was served from memory"
+
+
+def _throttled(message):
+    def answer(url, **kw):
+        return httpx.Response(503, headers={"x-throttling-control": f"Service status: Green (43%), Message: {message}"},
+                              request=httpx.Request("GET", url))
+    return answer
+
+
+def test_a_host_that_blocks_this_address_is_asked_once(calls, monkeypatch):
+    """PubChem's 503 "On the blacklist" was retried four times for every
+    compound, seven minutes for one search (2026-12-26)."""
+    sent, slept = [], []
+    answer = _throttled("On the blacklist. (2812782499)")
+    monkeypatch.setattr(http_retry.httpx, "get", lambda url, **kw: sent.append(url) or answer(url, **kw))
+    monkeypatch.setattr(http_retry.time, "sleep", slept.append)
+    for name in ("a", "b", "c"):
+        with pytest.raises(httpx.HTTPStatusError, match="refuses this network address"):
+            http_retry.retry_get(f"https://pubchem.test/{name}")
+    assert sent == ["https://pubchem.test/a"] and slept == []
+    # Another host is still asked, and the first again once the time is up.
+    with pytest.raises(httpx.HTTPStatusError):
+        http_retry.retry_get("https://other.test/a")
+    assert len(sent) == 2
+    monkeypatch.setattr(http_retry, "monotonic", lambda: 1e12)
+    with pytest.raises(httpx.HTTPStatusError):
+        http_retry.retry_get("https://pubchem.test/b")
+    assert len(sent) == 3
+
+
+def test_an_ordinary_throttle_is_still_retried(calls, monkeypatch):
+    sent = []
+    answer = _throttled("Too many requests")
+    monkeypatch.setattr(http_retry.httpx, "get", lambda url, **kw: sent.append(url) or answer(url, **kw))
+    with pytest.raises(httpx.HTTPStatusError):
+        http_retry.retry_get("https://pubchem.test/a")
+    assert len(sent) == 1 + http_retry.DEFAULT_MAX_RETRIES

@@ -196,7 +196,7 @@ class TestConstructsAreSetAsideAndNamed:
         ("benzoate-modified enzyme, pH 5.1, 37°C", "a chemically modified enzyme"),
         ("in presence of 20% methanol", "an assay with a cosolvent or denaturant added"),
         ("immobilized enzyme, pH 7.5, 25°C", "an immobilised enzyme"),
-        ("37°C, pH 4.7, HIV-1 subtype C protease", "a named subtype or variant of the enzyme"),
+        ("37°C, pH 4.7, HIV-1 subtype C protease", "a named subtype of the enzyme"),
         # Bovine trypsin and BAEE, ref 668032, beside its "wild-type" row
         # (review of the second round, 2026-11-12).
         ("enzyme with O-carboxymethyl-poly-beta-cyclodextrin attached to surface, pH 8.0, 25°C",
@@ -233,7 +233,7 @@ class TestConstructsAreSetAsideAndNamed:
         kcat = [row(15.1, "hippuryl-His-Leu", "Homo sapiens",
                     "37°C, pH 8.3, chimeric enzyme C1163Ndom-ACE", "678511", "P12821")]
         r = value("3.4.15.1", "Homo sapiens", "hippuryl-His-Leu", "kcat",
-                  page({"Turnover Numbers": kcat}))
+                  page({"Turnover Numbers": kcat}), allow_altered=True)
         assert r.value == 15.1 and any("chimeric" in n for n in r.row_notes)
 
     def test_an_interspecies_heterodimer_is_passed_over_for_the_wild_type_pair(self):

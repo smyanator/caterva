@@ -1,0 +1,165 @@
+{
+ "commit": "6ccc9c8be7dcafbe8663021d5d986486a0b72bf6",
+ "enzymes": 80,
+ "label_tasks": 963,
+ "queries": 970,
+ "status": {
+  "B2": {
+   "answered": 791,
+   "refused": 179
+  },
+  "B3": {
+   "answered": 778,
+   "refused": 192
+  },
+  "B5": {
+   "answered": 774,
+   "refused": 196
+  },
+  "C": {
+   "answered": 765,
+   "refused": 205
+  },
+  "C+": {
+   "answered": 769,
+   "refused": 201
+  },
+  "C++": {
+   "answered": 789,
+   "refused": 181
+  }
+ },
+ "refusal_source": {
+  "C": {
+   "cross_species_withheld": 181,
+   "altered_withheld": 4,
+   "variant_withheld": 20
+  },
+  "C+": {
+   "cross_species_withheld": 181,
+   "variant_withheld": 20
+  },
+  "C++": {
+   "cross_species_withheld": 181
+  }
+ },
+ "row_match": {
+  "C": {
+   "exact": 764,
+   "": 205,
+   "compound cell differs": 1
+  },
+  "C+": {
+   "exact": 768,
+   "": 201,
+   "compound cell differs": 1
+  },
+  "C++": {
+   "exact": 788,
+   "": 181,
+   "compound cell differs": 1
+  }
+ },
+ "network": {
+  "live": 560,
+  "cached": 249,
+  "uncacheable": 0,
+  "failed": 0,
+  "offline_miss": 0,
+  "transport_retries": 0,
+  "http_not_definitive": 15,
+  "not_sent_host_refuses_this_address": 1776
+ },
+ "failures": [
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Lathyrus sativus[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Lathyrus sativus[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Bradyrhizobium japonicum[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Amycolatopsis orientalis[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Pseudomonas sp.[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Nitratidesulfovibrio vulgaris[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Phycomyces blakesleeanus[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Tetrahymena pyriformis[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Thermosediminibacter oceani[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Bacillus pumilus[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Ferroplasma acidarmanus[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Shewanella sp.[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Aspergillus niger[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Saccharolobus solfataricus[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  },
+  {
+   "host": "eutils.ncbi.nlm.nih.gov",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+   "params": "{'db': 'taxonomy', 'term': 'Vibrio vulnificus[Scientific Name]', 'retmode': 'json'}",
+   "error": "HTTP 429: {\"error\":\"API rate limit exceeded\",\"api-key\":\"(address removed)\",\"count\":\"4\",\"limit\":\"3\"}"
+  }
+ ]
+}

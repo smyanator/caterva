@@ -724,6 +724,23 @@ annotation above fills 7.8 mM (BRENDA ref 640206, mixed inhibition versus
 glucose). With `inhibition="competitive"` it refuses and names both mixed
 rows.
 
+### Values measured on an altered enzyme
+
+Some constants exist in BRENDA only for a tagged, fused, truncated or
+chemically modified enzyme, or a named variant. Caterva refuses those and
+lists them, each with its value, what it measured and its reference. For human
+LDH and the quinoline sulfonamide of BRENDA ref 739793, a noncompetitive model
+prints "0.00252 mM: a tagged construct ('His-tagged') (BRENDA ref 739793)" and
+keeps a placeholder. `--allow-altered` uses the value, and the report says
+what it measured. The flag works in `caterva compose` and in the TypeScript
+CLI's `resolve`, `simulate --resolve` and `report`; the API takes
+`allowAltered` (in a query, and in a `POST /api/simulate/model` body), and
+Studio's Compose screen has "Allow altered enzymes". An altered row is used
+only when no other row is left after the organism, isoform and
+inhibition-mode checks -- so a tagged row stating your model's inhibition
+mode can be the only one left while a plain row stating no mode exists. A
+mutant is not admitted by this flag (ADR 0184).
+
 ### `caterva structure`: which structures exist, and which protein each is
 
 ```bash
