@@ -225,6 +225,44 @@ def third() -> None:
     # is read back out of the JSON the script writes, so the paragraph cannot
     # drift from the experiment -- which matters more here than elsewhere,
     # because this paragraph corrects an earlier claim of this same section.
+    # The cross-curation comparison against SABIO-RK. Read back out of the
+    # JSON the comparison writes, because this subsection makes the paper's
+    # rates lower bounds and so is the last place a stale number may sit.
+    gt = json.loads((HERE.parent / "results" / "ground_truth_sabiork.json").read_text(encoding="utf-8"))
+    check(f"the 1077 adjudication rows, SABIO-RK holds {gt['papers_also_in_sabiork']}", "sabiork/papers held")
+    check(f"so {gt['counts']['indeterminate: mixed']} rows are recorded indeterminate", "sabiork/indeterminate")
+    check(f"That leaves {gt['compared']} rows, from {gt['papers_compared']} papers", "sabiork/comparable")
+    check(f"disagree on {gt['disagreements']} of the {gt['compared']} rows, which is "
+          f"{gt['d'] * 100:.1f}\\%, and on {gt['papers_disagreeing']} of the {gt['papers_compared']} papers,\n"
+          f"which is {gt['d_by_paper'] * 100:.1f}\\%", "sabiork/disagreement rates")
+    check(f"All {gt['disagreements']} disagreements run the same way", "sabiork/direction")
+
+    # The label provenance, from the file the generator writes. Every one of
+    # these is a fact about this repository rather than about an experiment, so
+    # a drift here means the Methods paragraph and the files disagree, which is
+    # exactly the failure the provenance record exists to prevent.
+    mp = json.loads((HERE.parent / "results" / "model_provenance.json").read_text(encoding="utf-8"))
+    words = {name: entry["prompt_words"] for name, entry in mp["samples"].items()}
+    check(f"a {words['sample1']}-word prompt given on 24 December 2026", "model_provenance/sample1 prompt")
+    check(f"for the second {words['sample2']} words on 26 December", "model_provenance/sample2 prompt")
+    check(f"for the third {words['sample3']} words on 27 December", "model_provenance/sample3 prompt")
+    agree, differing = {}, 0
+    for name, entry in mp["samples"].items():
+        a = entry.get("agreement_A_vs_B")
+        if not a:
+            continue
+        rows = a["rows_in_both"]
+        # Rows differing on ANY field, not the sum over fields: a row that
+        # differed on two fields would be counted twice by a sum, and the
+        # manuscript says "26 rows in total", not 26 field-disagreements.
+        differ = len({r["id"] for r in a["differing_rows"]})
+        agree[name] = (rows - differ, rows)
+        differing += differ
+    check(f"agreed on all fields in {agree['sample1'][0]} of {agree['sample1'][1]} tasks here, in "
+          f"{agree['sample2'][0]} of {agree['sample2'][1]} on the second sample and in "
+          f"{agree['sample3'][0]} of {agree['sample3'][1]} on the third", "model_provenance/agreement")
+    check(f"all three, {differing} rows in total", "model_provenance/total disagreements")
+
     op = json.loads((HERE.parent / "results" / "heldout_order_permutation.json").read_text(encoding="utf-8"))
     arms = op["annotators"]["A"]["arms"]
     mc = op["annotators"]["A"]["monte_carlo"]

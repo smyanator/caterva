@@ -226,6 +226,17 @@ Each value was read from the file and found in main.tex.
 | Third sample | B2 differs on 53 of 382, higher in 48 and equal in 5, 4.35-fold in geometric mean | `paper/heldout3/summary.json` | heldout_median_baselines.json/value_shift/B2 |
 | Third sample | Under B5's words the error count rises from 4 of 364 to 7 (1.1% to 1.9%); under B3's, from 16 of 376 to 20 (4.3% to 5.3%) | `paper/heldout3/summary.json` | heldout_median_baselines.json/annotators/A |
 | Third sample | Errors over queries emph{asked} & 174/382 & 43/382 & 16/382 & 4/382 & 17/382 | `paper/heldout3/summary.json` | heldout_median_baselines.json/errors_over_queries_asked |
+| Third sample | the 1077 adjudication rows, SABIO-RK holds 49 | `paper/heldout3/summary.json` | sabiork/papers held |
+| Third sample | so 29 rows are recorded indeterminate | `paper/heldout3/summary.json` | sabiork/indeterminate |
+| Third sample | That leaves 43 rows, from 24 papers | `paper/heldout3/summary.json` | sabiork/comparable |
+| Third sample | disagree on 11 of the 43 rows, which is 25.6%, and on 6 of the 24 papers,
+which is 25.0% | `paper/heldout3/summary.json` | sabiork/disagreement rates |
+| Third sample | All 11 disagreements run the same way | `paper/heldout3/summary.json` | sabiork/direction |
+| Third sample | a 465-word prompt given on 24 December 2026 | `paper/heldout3/summary.json` | model_provenance/sample1 prompt |
+| Third sample | for the second 350 words on 26 December | `paper/heldout3/summary.json` | model_provenance/sample2 prompt |
+| Third sample | for the third 452 words on 27 December | `paper/heldout3/summary.json` | model_provenance/sample3 prompt |
+| Third sample | agreed on all fields in 1041 of 1044 tasks here, in 941 of 961 on the second sample and in 960 of 963 on the third | `paper/heldout3/summary.json` | model_provenance/agreement |
+| Third sample | all three, 26 rows in total | `paper/heldout3/summary.json` | model_provenance/total disagreements |
 | Third sample | B2's error rate goes from 11.26% to 10.87% | `paper/heldout3/summary.json` | order_permutation/B2 |
 | Third sample | B3's from 4.26% to 4.65% | `paper/heldout3/summary.json` | order_permutation/B3 |
 | Third sample | B5's from 1.10% to 1.56% | `paper/heldout3/summary.json` | order_permutation/B5 |

@@ -75,6 +75,9 @@ Name resolution, isoform requests, cross-species refusals with reasons and the p
 | `heldout/median_baselines.py` | the same filters taking the median survivor instead of the first, and the first sample's rates per query asked (post hoc) |
 | `heldout/order_permutation.py` | holds each filter's words fixed and destroys the page order, to say how much of its score is each (post hoc) |
 | `adjudication/REVISION_RULE.md` | what the adjudication is allowed to do to the paper, fixed before any row was read |
+| `adjudication/make_provenance.py` | writes down, from the repository's own files, what the annotator was told and shown; leaves the model identifier for the author |
+| `adjudication/fetch_sabiork.py` | downloads SABIO-RK's hand-curated entries for the primary papers behind the benchmark rows (cache not tracked; see the licence note in the file) |
+| `adjudication/ground_truth_sabiork.py` | scores the AI labels against SABIO-RK's curated enzyme form, where both databases curated the same paper |
 | `adjudication/build_packet.py` | the expert-adjudication packet for all three samples: the rows to check, blinded, with the paper each row came from |
 | `adjudication/references.py` | the bibliography of a stored BRENDA page, by reference id |
 | `adjudication/score_adjudicated.py` | reads a filled worksheet back: agreement with each annotator, and the undeclared-error bound |
@@ -99,6 +102,8 @@ Run from the repository root after `make setup`. "Checked" says what was done wh
 | First survivor against median survivor | `.venv/bin/python paper/heldout/median_baselines.py` | run; post hoc, writes `results/heldout_median_baselines.{json,md}` |
 | Adjudication packet | `.venv/bin/python paper/adjudication/build_packet.py` | re-run, same draw from the same seeds; overwrites `packet/` |
 | Words against page order | `.venv/bin/python paper/heldout/order_permutation.py` | run; post hoc, writes `results/heldout_order_permutation.{json,md}` |
+| Label provenance | `.venv/bin/python paper/adjudication/make_provenance.py` | run; writes `results/model_provenance.json` from the guides and label files |
+| Ground truth, cross-curation | `.venv/bin/python paper/adjudication/fetch_sabiork.py <pmid file>` then `ground_truth_sabiork.py` | run; the fetch takes about half an hour at one paper every two seconds and caches, so the second run is instant |
 | Follow-up analyses (every cluster interval in the manuscript) | `.venv/bin/python paper/heldout/followup_analyses.py` | re-run, output identical |
 | Second sample, answers, offline | at commit `70b0011`, with a copy of `heldout2/` as DIR: `.venv/bin/python paper/heldout2/benchmark.py run --offline --data DIR` | re-run, `queries.csv` and tasks identical |
 | Second sample, scores | `.venv/bin/python paper/heldout2/benchmark.py score`, then `.venv/bin/python paper/heldout2/posthoc.py` | run |

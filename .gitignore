@@ -177,3 +177,8 @@ paper/manuscript/*.fdb_latexmk
 paper/manuscript/*.fls
 paper/manuscript/*.log
 paper/manuscript/*.out
+
+# SABIO-RK records, cached by paper/adjudication/fetch_sabiork.py.
+# Not tracked: SABIO-RK is licensed for non-commercial academic use only and is
+# not ours to redistribute. Rebuild it by running that script.
+paper/adjudication/sabiork_cache/

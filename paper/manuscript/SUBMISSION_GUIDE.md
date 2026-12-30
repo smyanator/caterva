@@ -81,15 +81,28 @@ as raw agreement. Report the result under both the strict and the
 tag-as-usable conventions, because the third sample's primary result changes
 sign between them.
 
-### 1.2 Record what produced the labels — blocking, and cheap
+### 1.2 Record what produced the labels — blocking, and down to one field
 
-No file in this repository records which model the annotators ran on, at which
-version, or with what decoding settings: not the manuscript, not the three
-protocols, not any `run_meta.json`. The guide, every task input and every label
-are saved, so a reader can re-score the labels exactly and cannot re-derive
-them. The author knows what it was. Write it into each sample's
-`run_meta.json` and into Methods, then delete the Limitations bullet that says
-it is missing.
+Everything about the labelling that the repository can establish is now
+written down, computed from the files rather than typed, in
+`paper/results/model_provenance.json` (built by
+`paper/adjudication/make_provenance.py`) and summarised in Methods: each
+sample's guide and the instruction text inside it with their SHA-256, the date
+the instructions were given, the prompt's length, the task and row counts per
+annotator run, what the annotator was shown and what it was withheld, and the
+measured agreement between runs A and B on every field.
+
+**One field is still empty and only the author can fill it.** No model
+identifier, version or decoding setting was captured at labelling time, and
+nothing in the repository can recover one. `annotator_model` is therefore a
+placeholder. Replace it with what you actually ran, and update
+`annotator_model_note` in the same edit.
+
+Two tests hold the line until you do. `Tests/test_model_provenance.py`
+fails if the field names a model while the note still says none was recorded,
+and fails if this guide's checklist ticks item 1.2 while the placeholder
+stands. So the item below cannot be ticked by anyone but you, and ticking it
+without filling the field turns the suite red.
 
 ### 1.3 Archive a citable snapshot — blocking for most journals
 
@@ -98,12 +111,36 @@ and copying directories between them (`paper/README.md`). Deposit a release on
 Zenodo, get the DOI, and cite it in Availability. Tag the release so the
 commits in `paper/README.md` resolve inside it.
 
-### 1.4 Read the related work — blocking for a journal, not for a preprint
+### 1.4 Read the related work — done, with its residue stated
 
-Section 2 says in its own first sentence that it rests on the abstracts of the
-cited papers, with one exception. No editor will accept that. Read the 27 cited
-papers in full and rewrite the section; the claim most at risk is the novelty
-claim, which rests on a few searches the manuscript itself calls weak evidence.
+Section 2 cites 24 works, not 27. All 24 were retrieved: 13 were read in full,
+10 were reachable only as abstracts, and `Apweiler2005Uniformity` is a two-page
+letter for which PubMed holds no abstract at all, so it is cited from its title
+and authorship. Section 2 now says exactly that, and every figure it quotes
+comes from a full text.
+
+The reading changed the section. Three claims were wrong or unsupported and
+are fixed: `Bekiaris2020AutoPACMEN` applies no provenance filter whatever (the
+words *mutant* and *wild-type* do not occur in it) and `Krishnan2025SKiD`
+deliberately **keeps** mutants, which are 74.7% of its unique enzymes, so
+neither belonged in a list offered as evidence that dropping mutant rows is
+established practice; of the four retrieval pipelines cited, only GECKO 2.0
+drops them. The reading also supplied the hard counts the motivation lacked
+(32.9% of BRENDA's `kcat` entries classed mutant by BRENDA itself, per
+`Li2022DLKcat`) and the nearest precedent for the filter under test
+(`Rousset2026Biases`, who build the same keyword filter and name both of its
+failure modes).
+
+**The novelty claim survives, and is now stated more narrowly.** Each agent
+was asked adversarially whether its paper measures the misattribution rate
+itself; five readings were sent for independent re-verification; none of the
+24 measures it. Section 2's closing paragraph now credits each precedent by
+name before saying what is left unmeasured.
+
+What remains: the 10 abstract-only references. None of them is load-bearing —
+no figure is quoted from any of them — but an editor may still ask, and the
+honest answer is that the publisher's host was unreachable from the machine
+this work was done on.
 
 ---
 
@@ -230,9 +267,12 @@ make guards
 - [x] 1.1a the revision rule fixed in advance (`paper/adjudication/REVISION_RULE.md`)
 - [ ] 1.1 adjudication done (`paper/adjudication/`), and the Limitations
       bullet rewritten to match
-- [ ] 1.2 annotator provenance recorded in all three `run_meta.json`
+- [x] 1.2a annotator provenance recorded, bar the model identifier
+      (`paper/results/model_provenance.json`)
+- [ ] 1.2 `annotator_model` filled in by the author --- only they know it
 - [ ] 1.3 Zenodo DOI minted and cited in Availability
-- [ ] 1.4 related work read in full and Section 2 rewritten
+- [x] 1.4 related work retrieved and Section 2 rewritten (13 of 24 in full; the
+      residue stated in the section itself)
 - [ ] abstract cut to the venue's limit (Section 3 above)
 - [ ] `make_numbers.py` reports 0 not-found entries
 - [ ] `main.log` reports 0 Overfull boxes — one of these clipped a whole table

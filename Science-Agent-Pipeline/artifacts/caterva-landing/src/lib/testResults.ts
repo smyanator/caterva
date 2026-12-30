@@ -355,7 +355,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "117 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "119 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -596,10 +596,10 @@ export const TEST_SUITES: TestSuite[] = [
         // independent evidence and would not be) and the editable prose copy
         // of the manuscript (its first version wrote every table caption and
         // no table rows).
-        passed: 2272,
+        passed: 2301,
         skipped: 0,
         failed: 0,
-        collected: 2272,
+        collected: 2301,
       },
     ],
   },
