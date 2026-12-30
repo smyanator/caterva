@@ -156,11 +156,38 @@ def test_the_paper_is_not_marked_ready_while_the_model_is_unrecorded(report):
     )
 
 
-def test_the_report_does_not_name_the_commit_it_was_written_at(report):
-    """A self-referential HEAD would be stale the instant it is committed.
+def test_the_report_names_no_commit_at_all(report):
+    """No commit hash belongs in this file, and two attempts proved it.
 
-    The report names the commit that last changed the label files instead,
-    which is stable across commits that do not touch them.
+    Recording HEAD made the file dirty the instant it was committed. Recording
+    the last commit that touched the labels then disagreed between this machine
+    and CI, which clones shallowly, so `git log` over those paths answered
+    differently there. The labels are pinned by a hash of their own bytes,
+    which is identical on any clone at any depth.
     """
-    assert "code_commit" not in report, "recording HEAD makes this file dirty after every commit"
-    assert report.get("labels_last_changed_in_commit"), "the label commit must be recorded"
+    for field in ("code_commit", "labels_last_changed_in_commit"):
+        assert field not in report, (
+            f"{field} is a commit hash: it either goes stale on commit or differs on a "
+            "shallow clone. Pin the labels by content instead."
+        )
+    assert report["samples"], "no samples recorded"
+    digests = {}
+    for name, entry in report["samples"].items():
+        assert entry.get("labels_sha256"), f"{name}: labels are not pinned by content"
+        digests[name] = entry["labels_sha256"]
+    assert len(set(digests.values())) == len(digests), (
+        f"two samples share a label digest, so one is not hashing its own files: {digests}"
+    )
+
+
+def test_the_label_digest_is_of_the_label_files(report):
+    """Recompute each digest here, independently of the generator's helper."""
+    import hashlib as _hashlib
+    for name, entry in report["samples"].items():
+        here = ROOT / entry["labels_directory"]
+        sha = _hashlib.sha256()
+        for tsv in sorted(here.rglob("*.tsv")):
+            sha.update(str(tsv.relative_to(ROOT)).encode("utf-8"))
+            sha.update(b"\0")
+            sha.update(tsv.read_bytes())
+        assert sha.hexdigest() == entry["labels_sha256"], f"{name}: label digest does not match the files"

@@ -24,7 +24,6 @@ import hashlib
 import json
 import pathlib
 import re
-import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PAPER = ROOT / "paper"
@@ -98,20 +97,25 @@ def agreement(a: dict, b: dict) -> dict:
     return out
 
 
-def label_commit(paths: list) -> str:
-    """The last commit that touched the label files themselves.
+def labels_digest(directory: pathlib.Path) -> str:
+    """A content hash of one sample's label files: what pins the labels.
 
-    Not HEAD. Recording HEAD made this file dirty after every single commit,
-    because the file names the commit it was written at and that changes the
-    moment it is committed. The commit that last changed the labels is stable,
-    is what a reader actually wants, and git already records the rest.
+    No commit hash. Recording HEAD made this file dirty after every commit,
+    because it named the commit it was written at. Recording the last commit
+    that touched the labels then failed in CI, which clones shallowly, so
+    `git log` over those paths answered differently there than here. A hash of
+    the bytes is the same on any clone at any depth, needs no git at all, and
+    answers the question a reader actually has: are these the same labels?
+
+    Each file contributes its repository-relative path as well as its bytes, so
+    renaming a label file changes the digest.
     """
-    try:
-        done = subprocess.run(["git", "log", "-1", "--format=%H", "--"] + [str(x) for x in paths],
-                              cwd=ROOT, capture_output=True, text=True, check=True)
-        return done.stdout.strip() or "unknown"
-    except Exception:
-        return "unknown"
+    sha = hashlib.sha256()
+    for tsv in sorted(directory.rglob("*.tsv")):
+        sha.update(str(tsv.relative_to(ROOT)).encode("utf-8"))
+        sha.update(b"\0")
+        sha.update(tsv.read_bytes())
+    return sha.hexdigest()
 
 
 def main() -> int:
@@ -159,14 +163,12 @@ def main() -> int:
             rows = label_rows(run)
             annotators[run.name] = {"files": len(list(run.glob("*.tsv"))), "labelled_rows": len(rows)}
         entry["annotator_runs"] = annotators
+        entry["labels_sha256"] = labels_digest(here)
         a, b = label_rows(here / "annotator_A"), label_rows(here / "annotator_B")
         if a and b:
             entry["agreement_A_vs_B"] = agreement(a, b)
         report["samples"][name] = entry
 
-    report["labels_last_changed_in_commit"] = label_commit(
-        [PAPER / meta["dir"] / "labels" for meta in SAMPLES.values()]
-    )
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, indent=1))
     print(f"written: {OUT}")

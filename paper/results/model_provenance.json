@@ -42,6 +42,7 @@
      "labelled_rows": 55
     }
    },
+   "labels_sha256": "6111d19962d83d418bfc0d732927d3513e1cdb365bb490f58d6f03ee5f2dfbfc",
    "agreement_A_vs_B": {
     "rows_in_both": 1044,
     "rows_only_in_a": 0,
@@ -100,6 +101,7 @@
      "labelled_rows": 961
     }
    },
+   "labels_sha256": "452241bf5982d3535d89e751582179c5cc2075c640dc13e6180edbbd182b9a78",
    "agreement_A_vs_B": {
     "rows_in_both": 961,
     "rows_only_in_a": 0,
@@ -260,6 +262,7 @@
      "labelled_rows": 963
     }
    },
+   "labels_sha256": "f1f35f776002746705087d40cb705fb7ecde26c16710732c3af92ec1fced2d1f",
    "agreement_A_vs_B": {
     "rows_in_both": 963,
     "rows_only_in_a": 0,
@@ -300,6 +303,5 @@
     }
    }
   }
- },
- "labels_last_changed_in_commit": "7b93bef2f03796b8801c717fea3754eb56da6b0e"
+ }
 }
