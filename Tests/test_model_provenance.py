@@ -49,8 +49,9 @@ def test_the_report_can_be_rebuilt_from_the_repository(report):
     done = subprocess.run([sys.executable, str(SCRIPT)], cwd=ROOT, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
     fresh = json.loads(REPORT.read_text())
-    # The commit moves with every commit; everything else must not.
-    fresh.pop("code_commit"), report.pop("code_commit", None)
+    # Nothing is popped: the report no longer names HEAD, so regenerating it
+    # must reproduce it byte for byte. Naming HEAD made the file dirty after
+    # every commit and forced this test to ignore a field.
     assert fresh == report, "the committed provenance no longer matches the files it describes"
 
 
@@ -153,3 +154,13 @@ def test_the_paper_is_not_marked_ready_while_the_model_is_unrecorded(report):
         f"still a placeholder: {ticked.group(0) if ticked else ''!r}. "
         "Fill in the model, or leave the item unticked."
     )
+
+
+def test_the_report_does_not_name_the_commit_it_was_written_at(report):
+    """A self-referential HEAD would be stale the instant it is committed.
+
+    The report names the commit that last changed the label files instead,
+    which is stable across commits that do not touch them.
+    """
+    assert "code_commit" not in report, "recording HEAD makes this file dirty after every commit"
+    assert report.get("labels_last_changed_in_commit"), "the label commit must be recorded"

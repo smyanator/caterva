@@ -98,10 +98,18 @@ def agreement(a: dict, b: dict) -> dict:
     return out
 
 
-def commit() -> str:
+def label_commit(paths: list) -> str:
+    """The last commit that touched the label files themselves.
+
+    Not HEAD. Recording HEAD made this file dirty after every single commit,
+    because the file names the commit it was written at and that changes the
+    moment it is committed. The commit that last changed the labels is stable,
+    is what a reader actually wants, and git already records the rest.
+    """
     try:
-        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
-                              text=True, check=True).stdout.strip()
+        done = subprocess.run(["git", "log", "-1", "--format=%H", "--"] + [str(x) for x in paths],
+                              cwd=ROOT, capture_output=True, text=True, check=True)
+        return done.stdout.strip() or "unknown"
     except Exception:
         return "unknown"
 
@@ -127,7 +135,6 @@ def main() -> int:
             "the other annotator run's labels",
             "which rows would later be drawn for adjudication",
         ],
-        "code_commit": commit(),
         "samples": {},
     }
 
@@ -157,6 +164,9 @@ def main() -> int:
             entry["agreement_A_vs_B"] = agreement(a, b)
         report["samples"][name] = entry
 
+    report["labels_last_changed_in_commit"] = label_commit(
+        [PAPER / meta["dir"] / "labels" for meta in SAMPLES.values()]
+    )
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, indent=1))
     print(f"written: {OUT}")

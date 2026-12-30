@@ -14,7 +14,6 @@
   "the other annotator run's labels",
   "which rows would later be drawn for adjudication"
  ],
- "code_commit": "375088f7b18d8d436e5135e64bf4fa281062f914",
  "samples": {
   "sample1": {
    "labels_directory": "paper/heldout/labels",
@@ -301,5 +300,6 @@
     }
    }
   }
- }
+ },
+ "labels_last_changed_in_commit": "7b93bef2f03796b8801c717fea3754eb56da6b0e"
 }
