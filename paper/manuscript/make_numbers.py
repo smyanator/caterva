@@ -236,6 +236,11 @@ def third() -> None:
           f"{gt['d'] * 100:.1f}\\%, and on {gt['papers_disagreeing']} of the {gt['papers_compared']} papers,\n"
           f"which is {gt['d_by_paper'] * 100:.1f}\\%", "sabiork/disagreement rates")
     check(f"All {gt['disagreements']} disagreements run the same way", "sabiork/direction")
+    # The abstract states the same figures in its own words, so it needs its own
+    # check: the Results wording above would pass while the abstract drifted.
+    check(f"On the {gt['compared']} rows from {gt['papers_compared']} papers that SABIO-RK also curated, "
+          f"the two hand curations disagree on {gt['disagreements']} rows and {gt['papers_disagreeing']} papers, "
+          f"{gt['d'] * 100:.1f}\\% and {gt['d_by_paper'] * 100:.1f}\\%", "sabiork/abstract")
 
     # The label provenance, from the file the generator writes. Every one of
     # these is a fact about this repository rather than about an experiment, so

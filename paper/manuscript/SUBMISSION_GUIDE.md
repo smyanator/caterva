@@ -218,8 +218,8 @@ Do not hide the three things a referee will find anyway. Say them first.
 
 > Dear Editor,
 >
-> I submit "Commentary-labelled attribution errors in BRENDA lookups of enzyme
-> kinetic constants" for consideration as an Original Paper.
+> I submit "Declared attribution errors in BRENDA lookups of enzyme kinetic
+> constants" for consideration as an Original Paper.
 >
 > The paper reports a base rate and a negative result. An exact
 > organism-and-compound lookup of BRENDA returned a row describing a mutant, a
@@ -231,16 +231,31 @@ Do not hide the three things a referee will find anyway. Say them first.
 > three samples, and in one sample it was worse. I report that result because
 > it is the result.
 >
-> Three limitations are central rather than peripheral, and the manuscript
-> treats them that way. First, the labels are AI-made and no biochemist has
-> checked them against the source papers, so the rates are rates of
-> commentary-labelled error; the rows that decide each score are listed in the
-> repository for adjudication. Second, the labels and the filters read the same
-> commentary, which favours any policy that reads it and leaves undeclared
-> misattribution unmeasured. Third, the outcome judges what a returned row
-> describes, not whether its number is right; Section 7 shows that the filters'
-> good score depends partly on BRENDA's ascending row order rather than on
-> their words.
+> One finding cuts against my own numbers and I would rather state it here than
+> have a referee find it. The labels and the policies read the same commentary,
+> so a modification the commentary never mentions is invisible to both. To
+> bound that, I scored the labels against SABIO-RK, which curates the same
+> primary literature by hand and records the form of the enzyme as a field. On
+> the 43 rows whose source paper both databases curated, the two curations
+> disagree on 11, and every disagreement runs one way: the commentary declares
+> nothing while SABIO-RK records a tag or a mutation. Every rate in the paper
+> is therefore a lower bound, and the title, abstract and Limitations say so.
+> The omission is invisible to every policy equally, so the comparison between
+> them stands; if anything it strengthens the case for refusing on a bare
+> commentary.
+>
+> Two further limitations are central rather than peripheral, and the
+> manuscript treats them that way. First, the labels are AI-made and no
+> biochemist has read them against the source papers; the rows that decide each
+> score are listed in the repository for adjudication, together with a revision
+> rule fixed before any row was read that says what each possible outcome
+> obliges me to do. Second, the outcome judges what a returned row describes,
+> not whether its number is right: because BRENDA lists matching rows in
+> ascending order a filter returns the smallest surviving constant, which is a
+> threefold bias in the value. An earlier draft of Section 7 also claimed the
+> filters' good attribution score rested partly on that row order; a
+> permutation control I then ran shows that was wrong on magnitude, and the
+> section now reports the correction.
 >
 > All data, code, protocols, labels and a full list of protocol deviations are
 > in the repository cited in Availability. Every number printed in the paper is
