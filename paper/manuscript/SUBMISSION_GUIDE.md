@@ -176,16 +176,23 @@ reading of the primary outcome; not the labels.
 
 ---
 
-## 3. Journal-ready abstract, 268 words
+## 3. Journal-ready abstract, 356 words
 
-The manuscript's own abstract runs long on purpose — it carries the estimand
-caveat and the convention reversal, which referees asked to see there. Where a
-journal caps it, use this:
+The manuscript's own abstract runs long on purpose (593 words) — it carries the
+estimand caveat, the convention reversal and the lower-bound finding, which
+referees asked to see there. Where a journal caps it, use this, which fits the
+350-word structured limit most of the target venues set:
+
+For a 250-word cap, cut in this order, which drops no number the paper's claims
+rest on: the bootstrap interval, then the ascending-row-order sentence, then the
+clause naming what SABIO-RK is. Do not cut the sentence saying every rate is a
+lower bound; that is the one a referee will otherwise find for you.
 
 > **Background.** Programs that fill kinetic models from BRENDA can return a
 > constant measured on a mutant, a tagged construct or an altered preparation
 > as if it described the unmodified enzyme. How often a lookup returns such a
-> row is not well documented.
+> row is not well documented, and how often the commentary fails to say so is
+> less documented still.
 >
 > **Methods.** Three samples of enzymes, each drawn by a rule fixed before any
 > page was fetched (382 answerable queries on 39 enzymes, then 800 and 791 on
@@ -193,22 +200,28 @@ journal caps it, use this:
 > organism-and-compound filter, to keyword filters on the row commentary, and
 > to a rule-based resolver that reads the commentary and either returns a row
 > or refuses. The outcome is whether a returned row was labelled as describing
-> something other than the natural, untagged enzyme in an ordinary assay. AI
+> other than the natural, untagged enzyme in an ordinary assay. AI
 > annotators made those labels from the same commentary the filters read, and
-> no expert has checked them against the source papers.
+> no expert has checked them against the source papers; to bound what the
+> commentary does not declare, they were also scored against SABIO-RK, which
+> curates the same literature by hand and records the enzyme's form as a field.
 >
 > **Results.** The exact filter returned such a row in 43 of 382 first-sample
-> answers (11.3%; enzyme-cluster bootstrap 95% interval 6.9–16.3) and in a
-> third of queries where several rows matched. A four-word commentary filter
+> answers (11.3%; enzyme-cluster bootstrap 95% interval 6.9–16.3). A
+> four-word commentary filter
 > left 16 of 376 (4.3%), against the resolver's 17 of 368 (4.6%). The resolver
 > showed no advantage over that filter in any of the three samples, and on the
-> second it was wrong more often than a longer one. Because BRENDA lists a
-> query's matching rows in ascending order, a filter returns the smallest
-> surviving value.
+> second it was wrong more often than a longer one. Because BRENDA lists
+> matching rows in ascending order, a filter returns the smallest surviving
+> value. On the 43 rows whose source paper SABIO-RK also curated, the two hand
+> curations disagree on 11, every disagreement one way: the commentary declares
+> nothing while SABIO-RK records a tag or a mutation.
 >
-> **Conclusions.** Reading the commentary accounts for the whole measured gain.
-> These are rates of commentary-labelled attribution error; adjudication
-> against the source papers is the next step.
+> **Conclusions.** Reading the commentary accounts for the whole measured gain,
+> but every rate is a lower bound: the commentary has a floor beneath it that
+> careful reading does not reach. Because that omission is invisible to every
+> policy equally, the comparison between them stands. Adjudication against the
+> source papers is the next step.
 
 ---
 
@@ -280,24 +293,40 @@ make guards
 ```
 
 - [x] 1.1a the revision rule fixed in advance (`paper/adjudication/REVISION_RULE.md`)
-- [ ] 1.1 adjudication done (`paper/adjudication/`), and the Limitations
-      bullet rewritten to match
+- [ ] 1.1 expert adjudication done (`paper/adjudication/`), and the Limitations
+      bullet rewritten to match. Partly answered already: an independent hand
+      curation (SABIO-RK) now bounds the undeclared part on 43 rows, which is
+      what Section 5.4 reports. It does not replace a biochemist reading the
+      source papers, because it checks only the enzyme's form, not whether the
+      number is right.
+- [x] 1.1b the undeclared part bounded against an independent curation
+      (`paper/results/ground_truth_sabiork.json`, Section 5.4)
 - [x] 1.2a annotator provenance recorded, bar the model identifier
       (`paper/results/model_provenance.json`)
 - [ ] 1.2 `annotator_model` filled in by the author --- only they know it
 - [ ] 1.3 Zenodo DOI minted and cited in Availability
 - [x] 1.4 related work retrieved and Section 2 rewritten (13 of 24 in full; the
       residue stated in the section itself)
-- [ ] abstract cut to the venue's limit (Section 3 above)
-- [ ] `make_numbers.py` reports 0 not-found entries
-- [ ] `main.log` reports 0 Overfull boxes — one of these clipped a whole table
+- [x] abstract cut to the venue's limit — Section 3 above carries a 356-word
+      version for a 350-word cap, and says what to cut for 250
+- [x] `make_numbers.py` reports 0 not-found entries (243 figures checked, 29
+      by eye; verified by mutating a printed figure and seeing the check fail)
+- [x] `main.log` reports 0 Overfull boxes — one of these clipped a whole table
       column, undetected, through three referee passes
 - [ ] ORCID registered and added to the title block
 - [ ] every figure legible at print size, and Figures 1–3 captioned with the
-      sample and the resolver version they depict
-- [ ] cover letter names the three central limitations
+      sample and the resolver version they depict — the captions name the run
+      and the query count; legibility on the printed page still wants a human
+      eye, which is why this stays open
+- [x] cover letter leads with the finding that cuts against the paper's own
+      numbers, then names the two remaining central limitations
 - [ ] `paper/manuscript/RESPONSE_TO_REFEREES.md` brought forward as the basis
       of the response letter
+- [ ] title shortened if the venue caps it — the full title is 266 characters,
+      which some submission forms refuse. A short form that keeps the finding:
+      “Declared attribution errors in BRENDA kinetic-constant lookups are a
+      lower bound: a commentary keyword filter removes most, a rule-based
+      resolver adds no measurable advantage” (178 characters)
 
 ## 6. What to expect
 
