@@ -115,7 +115,7 @@ def network(monkeypatch):
     loudly instead of reaching the real service.
     """
     http_retry.clear_memo()
-    for name in (http_retry.RECORDED_ENV, http_retry.RECORD_ENV):
+    for name in (http_retry.RECORDED_ENV, http_retry.RECORD_ENV, http_retry.ONLY_ENV):
         monkeypatch.delenv(name, raising=False)
     sent: list[tuple[str, dict]] = []
     answers: dict[str, httpx.Response] = {}
@@ -257,6 +257,125 @@ def test_an_unreadable_recording_goes_live_with_a_warning(network, monkeypatch, 
 
     assert r is live
     assert len(sent) == 1
+
+
+# ---------------------------------------------------------------------------
+# Failing closed (CATERVA_RECORDED_ONLY)
+# ---------------------------------------------------------------------------
+#
+# Replay fails open: a request with no recording goes live, which is what
+# makes a new lookup a lookup rather than a test failure. The API server's
+# suite is the one place that cannot afford it, because a payload nobody
+# recorded keeps passing -- the live answer agrees -- until the day the
+# database is slow and the 60 s hang guard fires on a head that changed
+# nothing (2026-09-28 and 2026-12-27, Tests/fixtures/recorded/README.md).
+#
+# These pin the opt-in that closes it for that suite, and pin that it closes
+# nothing else: a recorded request still replays, and a request that cannot
+# be recorded at all still goes live.
+
+def test_an_unrecorded_get_raises_instead_of_going_live(network, monkeypatch):
+    sent, _ = network
+    monkeypatch.setenv(http_retry.RECORDED_ENV, str(HTTP_RECORDED))
+    monkeypatch.setenv(http_retry.ONLY_ENV, "1")
+    params = {"db": "taxonomy", "term": "Thermus aquaticus[Scientific Name]", "retmode": "json"}
+
+    with pytest.raises(http_retry.RecordingMissing) as raised:
+        http_retry.retry_get(ESEARCH, params=params, timeout=15)
+
+    assert sent == []
+    message = str(raised.value)
+    # The message has to be actionable on its own: which request, which
+    # directory, which file, and what to run.
+    assert "Thermus aquaticus" in message
+    assert str(HTTP_RECORDED) in message
+    assert "record_http_fixtures.py" in message
+
+
+def test_failing_closed_is_not_a_transport_error():
+    """A caller that absorbs httpx failures as "the database is down" would
+    turn a missing recording into a quiet wrong answer; the whole point is
+    that the suite names the file."""
+    assert not issubclass(http_retry.RecordingMissing, httpx.HTTPError)
+
+
+def test_a_recorded_get_still_replays_when_closed(network, monkeypatch):
+    """Failing closed must replay exactly what it replayed before."""
+    sent, _ = network
+    monkeypatch.setenv(http_retry.RECORDED_ENV, str(HTTP_RECORDED))
+    monkeypatch.setenv(http_retry.ONLY_ENV, "1")
+
+    r = http_retry.retry_get(ESEARCH, params=dict(HUMAN_ESEARCH_PARAMS), timeout=15)
+
+    assert sent == []
+    assert r.json()["esearchresult"]["idlist"] == ["9606"]
+
+
+def test_a_request_that_cannot_be_recorded_still_goes_live_when_closed(network, monkeypatch):
+    """A request carrying a key is a different request and is never answered
+    from a public file, so closing the door cannot apply to it: a developer
+    who runs the API suite with NCBI_API_KEY set gets live NCBI calls, as
+    Tests/fixtures/recorded/README.md says they do."""
+    sent, answers = network
+    monkeypatch.setenv(http_retry.RECORDED_ENV, str(HTTP_RECORDED))
+    monkeypatch.setenv(http_retry.ONLY_ENV, "1")
+    params = dict(HUMAN_ESEARCH_PARAMS, api_key="not-a-real-key")
+    # SYNTHETIC: only "it was sent" is checked, never the body.
+    live = _live_response(ESEARCH, params, _recording(ESEARCH, HUMAN_ESEARCH_PARAMS))
+    answers[ESEARCH] = live
+
+    r = http_retry.retry_get(ESEARCH, params=params, timeout=15)
+
+    assert r is live
+    assert len(sent) == 1
+    assert sent[0][1]["params"]["api_key"] == "not-a-real-key"
+
+
+def test_the_door_is_shut_only_when_asked(network, monkeypatch):
+    """Without the variable the same request goes live, unchanged: no other
+    suite, and nothing in the product, is affected by its existence."""
+    sent, answers = network
+    monkeypatch.setenv(http_retry.RECORDED_ENV, str(HTTP_RECORDED))
+    params = {"db": "taxonomy", "term": "Thermus aquaticus[Scientific Name]", "retmode": "json"}
+    live = _live_response(ESEARCH, params, _recording(ESEARCH, HUMAN_ESEARCH_PARAMS))
+    answers[ESEARCH] = live
+
+    assert http_retry.retry_get(ESEARCH, params=params, timeout=15) is live
+    assert len(sent) == 1
+
+
+def test_an_unrecorded_brenda_page_raises_instead_of_fetching(network, monkeypatch):
+    """The BRENDA pages are the other replay layer, and the one that actually
+    reddened CI. An EC with no recorded page is the exact shape of the
+    2026-12-27 failure: the reader resolved EC 2.7.11.24, nobody had recorded
+    that page, and the live fetch outlasted the suite's hang guard."""
+    import brenda_client
+
+    sent, _ = network
+    monkeypatch.setenv("CATERVA_BRENDA_RECORDED", str(RECORDED))
+    monkeypatch.setenv(http_retry.ONLY_ENV, "1")
+
+    with pytest.raises(http_retry.RecordingMissing) as raised:
+        brenda_client.fetch_brenda_html("1.1.1.27")
+
+    assert sent == []
+    message = str(raised.value)
+    assert "brenda_1.1.1.27.html.gz" in message
+    assert "enzyme.php?ecno=1.1.1.27" in message
+    assert "README.md" in message
+
+
+def test_a_recorded_brenda_page_still_answers_when_closed(network, monkeypatch):
+    import brenda_client
+
+    sent, _ = network
+    monkeypatch.setenv("CATERVA_BRENDA_RECORDED", str(RECORDED))
+    monkeypatch.setenv(http_retry.ONLY_ENV, "1")
+
+    html = brenda_client.fetch_brenda_html("2.7.1.1")
+
+    assert sent == []
+    assert "2.7.1.1" in html
 
 
 # ---------------------------------------------------------------------------

@@ -41,9 +41,34 @@ export default defineConfig({
     // no recording still goes live. scripts/record_http_fixtures.py lists
     // the payloads these tests send and re-records them.
     //
-    // Test configuration only. The product must never set either variable
-    // (Tests/test_recorded_env_is_test_only.py): a recorded answer served
-    // to a user would be presented as the database's current one.
+    // CATERVA_RECORDED_ONLY makes both of those fail CLOSED for this suite.
+    //
+    // Replay fails open by design -- a request with no recording goes live --
+    // and that is what let this suite reacquire a network dependency twice
+    // without anyone deciding to. A test file starts sending a payload nobody
+    // recorded, the suite keeps passing because the live answer agrees, and
+    // the dependency surfaces months later as a 60 s timeout on a head whose
+    // diff touched nothing the API server runs: five hexokinase tests on
+    // 2026-09-28, and `gapClassification`'s MAP-kinase refusal on 2026-12-27,
+    // both on a slow BRENDA and neither on a defect.
+    //
+    // With this set, a request that COULD have been recorded and was not
+    // raises in the runner, naming the file to record, instead of asking the
+    // network. It replays nothing extra and loosens no assertion: every
+    // recorded request is answered exactly as it was. What changes is when a
+    // new network dependency shows up -- on the day the payload is added, as
+    // a message about a file in Tests/, rather than on the day a database is
+    // slow. Where that message lands depends on the test: a value assertion
+    // fails, a refusal assertion still passes and carries the remedy in the
+    // refusal's stated reason (both measured; the README has the numbers).
+    // Either way the request stays off the network, which is the part that
+    // reddened the build. A request that may carry a credential is still
+    // asked live, because it cannot be recorded (Tests/http_retry.py,
+    // replay_key).
+    //
+    // Test configuration only. The product must never set any of the three
+    // variables (Tests/test_recorded_env_is_test_only.py): a recorded answer
+    // served to a user would be presented as the database's current one.
     //
     // CATERVA_SENTENCE_READER "off": resolveQuery reads an enzyme query with
     // compose's reader (src/lib/sentenceReader.ts, `python -m
@@ -57,6 +82,7 @@ export default defineConfig({
       CATERVA_SENTENCE_READER: "off",
       CATERVA_BRENDA_RECORDED: path.resolve(__dirname, "../../../Tests/fixtures/recorded"),
       CATERVA_HTTP_RECORDED: path.resolve(__dirname, "../../../Tests/fixtures/recorded/http"),
+      CATERVA_RECORDED_ONLY: "1",
     },
     clearMocks: true,
     restoreMocks: true,

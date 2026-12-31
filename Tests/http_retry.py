@@ -32,9 +32,11 @@ for a live API call but wasteful inside a unit test.
 Two test-only environment variables change where an answer comes from
 (see "Recorded answers" below and Tests/fixtures/recorded/README.md):
 ``CATERVA_HTTP_RECORDED`` replays recorded real responses, and
-``CATERVA_HTTP_RECORD`` writes live ones down. The product sets neither;
-Tests/test_recorded_env_is_test_only.py fails if anything outside test
-configuration does.
+``CATERVA_HTTP_RECORD`` writes live ones down. A third,
+``CATERVA_RECORDED_ONLY``, makes replay fail closed: a recordable request
+with no recording raises instead of reaching the network. The product sets
+none of them; Tests/test_recorded_env_is_test_only.py fails if anything
+outside test configuration does.
 """
 
 from __future__ import annotations
@@ -134,6 +136,52 @@ def clear_memo() -> None:
 # worse defect than any timeout.
 RECORDED_ENV = "CATERVA_HTTP_RECORDED"
 RECORD_ENV = "CATERVA_HTTP_RECORD"
+
+# "A recordable request with no recording must not reach the network."
+#
+# Replay fails OPEN by design: a request with no recording goes live, so a
+# new lookup is never a test failure about a missing file. That policy has
+# one cost, and the API server's tests paid it three times. A test file
+# starts sending a payload nobody recorded; the suite goes on passing,
+# because the live answer is the same answer; and the dependency is
+# invisible until the day BRENDA takes longer than the 60 s hang guard and
+# reddens three unrelated builds (Tests/fixtures/recorded/README.md records
+# the 2026-09-28 and 2026-12-27 rounds of exactly this).
+#
+# Setting this variable makes the same configuration fail CLOSED: a request
+# that COULD have been recorded and was not raises RecordingMissing here,
+# naming the request and the recorder, instead of going to the network. The
+# remedy then reaches whoever runs the suite on the day the payload is added
+# -- as a test failure where the test asserts a value, and as the refusal's
+# own stated reason where it asserts a refusal (measured; see
+# Tests/fixtures/recorded/README.md) -- rather than months later as a
+# timeout about a database.
+#
+# It changes nothing about which answers are replayed, and it loosens no
+# assertion: every recorded request is answered exactly as before. Two
+# requests still go live with it set, both deliberately:
+#
+#   - one that may carry a credential, which replay_key refuses to key
+#     (CREDENTIAL_WORDS, CREDENTIAL_FRAGMENTS, KEYED_HEADERS). A request
+#     carrying a key is a different request and must not be answered from a
+#     public file; a developer who runs the suite with NCBI_API_KEY set
+#     gets live NCBI calls here, as the README says they do.
+#   - one made by a client that does not come through retry_get at all.
+#     Nothing in the literature layer does; this is not a sandbox.
+#
+# Test configuration only, like the two above, and held to the same policy
+# by Tests/test_recorded_env_is_test_only.py.
+ONLY_ENV = "CATERVA_RECORDED_ONLY"
+
+
+class RecordingMissing(RuntimeError):
+    """A recordable GET had no recording while CATERVA_RECORDED_ONLY was set.
+
+    Raised instead of asking the network. Not an httpx error on purpose: a
+    caller that absorbs transport failures as "the database is down" would
+    turn a missing recording into a quiet wrong answer, and the point of the
+    variable is that the suite says which file to record.
+    """
 
 # A request that carries a credential is never written to disk and never
 # answered from a recording, so a key can neither leak into a committed file
@@ -446,6 +494,11 @@ def retry_get(
     live answer is written down. Neither ever applies to a request that
     may carry a credential (see replay_key: CREDENTIAL_WORDS,
     CREDENTIAL_FRAGMENTS and the KEYED_HEADERS allowlist).
+
+    With CATERVA_RECORDED_ONLY also set, a recordable request that has no
+    recording raises ``RecordingMissing`` rather than going live, so a test
+    suite cannot acquire a network dependency unnoticed. A credential-bearing
+    request still goes live: it is unrecordable by design.
     """
     key = _memo_key(url, kwargs)
     if key in _MEMO:
@@ -463,6 +516,20 @@ def retry_get(
             if len(_MEMO) < MEMO_MAX:
                 _MEMO[key] = replayed
             return replayed
+        if os.environ.get(ONLY_ENV) and os.environ.get(RECORDED_ENV):
+            raise RecordingMissing(
+                f"no recording for GET {url} "
+                # The key, not the raw kwargs: it is already sorted, already
+                # free of anything credential-shaped (the request would not
+                # be recordable otherwise) and already what the file is
+                # named after, so the message cannot disagree with the name.
+                f"{recorded_key.get('params')!r} in "
+                f"{os.environ[RECORDED_ENV]} (expected "
+                f"{recording_name(recorded_key)}), and {ONLY_ENV} is set, so it "
+                "was not asked live. This request is new: add the payload that "
+                "sends it to PAYLOADS in scripts/record_http_fixtures.py and run "
+                "that script, or see Tests/fixtures/recorded/README.md."
+            )
 
     refusal = _refusal_in_force(url)
     if refusal is not None:

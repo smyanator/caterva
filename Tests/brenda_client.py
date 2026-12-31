@@ -59,7 +59,7 @@ import enzyme_lookup
 from effector import Effector, extract_effectors
 from protein_variant import VariantVerdict, classify as classify_variant
 from assay_conditions import parse_assay_conditions
-from http_retry import retry_get
+from http_retry import ONLY_ENV, RecordingMissing, retry_get
 
 
 #: A value cell that is a range ("0.038 - 0.04").
@@ -233,6 +233,14 @@ def fetch_brenda_html(ec_number: str, timeout: float = 15) -> str:
     brenda_<ec>.html.gz, that recorded real page is returned instead (see
     Tests/fixtures/recorded/README.md). Only test configurations set it;
     an EC with no recording there is still fetched live.
+
+    Unless CATERVA_RECORDED_ONLY is set too, which makes the pair fail
+    closed: an EC with no recorded page raises RecordingMissing, naming the
+    file to record, instead of asking BRENDA. A test suite that starts
+    resolving a new EC then says so on the day it is added, rather than on
+    the day BRENDA is slow -- which is how five hexokinase tests failed
+    three CI runs on 2026-09-28, and one MAP-kinase test three more on
+    2026-12-27, each time on an outage and not on a defect.
     """
     import os
     recorded = os.environ.get("CATERVA_BRENDA_RECORDED")
@@ -244,6 +252,16 @@ def fetch_brenda_html(ec_number: str, timeout: float = 15) -> str:
             html = gzip.decompress(page.read_bytes()).decode("utf-8")
             _observed(ec_number, html, str(page))
             return html
+        if os.environ.get(ONLY_ENV):
+            raise RecordingMissing(
+                f"no recorded BRENDA page for EC {ec_number}: {page} does not "
+                f"exist, and {ONLY_ENV} is set, so BRENDA was not asked. This "
+                "EC is new to the suite. Record the page -- fetch "
+                f"{BRENDA_ENZYME_URL}?ecno={ec_number}, gzip it to that path, "
+                "and add its row to Tests/fixtures/recorded/README.md -- then "
+                "run scripts/record_http_fixtures.py for the requests that "
+                "follow it."
+            )
     r = retry_get(BRENDA_ENZYME_URL, params={"ecno": ec_number}, timeout=timeout)
     r.raise_for_status()
     _observed(ec_number, r.text, None)
