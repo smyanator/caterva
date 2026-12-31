@@ -20,34 +20,27 @@ right to make your mistake somewhere it does not count.
 
 ## Which repository gets the DOI
 
-**`enzyme-kinetics-attribution-error`, not `caterva`.**
+**`caterva`.** Archive the repository you already have, today.
 
-This is not arbitrary. `main.tex` now reads:
+This reverses what this guide said on its first draft, and the reversal is the
+point. I had suggested mirroring the project into a second repository named after
+the finding rather than the program, and `main.tex` cited that mirror as the
+paper's artifact. With the mirror not yet populated, that citation made a DOI
+impossible to mint without first doing a migration — so the Availability
+statement now points back at `caterva`, and the mirror is no longer on the
+critical path.
 
-> The data, labels, protocols, annotator prompts and analysis code for this
-> paper are at `https://github.com/smyanator/enzyme-kinetics-attribution-error`
-> … It carries the full commit history of the project repository,
-> `https://github.com/smyanator/caterva`, which remains the software's home.
+It is also the better answer on its own merits, which I underweighted. A mirror
+is a liability for a cited artifact: two repositories holding the same content
+diverge the moment either takes a commit, and the one carrying the DOI is then
+quietly not the one being developed. `caterva` has the history, the CI and the
+issues. The snapshot a DOI resolves to is frozen regardless of what the
+repository is called, so the name buys presentation and costs correctness.
 
-The DOI has to resolve to the artifact the Availability statement names. Mint it
-against `caterva` and a referee following your own citation lands somewhere the
-paper did not point them.
+If you still want the paper-named repository, make it after the DOI exists and
+treat it as a redirect, not as the citation.
 
-**So if the mirror is still empty, do that first** — the DOI cannot be minted
-against an empty repository, and there is nothing to archive:
-
-```bash
-git clone --mirror https://github.com/smyanator/caterva.git caterva-mirror
-```
-
-```bash
-cd caterva-mirror && git push --mirror https://github.com/smyanator/enzyme-kinetics-attribution-error.git
-```
-
-**Then make it public.** Zenodo cannot see a private repository, and a paper
-cannot cite one. This is the step people miss: the repository is created private
-by default, the Zenodo toggle list silently omits private repositories, and the
-symptom is "my repo isn't in the list" with no explanation.
+**`caterva` is already public**, so there is nothing to change before minting.
 
 ## The metadata is already written
 
@@ -86,7 +79,7 @@ tagging is not read.
    whole mechanism.
 3. Open `https://zenodo.org/account/settings/github/`. Your repositories are
    listed; hit **Sync** if the new one is missing, since the list caches.
-4. **Flip the toggle ON for `enzyme-kinetics-attribution-error`.**
+4. **Flip the toggle ON for `caterva`.**
 5. **Only now** create the release. Toggling after a release does not archive
    that release — Zenodo starts listening at the moment you flip the switch, and
    a release made before it is invisible. If you have already tagged, cut a new
@@ -98,8 +91,10 @@ tagging is not read.
    series — `paper-v1` reads unambiguously in a reference list, and leaves the
    `v0.7.x` line free to go on meaning the program.
 
-   Title it for the paper, not the program. Point the release notes at the
-   manuscript and say the labels are unadjudicated.
+   Title it for the paper, not the program -- the repository is named for the
+   program, so the release title is where a reader learns this snapshot is the
+   paper's archive. Point the release notes at the manuscript and say the labels
+   are unadjudicated.
 6. Publish the release. Zenodo picks it up in a minute or two; the badge and DOI
    appear on the same settings page. The archive is about 74 MB, which is well
    inside Zenodo's 50 GB limit, so it will not be refused for size.
