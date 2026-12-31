@@ -237,6 +237,25 @@ def third() -> None:
           f"which is {gt['d_by_paper'] * 100:.1f}\\%", "sabiork/disagreement rates")
     check(f"All {gt['disagreements']} disagreements run the same way", "sabiork/direction")
 
+    # --- The adjudication packet's PubMed coverage.
+    # This one was printed as "about nine in ten" and was really 77%. Nobody had
+    # counted it; it was an estimate that hardened into a figure. Counted here
+    # from the packet itself so it cannot drift again, because the number decides
+    # how much of the packet an adjudicator can actually check against a paper
+    # rather than against the commentary the labels already came from.
+    import csv as _csv
+    linked = total = 0
+    for _s in (1, 2, 3):
+        ws = HERE.parent / f"adjudication/packet/sample{_s}/worksheet.tsv"
+        for row in _csv.DictReader(ws.open(), delimiter="\t"):
+            total += 1
+            if row.get("pubmed_url", "").strip():
+                linked += 1
+    check(f"for {linked} of the {total}, the paper it came from and a PubMed link",
+          "adjudication/linked")
+    check(f"The {total - linked} without one can be read only against the same commentary",
+          "adjudication/unlinked")
+
     # --- The equivalence bound printed in the abstract and the Discussion.
     # The bound is the LOWEST lower end across the primary C-minus-rival intervals:
     # an advantage larger than that is not consistent with the sample that gave it.
