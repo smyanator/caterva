@@ -1,9 +1,13 @@
-# Submitting this paper
+# Submitting this paper to Computational Biology and Chemistry
 
-Written 2026-12-29, after the fourth referee pass. It is a checklist, not an
-endorsement: the first section is what still has to happen before a submission
-is honest, and nothing below should be read as saying the paper is ready. By
-its own protocol it is not, and the manuscript says so.
+Written 2026-12-29, revised 2026-12-31 after a fifth referee pass and retargeted
+at a named journal. It is a checklist, not an endorsement: the first section is
+what still has to happen before a submission is honest, and nothing below should
+be read as saying the paper is ready. By its own protocol it is not, and the
+manuscript says so.
+
+Any estimate of this paper's chances that you may have read alongside this guide
+is somebody's judgement, not a journal statistic, and is not repeated here.
 
 Everything here is checkable from the repository. Where a step needs a person
 rather than a command, it says so and says who.
@@ -18,7 +22,7 @@ every time, and so does the paper's own protocol
 
 ### 1.1 Expert adjudication of the labels — blocking
 
-Every rate in the paper is a rate of **commentary-labelled** attribution error.
+Every rate in the paper is a rate of **declared** attribution error.
 An AI annotator read each row's BRENDA commentary and judged whether it
 describes the natural, untagged enzyme in an ordinary assay. No biochemist has
 checked a single label against the paper the row came from. Until one has, the
@@ -144,135 +148,156 @@ this work was done on.
 
 ---
 
-## 2. Where to send it
+## 2. Where to send it: Computational Biology and Chemistry
 
-The paper is a negative, methodological result about retrieval from a
-biological database, with an unusual amount of protocol and deviation
-reporting. That shape fits some venues much better than others.
+**Target: _Computational Biology and Chemistry_ (Elsevier, ISSN 1476-9271), as a
+full-length article, by the subscription route at no charge.**
 
-| Venue | Fit | What it needs from you |
+Everything in this section about the journal came from indexed copies of the
+publisher's pages and from secondary records, not from the live site, which
+returned a CAPTCHA when checked on 2026-12-31. Crawl dates are given. **Confirm
+each starred item on the live Guide for Authors and on the submission screen
+before uploading** — they are the ones that would cost you a resubmission.
+
+| What | Value | Where it came from |
 |---|---|---|
-| **Bioinformatics** (OUP), Applications Note or Original Paper | Good: a tool plus a benchmark, methods-first readership | Abstract to 250 words; the software must be installable and documented (it is); Original Paper if the benchmark leads, Applications Note if the tool does |
-| **BMC Bioinformatics** | Good: no novelty requirement, tolerant of negative results and long methods | Structured abstract; the length here is not a problem |
-| **PLOS ONE** | Good: explicitly publishes negative and null results, judges soundness not importance | Data availability statement pointing at the Zenodo DOI |
-| **Database** (OUP) | Strong on topic: it exists for biological database quality | Frame as a database-quality audit; they will want adjudication done |
-| **GigaScience** / **Scientific Data** | Good if the benchmark is the contribution | Needs the labels released as a documented dataset with a schema |
-| **Nucleic Acids Research** | Poor: the Database issue is for resources, not audits of them | — |
-| **Nature Catalysis / Nature Methods** | Poor: not a methodological advance of that size, and the result is null | — |
-| **bioRxiv** first | Recommended regardless | Nothing; do this once 1.1–1.3 are done |
+| Route and cost | Subscription, **$0** to the author\* | Publisher Insights, crawl 2026-05-04 |
+| Acceptance rate | 8–9%, journal-wide, definition unpublished | Elsevier catalogue index, crawl 2026-11/12 |
+| First decision | ~6 days | Publisher Insights, crawl 2026-05-04 |
+| To acceptance | ~84 days publisher; 84–94 days accepted-only medians | Publisher + secondary, Dec 2026 |
+| Impact factor | 3.4 (2025); CiteScore 5.2 (2025) | Elsevier catalogue, Scopus source page |
+| Indexing | Scopus, MEDLINE, SCIE | Lists checked 2026-12-25 |
+| Editors-in-Chief | Qin Ma (Ohio State), Donald Hamelberg (Georgia State) | OSU lab news 2025-06-19 |
 
-Recommendation: **bioRxiv immediately after adjudication, then Bioinformatics
-as an Original Paper, with BMC Bioinformatics as the fallback.** Do not try a
-Nature-family journal; the paper's value is its honesty and its benchmark, and
-neither is what those venues select for.
+A ~6-day median first decision means most rejections are desk rejections. The
+editor's read is the gate, not the referees'.
 
-A note on authorship you should settle before submitting: a single-author
-manuscript whose software, analysis code, draft and labels were all produced by
-an AI assistant under your direction will draw questions, and the `Use of AI
-tools` section invites them openly. That is the right call. Be ready to say, in
-a cover letter, exactly which numbers a human verified by hand and how. Right
-now the honest answer is: the protocol decisions, the sampling rules and the
-reading of the primary outcome; not the labels.
+### Why this journal, and why the framing had to change
 
----
+CBAC publishes benchmarking and methods-evaluation work — a 2025 comparison of
+eight optimisers in message-passing neural networks, with no new model, is the
+closest precedent for a paper whose result is "the complicated thing bought
+nothing". It also publishes enzyme-kinetics work built on BRENDA and SABIO-RK
+(PreTKcat, 2025). What it has **not** recently published is a database-audit
+paper, so the cover letter has to do the work of justifying the genre.
 
-## 3. Journal-ready abstract, 356 words
+Its scope statement warns that "premature modeling exercises without additional
+biological insights will not be considered". That sentence is the nearest thing
+in the journal's own words to this paper's main risk, and it is why the
+annotation limitation has to be visible rather than buried.
 
-The manuscript's own abstract runs long on purpose (593 words) — it carries the
-estimand caveat, the convention reversal and the lower-bound finding, which
-referees asked to see there. Where a journal caps it, use this, which fits the
-350-word structured limit most of the target venues set:
+### The three things an editor can desk-reject this on
 
-For a 250-word cap, cut in this order, which drops no number the paper's claims
-rest on: the bootstrap interval, then the ascending-row-order sentence, then the
-clause naming what SABIO-RK is. Do not cut the sentence saying every rate is a
-lower bound; that is the one a referee will otherwise find for you.
+1. **No human gold standard for the labels.** Section 1.1 above. This is the
+   one a careful editor will see from the abstract alone.
+2. **Reading as a software evaluation.** Fixed: the title, abstract and
+   highlights now lead with the error mechanics and name no product. The
+   resolver appears as one of four policies compared, which is what it is.
+3. **No demonstrated downstream consequence.** The paper measures what a
+   returned row *describes*, not what a wrong row does to a model. Section 7's
+   value-spread result (taking the median survivor raises the constant about
+   threefold) is the closest thing to it and should be pointed at in the cover
+   letter, but it is not a flux analysis and should not be called one.
 
-> **Background.** Programs that fill kinetic models from BRENDA can return a
-> constant measured on a mutant, a tagged construct or an altered preparation
-> as if it described the unmodified enzyme. How often a lookup returns such a
-> row is not well documented, and how often the commentary fails to say so is
-> less documented still.
->
-> **Methods.** Three samples of enzymes, each drawn by a rule fixed before any
-> page was fetched (382 answerable queries on 39 enzymes, then 800 and 791 on
-> 80 each, the last two registered in advance), were put to an exact
-> organism-and-compound filter, to keyword filters on the row commentary, and
-> to a rule-based resolver that reads the commentary and either returns a row
-> or refuses. The outcome is whether a returned row was labelled as describing
-> other than the natural, untagged enzyme in an ordinary assay. AI
-> annotators made those labels from the same commentary the filters read, and
-> no expert has checked them against the source papers; to bound what the
-> commentary does not declare, they were also scored against SABIO-RK, which
-> curates the same literature by hand and records the enzyme's form as a field.
->
-> **Results.** The exact filter returned such a row in 43 of 382 first-sample
-> answers (11.3%; enzyme-cluster bootstrap 95% interval 6.9–16.3). A
-> four-word commentary filter
-> left 16 of 376 (4.3%), against the resolver's 17 of 368 (4.6%). The resolver
-> showed no advantage over that filter in any of the three samples, and on the
-> second it was wrong more often than a longer one. Because BRENDA lists
-> matching rows in ascending order, a filter returns the smallest surviving
-> value. On the 43 rows whose source paper SABIO-RK also curated, the two hand
-> curations disagree on 11, every disagreement one way: the commentary declares
-> nothing while SABIO-RK records a tag or a mutation.
->
-> **Conclusions.** Reading the commentary accounts for the whole measured gain,
-> but every rate is a lower bound: the commentary has a floor beneath it that
-> careful reading does not reach. Because that omission is invisible to every
-> policy equally, the comparison between them stands. Adjudication against the
-> source papers is the next step.
+A fourth, lower risk: novelty against the misannotation literature. The paper
+positions itself against that work in Section 2; keep that positioning, because
+without it this reads as rediscovering Schnoes et al.
 
 ---
 
-## 4. Cover letter, with the weaknesses stated
+## 3. The abstract and the highlights
 
-Do not hide the three things a referee will find anyway. Say them first.
+The manuscript's abstract is now **250 words**, unstructured, which is the limit
+the secondary records give for this journal.\* It leads with the error mechanics
+and carries the lower-bound finding. No separate cut-down version is needed.
 
-> Dear Editor,
+If a venue allows a longer abstract, the fuller version — which also carries the
+convention reversal and the point mass at zero — is recoverable from the Results
+section; do not re-expand it for CBAC.
+
+**Highlights** are in `paper/manuscript/HIGHLIGHTS.txt`, five lines, each within
+Elsevier's 85-character limit, verified by `Tests/test_highlights.py`, which also
+fails if a highlight starts claiming an advantage the data do not support:
+
+```
+Naive BRENDA lookup misattributes 11-15% of enzyme-kinetics records
+Attribution error exceeds 33% when a query returns several candidate rows
+A four-word commentary filter matches a 14-rule engine (4.3% vs 4.6%)
+Adding tag and fusion words to that filter cuts the error to 1.1-2.0%
+25.6% of apparently clean rows concealed a mutation or tag (SABIO-RK)
+```
+
+**Graphical abstract:** encouraged, and Elsevier's 2026 policy forbids making one
+with general-purpose generative AI. This repository therefore does not contain
+one, and will not generate one. Figure 3 (refusals and error classes) or the
+query-to-decision flow is the natural basis if you want to draw one yourself.\*
+
+---
+
+## 4. Cover letter
+
+Address it **"Dear Editors"**. Do not address either Editor-in-Chief by name as
+though the paper had been assigned to them.
+
+Write it for a bioinformatician rather than an enzymologist: lead with the
+lookup error rates and what they mean for anyone filling a kinetic model, and
+define BRENDA and SABIO-RK in a clause each.
+
+> Dear Editors,
 >
-> I submit "Declared attribution errors in BRENDA lookups of enzyme kinetic
-> constants" for consideration as an Original Paper.
+> I submit "Attribution error in automated enzyme-kinetics database lookups"
+> for consideration as a full-length article.
 >
-> The paper reports a base rate and a negative result. An exact
-> organism-and-compound lookup of BRENDA returned a row describing a mutant, a
-> tagged construct or an altered preparation in about one answer in nine, and in
-> about a third of queries where several rows matched, reproduced across three
-> independent samples of enzymes. Filtering the row commentary on four words
-> removes most of those rows. A rule-based resolver I wrote, with fourteen
-> ranked rules, showed no measurable advantage over that filter in any of the
-> three samples, and in one sample it was worse. I report that result because
-> it is the result.
+> Programs that fill kinetic models automatically from BRENDA, the standard
+> repository of enzyme kinetic constants, can return a constant that was
+> measured on a mutant, a tagged construct or an altered preparation as though
+> it described the unmodified enzyme. Across 1,973 answerable queries on 199
+> enzymes, drawn in three samples by rules fixed before any page was fetched,
+> an exact organism-and-compound lookup returned such a row in 11.3%, 14.6% and
+> 13.15% of queries, and in over a third of the queries where several rows
+> matched. The information needed to avoid most of them is sitting in the row's
+> free-text commentary: a four-word keyword filter on that field cut the rate
+> to 4.3%, and adding tag and fusion words took it to 1.1–2.0%.
+>
+> The paper's second result is a negative one, and I report it because it is the
+> result. A rule-based resolver I wrote, with fourteen ranked rules, showed no
+> advantage over the four-word filter in any of the three samples; on the second
+> it was worse than the longer filter by an interval excluding zero. No sample
+> was sized to show equivalence and no margin was fixed in advance, so the paper
+> states the bound instead: the most favourable interval still caps any
+> advantage at 2.25 percentage points. Complexity bought nothing detectable.
 >
 > One finding cuts against my own numbers and I would rather state it here than
 > have a referee find it. The labels and the policies read the same commentary,
-> so a modification the commentary never mentions is invisible to both. To
-> bound that, I scored the labels against SABIO-RK, which curates the same
-> primary literature by hand and records the form of the enzyme as a field. On
-> the 43 rows whose source paper both databases curated, the two curations
-> disagree on 11, and every disagreement runs one way: the commentary declares
-> nothing while SABIO-RK records a tag or a mutation. Every rate in the paper
-> is therefore a lower bound, and the title, abstract and Limitations say so.
-> The omission is invisible to every policy equally, so the comparison between
-> them stands; if anything it strengthens the case for refusing on a bare
-> commentary.
+> so a modification the commentary never mentions is invisible to both. I
+> therefore scored the labels against SABIO-RK, which curates the same primary
+> literature by hand and records the enzyme's form as a field. On the 43 rows
+> whose source paper both databases curated, the two curations disagree on 11,
+> every disagreement one way: the commentary declares nothing while SABIO-RK
+> records a tag or a mutation. Every rate in the paper is therefore a lower
+> bound, and the title, abstract and Limitations say so. Because the omission is
+> invisible to every policy equally, the comparison between them stands.
 >
-> Two further limitations are central rather than peripheral, and the
-> manuscript treats them that way. First, the labels are AI-made and no
-> biochemist has read them against the source papers; the rows that decide each
-> score are listed in the repository for adjudication, together with a revision
-> rule fixed before any row was read that says what each possible outcome
-> obliges me to do. Second, the outcome judges what a returned row describes,
-> not whether its number is right: because BRENDA lists matching rows in
-> ascending order a filter returns the smallest surviving constant, which is a
-> threefold bias in the value. An earlier draft of Section 7 also claimed the
-> filters' good attribution score rested partly on that row order; a
-> permutation control I then ran shows that was wrong on magnitude, and the
-> section now reports the correction.
+> Two limitations remain central, and the manuscript treats them that way.
+> First, the labels are AI annotations and no biochemist has read them against
+> the source papers; the rows that decide each score are listed in the
+> repository for adjudication, with a revision rule fixed before any row was
+> read that says what each possible outcome obliges me to do. Second, the
+> outcome judges what a returned row describes, not whether its number is right:
+> because BRENDA lists matching rows in ascending order, a filter returns the
+> smallest surviving constant, a roughly threefold bias in the value that
+> Section 7 quantifies. That is a value-selection analysis, not a flux analysis,
+> and I do not claim otherwise.
 >
-> All data, code, protocols, labels and a full list of protocol deviations are
-> in the repository cited in Availability. Every number printed in the paper is
-> checked against its source file by a script included there.
+> All data, code, protocols, labels, prompts and a full list of protocol
+> deviations are in the repository cited in Availability, archived at the DOI
+> given there. Every number printed in the paper is checked against its source
+> file by a script included with it. AI use in both the research and the writing
+> is declared in the manuscript, and the annotators are described reproducibly
+> in Methods. There is no funding to declare, the work is not under
+> consideration elsewhere, and I have selected the subscription route.
+>
+> Yours faithfully,
 
 ---
 
@@ -292,48 +317,85 @@ cd paper/manuscript && latexmk -pdf main.tex && grep -c Overfull main.log
 make guards
 ```
 
-- [x] 1.1a the revision rule fixed in advance (`paper/adjudication/REVISION_RULE.md`)
-- [ ] 1.1 expert adjudication done (`paper/adjudication/`), and the Limitations
-      bullet rewritten to match. Partly answered already: an independent hand
-      curation (SABIO-RK) now bounds the undeclared part on 43 rows, which is
-      what Section 5.4 reports. It does not replace a biochemist reading the
-      source papers, because it checks only the enzyme's form, not whether the
+**Blocking, and nobody else can do them:**
+
+- [ ] 1.1 expert adjudication of the labels, and the Limitations bullet
+      rewritten to match. Partly answered: the SABIO-RK curation bounds the
+      undeclared part, but it checks only the enzyme's form, never whether the
       number is right.
-- [x] 1.1b the undeclared part bounded against an independent curation
-      (`paper/results/ground_truth_sabiork.json`, Section 5.4)
-- [x] 1.2a annotator provenance recorded, bar the model identifier
-      (`paper/results/model_provenance.json`)
-- [ ] 1.2 `annotator_model` filled in by the author --- only they know it
+- [ ] 1.2 `annotator_model` filled in — only the author knows it
 - [ ] 1.3 Zenodo DOI minted and cited in Availability
-- [x] 1.4 related work retrieved and Section 2 rewritten (13 of 24 in full; the
-      residue stated in the section itself)
-- [x] abstract cut to the venue's limit — Section 3 above carries a 356-word
-      version for a 350-word cap, and says what to cut for 250
-- [x] `make_numbers.py` reports 0 not-found entries (243 figures checked, 29
-      by eye; verified by mutating a printed figure and seeing the check fail)
-- [x] `main.log` reports 0 Overfull boxes — one of these clipped a whole table
-      column, undetected, through three referee passes
 - [ ] ORCID registered and added to the title block
-- [ ] every figure legible at print size, and Figures 1–3 captioned with the
-      sample and the resolver version they depict — the captions name the run
-      and the query count; legibility on the printed page still wants a human
-      eye, which is why this stays open
-- [x] cover letter leads with the finding that cuts against the paper's own
-      numbers, then names the two remaining central limitations
-- [ ] `paper/manuscript/RESPONSE_TO_REFEREES.md` brought forward as the basis
-      of the response letter
-- [ ] title shortened if the venue caps it — the full title is 266 characters,
-      which some submission forms refuse. A short form that keeps the finding:
-      “Declared attribution errors in BRENDA kinetic-constant lookups are a
-      lower bound: a commentary keyword filter removes most, a rule-based
-      resolver adds no measurable advantage” (178 characters)
+
+**Done, each verified by a command rather than by memory:**
+
+- [x] 1.1b undeclared part bounded against an independent curation
+      (`paper/results/ground_truth_sabiork.json`, Section 5.4)
+- [x] 1.2a annotator provenance recorded bar the model identifier
+- [x] 1.4 related work retrieved and Section 2 rewritten (13 of 24 in full)
+- [x] abstract 250 words, unstructured, leads with the error mechanics
+- [x] keywords, 7 of them, after the abstract
+- [x] highlights, 5 lines, each ≤85 characters (`Tests/test_highlights.py`)
+- [x] title names no product and leads with the finding (206 characters)
+- [x] AI declared twice: reproducibly in Methods, and in Elsevier's
+      named declaration immediately before References
+- [x] no figure generated by AI; all drawn from data by named scripts
+- [x] numbered sections; author–date references, alphabetical (`plainnat`)
+- [x] 28 references, under the 50 some secondary records give as the limit
+- [x] `make_numbers.py` reports 0 not-found entries (245 figures, 29 by eye)
+- [x] `main.log` reports 0 Overfull boxes
+- [x] every % in the text carries its n/N
+- [x] cover letter leads with the finding that cuts against the paper
+
+**At the submission screen, because the index could not settle them:**
+
+- [ ] article type list — submit as a full-length article, not a short
+      communication, unless the live guide offers one
+- [ ] highlights and graphical-abstract requirement as the live guide states it
+- [ ] reference limit (secondary records conflict: 50, or none)
+- [ ] anonymised or single-anonymised review — matters if you post a preprint
+- [ ] **select Subscription, never Open Access, at every prompt; confirm $0 on
+      screen and screenshot it**
+- [ ] colour figures: choose colour online only, if asked
+
+**If time allows:**
+
+- [ ] 4–6 suggested reviewers with institutional emails verified from their own
+      pages, drawn from BRENDA/SABIO-RK curation, kinetics-ML datasets
+      (SKiD, DLKcat, CatPred) and biocuration; exclude anyone who reviewed this
+- [ ] preprint on bioRxiv, disclosed in the cover letter with its DOI
+- [ ] a downstream sensitivity analysis — swap naive versus filtered parameters
+      in two or three published models and report the spread. This is the one
+      addition that would need new computation, and it is why item 3 in the
+      desk-risk list stays open
+
+---
 
 ## 6. What to expect
 
-A fair referee will ask for adjudication and will be right to. Expect major
-revision at the venues in the good-fit rows, and expect the first round to
-focus almost entirely on the ground truth rather than on the statistics, which
-four passes have now worked over. The statistics most likely to draw a comment
-are the enzyme-cluster bootstrap's point mass at zero (Section 5.7, with the
-arithmetic) and the absence of a pre-specified equivalence margin, which the
-paper acknowledges and does not paper over.
+Most rejections at this journal are desk rejections, so the abstract and the
+first page carry almost all of the risk. A fair referee will ask for
+adjudication and will be right to; expect the first round to be about the
+ground truth rather than the statistics, which five passes have now worked over.
+
+The statistics most likely to draw a comment are the enzyme-cluster bootstrap's
+point mass at zero (Section 5.7, with the arithmetic) and the absence of a
+pre-specified equivalence margin. The paper acknowledges both and now states
+the bound the intervals do support instead of leaning on a non-significant
+test, which is the correct repair and should be said plainly if asked.
+
+### If CBAC rejects it
+
+All of these are Elsevier subscription titles with a $0 route; the APCs are
+listed only so you can recognise and refuse them.
+
+| Journal | What it would need | OA APC, for reference |
+|---|---|---|
+| Journal of Biomedical Informatics | Reframe as informatics methodology; harder, clinical centre of gravity | ~$3,550 |
+| Computer Methods and Programs in Biomedicine | Biomedical framing; slower | ~$3,320 |
+| BioSystems | Must link to biological organisation, not purely computational | ~$3,010 |
+| Journal of Theoretical Biology / Mathematical Biosciences | A stronger theoretical treatment of attribution error | ~$2,580 / ~$2,590 |
+
+Avoid *Methods*: its scope wants an experimental component. On rejection
+Elsevier may offer a transfer — check each suggested target is hybrid before
+accepting, since some are fully open access with a mandatory APC.
