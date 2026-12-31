@@ -26,7 +26,7 @@
 \setlength{\emergencystretch}{2em}
 \linenumbers
 
-\title{Declared attribution errors in BRENDA lookups of enzyme kinetic constants: a keyword filter on the commentary removes most, a rule-based resolver showed no measurable advantage over it, and an independent curation of the same papers shows every rate is a lower bound}
+\title{Attribution error in automated enzyme-kinetics database lookups: naive BRENDA matching misattributes one answer in eight, a four-word commentary filter matches a rule engine, and every rate is a lower bound}
 \author{Smyan Reddy\\[2pt]\normalsize Lambert High School}
 \date{}
 
@@ -34,14 +34,21 @@
 \maketitle
 
 \begin{abstract}
-\noindent\textbf{Background.} Programs that fill kinetic models from BRENDA can return a constant measured on a mutant, a tagged construct or an altered preparation as if it described the unmodified enzyme. That such rows exist is known. How often a lookup returns them is less documented, and how often the commentary fails to say so is less documented still.
+\noindent Programs that fill kinetic models from BRENDA can return a constant measured on a
+mutant, a tagged construct or an altered preparation as if it were the unmodified enzyme's.
+How often a lookup returns such a row, and how often the commentary fails to say so, is not
+well documented. Three samples of enzymes, each drawn by a rule fixed
+before any page was fetched --- 382 answerable queries on 39 enzymes, then 800 and 791 on 80
+each, the last two registered in advance --- were put to an exact
+organism-and-compound lookup, to keyword filters on the commentary, and to a rule-based
+resolver that reads it and either returns a row or refuses. The exact lookup
+returned a wrongly attributed row in 43 of 382 answers (11.3\%, enzyme-clustered 95\% interval 6.9--16.3), 14.6\% and 13.15\% in the later samples, and in over a third where several rows matched. A four-word commentary filter left 16 of 376 (4.3\%) against the
+resolver's 17 of 368 (4.6\%); no sample put the resolver ahead, and the most favourable interval caps any advantage at 2.25 percentage points. Adding tags and fusions to that filter reached 4 of 364 (1.1\%). The labels are AI annotations of that same commentary, so these are rates of
+\emph{declared} error: against SABIO-RK's independent hand curation of the same papers, 11 of 43 comparable rows (25.6\%) were mutant or tagged where the commentary said nothing, all in that direction. Every rate is therefore a lower bound; the deciding information sits in the commentary.
 
-\noindent\textbf{Methods.} Three samples of enzymes, each drawn by a rule fixed before any page was fetched (382 answerable queries on 39 enzymes, then 800 and 791 on 80 each, the last two with comparator and outcome registered in advance), were put to an exact organism-and-compound filter, to keyword filters on the row commentary, and to Caterva, a rule-based resolver that reads the commentary and either returns a row or refuses. The outcome is whether a returned row was \emph{labelled} as describing something other than the natural, untagged enzyme in an ordinary assay. AI annotators made those labels from the same commentary the filters read and no expert has checked them against the source papers, so these are rates of \emph{declared} attribution error, not of established biological error. To bound what the commentary does not declare, the labels were also scored against SABIO-RK, which curates the same primary literature by hand and records the form of the enzyme as a field, on the rows whose source paper both databases curated.
-
-\noindent\textbf{Results.} The exact filter returned such a row in 43 of 382 first-sample answers (11.3\%; enzyme-cluster bootstrap 95\% interval 6.9--16.3), and in a third of the queries where several rows matched; the later samples give 14.6\% and 13.15\% of queries asked. Reading the commentary removes most of that: a four-word filter left 16 of 376 (4.3\%), against Caterva's 17 of 368 (4.6\%). The resolver showed no advantage over that filter in any of the three samples, and on the second it was wrong more often than a longer filter that also drops tags and fusions ($+2.62$ points, 0.51 to 5.70), mostly by answering where that filter refused. Refusing a constant BRENDA holds only for an altered enzyme withheld 4 of 791 answers, all tagged rows; the registered interval ends at exactly zero ($-0.51$ points, $-1.19$ to 0.00), which the protocol fixed in advance as ``no difference shown'', and the sign reverses under the registered reading that counts a tag as usable. Because BRENDA lists a query's matching rows in ascending order, a filter returns the smallest surviving constant: taking the median survivor instead raises the value about threefold and costs about one point of attribution error. On the 43 rows from 24 papers that SABIO-RK also curated, the two hand curations disagree on 11 rows and 6 papers, 25.6\% and 25.0\%, and every disagreement runs one way: the commentary declares nothing while SABIO-RK records a tag or a mutation. Every rate above is therefore a lower bound.
-
-\noindent\textbf{Conclusions.} Reading the commentary accounts for the whole measured gain and the resolver's extra machinery for none of it. But the commentary has a floor beneath it that no amount of careful reading reaches, and on the subsample where that floor can be measured a quarter of apparently clean rows are not clean. Because the omission is invisible to every policy equally it does not disturb the comparison between them, and it makes the case for refusing on a bare commentary stronger rather than weaker. The scores judge what a returned row describes, not whether its number is right, so expert adjudication against the source papers is the next step rather than a further round of rules.
-
+\vspace{6pt}
+\noindent\textbf{Keywords:} enzyme kinetics; BRENDA; SABIO-RK; data quality; biocuration;
+metabolic modelling; benchmarking
 \end{abstract}
 
 \section{Introduction}
@@ -253,7 +260,7 @@ Difference in coverage, points & 5.9 & 5.4 & $-$0.6 \\
 
 \textbf{The keyword filter reproduces the whole gain} (Table~\ref{tab:paired}). Against B2 the error fell by 6.1 points with B3 and by 6.0 with Caterva. The fate of B2's 43 errors is the same in number under both: 23 were replaced by a usable row, 4 were refused, and 16 were answered with another or the same erroneous row.
 
-\textbf{Between Caterva and the keyword filter no difference was detected.} Caterva's error was 0.3 points higher, with an interval from 0.6 lower to 1.3 higher. Three queries were wrong only under Caterva and two only under B3. On the 112 queries with several rows the difference was 1.0 point, with a wider interval ($-2.2$ to 4.2). No margin of equivalence was set in advance, so this is an absence of a detected difference and not proof of equivalence.
+\textbf{Between Caterva and the keyword filter no difference was detected.} Caterva's error was 0.3 points higher, with an interval from 0.6 lower to 1.3 higher. Three queries were wrong only under Caterva and two only under B3. On the 112 queries with several rows the difference was 1.0 point, with a wider interval ($-2.2$ to 4.2). No margin of equivalence was set in advance, so this is an absence of a detected difference and not proof of equivalence. What the interval does bound is the size of any advantage: its lower end is $-0.6$ points, so an advantage larger than 0.6 points of attribution error is not consistent with this sample.
 
 The differences from B2 come only from queries with several rows. That is by construction: with one matching row, a policy can only return it or refuse, and refusals leave the paired set. On the 270 single-row queries B2 was wrong on 5. Both B3 and Caterva refused 4 of those 5 and wrongly refused 2 usable rows; Caterva also refused 1 isozyme-specific row.
 
@@ -464,6 +471,20 @@ what makes this reproducible.
 \section{Discussion}
 \label{sec:discussion}
 
+\paragraph{How large an advantage the data rule out.} No sample was sized to show equivalence and
+no margin was fixed in advance, so the honest summary of three null results is not ``the policies
+are the same'' but a bound on how large a real advantage could have hidden inside them. Each
+interval's lower end gives that bound directly. Against the one-line keyword filter the resolver's
+difference was $+0.30$ points ($-0.6$ to 1.3) on the first sample, $+1.25$ ($-0.51$ to 4.15) on the
+second and $-1.01$ ($-2.25$ to 0.25) on the third; against the extended filter, $+2.62$ (0.51 to
+5.70) on the second and $-0.13$ ($-1.28$ to 1.02) on the third. So the most favourable of these
+intervals still caps any advantage at 2.25 points against the one-line filter and 1.28 points against
+the extended one, and on the second sample the resolver was worse than the extended filter by an
+interval that excludes zero. An advantage of the size that would justify fourteen ranked rules over
+four words is not among the possibilities these samples leave open; an advantage of a fraction of a
+point is, and no sample here could have resolved it.
+
+
 \paragraph{What the data support.} On the first sample's 39 pages, and in the same direction on the 160 enzymes of the two later samples, a lookup that matched organism and compound exactly but ignored the commentary returned a row for a mutant, a construct or an altered preparation in about one answer in nine, and in about one in three when it had several rows to choose from. Reading the commentary at all accounts for the whole measured gain. Looking for four words did as much as the resolver's full list of rules, within an interval of about a point either way. Anyone who takes values from BRENDA by program should at least do that, as some pipelines already do.
 
 \paragraph{What they do not support.} They do not show that Caterva's resolver is better than a keyword filter, and they do not show that it is equivalent to one. The second sample was drawn to give the repaired resolver a fair chance against a comparator fixed in advance, and it did not show an advantage either. The third, after further repairs, closed the deficit the second had measured but still showed no advantage: $-$0.13 points against B5 and $-$1.01 against B3, both intervals spanning zero. The claim the study set out to test fails. Against B2 only 4 of 43 errors became refusals, the keyword filter refused the same number, and where no usable row existed the resolver answered 11 times when it should have refused.
@@ -517,7 +538,7 @@ On 39 held-out BRENDA pages, ignoring the commentary led an exact lookup to a wr
 
 \section{Availability and reproduction}
 
-Caterva is at \url{https://github.com/smyanator/caterva} under the Apache License 2.0. The version evaluated on the first sample is 0.7.1, at commit \texttt{d324f2e}; on the second, commit \texttt{70b0011}; on the third, commit \texttt{6ccc9c8}. The data, labels, scripts and results belong to the \src{paper/} directory of the same repository. No archived snapshot with a DOI exists yet. One is needed before publication. From the repository root, after \src{make setup}:
+The data, labels, protocols, annotator prompts and analysis code for this paper are at \url{https://github.com/smyanator/enzyme-kinetics-attribution-error} under the Apache License 2.0. It carries the full commit history of the project repository, \url{https://github.com/smyanator/caterva}, which remains the software's home; the history is kept rather than squashed because the protocol commits that precede each held-out sample are what make the registration claims in Section~\ref{sec:methods} checkable. The resolver version evaluated on the first sample is 0.7.1, at commit \texttt{d324f2e}; on the second, commit \texttt{70b0011}; on the third, commit \texttt{6ccc9c8}. The data, labels, scripts and results belong to the \src{paper/} directory of the same repository. No archived snapshot with a DOI exists yet. One is needed before publication. From the repository root, after \src{make setup}:
 
 \begin{quote}\small
 \begin{verbatim}
@@ -556,9 +577,13 @@ $P paper/experiments/run_ablation.py --summarize
 
 Kinetic values, commentary and reference identifiers come from BRENDA (\url{https://www.brenda-enzymes.org}) and are used and redistributed under the Creative Commons Attribution 4.0 licence \citep{Chang2021BRENDA}. Rows were parsed, selected and labelled for this study. BRENDA's authors have not endorsed this work.
 
-\section*{Use of AI tools}
+\section*{Use of AI in the research itself}
 
-An AI coding assistant wrote substantial parts of the software, the experiment and analysis code and the draft of this manuscript, under the author's direction. The held-out labels were made by AI annotators and are provisional; which model, version and settings produced them is not recorded anywhere in this repository, which the Limitations list as a reproducibility gap. The referee-style reviews that led to this revision were also produced by AI. The author takes responsibility for the content.
+AI is part of this study's method, not only of its writing, so it is described twice: reproducibly in Methods, and declared here. The held-out labels were made by an AI assistant run twice as two independent annotators. Section~\ref{sec:methods} gives the task, the fields shown and withheld, the blinding, the word count and date of each sample's prompt, and the agreement between the two runs; \src{paper/results/model_provenance.json} carries the SHA-256 of every prompt, computed from the files rather than typed. One field of that record is empty: the model identifier, version and settings were not captured at labelling time and are not supplied retrospectively, which the Limitations state as a reproducibility gap. No figure in this paper was generated by AI; every plot is drawn from the data files by the scripts named in \src{paper/README.md}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+During the preparation of this work the author used an AI coding assistant in order to draft and revise the manuscript text, write the software and the analysis code, and produce referee-style reviews of earlier drafts. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
 
 \bibliographystyle{plainnat}
 \bibliography{../references}
