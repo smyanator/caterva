@@ -1,0 +1,5 @@
+Naive BRENDA lookup misattributes 11-15% of enzyme-kinetics records
+Attribution error exceeds 33% when a query returns several candidate rows
+A four-word commentary filter matches a 14-rule engine (4.3% vs 4.6%)
+Adding tag and fusion words to that filter cuts the error to 1.1-2.0%
+25.6% of apparently clean rows concealed a mutation or tag (SABIO-RK)

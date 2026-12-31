@@ -355,7 +355,7 @@ export const TEST_SUITES: TestSuite[] = [
     files: [
       {
         file:
-          "119 test files -- BRENDA/KEGG parsing, table scoping, " +
+          "120 test files -- BRENDA/KEGG parsing, table scoping, " +
           "organism resolution, citation formatting, fallback logic, and " +
           "the `cite` command that puts a measured constant and its " +
           "reference in front of a reader",
@@ -597,18 +597,19 @@ export const TEST_SUITES: TestSuite[] = [
         // of the manuscript (its first version wrote every table caption and
         // no table rows).
         //
-        // And once more with the fail-closed replay switch: 2310 tests, 2310
-        // passed, 0 skipped, 0 failed, 364 s. The seven more hold the opt-in
-        // that stops the api-server suite reaching a database for an answer
-        // nobody recorded, instead of letting it do so and go red when that
-        // database is slow (Tests/fixtures/recorded/README.md, "Failing
-        // closed"). The variable is not named here on purpose: a product
-        // source that names one fails the guard that keeps the recorded-answer
-        // switches inside test configuration.
-        passed: 2310,
+        // And once more with the fail-closed replay switch, measured on the
+        // merged tree: 2315 tests, 2315 passed, 0 skipped, 0 failed, 318 s.
+        // The seven more hold the opt-in that stops the api-server suite
+        // reaching a database for an answer nobody recorded, instead of
+        // letting it do so and go red when that database is slow
+        // (Tests/fixtures/recorded/README.md, "Failing closed"). The
+        // variable is not named here on purpose: a product source that names
+        // one fails the guard that keeps the recorded-answer switches inside
+        // test configuration.
+        passed: 2315,
         skipped: 0,
         failed: 0,
-        collected: 2310,
+        collected: 2315,
       },
     ],
   },

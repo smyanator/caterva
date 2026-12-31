@@ -236,11 +236,23 @@ def third() -> None:
           f"{gt['d'] * 100:.1f}\\%, and on {gt['papers_disagreeing']} of the {gt['papers_compared']} papers,\n"
           f"which is {gt['d_by_paper'] * 100:.1f}\\%", "sabiork/disagreement rates")
     check(f"All {gt['disagreements']} disagreements run the same way", "sabiork/direction")
+
+    # --- The equivalence bound printed in the abstract and the Discussion.
+    # The bound is the LOWEST lower end across the primary C-minus-rival intervals:
+    # an advantage larger than that is not consistent with the sample that gave it.
+    # Computed here rather than typed, so a re-run of either benchmark moves it.
+    s2 = json.loads((HERE.parent / "heldout2/summary.json").read_text())["analyses"]["primary: annotator A"]
+    s3 = json.loads((HERE.parent / "heldout3/summary.json").read_text())["analyses"]["primary: annotator A"]
+    b3_lows = [-0.6, s2["C_minus_B3"]["wrong_per_query_95"][0], s3["C_minus_B3"]["wrong_per_query_95"][0]]
+    b5_lows = [s2["C_minus_B5"]["wrong_per_query_95"][0], s3["C_minus_B5"]["wrong_per_query_95"][0]]
+    check(f"caps any advantage at {abs(min(b3_lows)):.2f} percentage points", "equivalence/abstract")
+    check(f"caps any advantage at {abs(min(b3_lows)):.2f} points against the one-line filter and "
+          f"{abs(min(b5_lows)):.2f} points against", "equivalence/discussion")
     # The abstract states the same figures in its own words, so it needs its own
     # check: the Results wording above would pass while the abstract drifted.
-    check(f"On the {gt['compared']} rows from {gt['papers_compared']} papers that SABIO-RK also curated, "
-          f"the two hand curations disagree on {gt['disagreements']} rows and {gt['papers_disagreeing']} papers, "
-          f"{gt['d'] * 100:.1f}\\% and {gt['d_by_paper'] * 100:.1f}\\%", "sabiork/abstract")
+    # Rewritten for the 250-word CBAC abstract, which gives the row figures only.
+    check(f"{gt['disagreements']} of {gt['compared']} comparable rows ({gt['d'] * 100:.1f}\\%) "
+          f"were mutant or tagged", "sabiork/abstract")
 
     # The label provenance, from the file the generator writes. Every one of
     # these is a fact about this repository rather than about an experiment, so
