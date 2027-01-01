@@ -183,6 +183,7 @@ def _host(url: str) -> str:
 
 def install_http_cache(offline: bool) -> None:
     for name in ("CATERVA_HTTP_RECORD", "CATERVA_HTTP_RECORDED", "CATERVA_BRENDA_RECORDED",
+                 "CATERVA_RECORDED_ONLY",
                  "NCBI_API_KEY", "CORE_API_KEY", "CATERVA_ENABLE_KEGG"):
         os.environ.pop(name, None)
     import httpx

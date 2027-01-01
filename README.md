@@ -72,7 +72,7 @@ cd caterva
 make setup     # creates .venv, installs everything (2-5 min)
 make demo      # prints a full report from a saved BRENDA page, no network
 make check     # verifies the stack genuinely works
-make test      # runs all 10,269 tests (7,954 engine + 2,315 literature)
+make test      # runs all 10,276 tests (7,954 engine + 2,322 literature)
 ```
 
 The release page also has a folder per platform that runs without Python.
@@ -193,7 +193,7 @@ the literature, and could not look are three outcomes with three exit codes.
 caterva/
 └── tests/     7,954 tests   the engine
 Tests/
-└── ...        2,315 tests   the literature layer
+└── ...        2,322 tests   the literature layer
 scripts/       79 guard scripts
 docs/adr/      182 decision records
 ```

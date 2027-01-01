@@ -161,9 +161,15 @@ runpy.run_path(runner, run_name="__main__")
 #: keys would change the requests (NCBI's is a query parameter, CORE's a
 #: header) and http_retry would refuse to record them anyway; the rest would
 #: make the run read or write somewhere other than intended.
+#:
+#: CATERVA_RECORDED_ONLY is among them because it is the opposite of what
+#: this script does: it makes a request with no recording raise rather than
+#: go live, and every request this script is here to record has no recording
+#: yet. A developer with it exported from a debugging session would otherwise
+#: see the recorder fail on the first new payload it was asked to record.
 _UNSET = (
     "NCBI_API_KEY", "CORE_API_KEY", "CATERVA_ENABLE_KEGG",
-    "CATERVA_HTTP_RECORDED", "CATERVA_HTTP_RECORD",
+    "CATERVA_HTTP_RECORDED", "CATERVA_HTTP_RECORD", "CATERVA_RECORDED_ONLY",
 )
 
 _HEXOKINASE_HUMAN_KM = {

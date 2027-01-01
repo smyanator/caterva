@@ -12,10 +12,83 @@ answer served to a user would be presented as the database's current one.
 Two layers, one policy: a request with a recording is answered from it; a
 request with none goes live exactly as it would without this directory.
 
+That policy fails open, and the API server's suite is the one place where
+that is a liability rather than a convenience: see "Failing closed" below.
+
+## Failing closed (`CATERVA_RECORDED_ONLY`)
+
+A request with no recording goes live, so adding a lookup is never a test
+failure about a missing file. The cost is that a test suite can acquire a
+network dependency without anyone deciding to: a test file starts sending a
+payload nobody recorded, the suite goes on passing because the live answer
+agrees, and the dependency is invisible until the database is slow. That is
+not hypothetical here. It happened twice, both times to the API server's
+suite, both times reported as a failed assertion or a 60 s timeout on a head
+whose diff touched nothing that suite runs:
+
+- 2026-09-28, five hexokinase tests, on BRENDA returning HTTP 500;
+- 2026-12-27, `gapClassification.test.ts`'s "still refuses a Km for a named
+  enzyme it could not find", on a slow fetch of the 4.58 MB EC 2.7.11.24
+  page outlasting the suite's hang guard. Other tests in the same job logged
+  BRENDA 503s without failing, which is the same dependency being absorbed
+  rather than reported.
+
+`CATERVA_RECORDED_ONLY` closes that door for the suite that sets it. With it
+set, a request that COULD have been recorded and was not raises
+`http_retry.RecordingMissing` instead of going live:
+
+- `fetch_brenda_html` raises for an EC with no `brenda_<ec>.html.gz`, naming
+  the path to write;
+- `retry_get` raises for any other recordable GET with no recording, naming
+  the request, the directory and `scripts/record_http_fixtures.py`.
+
+It replays nothing extra and relaxes no assertion: every recorded request is
+answered exactly as before, and the tests that depend on those answers are
+unchanged. What changes is *when* a new network dependency shows up — on the
+day the payload is added, as a message about a file in `Tests/`, rather than
+months later as a timeout about a database.
+
+Where that message lands depends on what the test asserts, and it is worth
+being exact about it, because one of these is louder than the other:
+
+- a test that asserts a value fails, because the lookup that would have
+  produced it did not happen. The raised message is the failure.
+- a test that asserts a *refusal* still passes, because a lookup that could
+  not read a page is a refusal. Measured by deleting
+  `brenda_2.7.11.24.html.gz` and re-running `gapClassification.test.ts`: six
+  of six still passed, nothing reached the network, and the runner's
+  `choiceRefusal` carried the whole message -- the missing path, the URL to
+  fetch, and the recorder to run -- into its answer. So the remedy is in
+  front of whoever reads it, but in that one shape it does not redden the
+  build. The thing it always does, in both shapes, is keep the request off
+  the network, which is what made the build red in the first place.
+
+Two requests still go live with it set, both deliberately:
+
+- one that may carry a credential, which `replay_key` refuses to key. A
+  request carrying a key is a different request and must not be answered
+  from a file in a public repository, so a developer who runs the suite with
+  `NCBI_API_KEY` set gets live NCBI calls, exactly as this file says below.
+- one made by a client that does not go through `retry_get`. Nothing in the
+  literature layer does; this variable is a policy, not a sandbox. The
+  recorder's offline step is the sandbox: it replaces httpx's transport
+  outright, which is why `scripts/record_http_fixtures.py` is what proves a
+  recording set is complete.
+
+`Science-Agent-Pipeline/artifacts/api-server/vitest.config.ts` sets it, and
+is the only thing that does. `scripts/record_http_fixtures.py` and
+`paper/heldout/run_heldout.py` remove it from the environments they build,
+because recording live is the one job it would prevent.
+`Tests/test_http_replay.py` pins each behaviour above, and
+`Tests/test_recorded_env_is_test_only.py` holds the variable to the same
+test-configuration-only policy as the other three.
+
 ## BRENDA pages (`CATERVA_BRENDA_RECORDED`)
 
 Read by `Tests/brenda_client.py` `fetch_brenda_html` when
-`CATERVA_BRENDA_RECORDED` names this directory.
+`CATERVA_BRENDA_RECORDED` names this directory. An EC with no recorded page
+is fetched live, unless `CATERVA_RECORDED_ONLY` is set too, which makes the
+missing page an error naming the file to write (see "Failing closed" above).
 
 | file | source | fetched | sha256 of the uncompressed page |
 |---|---|---|---|
@@ -74,12 +147,15 @@ recorded, and the same empty-directory run now writes nothing at all.
 
 Read by `Tests/http_retry.py` `retry_get`, the one function every other
 literature-layer GET goes through, when `CATERVA_HTTP_RECORDED` names
-`http/`. One human hexokinase Km lookup makes 15 distinct requests of three
-services (recorded 2026-09-30 UTC): two NCBI Taxonomy esearches (the
-organism, and "lymphocytes" read from a row's commentary), one UniProt
-search for the accession, and twelve PubChem name-to-CID and parent-CID
-lookups for the compounds and names in the rows' commentary. Those tests timed out in CI whenever
-NCBI or PubChem was slow.
+`http/`. A request with no recording goes live, unless
+`CATERVA_RECORDED_ONLY` is set too (see "Failing closed" above).
+
+One human hexokinase Km lookup makes 15 distinct requests of three services
+(recorded 2026-09-30 UTC): two NCBI Taxonomy esearches (the organism, and
+"lymphocytes" read from a row's commentary), one UniProt search for the
+accession, and twelve PubChem name-to-CID and parent-CID lookups for the
+compounds and names in the rows' commentary. Those tests timed out in CI
+whenever NCBI or PubChem was slow.
 
 | service | host | what is recorded | licence |
 |---|---|---|---|
