@@ -596,10 +596,10 @@ export const TEST_SUITES: TestSuite[] = [
         // independent evidence and would not be) and the editable prose copy
         // of the manuscript (its first version wrote every table caption and
         // no table rows).
-        passed: 2313,
+        passed: 2315,
         skipped: 0,
         failed: 0,
-        collected: 2313,
+        collected: 2315,
       },
     ],
   },
