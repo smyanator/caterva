@@ -17,6 +17,7 @@
 <p align="center">
   <a href="https://github.com/smyanator/caterva/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/smyanator/caterva/actions/workflows/tests.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/smyanator/caterva/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/smyanator/caterva?color=1D201A"></a>
+  <a href="https://doi.org/10.5281/zenodo.25858867"><img alt="DOI" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25858867-1D201A"></a>
   <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-1D201A"></a>
   <img alt="Python 3.10 to 3.13" src="https://img.shields.io/badge/python-3.10%20%E2%80%93%203.13-1D201A">
 </p>
@@ -71,7 +72,7 @@ cd caterva
 make setup     # creates .venv, installs everything (2-5 min)
 make demo      # prints a full report from a saved BRENDA page, no network
 make check     # verifies the stack genuinely works
-make test      # runs all 10,274 tests (7,954 engine + 2,320 literature)
+make test      # runs all 10,276 tests (7,954 engine + 2,322 literature)
 ```
 
 The release page also has a folder per platform that runs without Python.
@@ -192,7 +193,7 @@ the literature, and could not look are three outcomes with three exit codes.
 caterva/
 └── tests/     7,954 tests   the engine
 Tests/
-└── ...        2,320 tests   the literature layer
+└── ...        2,322 tests   the literature layer
 scripts/       79 guard scripts
 docs/adr/      182 decision records
 ```

@@ -108,12 +108,27 @@ and fails if this guide's checklist ticks item 1.2 while the placeholder
 stands. So the item below cannot be ticked by anyone but you, and ticking it
 without filling the field turns the suite red.
 
-### 1.3 Archive a citable snapshot — blocking for most journals
+### 1.3 Archive a citable snapshot — done, with one residue stated
 
-Reproducing the results currently means checking out four historical commits
-and copying directories between them (`paper/README.md`). Deposit a release on
-Zenodo, get the DOI, and cite it in Availability. Tag the release so the
-commits in `paper/README.md` resolve inside it.
+Done on 2027-01-01. The `paper-v1` release of `smyanator/caterva`, cut at
+commit `df8b99a9`, is archived at Zenodo as a 40.4 MB record. Availability
+cites the version DOI, `10.5281/zenodo.25858868`, rather than the concept DOI,
+`10.5281/zenodo.25858867`, because the concept DOI resolves to whichever
+version is newest and so does not fix what a reader sees. The concept DOI is in
+`CITATION.cff` and the README badge instead, where "latest" is what is wanted.
+Zenodo read its metadata from `.zenodo.json`; `Tests/test_zenodo_metadata.py`
+holds that file to the same claims the manuscript makes.
+
+**The residue.** Reproducing the results means checking out four historical
+commits and copying directories between them (`paper/README.md`). The Zenodo
+record is a snapshot of the working tree, not of the repository — the zip has
+no `.git` — so those commits do **not** resolve inside the archive. A reader
+who has only the Zenodo download can rerun the analyses from the committed
+inputs, which are all present, but cannot replay the protocol history that
+makes the pre-registration claims checkable; for that they need the GitHub
+repository, which Availability also cites. Software Heritage, which the record
+reports as pending archival, does preserve the history, so this residue is
+likely to close on its own rather than needing a second deposit.
 
 ### 1.4 Read the related work — done, with its residue stated
 
@@ -324,7 +339,7 @@ make guards
       undeclared part, but it checks only the enzyme's form, never whether the
       number is right.
 - [ ] 1.2 `annotator_model` filled in — only the author knows it
-- [ ] 1.3 Zenodo DOI minted and cited in Availability
+- [x] 1.3 Zenodo DOI minted and cited in Availability
 - [ ] ORCID registered and added to the title block
 
 **Done, each verified by a command rather than by memory:**

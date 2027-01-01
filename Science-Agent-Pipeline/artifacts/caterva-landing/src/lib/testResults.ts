@@ -598,18 +598,18 @@ export const TEST_SUITES: TestSuite[] = [
         // no table rows).
         //
         // And once more with the fail-closed replay switch, measured on the
-        // merged tree: 2320 tests, 2320 passed, 0 skipped, 0
-        // failed, 345 s. The seven more hold the opt-in that stops
-        // the api-server suite reaching a database for an answer nobody
-        // recorded, instead of letting it do so and go red when that
-        // database is slow (Tests/fixtures/recorded/README.md, "Failing
-        // closed"). The variable is not named here on purpose: a product
-        // source that names one fails the guard that keeps the
-        // recorded-answer switches inside test configuration.
-        passed: 2320,
+        // merged tree: 2322 tests, 2322 passed, 0 skipped, 0 failed, 264 s.
+        // The seven more hold the opt-in that stops the api-server suite
+        // reaching a database for an answer nobody recorded, instead of
+        // letting it do so and go red when that database is slow
+        // (Tests/fixtures/recorded/README.md, "Failing closed"). The
+        // variable is not named here on purpose: a product source that names
+        // one fails the guard that keeps the recorded-answer switches inside
+        // test configuration.
+        passed: 2322,
         skipped: 0,
         failed: 0,
-        collected: 2320,
+        collected: 2322,
       },
     ],
   },

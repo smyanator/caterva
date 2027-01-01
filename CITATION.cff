@@ -26,6 +26,14 @@ authors:
     family-names: Reddy
     affiliation: Lambert High School
 license: Apache-2.0
+# The concept DOI, not a version DOI: it resolves to whichever archived
+# snapshot is newest, which is what "cite the software" wants. The paper
+# cites the version DOI 10.5281/zenodo.25858868 instead, because a reader
+# checking a published claim must reach the exact snapshot it was made from.
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25858867
+    description: The concept DOI, resolving to the latest archived snapshot.
 repository-code: "https://github.com/smyanator/caterva"
 url: "https://github.com/smyanator/caterva"
 # The version matches caterva.__version__ (which pyproject.toml reads) and

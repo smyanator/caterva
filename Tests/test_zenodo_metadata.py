@@ -89,3 +89,40 @@ def test_the_description_does_not_promise_a_paper_doi_that_does_not_exist(record
     self_cites = [d for d in dois if "zenodo" in d.lower()]
     assert not self_cites, (
         f"the record cites a Zenodo DOI that does not exist until it is minted: {self_cites}")
+
+
+def test_the_doi_and_the_checklist_agree():
+    """Item 1.3 ticked and a DOI in Availability must travel together.
+
+    Either half alone is a lie of a different kind: a tick with no DOI claims
+    an archive that does not exist, and a DOI with the item still open reads as
+    work not done. Written without a branch for the reason given above.
+    """
+    guide = (ROOT / "paper/manuscript/SUBMISSION_GUIDE.md").read_text()
+    tex = (ROOT / "paper/manuscript/main.tex").read_text()
+    assert "1.3" in guide, "the checklist item is gone, so this test proves nothing"
+    ticked = bool(re.search(r"-\s*\[[xX]\]\s*1\.3(?![0-9a-zA-Z])", guide))
+    has_doi = "zenodo" in tex.lower()
+    assert ticked == has_doi, (
+        f"item 1.3 ticked={ticked} but a Zenodo DOI in main.tex={has_doi}; "
+        "tick the item when the DOI is cited, and not before")
+    # The stale promise must be gone once the DOI is real.
+    assert not (has_doi and "No archived snapshot with a DOI exists yet" in tex), (
+        "main.tex cites a DOI and still says no archived snapshot exists")
+
+
+def test_availability_cites_the_version_doi_not_only_the_concept_doi():
+    """A concept DOI moves. A paper that cites only that does not fix what a referee reads."""
+    tex = (ROOT / "paper/manuscript/main.tex").read_text()
+    dois = set(re.findall(r"10\.5281/zenodo\.(\d+)", tex))
+    assert dois, "no Zenodo DOI in main.tex, so this test proves nothing"
+    cff = (ROOT / "CITATION.cff").read_text()
+    # Match the identifier's value, not the whole file: the comment beside it
+    # names the version DOI on purpose, and matching that made this test fail
+    # on correct files the first time it ran.
+    concept = set(re.findall(r"value:\s*10\.5281/zenodo\.(\d+)", cff))
+    assert concept, "CITATION.cff declares no Zenodo DOI value to compare against"
+    # The version DOI is the one the paper must lead with; it is not the concept DOI.
+    assert dois - concept, (
+        "main.tex cites only the concept DOI that CITATION.cff declares; Availability "
+        "must cite the version DOI of the exact snapshot as well")
