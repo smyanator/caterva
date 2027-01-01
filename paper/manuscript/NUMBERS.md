@@ -232,6 +232,8 @@ Each value was read from the file and found in main.tex.
 | Third sample | disagree on 11 of the 43 rows, which is 25.6%, and on 6 of the 24 papers,
 which is 25.0% | `paper/heldout3/summary.json` | sabiork/disagreement rates |
 | Third sample | All 11 disagreements run the same way | `paper/heldout3/summary.json` | sabiork/direction |
+| Third sample | for 830 of the 1077, the paper it came from and a PubMed link | `paper/heldout3/summary.json` | adjudication/linked |
+| Third sample | The 247 without one can be read only against the same commentary | `paper/heldout3/summary.json` | adjudication/unlinked |
 | Third sample | caps any advantage at 2.25 percentage points | `paper/heldout3/summary.json` | equivalence/abstract |
 | Third sample | caps any advantage at 2.25 points against the one-line filter and 1.28 points against | `paper/heldout3/summary.json` | equivalence/discussion |
 | Third sample | 11 of 43 comparable rows (25.6%) were mutant or tagged | `paper/heldout3/summary.json` | sabiork/abstract |
