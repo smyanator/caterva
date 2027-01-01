@@ -1,0 +1,30 @@
+{
+  "title": "Attribution error in automated enzyme-kinetics database lookups: data, labels, protocols and analysis code",
+  "upload_type": "software",
+  "description": "<p>A snapshot of the Caterva repository, archived as the reproducibility artifact for a study of attribution error in automated enzyme-kinetics database lookups: how often a program filling a kinetic model from BRENDA returns a constant measured on a mutant, a tagged construct or an altered preparation as if it were the unmodified enzyme's.</p><p>This snapshot carries the three held-out benchmarks (1,973 answerable queries on 199 enzymes, the second and third registered in advance), the annotator prompts and both annotation runs, the 1,077-row adjudication packet, the independent comparison against SABIO-RK's hand curation, the resolver under test, and the scripts that regenerate every figure and every printed number in the manuscript.</p><p>Licensing is not uniform across this archive, and the single licence field above cannot say so. The code is Apache-2.0. The kinetic values, commentary and reference identifiers are from BRENDA and are redistributed under Creative Commons Attribution 4.0; BRENDA's authors have not endorsed this work. The comparison against SABIO-RK stores only derived verdicts and counts, never SABIO-RK records, because SABIO-RK's terms are non-commercial academic use with citation required and do not permit redistribution.</p><p>Labels are AI annotations of BRENDA's free-text commentary and have not been adjudicated by a human biochemist. The reported error rates are therefore rates of declared attribution error and are lower bounds. See the manuscript's Methods and Limitations before reusing them.</p>",
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Reddy, Smyan",
+      "affiliation": "Lambert High School"
+    }
+  ],
+  "keywords": [
+    "enzyme kinetics",
+    "BRENDA",
+    "SABIO-RK",
+    "data quality",
+    "biocuration",
+    "metabolic modelling",
+    "benchmarking",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://www.brenda-enzymes.org",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}
